@@ -1,0 +1,34 @@
+<template>
+  <!-- 银行信息 - 弹框 -->
+  <div v-if="appStore.winW > $winW" style="font-size: 14px;line-height: 2;color: #000;" v-html="$t('settlement.ttTwoInfoStr')"></div>
+  <div class="com-price-popup-box" v-else style="min-height: 68vh;">
+    <div class="popup-title" v-if="dialogStore?.dialogTitle || popupTitle">{{ dialogStore?.dialogTitle || popupTitle }}</div>
+    <div class="com-price-popup-cont">
+      <div style="padding: 10px 0;font-size: 12px;line-height: 1.6;color: #000;" v-html="$t('settlement.ttTwoInfoStr')"></div>
+    </div>
+    <div class="btn-box com-price-popup-btn">
+      <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click="emit('fnCloseDialog')">
+        {{ $t('common.confirmStr') }}
+      </van-button>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+import useUserStore from '@/store/modules/user';
+import useAppStore from '@/store/modules/app';
+import useDialogStore from '@/store/modules/dialog';
+const { t } = useI18n();
+const appStore = useAppStore();
+const userStore = useUserStore();
+const dialogStore = useDialogStore();
+const emit = defineEmits(['fnCloseDialog'])
+//
+const props = defineProps({
+  popupTitle: {
+    type: String,
+    default: ""
+  }
+})
+</script>

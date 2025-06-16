@@ -1,0 +1,99 @@
+import { createApp } from 'vue';
+// global css
+import 'uno.css';
+import '@/assets/styles/index.scss';
+import 'element-plus/theme-chalk/dark/css-vars.css';
+import Vant from 'vant';
+import { Lazyload } from 'vant';
+import 'vant/lib/index.css';
+
+// App、router、store
+import App from './App.vue';
+import store from './store';
+import router from './router';
+
+// 自定义指令
+import directive from './directive';
+
+// 注册插件
+import plugins from './plugins/index'; // plugins
+import { download } from '@/utils/request';
+
+// 预设动画
+import animate from './animate';
+
+// svg图标
+import 'virtual:svg-icons-register';
+import ElementIcons from '@/plugins/svgicon';
+
+// flag-icon-css - 全球国旗
+import 'flag-icon-css/css/flag-icons.css';
+
+// permission control
+import './permission';
+
+import { useDict } from '@/utils/dict';
+import { fnGetLinkOutObj } from '@/api/dict';
+import { getConfigKey, updateConfigByKey } from '@/api/system/config';
+import { parseTime, addDateRange, handleTree, selectDictLabel, selectDictLabels } from '@/utils/ruoyi';
+
+// 国际化
+import i18n from '@/lang/index';
+
+// 适配rem
+import initFontSizePc from '@/utils/rem';
+import { comWinW } from '@/utils/rem';
+initFontSizePc();
+
+// eventBus
+import mitt from 'mitt';
+
+// currency.js
+import currency from 'currency.js';
+
+// vConsole
+// import vConsole from 'vconsole';
+// const vconsole = new vConsole();
+
+// vue-meta
+import { createMetaManager } from 'vue-meta';
+
+const app = createApp(App);
+// 全局方法挂载
+app.config.globalProperties.useDict = useDict;
+app.config.globalProperties.comLinkOutObj = fnGetLinkOutObj();
+app.config.globalProperties.getConfigKey = getConfigKey;
+app.config.globalProperties.updateConfigByKey = updateConfigByKey;
+app.config.globalProperties.download = download;
+app.config.globalProperties.parseTime = parseTime;
+app.config.globalProperties.handleTree = handleTree;
+app.config.globalProperties.addDateRange = addDateRange;
+app.config.globalProperties.selectDictLabel = selectDictLabel;
+app.config.globalProperties.selectDictLabels = selectDictLabels;
+app.config.globalProperties.animate = animate;
+app.config.globalProperties.mittBus = mitt();
+app.config.globalProperties.fnComCurrency = currency;
+app.config.globalProperties.fnComThousandbitDivision = (val?: any) => {
+  return new Intl.NumberFormat().format(val || 0);
+};
+// 全局变量
+app.config.globalProperties.$winW = comWinW;
+
+app.use(ElementIcons);
+app.use(Vant);
+app.use(Lazyload, {
+  lazyComponent: true
+});
+app.use(router);
+app.use(store);
+app.use(i18n);
+app.use(plugins);
+app.use(
+  createMetaManager(false, {
+    meta: { tag: 'meta', nameless: true }
+  })
+);
+// 自定义指令
+directive(app);
+
+app.mount('#app');

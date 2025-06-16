@@ -1,0 +1,188 @@
+<template>
+  <!-- 我的收藏 -->
+  <div class="my-collect-pc">
+    <div class="clearfix com-leftnav-cont">
+      <div class="leftnav-box">
+        <LeftNavView :navActive="3"></LeftNavView>
+      </div>
+      <div class="right-content">
+        <!-- list -->
+        <div class="com-list-pc" v-if="listArr && listArr.length > 0">
+          <div
+            class="product-item"
+            v-for="item in listArr"
+            :key="item.id"
+            @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
+          >
+            <div class="transition-3 img">
+              <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+            </div>
+            <div class="text-box">
+              <h3 class="text-uniline-two">{{ item?.productName }}</h3>
+              <div class="money-cont" v-if="userStore?.token && item?.productPrice">
+                <div class="money-text">
+                  <div class="text-uniline money-iem">
+                    {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                  </div>
+                  <div class="text-uniline money-iem gray">
+                    {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                  </div>
+                </div>
+                <div class="flex-center transition-3 cart-box" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
+                  <van-icon name="shopping-cart-o" />
+                  <span class="transition-3 text-info"> Add to cart </span>
+                </div>
+              </div>
+              <div class="btn quotation-btn-box" v-else>
+                <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click.stop="fnQuotation(item)">
+                  {{ $t("common.quotationStr") }}
+                </van-button>
+              </div>
+            </div>
+            <div class="collect-btn" @click.stop="fnCollectFlagChange(item?.id)"><van-icon name="like" /></div>
+          </div>
+          <pagination
+            class="com-page-pc"
+            v-show="total > 0"
+            :total="total"
+            v-model:page="queryParams.pageNum"
+            v-model:limit="queryParams.pageSize"
+            @pagination="getList"
+            :autoScroll="false"
+            :pageSizes="[12, 24, 36, 60]"
+          />
+        </div>
+        <div class="com-list-no" v-else>
+          <div class="img">
+            <img src="@/assets/images/wishlistImg.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { Toast } from "vant";
+import { useI18n } from 'vue-i18n';
+import { getCollectFlagProductList, changeShoppingCart, changeCollectProduct } from '@/api/shop/common';
+import LeftNavView from "@/views/common/pc/leftNav.vue";
+import useUserStore from '@/store/modules/user';
+import useAppStore from '@/store/modules/app';
+import useDialogStore from '@/store/modules/dialog';
+const { t } = useI18n();
+const appStore = useAppStore();
+const userStore = useUserStore();
+const dialogStore = useDialogStore();
+const route = useRoute();
+const router = useRouter();
+// list
+const listArr = ref([] as any);
+const total = ref(0);
+const queryParams = ref({
+  pageNum: 1,
+  pageSize: 12,
+});
+const getList = async () => {
+  // Toast.loading({
+  //   duration: 0,
+  //   forbidClick: true,
+  //   message: "loading...",
+  // });
+  await getCollectFlagProductList({
+    ...queryParams.value,
+    userId: userStore?.userInfo?.userId || ''
+  })
+    .then((res) => {
+      // Toast.clear();
+      if (res && res?.rows) {
+        let rows = res?.rows || [];
+        total.value = res?.total || 0;
+        listArr.value = rows || [];
+      }
+    })
+    .catch(() => {
+      // Toast.clear();
+    });
+};
+getList();
+const fnRefresh = () => {
+  total.value = 0;
+  queryParams.value.pageNum = 1;
+  queryParams.value.pageSize = 12;
+  getList();
+}
+// 加入购物车
+const fnShopping = (item: any) => {
+  if (!item?.id) return;
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  changeShoppingCart({
+    productId: item?.id,
+    count: item?.leastNum || 1,
+    flag: '1'
+  }).then(() => {
+    Toast.clear();
+    Toast.success(t('common.successOperation'));
+    getList();
+    userStore.fnCartCount(); // 记录购物车数量
+  }).catch(() => {
+    Toast.clear();
+  })
+}
+// 收藏
+const fnCollectFlagChange = async (id) => {
+  if (!id) return
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  await changeCollectProduct({ productId: id }).then(res => {
+    Toast.clear();
+    Toast.success(t('common.successOperation'));
+    getList();
+    userStore.fnCollectCount(); // 记录收藏数量
+  }).catch(() => {
+    Toast.clear();
+  })
+}
+//quotation
+const fnQuotation = (item: any) => {
+  dialogStore.openDialog({
+    title: t("quotation.titleStr"),
+    class: "com-dialog-box com-dialog-title com-dialog-pull",
+    router: "quotationView",
+    width: "500px",
+    pares: item || {}
+  });
+};
+</script>
+
+<style lang="scss" scoped>
+// list
+.product-item {
+  width: calc((100% - 40px) / 3);
+  margin: 36px 20px 0 0;
+  box-shadow: none !important;
+  .img {
+    height: 310px;
+  }
+  &:nth-child(3n) {
+    margin-right: 0;
+  }
+  &:nth-child(1),
+  &:nth-child(2),
+  &:nth-child(3) {
+    margin-top: 0;
+  }
+}
+@media (max-width: 1200px) {
+  .product-item .img {
+    height: 4.9rem;
+  }
+}
+</style>

@@ -1,0 +1,895 @@
+<template>
+  <div class="order-pc">
+    <div class="clearfix com-leftnav-cont">
+      <div class="leftnav-box">
+        <LeftNavView :navActive="1"></LeftNavView>
+      </div>
+      <div class="right-content" v-if="listArr && listArr.length > 0">
+        <div class="search-order-box">
+          <el-input
+            v-model.trim="searchOrderVal"
+            type="text"
+            ref="searchValRef"
+            size="large"
+            auto-complete="off"
+            placeholder="Please enter product name/order No."
+            @keyup.enter="onSearchOrder()"
+          >
+            <template #suffix>
+              <el-icon @click="onSearchOrder()" size="18" color="#666666">
+                <Search />
+              </el-icon>
+            </template>
+          </el-input>
+        </div>
+        <!-- 订单 -->
+        <div class="order-list-box" v-for="(item, index) in listArr" :key="item?.orderId || index">
+          <!-- 绿色头部 -->
+          <div class="order-list-title" @click="item.detailFlag = !item?.detailFlag; item?.detailFlag && fnGetOrderInfoPay(item)">
+            <div class="title-text">
+              <el-row :gutter="10">
+                <el-col :span="10">{{ $t("orderCom.orderIdStr") }}: {{ item?.orderCode || '' }}</el-col>
+                <el-col :span="8">
+                  {{ $t("orderCom.grandTotalStr") }}:
+                  {{ fnComCurrency(item?.detailObj?.realTotalPrice || item?.realTotalPrice || 0).divide(100).format() }}
+                </el-col>
+                <el-col :span="6">{{ $t("orderCom.orderTotalStr") }}: {{ item?.allCount || '' }}</el-col>
+              </el-row>
+            </div>
+            <div class="right-icon">
+              <van-icon :name="item?.detailFlag ? 'arrow-up' : 'arrow-down'" />
+            </div>
+          </div>
+          <!-- 灰色top -->
+          <div class="order-detail-top" v-show="item?.detailFlag">
+            <el-row :gutter="0">
+              <el-col :span="8">
+                <div class="top-box">
+                  <h3>{{ $t("orderCom.orderIdStr") }}</h3>
+                  <p>{{ item?.orderCode || '' }}</p>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="top-box">
+                  <h3>{{ $t("orderCom.createTimeStr") }}</h3>
+                  <p>{{ item?.createTime || '' }}</p>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="top-box">
+                  <h3>{{ $t("orderCom.orderStatusStr") }}</h3>
+                  <p>
+                    {{ selectDictLabel(shop_order_status, item?.detailObj?.status || item?.status) }}
+                  </p>
+                </div>
+              </el-col>
+            </el-row>
+          </div>
+          <!-- 产品list -->
+          <div class="order-list-cont">
+            <div
+              class="cursor clearfix shopping-item"
+              v-show="indexTwo === 0 || item?.detailFlag"
+              v-for="(itemTwo, indexTwo) in item?.orderItems || []"
+              :key="itemTwo?.productId || indexTwo"
+              @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo?.productId, titleStr: itemTwo?.productName } })"
+            >
+              <div class="clearfix shopping-li">
+                <div class="img">
+                  <imageCom :src="itemTwo?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                </div>
+                <div class="info">
+                  <div class="text-uniline-two main-title">{{ itemTwo?.productName || '' }}</div>
+                  <div class="text-uniline sub-title">{{ itemTwo?.productModel || '' }}</div>
+                  <div class="text-uniline selection-detail" style="margin-top: 5px;">
+                    <span v-for="itemThree in itemTwo?.productSelectionVoList || []" :key="itemThree?.id">
+                      {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue }}
+                      {{ itemThree?.selectionPrice ? `(${ fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="shopping-money-box">
+                <div class="text-uniline price">
+                  {{ itemTwo?.price ? fnComCurrency((Number(itemTwo?.price) + Number(itemTwo?.selectionPrice || 0)).toFixed(0)).divide(100).format() : '0' }}
+                </div>
+                <div class="text-uniline save">QTY: {{ itemTwo?.count || '' }}</div>
+              </div>
+              <!-- <div class="delete-box">
+                  <van-icon name="delete-o" />
+                </div> -->
+            </div>
+          </div>
+          <!-- 产品详情 -->
+          <div class="order-detail-info" v-show="item?.detailFlag">
+            <el-row :gutter="0">
+              <el-col :span="7">
+                <div class="order-detail-info-item">
+                  <h3>Shipping Address</h3>
+                  <h5>Address：</h5>
+                  <p>{{ item?.detailObj?.userAddr || '' }}</p>
+                  <h5>Contact Name：</h5>
+                  <p>{{ item?.detailObj?.consignee || '' }}</p>
+                  <h5>phone：</h5>
+                  <p>{{ item?.detailObj?.mobile || '' }}</p>
+                  <h5>port：</h5>
+                  <p>{{ item?.detailObj?.port || '-' }}</p>
+                </div>
+              </el-col>
+              <el-col :span="7">
+                <div class="order-detail-info-item">
+                  <!-- <h3>{{ $t("orderCom.partsPriceStr") }}</h3>
+                  <p>{{ fnComCurrency(item?.detailObj?.totalSelectionPrice || 0).divide(100).format() }}</p> -->
+                  <h3>{{ $t("orderCom.shippingTitStr") }}</h3>
+                  <p>{{ item?.detailObj?.dvyTypeLabel || '' }}</p>
+                  <h3>{{ $t("orderCom.paymentTitStr") }}</h3>
+                  <p>{{ item?.detailObj?.payTypeLabel || '-' }}</p>
+                  <p style="color: #1890FF;cursor: pointer;text-decoration: underline;text-transform: capitalize;" @click="fnDialogBankInfo">
+                    {{ $t("orderCom.bankInfoStr") }}
+                  </p>
+                  <h3 v-if="item?.detailObj?.materialFlowObj?.abcd2">{{ $t("orderCom.materialFlowStr") }}</h3>
+                  <p
+                    v-if="item?.detailObj?.materialFlowObj?.abcd2"
+                    style="color: #1890FF;cursor: pointer;text-decoration: underline;text-transform: capitalize;"
+                    @click="fnDialogMaterialFlow(item?.detailObj?.materialFlowObj || {})"
+                  >
+                    {{ item?.detailObj?.materialFlowObj?.abcd2 || '' }}
+                  </p>
+                </div>
+              </el-col>
+              <el-col :span="10">
+                <div class="order-detail-info-item">
+                  <el-row :gutter="5">
+                    <el-col :span="10">
+                      <h3 style="display: flex;align-items: center;">
+                        {{ $t('orderCom.grandTotalStr') }}
+                        <el-icon
+                          style="cursor: pointer;margin-left: 3px;font-size: 20px;"
+                          @click="item.detailInteriorFlag = !item.detailInteriorFlag"
+                        >
+                          <ArrowDown v-show="!item.detailInteriorFlag" />
+                          <ArrowUp v-show="item.detailInteriorFlag" />
+                        </el-icon>
+                      </h3>
+                    </el-col>
+                    <el-col :span="14">
+                      <p style="text-align: right;font-size: 16px;color: #f86339;font-weight: 600;">
+                        {{ fnComCurrency(item?.detailObj?.realTotalPrice || item?.realTotalPrice || 0).divide(100).format() }}
+                      </p>
+                    </el-col>
+                  </el-row>
+                  <el-row :gutter="5" v-show="item.detailInteriorFlag">
+                    <el-col :span="10">
+                      <p style="color: #000;">{{ $t('orderCom.shippingStr') }}</p>
+                    </el-col>
+                    <el-col :span="14">
+                      <p style="text-align: right;" v-if="item?.detailObj?.status == 7">{{ item?.detailObj?.deliveryWayObj?.shipping || '-' }}</p>
+                      <p style="text-align: right;" v-else>{{ fnComCurrency(item?.detailObj?.shipping || 0).divide(100).format() }}</p>
+                    </el-col>
+                    <el-col :span="10">
+                      <p style="color: #000;">{{ $t("orderCom.partsPriceStr") }}</p>
+                    </el-col>
+                    <el-col :span="14">
+                      <p style="text-align: right;">{{ fnComCurrency(item?.detailObj?.totalSelectionPrice || 0).divide(100).format() }}</p>
+                    </el-col>
+                    <el-col :span="10">
+                      <p style="color: #000;">{{ $t('orderCom.subtotalStr') }}</p>
+                    </el-col>
+                    <el-col :span="14">
+                      <p style="text-align: right;">{{ fnComCurrency(item?.detailObj?.subtotal || 0).divide(100).format() }}</p>
+                    </el-col>
+                    <el-col :span="10" v-if="item?.discount && item?.discount != 1">
+                      <p style="color: #000;">Discount</p>
+                    </el-col>
+                    <el-col :span="14" v-if="item?.discount && item?.discount != 1">
+                      <p style="text-align: right;">{{ (parseFloat(item?.discount) * 100).toFixed(2) }}%</p>
+                    </el-col>
+                    <!-- 优惠 -->
+                    <template v-if="item?.detailObj?.pointFlag">
+                      <el-col :span="10">
+                        <p style="color: #000;">Points</p>
+                      </el-col>
+                      <el-col :span="14" v-if="item?.detailObj?.usePoint">
+                        <p style="text-align: right;">
+                          -
+                          {{
+                            proxy?.fnComCurrency(item?.detailObj?.usePoint || 0).format({ 
+                              symbol: '', // 不显示单位
+                              precision: 0, // 保留两位小数
+                              formatWithSymbol: false, // 不显示货币符号
+                              decimal: '.', // 小数点
+                              thousand: ',' // 千位分隔符
+                            })
+                          }}
+                        </p>
+                      </el-col>
+                    </template>
+                    <template v-if="item?.detailObj?.pointAreaFlag">
+                      <el-col :span="10">
+                        <p style="color: #000;">Points</p>
+                      </el-col>
+                      <el-col :span="14" v-if="item?.detailObj?.usePoint">
+                        <p style="text-align: right;">
+                          -
+                          {{
+                            proxy?.fnComCurrency(item?.detailObj?.usePoint || 0).format({ 
+                              symbol: '', // 不显示单位
+                              precision: 0, // 保留两位小数
+                              formatWithSymbol: false, // 不显示货币符号
+                              decimal: '.', // 小数点
+                              thousand: ',' // 千位分隔符
+                            })
+                          }}
+                        </p>
+                      </el-col>
+                    </template>
+                    <template v-else>
+                      <el-col :span="10" v-if="item?.detailObj?.reducePrice">
+                        <p style="color: #000;">CMEF 2025</p>
+                      </el-col>
+                      <el-col :span="14" v-if="item?.detailObj?.reducePrice">
+                        <p style="text-align: right;">-{{ fnComCurrency(item?.detailObj?.reducePrice || 0).divide(100).format() }}</p>
+                      </el-col>
+                    </template>
+                  </el-row>
+                </div>
+              </el-col>
+            </el-row>
+            <el-row :gutter="0" v-if="item?.detailObj?.receiptFileUrl">
+              <el-col :span="24">
+                <div class="order-detail-info-item">
+                  <h3>{{ $t('orderCom.bankReceiptStr') }}</h3>
+                  <div class="file-info-item">
+                    <div
+                      class="file-item"
+                      v-for="(itemTwo, indexTwo) in item?.detailObj?.receiptFileUrl.split(',') || []"
+                      :key="indexTwo"
+                      @click="fnGoUrl(itemTwo)"
+                    >
+                      <i class="icon-shop icon-shop-certificate"></i>
+                      {{ 'proof' + (indexTwo + 1) }}
+                    </div>
+                  </div>
+                  <!-- <div
+                    style="float: left;margin-right: 8px;margin-bottom: 8px;"
+                    v-for="(itemTwo, indexTwo) in item?.detailObj?.receiptFileUrl.split(',') || []"
+                    :key="indexTwo"
+                  >
+                    <imagePreview :width="80" :height="80" :src="itemTwo" :preview-src-list="[ itemTwo ]" fit="contain" />
+                  </div> -->
+                </div>
+              </el-col>
+            </el-row>
+            <el-row :gutter="0" v-if="item?.detailObj?.inspectionImgUrl">
+              <el-col :span="24">
+                <div class="order-detail-info-item">
+                  <h3>Inspection Drawing</h3>
+                  <div
+                    style="float: left;margin-right: 8px;margin-bottom: 8px;"
+                    v-for="(itemTwo, indexTwo) in item?.detailObj?.inspectionImgUrl.split(',') || []"
+                    :key="indexTwo"
+                  >
+                    <imagePreview :width="80" :height="80" :src="itemTwo" :preview-src-list="[ itemTwo ]" fit="contain" />
+                  </div>
+                </div>
+              </el-col>
+            </el-row>
+            <el-row :gutter="0" v-if="item?.detailObj?.deliveryImgUrl">
+              <el-col :span="24">
+                <div class="order-detail-info-item">
+                  <h3>Proof Of Delivery</h3>
+                  <div class="file-info-item">
+                    <div
+                      class="file-item"
+                      v-for="(itemTwo, indexTwo) in item?.detailObj?.deliveryImgUrl.split(',') || []"
+                      :key="indexTwo"
+                      @click="fnGoUrl(itemTwo)"
+                    >
+                      <i class="icon-shop icon-shop-certificate"></i>
+                      {{ 'file' + (indexTwo + 1) }}
+                    </div>
+                  </div>
+                </div>
+              </el-col>
+            </el-row>
+            <el-row :gutter="0" v-if="item?.detailObj?.status == 7 && item?.detailObj?.deliveryWayObj?.info">
+              <el-col :span="24">
+                <div class="order-detail-info-item" style="padding-top: 0;">
+                  <p style="color: #1890ff;">{{ item?.detailObj?.deliveryWayObj?.info }}</p>
+                </div>
+              </el-col>
+            </el-row>
+          </div>
+          <!-- 按钮 -->
+          <div class="order-list-btn">
+            <div class="btn-div transition-3 btn-item" @click.stop="fnDownload(item)">Download</div>
+            <div class="btn-div transition-3 btn-item" @click.stop="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">Customer<br />Service</div>
+            <!-- 注意老功能：回到支付列表 - 再来一单 -->
+            <!-- <div class="btn-div transition-3 btn-item">Rebuy</div> -->
+            <div
+              class="btn-div transition-3 btn-item"
+              @click.stop="fnDialogAfterSale(item)"
+              v-if="item?.detailObj?.status ? (item?.detailObj?.status == 5) : (item?.status == 5)"
+            >
+              apply<br />after-sale
+            </div>
+            <!-- 只要未支付状态并且支付方式为paypal的4、7都可以在线支付 -->
+            <div
+              class="btn-div transition-3 btn-item"
+              @click.stop="fnPay(item)"
+              v-if="(item?.detailObj?.status ? item?.detailObj?.status == 1 : item?.status == 1) && (item?.payType == 4 || item?.payType == 7)"
+            >
+              Pay now
+            </div>
+            <!-- 只要未支付状态并且支付方式为paypal的8都可以本地在线支付 -->
+            <div
+              class="btn-div transition-3 btn-item"
+              @click.stop="fnPayLocalCurrency(item)"
+              v-if="(item?.detailObj?.status ? item?.detailObj?.status == 1 : item?.status == 1) && (item?.payType == 8)"
+            >
+              Pay now
+            </div>
+            <!-- 只要未支付状态都可以线下支付 -->
+            <div class="btn-div" v-if="item?.detailObj?.status ? item?.detailObj?.status == 1 : item?.status == 1">
+              <van-uploader
+                :max-size="314572800"
+                accept="image/*,application/pdf"
+                :max-count="1"
+                :preview-full-image="false"
+                :deletable="false"
+                :before-read="fnFileBeforeRead"
+                :after-read="(file) => fnFileAfterRead(file, item)"
+                @oversize="fnFileOversize"
+              >
+                <div class="transition-3 btn-item">
+                  <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
+                </div>
+              </van-uploader>
+            </div>
+            <!-- 待收货状态要确认收货 -->
+            <div
+              class="btn-div transition-3 btn-item"
+              @click="fnConfirmDelivery(item?.orderId)"
+              v-if="item?.detailObj?.status ? item?.detailObj?.status == 3 : item?.status == 3"
+            >
+              Confirm Delivery
+            </div>
+          </div>
+        </div>
+        <pagination
+          class="com-page-pc"
+          v-show="total > 0"
+          :total="total"
+          v-model:page="queryParams.pageNum"
+          v-model:limit="queryParams.pageSize"
+          @pagination="getList"
+          :autoScroll="false"
+        />
+      </div>
+      <div class="right-content" v-else>
+        <div class="com-list-no">
+          <div class="img">
+            <img src="@/assets/images/orderImg.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import moment from "moment";
+import { Toast, Dialog } from "vant";
+import { useI18n } from 'vue-i18n';
+import { getOrderList, getOrderInfoPay, listsalesorderMaterialFlow, orderPay, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
+import { blobValidate } from '@/utils/ruoyi';
+import { fnGetDeliveryWay } from '@/api/dict';
+import FileSaver from 'file-saver';
+import LeftNavView from "@/views/common/pc/leftNav.vue";
+import useUserStore from '@/store/modules/user';
+import useAppStore from '@/store/modules/app';
+import useDialogStore from '@/store/modules/dialog';
+const { t } = useI18n();
+const appStore = useAppStore();
+const userStore = useUserStore();
+const dialogStore = useDialogStore();
+const route = useRoute();
+const router = useRouter();
+//
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+const { shop_order_status } = toRefs<any>(proxy?.useDict("shop_order_status"));
+//
+const deliveryWayList = ref<Array<any>>([]);
+deliveryWayList.value = fnGetDeliveryWay();
+// 搜索
+const searchOrderVal = ref('');
+const onSearchOrder = (pageNum = 1) => {
+  listArr.value = [];
+  total.value = 0;
+  queryParams.value.pageNum = pageNum || 1;
+  queryParams.value.pageSize = 10;
+  getList();
+}
+// list
+const listArr = ref([] as any);
+const total = ref(0);
+const queryParams = ref({
+  pageNum: 1,
+  pageSize: 10,
+});
+const getList = async () => {
+  // Toast.loading({
+  //   duration: 0,
+  //   forbidClick: true,
+  //   message: "loading...",
+  // });
+  await getOrderList({
+    ...queryParams.value,
+    searchStr: searchOrderVal.value || ''
+  })
+    .then((res) => {
+      // Toast.clear();
+      if (res && res?.rows) {
+        let rows = res?.rows || [];
+        total.value = res?.total || 0;
+        listArr.value = rows || [];
+        // 默认第一个打开
+        if(queryParams.value?.pageNum == 1 && listArr.value && listArr.value.length > 0) {
+          listArr.value[0].detailFlag = true;
+          fnGetOrderInfoPay(listArr.value[0]);
+        }
+      }
+    })
+    .catch(() => {
+      // Toast.clear();
+    });
+};
+getList();
+// 详情信息
+const fnGetOrderInfoPay = (item: any) => {
+  if(!item?.orderId) return;
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  getOrderInfoPay({ orderId: item?.orderId }).then(res => {
+    Toast.clear();
+    let deliveryWayObj = deliveryWayList.value?.find(item => item?.value == res?.data?.dvyType);
+    item.detailObj =  {
+      ...res?.data,
+      deliveryWayObj: deliveryWayObj || {},
+      materialFlowObj: {},
+    };
+    fnGetOrderInfoMaterialFlow(item);
+  }).catch(() => {
+    Toast.clear();
+  });
+}
+// 详情信息 - 物流
+const fnGetOrderInfoMaterialFlow = (item: any) => {
+  if(!item?.orderId) return;
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  listsalesorderMaterialFlow({
+    pageNum: 1,
+    pageSize: 999999,
+    type: 1,
+    orderId: item?.orderId
+   }).then(res => {
+    Toast.clear();
+    let objNew = {} as any;
+    if(res?.rows && res?.rows?.length > 0) {
+      objNew.abcd1 = res?.rows[0]?.company || '';
+      objNew.abcd2 = res?.rows[0]?.dvyNo || '';
+      objNew.draggableListKey1 = res?.rows || [];
+    }
+    item.detailObj.materialFlowObj =  { ...objNew || {} };
+  }).catch(() => {
+    Toast.clear();
+  });
+}
+// 下载报价单
+const fnDownload = (item: any) => {
+  if(!item?.orderId) return;
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  orderDownload({ orderId: item?.orderId }).then((res: any) => {
+    Toast.clear();
+    const isBlob = blobValidate(res);
+    if (isBlob) {
+      const blob = new Blob([res], { type: 'application/octet-stream' });
+      let dateStr = moment().format("YYYYMMDDHHmmss");
+      FileSaver.saveAs(blob, `${dateStr}.xlsx`);
+    } else {
+      Toast.fail(t('common.failOperation'));
+    }
+    onSearchOrder(queryParams.value.pageNum);
+  }).catch(() => {
+    Toast.clear();
+  })
+}
+// 支付
+const fnPay = (item: any) => {
+  if(!item?.orderId) return;
+  if(!(item?.payType && (item?.payType == 4 || item?.payType == 7))) {
+    Toast(t('orderConfirm.payTypeHint'));
+    return;
+  }
+  Dialog.confirm({
+    title: ' ',
+    message: t('orderConfirm.payHint'),
+    confirmButtonText: t('common.dialogConfirmBtnText'),
+    cancelButtonText: t('common.dialogCancelBtnText'),
+  }).then(async () => {
+    // 支付接口
+    Toast.loading({
+      duration: 0,
+      forbidClick: true,
+      // message: "loading...",
+    });
+    await orderPay({ orderIds: [item?.orderId], payType: item?.payType }).then(res => {
+      Toast.clear();
+      if(res?.msg) window.location.href = res?.msg;
+      // router.push({ path: '/pay', query: { id: route?.query?.id, status: '1' } });
+    }).catch(() => {
+      Toast.clear();
+      router.push({ path: '/pay', query: { id: item?.orderId, status: '0' } });
+    });
+  })
+}
+const fnPayLocalCurrency = (item: any) => {
+  if(!item?.orderId) return;
+  if(!(item?.payType && item?.payType == 8)) {
+    Toast(t('orderConfirm.payTypeHint'));
+    return;
+  }
+  Dialog.confirm({
+    title: ' ',
+    message: t('orderConfirm.payHint'),
+    confirmButtonText: t('common.dialogConfirmBtnText'),
+    cancelButtonText: t('common.dialogCancelBtnText'),
+  }).then(async () => {
+    window.open('https://www.xtransfer.com/cashier/purchase-order/@mylink/80da579cd614435b9e9c6a0105ebd6cc');
+  })
+}
+// 确认收货
+const fnConfirmDelivery = (id) => {
+  if(!id) return;
+  confirmDelivery(id).then(() => {
+    Toast({
+      type: 'success',
+      message: t('common.successOperation'),
+      onClose: () => {
+        onSearchOrder(queryParams.value.pageNum);
+      }
+    });
+  })
+}
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
+// 银行信息
+const fnDialogBankInfo = () => {
+  dialogStore.openDialog({
+    title: "Bank Information",
+    class: "com-dialog-box com-dialog-title",
+    router: "bankInfoView",
+    width: "600px"
+  })
+}
+// 物流
+const fnDialogMaterialFlow = (obj: any = {}) => {
+  dialogStore.openDialog({
+    title: "Logistics Progress Tracking",
+    class: "com-dialog-box material-flow",
+    router: "materialFlowView",
+    width: "600px",
+    pares: obj || {}
+  })
+}
+// 售后
+const fnDialogAfterSale = (item: any) => {
+  if(item?.orderId && item?.piNo) {
+    dialogStore.openDialog({
+      title: "After-Sale Service",
+      class: "com-dialog-box com-dialog-title com-dialog-pull gray",
+      router: "afterSaleEditView",
+      width: "900px",
+      pares: {
+        afterSaleObj: item || {}
+      }
+    });
+  }else if (!item?.piNo) {
+    Toast({
+      message: '"Download quotation" then You can see the PI.NO'
+    })
+  }
+}
+// 上传水单
+const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
+  if (file.length > 1) {
+    Toast(t('common.fileAstrictHint'));
+    return false;
+  }
+  // 文件限制校验
+  let type = file.type || '';
+  if(!(type && (type.split("/")[0] === "image" || type == "application/pdf"))) {
+    Toast(t('common.fileFormatAstrictHint'));
+    return false;
+  }
+  return true;
+}
+const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成之后
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  // 文件上传接口
+  let flag = false, resObj = {} as any;
+  await uploadFile(file.file).then((res) => {
+    if(res.data) {
+      resObj = res.data || {};
+    }
+  });
+  if(resObj?.url) {
+    await uploadReceipt({
+      orderId: item?.orderId,
+      receiptFileUrl: item?.receiptFileUrl ? (item?.receiptFileUrl + ',' + resObj.url) : resObj.url
+    }).then((res) => {
+      Toast.clear();
+      flag = true;
+      onSearchOrder(queryParams.value.pageNum);
+    }).catch(() => {
+      Toast.clear();
+    })
+  }
+  Toast.clear();
+  if(flag) {
+    Toast.success(t('common.fileSuccessTextHint'));
+  }else {
+    Toast.fail(t('common.fileFailTextHint'));
+  }
+}
+const fnFileOversize = () => { // 文件大小超出限制时
+  Toast(t('common.fileSizeAstrictHint'));
+}
+</script>
+
+<style lang="scss" scoped>
+.search-order-box {
+  margin-bottom: 12px;
+  .el-icon {
+    cursor: pointer;
+  }
+}
+:deep.order-list-box {
+  background-color: #fff;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid #DDDDDD;
+  border-radius: 5px;
+  padding: 20px 32px 8px;
+  .order-list-title {
+    background: var(--theme-green);
+    box-sizing: border-box;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .right-icon {
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      i {
+        font-size: 22px;
+        color: #fff;
+      }
+    }
+    .title-text {
+      width: calc(100% - 28px);
+      font-weight: 500;
+      font-size: 16px;
+      color: #FFFFFF;
+      line-height: 18px;
+      text-align: left;
+      padding: 4px 0;
+    }
+    .el-row {
+      width: 100%;
+    }
+  }
+  .order-list-btn {
+    text-align: right;
+    font-size: 0;
+    .btn-item {
+      cursor: pointer;
+      vertical-align: top;
+      min-width: 124px;
+      min-height: 42px;
+      box-sizing: border-box;
+      padding: 6px;
+      background: rgba(0,128,22,0.1);
+      font-size: 12px;
+      color: #008016;
+      line-height: 14px;
+      text-align: center;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 12px;
+      margin-bottom: 12px;
+      i {
+        font-size: 12px;
+        margin-right: 3px;
+      }
+      &.uploader {
+        padding: 0;
+        .btn-uploader {
+          cursor: pointer;
+          vertical-align: top;
+          min-width: 124px;
+          min-height: 42px;
+          box-sizing: border-box;
+          padding: 6px;
+        }
+      }
+      &:hover {
+        font-size: 14px;
+      }
+    }
+    .btn-div {
+      display: inline-flex;
+      vertical-align: top;
+      &:last-child {
+        .btn-item,
+        &.btn-item {
+          background-color: var(--theme-green);
+          color: #fff;
+        }
+      }
+    }
+  }
+  .order-detail-top {
+    margin-top: 12px;
+    padding: 24px 0;
+    background: #F6F6F6;
+    font-size: 16px;
+    color: #000000;
+    line-height: 18px;
+    text-align: center;
+    .top-box {
+      box-sizing: border-box;
+      padding: 0 5px;
+    }
+    h3 {
+      font-size: 16px;
+      color: #666666;
+      line-height: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+  }
+  .order-detail-info {
+    border-top: 1px solid #DDDDDD;
+    padding-bottom: 12px;
+    .order-detail-info-item {
+      padding: 0 5px;
+      padding-top: 24px;
+      font-size: 14px;
+      color: #000000;
+      line-height: 1.2;
+      text-align: left;
+      h3 {
+        font-weight: bold;
+        font-size: 16px;
+        color: #393939;
+        line-height: 1.2;
+        text-transform: capitalize;
+        margin-bottom: 10px;
+      }
+      h5 {
+        font-size: 14px;
+        color: #666666;
+        text-transform: capitalize;
+        margin-bottom: 10px;
+      }
+      p {
+        color: #666666;
+        margin-bottom: 10px;
+      }
+    }
+  }
+}
+:deep.shopping-item {
+  cursor: pointer;
+  border-top: 1px solid #DDDDDD;
+  margin-top: 12px;
+  box-sizing: border-box;
+  // padding: 12px 57px 12px 40px;
+  padding: 12px 12px 12px 24px;
+  overflow: hidden;
+  position: relative;
+  .van-checkbox {
+    position: absolute;
+    top: calc(50% - 10px);
+    left: 12px;
+  }
+  .shopping-li {
+    float: left;
+    width: calc(100% - 160px);
+    .img {
+      float: left;
+      width: 112px;
+      margin-right: 12px;
+      min-height: 112px;
+      background-color: #FFFFFF;
+      img {
+        width: 100%;
+      }
+    }
+    .info {
+      padding-top: 12px;
+      font-size: 16px;
+      color: #999999;
+      line-height: 19px;
+      text-align: left;
+      .main-title {
+        font-size: 20px;
+        color: #666666;
+        line-height: 23px;
+        margin-bottom: 21px;
+      }
+    }
+  }
+  .shopping-money-box {
+    float: right;
+    width: 131px;
+    padding-top: 28px;
+    &>div {
+      width: 100%;
+    }
+    .shopping-box {
+      width: 100%;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .price {
+      font-weight: bold;
+      font-size: 20px;
+      color: #666666;
+      line-height: 23px;
+      text-align: right;
+      margin-bottom: 6px;
+    }
+    .save {
+      font-size: 12px;
+      color: #666666;
+      line-height: 14px;
+      text-align: right;
+    }
+  }
+  .delete-box {
+    position: absolute;
+    top: calc(50% - 12px);
+    right: 17px;
+    i {
+      cursor: pointer;
+      font-size: 24px;
+      color: #999999;
+    }
+  }
+  &:first-child {
+    border-top: 0;
+  }
+}
+</style>

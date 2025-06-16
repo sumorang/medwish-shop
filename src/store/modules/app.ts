@@ -1,0 +1,216 @@
+import { fnLocalCacheSet } from '@/store/index';
+import { getNavAllTree } from '@/api/shop/common';
+import { defaultLanguage } from '@/lang/index';
+import { removeEmptyValues } from '@/utils/index';
+import zhCN from 'element-plus/es/locale/lang/zh-cn';
+import enUS from 'element-plus/es/locale/lang/en';
+import spES from 'element-plus/es/locale/lang/es';
+
+export const useAppStore = defineStore(
+  'app',
+  () => {
+    const sidebarStatus = ref('1' as any);
+    const sidebar = reactive({
+      opened: sidebarStatus.value ? !!+sidebarStatus.value : true,
+      withoutAnimation: false,
+      hide: false
+    });
+    const device = ref<string>('desktop');
+    const size = ref('default' as any);
+
+    // 视宽
+    const winW = ref(1920 as number);
+    const navTreeList = ref([] as any);
+    const navTreeObj = ref({} as any); // 以name为key
+    const navTreeObjId = ref({} as any); // 以id为key
+    const navAloneId = ref(0 as any);
+    const navAloneTwoList = ref([] as any);
+    const navImgObj = ref({} as any);
+    const filePicSearchObj = ref({} as any); // 以图搜图文件
+    // pc端
+    const navLiItemHover = ref({} as object);
+    // 移动端
+    const searchHistory = ref([] as any); // 搜索历史
+    const firstUrl = ref('/index' as any); // 用于登录返回
+    const requestFlag = ref('' as any); // 订单已结算不存在bug
+    const registerShow = ref(true as boolean); // 注册提醒
+
+    // 货币 - 货币切换
+    const currency = ref('' as any);
+
+    // 语言 - 语言切换
+    const language = ref(defaultLanguage as any);
+    fnLocalCacheSet('language', defaultLanguage);
+    const languageObj: any = {
+      en_US: enUS,
+      zh_CN: zhCN,
+      sp_ES: spES
+    };
+    const locale = computed(() => {
+      return languageObj[language.value];
+    });
+
+    const toggleSideBar = (withoutAnimation: boolean) => {
+      if (sidebar.hide) {
+        return false;
+      }
+
+      sidebar.opened = !sidebar.opened;
+      sidebar.withoutAnimation = withoutAnimation;
+      if (sidebar.opened) {
+        sidebarStatus.value = '1';
+      } else {
+        sidebarStatus.value = '0';
+      }
+    };
+
+    const closeSideBar = ({ withoutAnimation }: any): void => {
+      sidebarStatus.value = '0';
+      sidebar.opened = false;
+      sidebar.withoutAnimation = withoutAnimation;
+    };
+    const toggleDevice = (d: string): void => {
+      device.value = d;
+    };
+    const setSize = (s: string): void => {
+      size.value = s;
+    };
+    const toggleSideBarHide = (status: boolean): void => {
+      sidebar.hide = status;
+    };
+
+    const changeWinW = (val: number): void => {
+      winW.value = val || 1920;
+    };
+    const getNavTreeList = async () => {
+      await getNavAllTree().then((res) => {
+        navTreeList.value = res?.data || [];
+        fnArrDisposeTree(navTreeList.value);
+        if (!navAloneId.value || navAloneId.value == 0) {
+          changeNavAloneTwoList(navTreeList.value || []);
+          changeNavAloneId(0);
+        }
+      });
+    };
+    const fnArrDisposeTree = (arr: any, crumbs: any = []) => {
+      if (arr && arr.length > 0) {
+        arr.forEach((item) => {
+          let crumbsArr = [...(crumbs || []), ...[item?.id]];
+          //
+          if (item?.id)
+            navTreeObjId.value[item?.id] = {
+              ...item,
+              crumbsArr: crumbsArr
+            };
+          if (item?.label)
+            navTreeObj.value[fnGetLable(item?.label)] = {
+              ...item,
+              crumbsArr: crumbsArr
+            };
+          if (item?.children && item?.children?.length > 0) {
+            fnArrDisposeTree(item?.children, crumbsArr);
+          }
+        });
+      }
+    };
+    const fnGetLable = (str: any) => {
+      let resStr = '';
+      if (str) {
+        str = str.split(' ');
+        str = removeEmptyValues(str);
+        str = str.join('-');
+        str = str.split('&');
+        str = str.join('and');
+        str = str.split('/');
+        str = removeEmptyValues(str);
+        str = str.join('-');
+        resStr = str.toLowerCase();
+      }
+      return resStr;
+    };
+    const changeNavAloneId = (val: number): void => {
+      navAloneId.value = val || 0;
+    };
+    const changeNavAloneTwoList = (val: any): void => {
+      navAloneTwoList.value = val || [];
+    };
+    const changeNavImgObj = (val: any): void => {
+      navImgObj.value = val || {};
+    };
+    const changeFilePicSearchObj = (val: any): void => {
+      filePicSearchObj.value = val || {};
+    };
+    const changeNavLiItemHover = (val: any): void => {
+      navLiItemHover.value = val || {};
+    };
+    const changeSearchHistory = (val: any, delFlag: Boolean = false): void => {
+      if (delFlag) {
+        searchHistory.value.splice(val, 1);
+      } else {
+        if (val) {
+          searchHistory.value.push(val);
+        } else {
+          searchHistory.value = [];
+        }
+      }
+    };
+    const changeFirstUrl = (val: string): void => {
+      firstUrl.value = val || '/index';
+    };
+    const changeRequestFlag = (val: string): void => {
+      requestFlag.value = val || '';
+    };
+    const changeRegisterShow = (val: any): void => {
+      registerShow.value = val || false;
+    };
+    const changeLanguage = (val: string): void => {
+      language.value = val || defaultLanguage;
+      fnLocalCacheSet('language', val || defaultLanguage);
+    };
+
+    return {
+      device,
+      sidebar,
+      winW,
+      navTreeList,
+      navTreeObj,
+      navTreeObjId,
+      navAloneId,
+      navAloneTwoList,
+      navImgObj,
+      filePicSearchObj,
+      navLiItemHover,
+      searchHistory,
+      firstUrl,
+      requestFlag,
+      registerShow,
+      language,
+      locale,
+      size,
+      changeWinW,
+      getNavTreeList,
+      changeNavAloneId,
+      changeNavAloneTwoList,
+      changeNavImgObj,
+      changeFilePicSearchObj,
+      changeNavLiItemHover,
+      changeSearchHistory,
+      changeFirstUrl,
+      changeRequestFlag,
+      changeRegisterShow,
+      changeLanguage,
+      toggleSideBar,
+      closeSideBar,
+      toggleDevice,
+      setSize,
+      toggleSideBarHide
+    };
+  },
+  {
+    persist: {
+      key: 'app'
+    }
+  }
+);
+
+export default useAppStore;

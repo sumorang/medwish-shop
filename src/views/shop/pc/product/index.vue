@@ -1,0 +1,671 @@
+<template>
+  <div class="crumbs-cont">
+    <crumbsView v-if="routeQueryCrumbs" :crumbsStr="routeQueryCrumbs || ''"></crumbsView>
+  </div>
+  <!-- 商品列表 -->
+  <div class="product-pc-view">
+    <div class="clearfix product-cont">
+      <!-- list -->
+      <div class="clearfix com-list-pc">
+        <el-affix target=".content-box" :offset="appStore?.winW > 1000 ? 130 : 165" class="com-left-affix" v-if="route?.query?.solutionFlag">
+          <div class="com-left-nav">
+            <div
+              class="transition-3 left-nav-item"
+              :class="{ 'active': item?.typeId == solutionId }"
+              v-for="item in solutionNavList"
+              :key="item?.typeId"
+              @click="fnSolutionNavClick(item)"
+            >
+              {{ item?.typeName }}<el-icon><ArrowRight /></el-icon>
+            </div>
+          </div>
+        </el-affix>
+        <el-affix
+          target=".product-pc-view"
+          :offset="appStore?.winW > 1000 ? 130 : 165"
+          class="com-left-affix"
+          v-else-if="routeQueryId && routeQueryFlag !== 'index' && navSubsetList && navSubsetList.length > 0"
+        >
+          <div class="com-left-nav">
+            <div
+              class="transition-3 left-nav-item"
+              :class="{ 'active': item?.id == navSubsetId }"
+              v-for="item in navSubsetList"
+              :key="item?.id"
+              @click="fnNavSubsetClick(item)"
+            >
+              {{ item?.label }}<el-icon><ArrowRight /></el-icon>
+            </div>
+          </div>
+        </el-affix>
+
+        <div
+          class="clearfix com-list-all-box"
+          :class="{ 'solution-box' : route?.query?.solutionFlag || (routeQueryId && routeQueryFlag !== 'index' && navSubsetList && navSubsetList.length > 0) }"
+        >
+          <div class="title-box">
+            {{ navSubsetTit || routeQueryTitleName || (routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch' ? '' : routeQuerySearchVal) || '' }}
+          </div>
+          <!-- 以图搜图 -->
+          <div v-if="routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch'">
+            <imagePreviewBase
+              v-if="appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob"
+              :width="80"
+              :height="80"
+              :src="appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob"
+              :preview-src-list="[appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob]"
+              fit="contain"
+            />
+          </div>
+          <div class="info-box" v-html="navItemObj?.desc || seoDesc"></div>
+          <!-- 排序 -->
+          <template v-if="!(routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch')">
+            <div class="sort-box" style="margin-top: 20px;">
+              <el-icon><Finished /></el-icon>
+              <span class="sort-info">Sort by:</span>
+              <el-dropdown trigger="hover">
+                <div class="sort-dropdown-box">
+                  {{ sortObj?.lable }}<el-icon><ArrowDown /></el-icon>
+                </div>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item
+                      class="sort-dropdown-item"
+                      :class="{ 'active': sortObj?.value == item.value }"
+                      v-for="item in sortList"
+                      :key="item.value"
+                      @click="fnSortClick(item)"
+                    >
+                      {{ item?.lable }}
+                    </el-dropdown-item>
+                  </el-dropdown-menu>
+                </template>
+              </el-dropdown>
+            </div>
+          </template>
+          <div class="com-list-all-cont" v-if="listArr && listArr.length > 0">
+            <div
+              class="product-item"
+              v-for="item in listArr"
+              :key="item.id"
+              @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName, crumbs: routeQueryCrumbs || ''  } })"
+            >
+              <div class="transition-3 img">
+                <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+              </div>
+              <div class="text-box">
+                <h3 class="text-uniline-two">{{ item?.productName }}</h3>
+                <div class="money-cont" v-if="userStore?.token && item?.productPrice">
+                  <div class="money-text">
+                    <div class="text-uniline money-iem">
+                      {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                    </div>
+                    <div class="text-uniline money-iem gray">
+                      {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                    </div>
+                  </div>
+                  <div class="flex-center transition-3 cart-box" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
+                    <van-icon name="shopping-cart-o" />
+                    <span class="transition-3 text-info"> Add to cart </span>
+                  </div>
+                </div>
+                <div class="btn-box quotation-btn-box" v-else>
+                  <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click.stop="fnQuotation(item)">
+                    {{ $t("common.quotationStr") }}
+                  </van-button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="clear: both;"></div>
+        <template v-if="!(routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch')">
+          <pagination
+            v-if="listArr && listArr.length > 0"
+            class="com-page-pc"
+            v-show="total > 0"
+            :total="total"
+            v-model:page="queryParams.pageNum"
+            v-model:limit="queryParams.pageSize"
+            @pagination="getList"
+            :autoScroll="false"
+            :pageSizes="[12, 24, 36, 60]"
+          />
+        </template>
+      </div>
+      <div class="com-list-no" v-if="!(listArr && listArr.length > 0)">
+        <div class="img">
+          <img src="@/assets/images/wishlistImg.png" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { Toast } from "vant";
+import { useI18n } from 'vue-i18n';
+import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
+import { removeEmptyValues } from '@/utils/index';
+import productListObj from "@/api/productList.json";
+import productListOneObj from "@/api/productListOne.json";
+import { getProductList, getProductListIndex, changeShoppingCart, getSolutionDetail, getNavSubsetList, getNavAllTree, getProductListSolution, getNavParentId, getProductListPicSearch } from '@/api/shop/common';
+import crumbsView from "@/views/common/crumbs.vue";
+import useUserStore from '@/store/modules/user';
+import useAppStore from '@/store/modules/app';
+import useDialogStore from '@/store/modules/dialog';
+const { t } = useI18n();
+const appStore = useAppStore();
+const userStore = useUserStore();
+const dialogStore = useDialogStore();
+const route = useRoute();
+const router = useRouter();
+const productListData = JSON.parse(JSON.stringify(productListObj));
+const productListOneData = JSON.parse(JSON.stringify(productListOneObj));
+// 备用路由
+const navItemObj = ref({} as any);
+const routeQueryId = computed(() => {
+  let idJson = productListOneData[route?.path || ''] || '';
+  let routeItem = appStore.navTreeObjId[idJson || ''] || {};
+  // let routeStrArr = route?.path?.split('/') as any;
+  // routeStrArr = removeEmptyValues(routeStrArr);
+  // let routeStr = routeStrArr.pop();
+  // if(routeStr && routeStr.indexOf('page') !== -1) {
+  //   routeStr = routeStrArr.pop();
+  // }
+  // let routeItem = appStore.navTreeObj[routeStr] || {};
+  // // json 对应数据
+  // if(!routeItem?.id) {
+  //   // let idJson = productListOneData
+  //   let idJson = productListData[routeStr] || '';
+  //   if(idJson) routeItem = appStore.navTreeObjId[idJson] || {};
+  // }
+  //
+  let ids = '';
+  if(routeItem?.id) ids = fnArrDispose(routeItem?.children, routeItem?.id);
+  //
+  navItemObj.value = {};
+  let idStr = route?.query?.id ? route?.query?.id + '' : (ids + '' || '') as string;
+  if(idStr) {
+    idStr = idStr?.split(",")[0];
+    navItemObj.value = appStore.navTreeObjId[idStr] || {};
+  }
+  //
+  let specialId = '';
+  if(route?.path === '/fda-product') {
+    specialId = '3';
+  }else if(route?.path === '/ce-product') {
+    specialId = '2';
+  }
+  //
+  return route?.query?.id || ids + '' || specialId || '' as any;
+});
+const routeQueryTitleName = computed(() => {
+  let idJson = productListOneData[route?.path || ''] || '';
+  let routeItem = appStore.navTreeObjId[idJson || ''] || {};
+  // let routeStrArr = route?.path?.split('/') as any;
+  // routeStrArr = removeEmptyValues(routeStrArr);
+  // let routeStr = routeStrArr.pop();
+  // if(routeStr && routeStr.indexOf('page') !== -1) {
+  //   routeStr = routeStrArr.pop();
+  // }
+  // let routeItem = appStore.navTreeObj[routeStr] || {};
+  // // json 对应数据
+  // if(!routeItem?.id) {
+  //   let idJson = productListData[routeStr] || '';
+  //   if(idJson) routeItem = appStore.navTreeObjId[idJson] || {};
+  // }
+  //
+  let specialStr = '';
+  if(route?.path === '/fda-product') {
+    specialStr = 'FDA Products';
+  }else if(route?.path === '/ce-product') {
+    specialStr = 'CE Products';
+  }
+  //
+  return route?.query?.titleName || routeItem?.label || specialStr || '';
+});
+const routeQueryCrumbs = computed(() => {
+  let idJson = productListOneData[route?.path || ''] || '';
+  let routeItem = appStore.navTreeObjId[idJson || ''] || {};
+  // let routeStrArr = route?.path?.split('/') as any;
+  // routeStrArr = removeEmptyValues(routeStrArr);
+  // let routeStr = routeStrArr.pop();
+  // if(routeStr && routeStr.indexOf('page') !== -1) {
+  //   routeStr = routeStrArr.pop();
+  // }
+  // let routeItem = appStore.navTreeObj[routeStr] || {};
+  // // json 对应数据
+  // if(!routeItem?.id) {
+  //   let idJson = productListData[routeStr] || '';
+  //   if(idJson) routeItem = appStore.navTreeObjId[idJson] || {};
+  // }
+  //
+  return route?.query?.crumbs || routeItem?.crumbsArr?.join(',') || '';
+});
+const routeQuerySearchVal = computed(() => {
+  let routeStrArr = route?.path?.split('/') as any;
+  routeStrArr = removeEmptyValues(routeStrArr);
+  let routeStr = routeStrArr.pop();
+  if(routeStr && routeStr.indexOf('page') !== -1) {
+    routeStr = routeStrArr.pop();
+  }
+  let searchVal = '';
+  if(routeStr === 'shtxc-medical-dialysis-scale' || routeStr === 'shtxc-medical-dialysis-scale-en') {
+    searchVal = 'SHTXC Medical dialysis scale';
+  }else if(routeStr === 'magnifying-glass') {
+    searchVal = 'Magnifying glass';
+  }
+  return route?.query?.searchVal || searchVal || '';
+});
+const routeQueryFlag = computed(() => {
+  let routeStrArr = route?.path?.split('/') as any;
+  routeStrArr = removeEmptyValues(routeStrArr);
+  let routeStr = routeStrArr.pop();
+  if(routeStr && routeStr.indexOf('page') !== -1) {
+    routeStr = routeStrArr.pop();
+  }
+  let flag = '';
+  if(routeStr === 'fda-product' || routeStr === 'ce-product') {
+    flag = 'index';
+  }
+  return route?.query?.flag || flag || '';
+});
+//
+appStore.changeNavImgObj({
+  imgSrc: route?.query?.pagePlusImage || ''
+});
+// sort
+const sortObj = ref({} as any);
+const sortList = [
+  {
+    lable: 'Popular First',
+    value: 0,
+    orderByColumn: '',
+    isAsc: ''
+  },
+  {
+    lable: 'Newest Items First',
+    value: 1,
+    orderByColumn: 'create_time',
+    isAsc: 'desc'
+  },
+  {
+    lable: 'from A to Z',
+    value: 2,
+    orderByColumn: 'product_name',
+    isAsc: 'asc'
+  },
+  {
+    lable: 'from Z to A',
+    value: 3,
+    orderByColumn: 'product_name',
+    isAsc: 'desc'
+  },
+  {
+    lable: 'Price: Low to High',
+    value: 4,
+    orderByColumn: 'product_price',
+    isAsc: 'asc'
+  },
+  {
+    lable: 'Price: High to Low',
+    value: 5,
+    orderByColumn: 'product_price',
+    isAsc: 'desc'
+  }
+];
+sortObj.value = sortList[0];
+const fnSortClick = (item: any) => {
+  sortObj.value = item;
+}
+// list
+const listArr = ref([] as any);
+const total = ref(0);
+const queryParams = ref({
+  pageNum: 1,
+  pageSize: 12,
+});
+
+// solution
+const solutionNavList = ref([] as any);
+const solutionId = ref(null as any);
+const fnGetSolutionNavList = async () => {
+  await getSolutionDetail(routeQueryId.value).then((res) => {
+    if(res?.data?.productTypeVoList && res?.data?.productTypeVoList.length > 0) {
+      solutionNavList.value = res?.data?.productTypeVoList;
+      solutionId.value = res?.data?.productTypeVoList[0].typeId;
+      getList();
+    }
+  });
+};
+const fnSolutionNavClick = (item: any) => {
+  if(item?.typeId) {
+    solutionId.value = item?.typeId;
+    fnRefresh();
+  }
+}
+// 有分类
+const navSubsetId = ref('' as any);
+const navSubsetIds = ref('' as any);
+const navSubsetTit = ref('' as string);
+const navSubsetList = ref([] as any);
+const fnGetNavSubsetList = (id) => {
+  navSubsetId.value = '';
+  navSubsetIds.value = '';
+  navSubsetTit.value = '';
+  if(!id) return;
+  getNavAllTree({ ancestors: id }).then(res => {
+    navSubsetList.value = res?.data || [];
+  })
+};
+const fnNavSubsetClick = (item: any) => {
+  if(item?.id) {
+    if(item?.children) {
+      let id = item.id + '';
+      id = fnArrDispose(item?.children, id);
+      let crumbs = routeQueryCrumbs as any;
+      crumbs = crumbs ? (crumbs + ',' + item?.id) : '';
+      router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
+    }else {
+      navSubsetId.value = item?.id;
+      navSubsetIds.value = fnArrDispose(item?.children, item?.id);
+      navSubsetTit.value = item?.label;
+      fnRefresh();
+    }
+  }
+};
+const fnArrDispose = (arr: any, ids: string) => {
+  if(arr && arr.length > 0) {
+    arr.forEach(item => {
+      if(item?.id) ids += ',' + item?.id;
+      if(item?.children && Array.isArray(item?.children)) ids = fnArrDispose(item?.children, ids);
+    });
+    return ids;
+  }
+  return ids;
+};
+//
+const getList = async () => {
+  // Toast.loading({
+  //   duration: 0,
+  //   forbidClick: true,
+  //   message: "loading...",
+  // });
+  if (routeQueryFlag.value == 'index') { // 从首页活动商品过来
+    await getProductListIndex({
+      ...queryParams.value,
+      userId: userStore?.userInfo?.userId || '',
+      id: routeQueryId.value || "",
+      orderByColumn: sortObj.value?.orderByColumn || '',
+      isAsc: sortObj.value?.isAsc || ''
+    })
+      .then((res) => {
+        // Toast.clear();
+        if (res && res?.data) {
+          let rows = res?.data?.productVoList || [];
+          total.value = res?.data?.productTotal || 0;
+          listArr.value = rows || [];
+        }
+      })
+      .catch(() => {
+        // Toast.clear();
+      });
+  }else if(route?.query?.solutionFlag) {
+    await getProductListSolution({
+      ...queryParams.value,
+      userId: userStore?.userInfo?.userId || '',
+      productTypes: solutionId.value,
+      orderByColumn: sortObj.value?.orderByColumn || '',
+      isAsc: sortObj.value?.isAsc || ''
+    })
+      .then((res) => {
+        // Toast.clear();
+        if (res && res?.rows) {
+          let rows = res?.rows || [];
+          total.value = res?.total || 0;
+          listArr.value = rows || [];
+        }
+      })
+      .catch(() => {
+        // Toast.clear();
+      });
+  }else if (routeQuerySearchVal.value == 'picSearch' && route?.query?.picSearchVal == 'picSearch') {
+    // 以图搜图
+    let file = fnBaseToFile(appStore?.filePicSearchObj?.fileBlob || null) as any;
+    if(!file) {
+      Toast("Please operate again.")
+      return
+    }
+    // 压缩
+    let fileNew = await compressFileRecursive(file);
+    if(!fileNew) {
+      Toast("Please operate again.")
+      return
+    }
+    await getProductListPicSearch(fileNew)
+      .then((res) => {
+        // Toast.clear();
+        if (res && res?.data) {
+          let rows = res?.data || [];
+          total.value = res?.data?.length || 0;
+          listArr.value = rows || [];
+        }
+      })
+      .catch(() => {
+        // Toast.clear();
+      });
+  }else {
+
+    await getProductList({
+      ...queryParams.value,
+      userId: userStore?.userInfo?.userId || '',
+      productTypes: routeQuerySearchVal.value ? "" : (navSubsetIds.value || routeQueryId.value || ""),
+      productName: routeQuerySearchVal.value || "",
+      orderByColumn: sortObj.value?.orderByColumn || '',
+      isAsc: sortObj.value?.isAsc || ''
+    })
+      .then((res) => {
+        // Toast.clear();
+        if (res && res?.rows) {
+          let rows = res?.rows || [];
+          total.value = res?.total || 0;
+          listArr.value = rows || [];
+        }
+      })
+      .catch(() => {
+        // Toast.clear();
+      });
+    //
+    let id = routeQuerySearchVal.value ? "" : (navSubsetIds.value || routeQueryId.value || "");
+    id = id?.split(",")[0] || '';
+    await fnGetSeoDesc(id);
+  }
+};
+// 获取seo-desc
+const seoDesc = ref('' as any);
+const fnGetSeoDesc = async (id) => {
+  seoDesc.value = '';
+  if(!id) return;
+  await getNavParentId(id).then(res => {
+    seoDesc.value = res?.data?.description || '';
+  })
+}
+const fnRefresh = () => {
+  total.value = 0;
+  queryParams.value.pageNum = 1;
+  queryParams.value.pageSize = 12;
+  getList();
+}
+const fnInit = () => {
+  if(routeQueryId.value && routeQueryFlag.value != 'index') {
+    fnGetNavSubsetList(routeQueryId.value?.split(',')[0]);
+  }
+  if(route?.query?.solutionFlag){
+    fnGetSolutionNavList();
+  }else {
+    fnRefresh();
+  }
+}
+onMounted(() => {
+  fnInit();
+});
+watch(route, (val: any) => {
+  if(val?.name?.split('-')[0] == 'product') {
+    fnInit();
+  }
+}, { deep: true });
+watch(() => sortObj.value, () => {
+  fnInit();
+}), { deep: true };
+
+// 加入购物车
+const fnShopping = (item: any) => {
+  if (!item?.id) return;
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  changeShoppingCart({
+    productId: item?.id,
+    count: item?.leastNum || 1,
+    flag: '1'
+  }).then(() => {
+    Toast.clear();
+    Toast.success(t('common.successOperation'));
+    getList();
+    userStore.fnCartCount(); // 记录购物车数量
+  }).catch(() => {
+    Toast.clear();
+  })
+}
+//
+const fnQuotation = (item: any) => {
+  dialogStore.openDialog({
+    title: t("quotation.titleStr"),
+    class: "com-dialog-box com-dialog-title com-dialog-pull",
+    router: "quotationView",
+    width: "500px",
+    pares: item || {}
+  });
+}
+// token - 刷新
+watch(() => userStore.token, (val) => {
+  if(val) {
+    getList();
+  }
+}, { deep: true });
+</script>
+
+<style lang="scss" scoped>
+.banner-img {
+  width: 100%;
+  height: auto;
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+.product-pc-view {
+  margin-bottom: 20px;
+  .product-cont {
+    width: 1200px;
+    max-width: 96%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 20px 0 30px 0;
+  }
+}
+.product-cont {
+  text-align: left;
+  .title-box {
+    font-weight: bold;
+    font-size: 24px;
+    color: #000000;
+    line-height: 28px;
+    margin-bottom: 12px;
+  }
+  .info-box {
+    font-size: 14px;
+    color: #666666;
+    line-height: 16px;
+  }
+}
+.com-list-all-box {
+  width: 100%;
+  height: auto;
+  &.solution-box {
+    float: right;
+    width: calc(100% - 285px);
+    min-width: calc(100% - ((100% - 60px) / 4));
+    .title-box,
+    .info-box,
+    .sort-box {
+      box-sizing: border-box;
+      padding-left: 20px;
+    }
+    .product-item {
+      width: 285px;
+      max-width: calc((100% - 60px) / 3);
+      margin-right: 0 !important;
+      margin-left: 20px !important;
+    }
+  }
+}
+.com-left-affix {
+  float: left;
+  width: 285px !important;
+  max-width: calc((100% - 60px) / 4) !important;
+}
+:deep.com-left-nav {
+  width: 100%;
+  background: #F6F6F6;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 8px;
+  .left-nav-item {
+    cursor: pointer;
+    padding: 8px 0;
+    font-weight: 500;
+    font-size: 14px;
+    color: #666666;
+    line-height: 24px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .el-icon {
+      font-size: 14px;
+      color: #666666;
+    }
+    &:hover {
+      font-size: 16px;
+    }
+    &.active {
+      font-weight: bold;
+      color: var(--theme-green);
+      .el-icon {
+        color: var(--theme-green);
+      }
+    }
+  }
+}
+// list
+.product-item {
+  width: 285px;
+  max-width: calc((100% - 60px) / 4);
+  margin: 36px 20px 0 0;
+  .img {
+    height: 310px;
+  }
+  &:nth-child(4n) {
+    margin-right: 0;
+  }
+}
+@media (max-width: 1200px) {
+  .product-item .img {
+    height: 4.9rem;
+  }
+}
+</style>

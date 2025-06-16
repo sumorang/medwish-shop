@@ -1,0 +1,344 @@
+<template>
+  <!-- 金融 -->
+  <div class="financing-services">
+    <NavBarView :title="$t('static.financingServiceStr')"></NavBarView>
+    <div class="financing-services-top">
+      <h1 v-if="appStore.winW > $winW">MEDICAL FINANCING SERVICE</h1>
+      <h1 v-else>MEDICAL FINANCING<br />SERVICE</h1>
+      <p v-if="appStore.winW > $winW">
+        Financial solutions to medical equipment, hospital construction projects,<br />and hospital gas supply projects.
+      </p>
+      <p v-else>Financial solutions to medical equipment, <br />hospital construction projects,<br />and hospital gas supply projects.</p>
+      <div class="btn-cont">
+        <div class="cursor btn-item" @click="router.push('/financing-services-form')">Apply Now</div>
+        <div class="cursor btn-item plain" @click="scrollToSection('rates')">See Rates & terms</div>
+      </div>
+    </div>
+    <div class="financing-services-introduce">
+      <h2>INTRODUCTION TO FINANCING SERVICE</h2>
+      <p>For all the purchasing orders on Medwish.com, we provide two types of financing services, order financing, and project financing.</p>
+      <p>Their differences are explicated below. Provided that you are faced with cash flow issues and do not have enough available</p>
+      <p>funds to purchase or for Hospital Construction, please view the following flowchart.</p>
+      <div class="cursor btn-a" @click="router.push('/financing-services-form')">APPLY NOW</div>
+    </div>
+    <div class="financing-services-advantages">
+      <div class="title-box">OUR ADVANTAGES</div>
+      <div class="advantages-item-box">
+        <div class="advantages-item">
+          <h4>Solve cash flow problems</h4>
+          <p>
+            The operations of your hospitals, clinics will involve taking money in and expenses. Cash flow is key to the success of your business. Get
+            the money for buying medical equipment, or start a new project now.
+          </p>
+        </div>
+        <div class="advantages-item">
+          <h4>No Pledge</h4>
+          <p>
+            When you have good credit, you deserve a low-interest, fixed-rate requirements. A pledged asset mortgage (PAM) is not needed. Audited
+            financial statements, reports or Project feasibility reports are important evaluations.
+          </p>
+        </div>
+        <div class="advantages-item">
+          <h4>Fast Approval</h4>
+          <p>
+            Get quick access to funds with our easy and secure online application process. Our financing process is simple, so you can get approved
+            fast for financing amount up to $ 1 million in as little as two weeks.
+          </p>
+        </div>
+        <div class="advantages-item">
+          <h4>Low Interest</h4>
+          <p>
+            Choose the financing service type you may need, and our interesting rate is among the lowest in the medical industry, from 7% to 13%,
+            depending on the order or the project you may choose.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="financing-services-table" id="rates">
+      <div class="title-box">FINANCING OPTIONS</div>
+      <div class="ty-wysiwyg-content">
+        <table class="table">
+          <tbody>
+            <tr class="tr1">
+              <td></td>
+              <td>Order Financing</td>
+              <td>Project Financing</td>
+            </tr>
+            <tr class="tr2">
+              <td>Financing Credit Limit</td>
+              <td>$ 50,000-1,000,000</td>
+              <td>$ 1,000,000-unlimited</td>
+            </tr>
+            <tr class="tr3">
+              <td>Application Processing Time</td>
+              <td>14-21 days</td>
+              <td>60 days</td>
+            </tr>
+            <tr class="tr4">
+              <td>Credit Period (after shipment)</td>
+              <td>90-120 days</td>
+              <td>181-730 days</td>
+            </tr>
+            <tr class="tr5">
+              <td>Interest Rate (annual)</td>
+              <td>7%-12%,depending on the Order</td>
+              <td>9%-13%,depending on the project</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import NavBarView from "@/views/common/wrap/navBar.vue";
+import useAppStore from '@/store/modules/app';
+import useUserStore from '@/store/modules/user';
+const appStore = useAppStore();
+const userStore = useUserStore();
+const router = useRouter();
+
+// 锚点
+const scrollToSection = (sectionId: any) => {
+  const section = document.getElementById(sectionId);
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+.financing-services-top {
+  padding: 40px 0;
+  background: url(@/assets/images/static/banner_fn_background.jpg) center no-repeat;
+  background-size: cover;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #fff;
+  text-align: center;
+
+  h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: bold;
+  }
+
+  .btn-cont {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    padding-bottom: 10px;
+
+    .btn-item {
+      margin-top: 30px;
+      width: 296px;
+      height: 68px;
+      box-sizing: border-box;
+      padding: 20px;
+      border: 2px solid #eb4427;
+      background-color: #eb4427;
+      font-size: 20px;
+      line-height: 24px;
+      color: #fff;
+      border-radius: 8px;
+
+      &.plain {
+        background-color: transparent;
+        border-color: #fff;
+      }
+    }
+  }
+}
+
+.financing-services-introduce {
+  box-sizing: border-box;
+  padding: 40px 15px;
+  background: url(@/assets/images/static/bg_homepage1.jpg) center no-repeat;
+  background-size: cover;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #999;
+  text-align: center;
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.1;
+    color: #333;
+    margin: 20px 0;
+  }
+
+  p {
+    padding: 6px 0;
+  }
+
+  .btn-a {
+    display: inline-block;
+    vertical-align: top;
+    margin-top: 20px;
+    box-sizing: border-box;
+    padding: 20px 50px;
+    background-color: var(--theme-green);
+    font-size: 16px;
+    line-height: 1.375;
+    color: #fff;
+    border-radius: 8px;
+  }
+}
+
+.financing-services-advantages {
+  box-sizing: border-box;
+  padding: 40px 15px 50px;
+  background: #fff;
+
+  .title-box {
+    font-size: 24px;
+    line-height: 27px;
+    padding-bottom: 20px;
+    text-align: center;
+  }
+
+  .advantages-item {
+    min-height: 100px;
+    box-sizing: border-box;
+    padding-left: 100px;
+    background-image: url(@/assets/images/static/icon_fn_1.png?1711960112);
+    background-position: top left;
+    background-repeat: no-repeat;
+    background-size: 80px auto;
+    font-size: 16px;
+    line-height: 1.2;
+    color: #999;
+    text-align: left;
+
+    &:nth-child(3) {
+      background-image: url(@/assets/images/static/icon_fn_2.png?1711960112);
+    }
+
+    &:nth-child(4) {
+      background-image: url(@/assets/images/static/icon_fn_3.png?1711960112);
+    }
+
+    &:nth-child(5) {
+      background-image: url(@/assets/images/static/icon_fn_4.png?1711960112);
+    }
+
+    h4 {
+      color: #333;
+      margin: 10px 0;
+    }
+
+    p {
+      padding: 6px 0;
+    }
+  }
+}
+
+.financing-services-table {
+  background: url(@/assets/images/static/bg_homepage1.jpg) top center no-repeat;
+  background-size: 100% auto;
+  padding: 40px 15px 20px;
+
+  .title-box {
+    padding: 20px 0;
+    font-size: 24px;
+    line-height: 1.1;
+    color: #333;
+    text-align: center;
+  }
+}
+
+.ty-wysiwyg-content {
+  background-color: #fff;
+  border: 1px solid var(--theme-green);
+  border-radius: 8px;
+  box-sizing: border-box;
+  padding: 15px;
+
+  table {
+    display: block;
+    overflow: auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    .tr2,
+    .tr3,
+    .tr4 {
+      border-bottom: 1px solid rgba(59, 135, 44, 0.4);
+    }
+
+    .tr2 td:nth-child(2),
+    .tr3 td:nth-child(2),
+    .tr4 td:nth-child(2) {
+      border-left: 1px solid rgba(59, 135, 44, 0.4);
+      border-right: 1px solid rgba(59, 135, 44, 0.4);
+      color: #008916 !important;
+    }
+
+    .tr1 td:nth-child(2) {
+      border-left: 1px solid rgba(59, 135, 44, 0.4);
+      border-right: 1px solid rgba(59, 135, 44, 0.4);
+    }
+
+    .tr5 td:nth-child(2) {
+      border-left: 1px solid rgba(59, 135, 44, 0.4);
+      border-right: 1px solid rgba(59, 135, 44, 0.4);
+      color: #008916 !important;
+    }
+
+    .tr2 td:nth-child(3),
+    .tr3 td:nth-child(3),
+    .tr4 td:nth-child(3),
+    .tr5 td:nth-child(3) {
+      color: #008916 !important;
+    }
+
+    td {
+      padding: 5px;
+      font-size: 14px;
+    }
+  }
+}
+
+@media (min-width: $winW) {
+  .financing-services-top {
+    .btn-cont {
+      flex-direction: row;
+      justify-content: center;
+      .btn-item {
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+    }
+  }
+  .advantages-item-box {
+    width: 1440px;
+    max-width: calc(100% - 40px);
+    margin: 0 auto;
+    .advantages-item {
+      display: inline-block;
+      vertical-align: top;
+      width: calc(50% - 15px);
+      margin-top: 20px;
+      margin-bottom: 20px;
+      &:nth-child(2n) {
+        margin-left: 30px;
+      }
+    }
+  }
+  .ty-wysiwyg-content {
+    width: 1440px;
+    max-width: calc(100% - 40px);
+    margin: 20px auto;
+    table {
+      width: 100%;
+      display: table;
+      td {
+        box-sizing: border-box;
+        padding: 15px 25px;
+      }
+    }
+  }
+}
+</style>
