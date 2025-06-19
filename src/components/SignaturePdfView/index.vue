@@ -63,7 +63,7 @@
     <div class="sign-text-box">
       <p style="font-size: 18px;font-weight: 600;text-align: center;margin-bottom: 5px;">Signature area</p>
       <template v-if="appStore?.winW > $winW">
-        <signaturePad ref="signaturePadRef" :canvasWidth="600" :canvasHeight="200"></signaturePad>
+        <signaturePad ref="signaturePadRef" :canvasWidth="560" :canvasHeight="200"></signaturePad>
       </template>
       <template v-else>
         <signaturePad ref="signaturePadRef" :canvasWidth="Math.floor(showWidthNew - 30)" :canvasHeight="200"></signaturePad>
@@ -71,7 +71,7 @@
     </div>
     <div class="btn-box" :class="appStore?.winW > $winW ? '' : 'btn-box-wrap'" style="display: inline-block;vertical-align: top;margin-top: 10px;">
       <button
-        style="margin-right: 5px;"
+        style="margin-right: 5px;margin-bottom: 10px;"
         @click="async () => {
           await signaturePadRef?.clearCanvas();
           fnSetNewpdf();
@@ -79,9 +79,9 @@
       >
         Clear the signature
       </button>
-      <button style="margin-right: 5px;" @click="fnSetNewpdf" :disabled="!pdfFile">Confirm signature</button>
-      <button style="margin-right: 5px;" @click="fnConfirmpdf" :disabled="!pdfFile || !stampFile">Confirm pdf</button>
-      <!-- <button @click="downloadPdf" :disabled="!pdfFile || !stampFile">Download PDF</button> -->
+      <button style="margin-right: 5px;margin-bottom: 10px;" @click="fnSetNewpdf" :disabled="!pdfFile">Confirm signature</button>
+      <button style="margin-right: 5px;margin-bottom: 10px;" @click="fnConfirmpdf" :disabled="!pdfFile || !stampFile">Confirm pdf</button>
+      <button @click="downloadPdf" :disabled="!pdfFile || !stampFile">Download PDF</button>
     </div>
   </div>
 </template>

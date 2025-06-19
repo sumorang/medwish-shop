@@ -339,7 +339,7 @@
       :close-on-click-modal="false"
       :title="dialogPdfInfo.title"
       v-model="dialogPdfInfo.visible"
-      width="90vw"
+      :width="appStore?.winW > 1112 ? '1000px' : '90vw'"
       append-to-body
     >
       <signaturePdfView v-if="pdfUrl" :pdfUrl="pdfUrl" searchText="_________________" @fnSubmit="fnSubmitPdf"></signaturePdfView>
@@ -351,7 +351,7 @@
       :close-on-click-modal="false"
       :title="dialogPdfInfoShow.title"
       v-model="dialogPdfInfoShow.visible"
-      width="90vw"
+      :width="appStore?.winW > 1112 ? '1000px' : '90vw'"
       append-to-body
     >
       <SignaturePdfShow v-if="pdfUrlShow" :pdfUrl="pdfUrlShow"></SignaturePdfShow>
