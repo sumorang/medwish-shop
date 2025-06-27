@@ -1,6 +1,6 @@
 <!-- 价格services-box展示 -->
 <template>
-  <el-affix target=".content-box" :offset="appStore?.winW > 1000 ? 130 : 165" class="com-left-affix">
+  <el-affix target=".content-box" :offset="offsetFlag ? (appStore?.winW > 1000 ? 130 : 165) : 'none'" class="com-left-affix">
     <div class="coupon-pc-box" v-if="couponFlag == 'pc' && !route?.query?.pointexchangeFlag">
       <div class="submit-item">
         <div class="submit-item-inp" style="width: 100%;">
@@ -34,7 +34,7 @@
                 })
               }}
             </template>
-            <template v-else>{{ item?.sign }}{{ fnComCurrency(moneyObj[item?.showKey] || 0).divide(100).format() }}</template>
+            <template v-else>{{ item?.sign }}{{ proxy?.fnComCurrency(moneyObj[item?.showKey] || 0).divide(100).format() }}</template>
           </span>
         </div>
         <!-- 总价-运费 -->
@@ -80,6 +80,36 @@
         </div>
       </div>
     </div>
+    <div class="price-all-box sp-box">
+      <el-form ref="remarkFromRef" :model="remarkFrom" label-position="top" style="position: relative;">
+        <el-form-item prop="abcd1" label="Voltage">
+          <el-radio-group v-model="remarkFrom.abcd1">
+            <el-radio size="small" label="220V 50Hz"></el-radio>
+            <el-radio size="small" label="110V 60Hz"></el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item prop="abcd2" label="Electric Socket">
+          <el-radio-group v-model="remarkFrom.abcd2">
+            <el-radio size="small" label="American Standard" style="margin-right: 15px;"></el-radio>
+            <el-radio size="small" label="British Standard" style="margin-right: 15px;"></el-radio>
+            <el-radio size="small" label="China Standard" style="margin-right: 15px;"></el-radio>
+            <el-radio size="small" label="European Standard" style="margin-right: 15px;"></el-radio>
+            <el-radio size="small" label="Large South Africa" style="margin-right: 15px;"></el-radio>
+            <el-radio size="small" label="Small South Africa" style="margin-right: 15px;"></el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item prop="abcd3" label="Package" style="margin-bottom: 0;">
+          <el-radio-group v-model="remarkFrom.abcd3">
+            <el-radio size="small" label="Medwish"></el-radio>
+            <el-radio size="small" label="Neutral"></el-radio>
+            <el-radio size="small" label="Others"></el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item prop="abcd4" label=" ">
+          <el-input class="inp-sp" v-model="remarkFrom.abcd4" type="text" placeholder=" " size="large" auto-complete="off" />
+        </el-form-item>
+      </el-form>
+    </div>
   </el-affix>
 </template>
 
@@ -91,6 +121,10 @@ const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
 const props = defineProps({
+  offsetFlag: {
+    type: Boolean,
+    default: () => true
+  },
   priceAllObj: {
     type: Object,
     default: () => {}
@@ -105,7 +139,7 @@ const props = defineProps({
   },
   couponFlag: null, // 优惠券标识
 });
-const emits = defineEmits(['btnSubmit', 'fnCouponVal', 'fnRuleFlag']);
+const emits = defineEmits(['btnSubmit', 'fnCouponVal', 'fnRuleFlag', 'fnRemarkFrom']);
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
@@ -121,6 +155,16 @@ const fnCouponValBef = () => {
 const ruleFlag = ref([]);
 watch(() => ruleFlag.value, (val: any) => {
   emits('fnRuleFlag', val || '');
+}, { deep: true });
+//
+const remarkFrom = ref({
+  abcd1: '220V 50Hz',
+  abcd2: 'American Standard',
+  abcd3: 'Medwish',
+  abcd4: ''
+} as any);
+watch(() => remarkFrom.value, (val: any) => {
+  emits('fnRemarkFrom', val || null);
 }, { deep: true });
 
 onMounted(() => {
@@ -285,6 +329,41 @@ onMounted(() => {
         margin: 0;
         padding: 0.45rem 0;
       }
+    }
+  }
+}
+:deep.price-all-box {
+  &.sp-box {
+    margin-top: 18px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+  .el-radio__input.is-checked+.el-radio__label {
+    color: var(--theme-green);
+  }
+  .el-radio__input.is-checked .el-radio__inner {
+    border-color: var(--theme-green);
+    background: var(--theme-green);
+  }
+  .el-form--default.el-form--label-top .el-form-item .el-form-item__label {
+    margin-bottom: 0;
+    color: #000;
+  }
+  .inp-sp {
+    .el-input__wrapper {
+      box-shadow: none;
+      background: transparent;
+      border-bottom: 2px solid #DDDDDD;
+      border-radius: 0;
+    }
+  }
+}
+@media (max-width: $winW) {
+  :deep.price-all-box {
+    &.sp-box {
+      margin-top: 0;
+      padding-top: 0;
+      padding-bottom: 0;
     }
   }
 }

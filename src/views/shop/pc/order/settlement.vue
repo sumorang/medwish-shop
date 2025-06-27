@@ -55,7 +55,7 @@
                       }}
                     </template>
                     <template v-if="!route?.query?.pointexchangeFlag">
-                      {{ itemThree?.selectionPrice ? `(${ fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
+                      {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
                     </template>
                   </span>
                 </div>
@@ -76,7 +76,7 @@
                   </template>
                   <template v-else>
                     <div class="text-uniline price">
-                      {{ itemTwo?.productPriceFee ? fnComCurrency(itemTwo?.productPriceFee).divide(100).format() : '0' }}
+                      {{ itemTwo?.productPriceFee ? proxy?.fnComCurrency(itemTwo?.productPriceFee).divide(100).format() : '0' }}
                     </div>
                   </template>
                   <!-- <div class="text-uniline save">
@@ -149,6 +149,7 @@
       </div>
       <!-- 价格 -->
       <PriceAllView
+        :offsetFlag="false"
         :couponFlag="'pc'"
         :priceAllObj="priceAllObj"
         :moneyObj="moneyObj"
@@ -156,6 +157,7 @@
         @btnSubmit="fnSubmit"
         @fnCouponVal="fnCouponVal"
         @fnRuleFlag="fnRuleFlag"
+        @fnRemarkFrom="fnRemarkFrom"
       ></PriceAllView>
     </div>
   </div>
@@ -285,10 +287,23 @@ const fnSubmit = () => {
     duration: 0,
     forbidClick: true,
   });
+  // 备注
+  let remark = '';
+  if(remarkFrom.value) {
+    remark += 'Voltage: ';
+    remark += remarkFrom.value?.abcd1 + ',';
+    remark += 'Electric Socket: ';
+    remark += remarkFrom.value?.abcd2 + ',';
+    remark += 'Package: ';
+    remark += remarkFrom.value?.abcd3 + ',';
+    remark += 'Other: ';
+    remark += remarkFrom.value?.abcd4;
+  }
   getOrderInfoSubmit({
     reduceCode: couponVal.value || '',
     pointAreaFlag: route?.query?.pointexchangeFlag ? '1' : '',
-    pointFlag: ruleFlag.value && ruleFlag.value?.length > 0 ? '1' : ''
+    pointFlag: ruleFlag.value && ruleFlag.value?.length > 0 ? '1' : '',
+    remark: remark
   }).then(res => {
     Toast.clear();
     Toast({
@@ -331,6 +346,18 @@ const fnGetDefaultAddress = async () => {
 watch(() => dialogStore?.dialogParesParent, async (val) => {
   if(val?.flag) await fnGetDefaultAddress();
 }, { deep: true })
+//
+const remarkFrom = ref({
+  abcd1: '220V 50Hz',
+  abcd2: 'American Standard',
+  abcd3: 'Medwish',
+  abcd4: ''
+} as any);
+const fnRemarkFrom = (obj?: any) => {
+  if(obj) {
+    remarkFrom.value = obj;
+  }
+}
 
 onMounted(async () => {
   await fnGetFlagIconData();

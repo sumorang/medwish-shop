@@ -20,7 +20,7 @@
             <el-col :span="24">
               <div class="cursor confirm-item across">
                 <h3>{{ $t('orderCom.orderStatusStr') }}</h3>
-                <p>{{ selectDictLabel(shop_order_status, productObj?.status) }}</p>
+                <p>{{ proxy?.selectDictLabel(shop_order_status, productObj?.status) }}</p>
               </div>
             </el-col>
             <el-col :span="24">
@@ -55,6 +55,12 @@
             </el-col>
             <el-col :span="24">
               <div class="cursor confirm-item across">
+                <h3>Remark</h3>
+                <p style="text-align: right;">{{ productObj?.remark || '' }}</p>
+              </div>
+            </el-col>
+            <el-col :span="24">
+              <div class="cursor confirm-item across">
                 <h3>{{ $t('orderCom.paymentTitStr') }}</h3>
                 <p @click.stop="dialogBankVisible = true">
                   {{ productObj?.payTypeLabel || '-' }}
@@ -75,7 +81,7 @@
               <div class="cursor confirm-item across">
                 <h3>{{ $t('orderCom.grandTotalStr') }}</h3>
                 <p @click.stop="pricePopupShow = true">
-                  {{ productObj?.realTotalPrice ? fnComCurrency(productObj?.realTotalPrice).divide(100).format() : '0' }}
+                  {{ productObj?.realTotalPrice ? proxy?.fnComCurrency(productObj?.realTotalPrice).divide(100).format() : '0' }}
                   <van-icon name="arrow" />
                 </p>
               </div>
@@ -158,11 +164,11 @@
                   <span class="split"></span>
                   QTY:{{ item?.count || '' }}
                 </div>
-                <div class="text-uniline price">{{ item?.price ? fnComCurrency(item?.price).divide(100).format() : '0' }}</div>
+                <div class="text-uniline price">{{ item?.price ? proxy?.fnComCurrency(item?.price).divide(100).format() : '0' }}</div>
                 <div class="text-uniline selection-detail" style="margin-top: 5px;">
                   <span v-for="itemTwo in item?.productSelectionVoList || []" :key="itemTwo?.id">
                     {{ itemTwo?.selectionKey }}: {{ itemTwo?.selectionValue}}
-                    {{ itemTwo?.selectionPrice ? `(${ fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
+                    {{ itemTwo?.selectionPrice ? `(${ proxy?.fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
                   </span>
                 </div>
               </div>
@@ -251,20 +257,20 @@
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>{{ $t('orderCom.partsPriceStr') }}</h3>
-              <p>{{ fnComCurrency(productObj?.totalSelectionPrice || 0).divide(100).format() }}</p>
+              <p>{{ proxy?.fnComCurrency(productObj?.totalSelectionPrice || 0).divide(100).format() }}</p>
             </div>
           </el-col>
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>{{ $t('orderCom.subtotalStr') }}</h3>
-              <p>{{ fnComCurrency(productObj?.subtotal || 0).divide(100).format() }}</p>
+              <p>{{ proxy?.fnComCurrency(productObj?.subtotal || 0).divide(100).format() }}</p>
             </div>
           </el-col>
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>{{ $t('orderCom.shippingStr') }}</h3>
               <p v-if="productObj?.status == 7">{{ productObj?.deliveryWayObj?.shipping || '-' }}</p>
-              <p v-else>{{ fnComCurrency(productObj?.shipping || 0).divide(100).format() }}</p>
+              <p v-else>{{ proxy?.fnComCurrency(productObj?.shipping || 0).divide(100).format() }}</p>
             </div>
           </el-col>
           <el-col :span="24" v-if="productObj?.pointFlag">
@@ -307,14 +313,14 @@
             <el-col :span="24" v-if="productObj?.reducePrice">
               <div class="cursor confirm-item across">
                 <h3>CMEF 2025</h3>
-                <p>-{{ fnComCurrency(productObj?.reducePrice || 0).divide(100).format() }}</p>
+                <p>-{{ proxy?.fnComCurrency(productObj?.reducePrice || 0).divide(100).format() }}</p>
               </div>
             </el-col>
           </template>
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>{{ $t('orderCom.grandTotalStr') }}</h3>
-              <p>{{ fnComCurrency(productObj?.realTotalPrice || 0).divide(100).format() }}</p>
+              <p>{{ proxy?.fnComCurrency(productObj?.realTotalPrice || 0).divide(100).format() }}</p>
             </div>
           </el-col>
           <el-col :span="24" v-if="productObj?.discount && productObj?.discount != 1">
