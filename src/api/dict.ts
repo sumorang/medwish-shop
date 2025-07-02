@@ -346,12 +346,12 @@ export const fnGetLinkOutObj = () => {
   return [
     {
       dictLabel: 'whatsapp-1',
-      dictValue: 'https://wa.me/+8613073336659'
+      dictValue: 'https://wa.me/+8615962347960'
     },
     {
       dictLabel: 'whatsapp-2',
       // dictValue: 'https://api.whatsapp.com/send/?phone=15962347960&text&type=phone_number&app_absent=0',
-      dictValue: 'https://wa.me/+8613073336659'
+      dictValue: 'https://wa.me/+8615962347960'
     },
     {
       dictLabel: 'facebook',
