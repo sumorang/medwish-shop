@@ -364,10 +364,10 @@ const fnGetPdfFile = async (url) => {
     }
   }
 }
-const fnGetPosition = async (pdfFile, searchText) => {
-  if(!(pdfFile && searchText)) return;
+const fnGetPosition = async (pdfFileTem, searchText) => {
+  if(!(pdfFileTem && searchText)) return;
   let textPositions = [];
-  const loadingTask = getDocument(URL.createObjectURL(pdfFile));
+  const loadingTask = getDocument(URL.createObjectURL(pdfFileTem));
   const pdf = await loadingTask.promise;
 
   for (let i = 1; i <= pdf.numPages; i++) {
@@ -416,7 +416,7 @@ const urlToBlob = async (url) => {
 }
 /* 生成新的pdf */
 const fnSetNewpdf = async () => {
-  if(!pdfFile) {
+  if(!pdfFile.value) {
     Toast.fail("The data is incorrect. Please contact customer service!");
     return;
   }
