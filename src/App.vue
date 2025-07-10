@@ -4,7 +4,7 @@
     <router-view />
   </el-config-provider>
   <!-- 直播 -->
-  <template v-if="isPc && appStore?.winW > $winW && cmef_live_href?.length > 0 && showLive">
+  <template v-if="isPc && appStore?.winW > proxy?.$winW && cmef_live_href?.length > 0 && showLive">
     <template v-for="(dict, index) in cmef_live_href" :key="index">
       <template v-if="dict?.value == 'show' && dict?.remark">
         <div class="iframe-live-box">
