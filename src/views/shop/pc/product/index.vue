@@ -364,7 +364,7 @@ const fnNavSubsetClick = (item: any) => {
     if(item?.children) {
       let id = item.id + '';
       id = fnArrDispose(item?.children, id);
-      let crumbs = routeQueryCrumbs as any;
+      let crumbs = routeQueryCrumbs.value as any;
       crumbs = crumbs ? (crumbs + ',' + item?.id) : '';
       router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
     }else {

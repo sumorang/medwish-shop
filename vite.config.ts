@@ -54,7 +54,7 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
       proxy: {
         [env.VITE_APP_BASE_API]: {
           // target: 'http://192.168.29.206:8080',
-          target: 'http://47.254.15.240:8080',
+          target: 'http://43.130.53.83:8080',
           // target: 'http://47.251.4.125:8080',
           changeOrigin: true,
           ws: true,
