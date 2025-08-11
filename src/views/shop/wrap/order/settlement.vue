@@ -65,6 +65,10 @@
                         {{ item?.lable }}
                         <div class="sub-title" v-if="item?.subTit">{{ item?.subTit }}</div>
                       </div>
+                      <el-tooltip class="box-item" effect="dark" trigger="click" placement="top-start" v-if="item?.infoHtml">
+                        <template #content><div style="max-width: 85vw;" v-html="item?.infoHtml"></div></template>
+                        <el-button style="margin-left: 3px;" circle link><van-icon name="question-o" /></el-button>
+                      </el-tooltip>
                     </div>
                     <div class="right-bottom" v-if="item?.info" v-show="payType == item?.value">
                       <div class="bottom-li" v-html="item?.info"></div>

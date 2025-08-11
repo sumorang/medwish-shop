@@ -116,20 +116,18 @@ const getList = async () => {
   await getProductListIndex({
     ...queryParams.value,
     id: 16,
-  })
-    .then((res) => {
-      // Toast.clear();
-      titleObj.title = res?.data?.activityName || '';
-      titleObj.titleDec = res?.data?.description || '';
-      if (res?.data && res?.data?.productVoList) {
-        let rows = res?.data?.productVoList || [];
-        total.value = res?.data?.productTotal || 0;
-        listArr.value = rows || [];
-      }
-    })
-    .catch(() => {
-      // Toast.clear();
-    });
+  }).then((res) => {
+    // Toast.clear();
+    titleObj.title = res?.data?.activityName || '';
+    titleObj.titleDec = res?.data?.description || '';
+    if (res?.data && res?.data?.productVoList) {
+      let rows = res?.data?.productVoList || [];
+      total.value = res?.data?.productTotal || 0;
+      listArr.value = rows || [];
+    }
+  }).catch(() => {
+    // Toast.clear();
+  });
 };
 getList();
 const fnRefresh = () => {

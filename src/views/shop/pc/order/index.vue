@@ -294,13 +294,14 @@
                 </div>
               </el-col>
             </el-row>
-            <el-row :gutter="0" v-if="item?.detailObj?.status == 7 && item?.detailObj?.deliveryWayObj?.info">
+            <!-- 运费提示，暂不显示 -->
+            <!-- <el-row :gutter="0" v-if="item?.detailObj?.status == 7 && item?.detailObj?.deliveryWayObj?.info">
               <el-col :span="24">
                 <div class="order-detail-info-item" style="padding-top: 0;">
                   <p style="color: #1890ff;">{{ item?.detailObj?.deliveryWayObj?.info }}</p>
                 </div>
               </el-col>
-            </el-row>
+            </el-row> -->
           </div>
           <!-- 按钮 -->
           <div class="order-list-btn">
@@ -328,6 +329,22 @@
               class="btn-div transition-3 btn-item"
               @click.stop="fnPayLocalCurrency(item)"
               v-if="(item?.detailObj?.status ? item?.detailObj?.status == 1 : item?.status == 1) && (item?.payType == 8)"
+            >
+              Pay now
+            </div>
+            <!-- 只要未支付状态并且支付方式为paypal的9都可以信用卡在线支付，exPayWay不为空 -->
+            <div
+              class="btn-div transition-3 btn-item"
+              @click.stop="fnPayCreditCard(item)"
+              v-if="(item?.detailObj?.status ? item?.detailObj?.status == 1 : item?.status == 1) && (item?.payType == 9)"
+            >
+              Pay now
+            </div>
+            <!-- 只要状态为7，提示运费 -->
+            <div
+              class="btn-div transition-3 btn-item"
+              @click.stop="fnPayShipping(item)"
+              v-if="(item?.detailObj?.status ? item?.detailObj?.status == 7 : item?.status == 7)"
             >
               Pay now
             </div>
@@ -561,6 +578,39 @@ const fnPayLocalCurrency = (item: any) => {
   }).then(async () => {
     window.open('https://www.xtransfer.com/cashier/purchase-order/@mylink/80da579cd614435b9e9c6a0105ebd6cc');
   })
+}
+const fnPayCreditCard = (item: any) => {
+  if(!item?.orderId) return;
+  if(!item?.exPayWay) {
+    Toast({
+      message : 'Generating payment link... Please wait!',
+      duration: 15000,
+      overlay: true,
+      closeOnClickOverlay: true
+    });
+    return;
+  }
+  if(!(item?.payType && item?.payType == 9)) {
+    Toast(t('orderConfirm.payTypeHint'));
+    return;
+  }
+  Dialog.confirm({
+    title: ' ',
+    message: t('orderConfirm.payHint'),
+    confirmButtonText: t('common.dialogConfirmBtnText'),
+    cancelButtonText: t('common.dialogCancelBtnText'),
+  }).then(async () => {
+    window.open(item?.exPayWay);
+  })
+}
+const fnPayShipping = (item: any) => {
+  if(!item?.orderId) return;
+  Toast({
+    message : item?.detailObj?.deliveryWayObj?.info || 'Shipping cost will added within 12hours',
+    duration: 15000,
+    overlay: true,
+    closeOnClickOverlay: true
+  });
 }
 // 确认收货
 const fnConfirmDelivery = (id) => {

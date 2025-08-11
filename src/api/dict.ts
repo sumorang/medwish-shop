@@ -305,16 +305,18 @@ export const fnGetPayObj = () => {
         showFlag: 0,
         bigClass: false
       },
-      // {
-      //   lable: 'Credit card',
-      //   subTit: '',
-      //   info: '',
-      //   infoList: [],
-      //   imgSrc: paycardImg,
-      //   value: 4,
-      //   showFlag: 0,
-      //   bigClass: false
-      // },
+      {
+        lable: 'Credit card',
+        subTit: '',
+        info: '',
+        infoList: [],
+        imgSrc: paycardImg,
+        value: 8,
+        showFlag: 0,
+        bigClass: false,
+        infoHtml:
+          'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
+      },
       {
         lable: i18n.global.t('settlement.serviceTitleStr'),
         subTit: i18n.global.t('settlement.serviceInfoStr'),
@@ -346,12 +348,12 @@ export const fnGetLinkOutObj = () => {
   return [
     {
       dictLabel: 'whatsapp-1',
-      dictValue: 'https://wa.me/+8615962347960'
+      dictValue: 'https://wa.me/+8613073336659'
     },
     {
       dictLabel: 'whatsapp-2',
-      // dictValue: 'https://api.whatsapp.com/send/?phone=15962347960&text&type=phone_number&app_absent=0',
-      dictValue: 'https://wa.me/+8615962347960'
+      // dictValue: 'https://api.whatsapp.com/send/?phone=13073336659&text&type=phone_number&app_absent=0',
+      dictValue: 'https://wa.me/+8613073336659'
     },
     {
       dictLabel: 'facebook',
