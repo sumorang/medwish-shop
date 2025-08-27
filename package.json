@@ -58,6 +58,7 @@
     "quill-html-edit-button": "^2.2.13",
     "screenfull": "6.0.0",
     "swiper": "7.3.1",
+    "terser": "^5.27.0",
     "vant": "3.6.1",
     "vconsole": "^3.15.1",
     "vform3-builds": "3.0.8",

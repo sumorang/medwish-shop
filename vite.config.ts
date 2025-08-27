@@ -1,6 +1,8 @@
 import { UserConfig, ConfigEnv, loadEnv, defineConfig } from 'vite';
 
 import createPlugins from './vite/plugins';
+// @ts-ignore
+import { terser } from 'terser';
 
 import path from 'path';
 const timestamp = new Date().getTime(); // 浏览器缓存
@@ -22,14 +24,21 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
     // https://cn.vitejs.dev/config/#resolve-extensions
     plugins: createPlugins(env, command === 'build'),
     build: {
+      target: 'esnext',
       sourcemap: false, // 设置为false，便不会出现源码，
+      // minify: true, // 启用高级压缩
+      minify: 'terser',
+      // brotliSize: true, // 分析压缩效果
       assetsInlineLimit: 8192, // 小于 8KB 的图片会被转换成 base64 编码的 Data URI 格式
       // chunkSizeWarningLimit: 1000, // 单个模块文件大小限制1000KB
       terserOptions: {
         compress: {
-          //生产环境时移除console
           drop_console: true,
-          drop_debugger: true
+          drop_debugger: true,
+          pure_funcs: ['console.info']
+        },
+        format: {
+          comments: false
         }
       },
       // 打包缓存问题
