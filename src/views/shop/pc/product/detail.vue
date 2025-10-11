@@ -747,7 +747,8 @@ const getCharacter = (flag) => { //返回一个大写或者小写字母的方法
 }
 
 const getRandomTime = () => {
-  var start = new Date('2024-08-01T00:00:00').getTime(); // 任意的开始日期
+  // '2025-09-01T00:00:00'
+  var start = new Date(moment().subtract(30, 'days').format('YYYY-MM-DD HH:mm:ss')).getTime(); // 任意的开始日期
   var end = new Date().getTime(); // 当前的日期和时间
   var range = end - start; // 开始日期和当前日期的时间差
   var rand = start + Math.random() * range; // 在这个范围内生成一个随机数
