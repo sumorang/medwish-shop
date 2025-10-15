@@ -42,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import { getAddr } from "@/api/shop/common";
 import { useI18n } from 'vue-i18n';
 import useSettingsStore from '@/store/modules/settings';
 import { handleThemeStyle } from '@/utils/theme';
@@ -95,6 +96,15 @@ const fnJudgmentIsMobile = () => {
 }
 fnJudgmentIsMobile();
 const showLive = ref(true as boolean);
+// 专属站点
+const fnGetAddr = async () => {
+  await getAddr().then((res: any) => {
+    if(res?.data?.loginLocation && res?.data?.loginLocation?.indexOf('墨西哥') !== -1) {
+      window.location.href = 'https://www.medwish.com/mxg/index';
+    }
+  })
+}
+fnGetAddr();
 
 onMounted(() => {
   appStore.changeRegisterShow(true)

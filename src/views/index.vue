@@ -94,20 +94,21 @@
           <div class="advertising-box" :key="advertisementCount" v-if="advertisementObj?.imgUrl" @click="fnGoUrl(advertisementObj?.url)">
             <imageCom :src="advertisementObj?.imgUrl" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
           </div>
-          <div class="clearfix join-box" @click="fnJoinIn">
-            <i class="icon-shop icon-shop-diadema icon-bg"></i>
+          <div class="clearfix join-box" @click="fnJumpCountry" style="position: relative;">
+            <!-- <i class="icon-shop icon-shop-diadema icon-bg"></i> -->
+            <img style="position: absolute;bottom: 0px;right: 0px;width: 103px;height: auto;" src="@/assets/images/countryBg.png" />
             <div class="join-btn-box">
-              Join Now<el-icon><ArrowRight /></el-icon>
+              Country Zone Wisit Now<el-icon><ArrowRight /></el-icon>
             </div>
-            <div class="members-box">
-              <div class="members-title">
-                <i class="icon-shop icon-shop-diadema"></i>
-                members only
+            <div class="members-box" style="padding-top: 22px;">
+              <div class="members-title" style="font-size: 24px;line-height: 28px;font-weight: 600;margin-bottom: 8px;padding-left: 13px;">
+                <!-- <i class="icon-shop icon-shop-diadema"></i> -->
+                <img style="width: 40px;height: auto;margin-right: 10px;" src="@/assets/images/mxgIcon.png" />
+                Mexico
               </div>
-              <p>Higher Discount</p>
-              <p>Reward Points</p>
-              <p>Exclusive Coupons</p>
-              <p>Complete Catalog</p>
+              <p>Free Shipping</p>
+              <p>Compensation Included</p>
+              <p>Payment In Local Currency</p>
             </div>
           </div>
         </div>
@@ -519,6 +520,9 @@ const fnQuotation = (item: any) => {
     width: "500px",
     pares: item || {}
   });
+}
+const fnJumpCountry = () => {
+  window.location.href = 'https://www.medwish.com/mxg/index';
 }
 
 //

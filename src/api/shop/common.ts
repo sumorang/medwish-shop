@@ -782,3 +782,14 @@ export function listinvitationRecord(data: any) {
     data
   });
 }
+
+// 专属站点
+export function getAddr() {
+  return request({
+    url: '/auth/getAddr',
+    headers: {
+      isToken: false
+    },
+    method: 'get'
+  });
+}
