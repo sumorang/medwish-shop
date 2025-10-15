@@ -98,7 +98,7 @@
             <!-- <i class="icon-shop icon-shop-diadema icon-bg"></i> -->
             <img style="position: absolute;bottom: 0px;right: 0px;width: 103px;height: auto;" src="@/assets/images/countryBg.png" />
             <div class="join-btn-box">
-              Country Zone Wisit Now<el-icon><ArrowRight /></el-icon>
+              Country Zone Visit Now<el-icon><ArrowRight /></el-icon>
             </div>
             <div class="members-box" style="padding-top: 22px;">
               <div class="members-title" style="font-size: 24px;line-height: 28px;font-weight: 600;margin-bottom: 8px;padding-left: 13px;">
