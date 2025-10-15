@@ -152,6 +152,9 @@
       <SwiperType></SwiperType>
     </div> -->
     <!-- 广告位 - pc、h5公用 -->
+    <div style="width: 96%;margin: 0 auto 8px;" v-if="appStore.winW <= proxy?.$winW" @click="fnJumpCountry">
+      <img src="@/assets/images//mxgW.png" />
+    </div>
     <div
       class="advertising-box"
       :key="advertisementCount"
