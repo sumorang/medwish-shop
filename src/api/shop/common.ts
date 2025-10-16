@@ -321,7 +321,10 @@ export function getProductDetailList(data) {
       isLanguage: true
     },
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
