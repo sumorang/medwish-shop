@@ -271,7 +271,8 @@ const fnCheckShoppingCart = (arr: any, isChecked: any) => {
   let newArr = arr.map(item => {
     return {
       shopCartItemId: item,
-      isChecked: isChecked
+      isChecked: isChecked,
+      exNation: '0' // city主站
     }
   })
   Toast.loading({

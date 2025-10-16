@@ -155,7 +155,10 @@ export function getBannerListIndex(data: any) {
       isToken: false
     },
     method: 'get',
-    params: data
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -168,7 +171,10 @@ export function getActivityListIndex(data) {
       // isLanguage: true
     },
     method: 'get',
-    params: data
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -182,7 +188,10 @@ export function getProductListIndex(data) {
       // isLanguage: true
     },
     method: 'get',
-    params: data
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -232,7 +241,10 @@ export function getProductList(data) {
       isLanguage: true
     },
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -261,7 +273,10 @@ export function getProductListSolution(data) {
       isLanguage: true
     },
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -282,13 +297,18 @@ export function getSearchProductList(data) {
 // 商品详情 - 多语言1
 export function getProductDetail(id) {
   return request({
-    url: `/shop/pm/product/${id}`,
+    // url: `/shop/pm/product/${id}`,
+    url: `/shop/pm/product/getDetail`,
     headers: {
       isToken: false,
       haveToken: true,
       isLanguage: true
     },
-    method: 'get'
+    method: 'get',
+    params: {
+      id: id,
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -310,7 +330,10 @@ export function getProductPrice(data) {
   return request({
     url: `/shop/pm/cartItem/countPrice`,
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -319,7 +342,10 @@ export function getProductPrice(data) {
 export function getShoppingCartCount() {
   return request({
     url: `/shop/pm/cartItem/cartCount`,
-    method: 'get'
+    method: 'get',
+    params: {
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -327,7 +353,10 @@ export function getShoppingCartCount() {
 export function getShoppingCartList() {
   return request({
     url: `/shop/pm/cartItem/info`,
-    method: 'get'
+    method: 'get',
+    params: {
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -336,7 +365,10 @@ export function changeShoppingCart(data) {
   return request({
     url: `/shop/pm/cartItem/changeItem`,
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -363,7 +395,10 @@ export function deleteShoppingCart(ids: any, data: any = {}) {
 export function getOrderCount() {
   return request({
     url: `/shop/pm/myOrder/order_count`,
-    method: 'get'
+    method: 'get',
+    params: {
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -372,7 +407,10 @@ export function getOrderInfo(data) {
   return request({
     url: `/shop/pm/order/confirm`,
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -408,7 +446,10 @@ export function getOrderList(data) {
   return request({
     url: `/shop/pm/myOrder/orderPage`,
     method: 'get',
-    params: data
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -509,7 +550,10 @@ export function getCollectFlagProductCount() {
     // headers: {
     //   isLanguage: true
     // },
-    method: 'get'
+    method: 'get',
+    params: {
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -522,7 +566,10 @@ export function getCollectFlagProductList(data) {
     //   isLanguage: true
     // },
     method: 'get',
-    params: data
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
@@ -546,7 +593,10 @@ export function changeCollectProduct(data) {
     //   isLanguage: true
     // },
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 
