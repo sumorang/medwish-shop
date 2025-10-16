@@ -3,7 +3,7 @@ import request from '@/utils/request';
 // seo - 产品 - 多语言1
 export function getSeoProduct(id) {
   return request({
-    url: `/shop//pm/product/seo/${id}`,
+    url: `/shop/pm/product/seo/${id}`,
     headers: {
       isToken: false,
       isLanguage: true
