@@ -73,7 +73,7 @@
             </el-select>
           </el-form-item>
           <!-- 推荐人 -->
-          <el-form-item prop="referrer" :label="$t('register.referrerForm')">
+          <el-form-item prop="recommender" :label="$t('register.referrerForm')">
             <el-input
               v-model="registerForm.recommender"
               type="text"
@@ -216,7 +216,8 @@ const handleRegister = () => {
         await register({
           ...registerForm.value,
           userName: registerForm.value.email,
-          inviteForRewardsCode: route?.query?.inviteForRewardsCode || ''
+          inviteForRewardsCode: route?.query?.inviteForRewardsCode || '',
+          recommenderCode: route?.query?.recommenderCode || ''
         }).then(async() => {
           // 注意注意：注册直接登录功能
           // if(registerForm.value?.email && registerForm.value?.password) {
