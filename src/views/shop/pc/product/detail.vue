@@ -445,7 +445,9 @@
           </div>
           <div class="score-right-box">
             <div class="score-right-item" v-for="(item, index) in scoreArr" :key="index">
-              <div class="right-item-title">{{ item?.name || '' }}</div>
+              <div class="right-item-title">
+                {{ item?.name || '' }}<span style="font-size: 14px;margin-left: 16px;">{{ item?.text || '' }}</span>
+              </div>
               <div class="right-item-info">
                 <el-rate v-model="rateAll" disabled />
                 <span>{{ item?.time || '' }}</span>
@@ -478,6 +480,7 @@ import moment from "moment";
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
+import { fnGetEvaluateList } from '@/api/dict';
 import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
 import { scoreTypeObj } from '@/api/types';
@@ -495,6 +498,7 @@ const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
 const productData = JSON.parse(JSON.stringify(productObj));
+const evaluateList = ref(fnGetEvaluateList() as any);
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
@@ -532,14 +536,17 @@ const fnGetProductDetail = async (id) => {
       let scoreArrStart = [] as any;
       scoreArrStart.push({
         name: getCharacter('upper') + getCharacter('lower') + '***' + getCharacter('lower'),
+        text: evaluateList.value[getRandomNumber(evaluateList.value.length - 1) || 0],
         time: moment(getRandomTime()).format("YYYY-MM-DD HH:mm:ss")
       });
       scoreArrStart.push({
         name: getCharacter('upper') + getCharacter('lower') + '***' + getCharacter('lower'),
+        text: evaluateList.value[getRandomNumber(evaluateList.value.length - 1) || 0],
         time: moment(getRandomTime()).format("YYYY-MM-DD HH:mm:ss")
       });
       scoreArrStart.push({
         name: getCharacter('upper') + getCharacter('lower') + '***' + getCharacter('lower'),
+        text: evaluateList.value[getRandomNumber(evaluateList.value.length - 1) || 0],
         time: moment(getRandomTime()).format("YYYY-MM-DD HH:mm:ss")
       });
       scoreArr.value = scoreArrStart.sort(dateData('time', false));
@@ -753,6 +760,14 @@ const getRandomTime = () => {
   var range = end - start; // 开始日期和当前日期的时间差
   var rand = start + Math.random() * range; // 在这个范围内生成一个随机数
   return new Date(rand); // 把随机数转换成日期格式
+}
+
+function getRandomNumber(num: any) {
+  if(num) {
+    return Math.floor(Math.random() * num); // 生成一个0到num之间的随机整数
+  } else {
+    return 0;
+  }
 }
 // 跳转
 const fnGoUrl = (url) => {

@@ -92,5 +92,6 @@ export interface FlagIconInfo {
  */
 export interface scoreTypeObj {
   name: string;
+  text: string;
   time: string;
 }

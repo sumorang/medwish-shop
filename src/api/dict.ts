@@ -382,3 +382,55 @@ export const fnGetLinkOutObj = () => {
     }
   ];
 };
+
+// 评价内容
+export const fnGetEvaluateList = () => {
+  return [
+    'Fast delivery and the medical device works exactly as expected. Very satisfied with this purchase!',
+    'The device is super easy to use, even for someone who’s not tech-savvy.',
+    'Excellent customer service! They answered all my questions about the device clearly and promptly.',
+    'The device is well-made and feels durable, worth every penny I spent.',
+    'My order arrived well-packaged and ahead of the estimated date. No damage at all.',
+    'Super convenient!',
+    'The setup process was quick and simple—didn’t need to spend hours figuring it out.',
+    'The device’s display is clear and easy to read, which is a big plus for daily checks.',
+    'Very happy with how quiet the device is—no loud noises when it’s in use.',
+    'It has helped me keep track of my health data effectively. Will recommend to family!',
+    'Smooth checkout process and detailed product info—knew exactly what I was buying.',
+    'The device comes with clear instructions, making it easy to get started right away.',
+    'Fast shipping even during a busy season, and the device was in perfect condition.',
+    'It’s comfortable to use for long periods, no discomfort at all.',
+    'The customer support team helped me troubleshoot a small issue quickly—great service!',
+    'It’s easy to clean after use, which is important for keeping things hygienic.',
+    'It’s compact and doesn’t take up much space, perfect for small storage areas at home.',
+    'The device’s build quality is top-notch, feels sturdy and long-lasting.',
+    'It provides consistent results, so I can trust the data it gives me.',
+    'The order was tracked easily through the platform—I always knew where my package was.',
+    'The device is designed thoughtfully, with user-friendly buttons and controls.',
+    'It’s helped me manage my health better by providing quick, reliable feedback.',
+    'The packaging was secure, ensuring the device didn’t get damaged during shipping.',
+    'The device works with standard accessories, so I don’t have to buy special parts.',
+    'The platform offered a fair price for such a high-quality medical device.',
+    'It’s easy to assemble—no extra tools needed, just follow the simple steps.',
+    'The device’s functions are exactly what I needed, no unnecessary extra features.',
+    'The customer team followed up after delivery to check if the device worked well—nice touch!',
+    'It’s compatible with different power outlets, so I can use it in different places.',
+    'The device’s design is sleek and modern, fits well with my home decor.',
+    'It’s simple enough for my elderly family members to use on their own.',
+    'The shipping was discreet, which I appreciate for personal health devices.',
+    'The device’s manual is easy to understand, with clear diagrams and steps.',
+    'It’s durable enough for daily use—no signs of wear even after months of use.',
+    'The platform’s return policy was clear, which gave me confidence to buy.',
+    'It provides detailed data reports, helping me share info with my healthcare provider easily.',
+    'The device is quiet and unobtrusive, so it doesn’t disturb others when in use.',
+    'The device’s sensors are sensitive and accurate, capturing data correctly every time.',
+    'The customer service team was patient when I asked multiple questions.',
+    'It’s lightweight but still feels solid—easy to carry without feeling flimsy.',
+    'The device’s interface is intuitive, no need to read the manual over and over.',
+    'It’s helped me stay on top of my health goals with regular, reliable checks.',
+    'The order arrived with all the necessary accessories—nothing was missing.',
+    'The device works well in different environments, not just at home.',
+    'The platform made ordering the device simple, and tracking was hassle-free.',
+    'Overall, a great medical device—accurate, easy to use, and delivered quickly. Highly recommend!'
+  ];
+};
