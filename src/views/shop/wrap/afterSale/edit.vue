@@ -32,6 +32,8 @@
               required
               :rules="[{ required: true, message: $t('common.selectHint') }]"
               @click="showTypePicker = true"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
             <van-popup v-model:show="showTypePicker" position="bottom">
               <div class="van-picker__toolbar">
@@ -60,6 +62,8 @@
               required
               :rules="[{ required: true, message: $t('common.selectHint') }]"
               @click="showOrderItemIdsPicker = true"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
             <van-popup v-model:show="showOrderItemIdsPicker" position="bottom">
               <div class="van-picker__toolbar">
@@ -83,7 +87,12 @@
                 </van-checkbox-group>
               </div>
             </van-popup>
-            <van-field name="nameplateUrls" label="Product Nameplate:">
+            <van-field
+              name="nameplateUrls"
+              label="Product Nameplate:"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
+            >
               <template #input>
                 <ImageUploadWrap v-model="myInfoForm.nameplateUrls"></ImageUploadWrap>
               </template>
@@ -93,12 +102,21 @@
               label="Whether the warrantry:"
               required
               :rules="[{ required: true, message: $t('common.selectHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             >
               <template #input>
                 <van-switch v-model="myInfoForm.underWarrantyStatus" />
               </template>
             </van-field>
-            <van-field name="descriptionUrls" label="Upload pic:" required :rules="[{ required: true, message: $t('common.selectHint') }]">
+            <van-field
+              name="descriptionUrls"
+              label="Upload pic:"
+              required
+              :rules="[{ required: true, message: $t('common.selectHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
+            >
               <template #input>
                 <ImageUploadWrap v-model="myInfoForm.descriptionUrls"></ImageUploadWrap>
               </template>
@@ -113,6 +131,8 @@
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
             <van-field
               v-model="myInfoForm.nationStr"
@@ -124,6 +144,8 @@
               required
               :rules="[{ required: true, message: $t('common.selectHint') }]"
               @click="showCompanyPicker = true"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
             <van-field
               v-model="myInfoForm.contactCity"
@@ -133,6 +155,8 @@
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
             <van-field
               v-model="myInfoForm.contactAddress"
@@ -142,6 +166,8 @@
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
             <van-field
               v-model="myInfoForm.contactPhone"
@@ -151,6 +177,8 @@
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
             <van-field
               v-model="myInfoForm.contactName"
@@ -160,6 +188,8 @@
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
           </van-form>
           <div class="btn-box com-vanform-btn-box">

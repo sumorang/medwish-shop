@@ -12,6 +12,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="quotationForm.email"
@@ -21,6 +23,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="quotationForm.nation"
@@ -30,6 +34,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="quotationForm.phonenumber"
@@ -39,6 +45,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="quotationForm.organization"
@@ -48,6 +56,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="quotationForm.productName"
@@ -56,6 +66,8 @@
           name="productName"
           :label="$t('quotation.productNameForm')"
           placeholder=" "
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="quotationForm.message"
@@ -65,6 +77,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
       </van-form>
       <div class="btn-box com-vanform-btn-box">

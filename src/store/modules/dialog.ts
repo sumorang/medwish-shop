@@ -9,6 +9,7 @@ export const useDialogStore = defineStore(
     const dialogPares = ref({} as any);
     const dialogCount = ref(0 as number);
     const dialogParesParent = ref({} as any);
+    const isKeyboardOpen = ref(false as any); // 软键盘印象
     // 历史记录 - 作为二级弹框
 
     //
@@ -23,6 +24,9 @@ export const useDialogStore = defineStore(
       dialogParesParent.value = {};
     };
     const closeDialog = (pares: any = {}) => {
+      if (isKeyboardOpen.value) {
+        return;
+      }
       dialogVisible.value = false;
       dialogTitle.value = '';
       dialogClass.value = '';
@@ -43,6 +47,9 @@ export const useDialogStore = defineStore(
       }
     };
     const closedDialog = () => {
+      if (isKeyboardOpen.value) {
+        return;
+      }
       dialogWidth.value = '900px';
     };
     /* 常用弹框方法
@@ -87,6 +94,10 @@ export const useDialogStore = defineStore(
         }
       });
     };
+    //
+    const fnIsKeyboardOpen = (data: any = false) => {
+      isKeyboardOpen.value = data || false;
+    };
 
     return {
       dialogVisible,
@@ -97,12 +108,14 @@ export const useDialogStore = defineStore(
       dialogPares,
       dialogCount,
       dialogParesParent,
+      isKeyboardOpen,
       openDialog,
       closeDialog,
       closedDialog,
       fnDialogLogin,
       fnDialogRegister,
-      fnDialogForgot
+      fnDialogForgot,
+      fnIsKeyboardOpen
     };
   },
   {

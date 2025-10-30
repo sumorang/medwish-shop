@@ -7,11 +7,11 @@
     :title="dialogComStore.dialogTitle || ' '"
     :class="dialogComStore.dialogClass || ''"
     :width="dialogComStore.dialogWidth || '900px'"
-    :before-close="dialogComStore.closeDialog"
     @close="dialogComStore.closeDialog"
     @closed="dialogComStore.closedDialog"
     left
     append-to-body
+    :close-on-click-modal="false"
     :close-icon="(dialogComStore?.dialogClass?.indexOf('com-dialog-pull') !== -1 && appStore?.winW <= $winW) ? 'ArrowLeftBold' : ''"
   >
     <router-view :name="dialogComStore?.dialogRouter" />
@@ -22,11 +22,11 @@
     :title="dialogStore.dialogTitle || ' '"
     :class="dialogStore.dialogClass || ''"
     :width="dialogStore.dialogWidth || '900px'"
-    :before-close="dialogStore.closeDialog"
     @close="dialogStore.closeDialog"
     @closed="dialogStore.closedDialog"
     left
     append-to-body
+    :close-on-click-modal="false"
     :close-icon="(dialogStore?.dialogClass?.indexOf('com-dialog-pull') !== -1 && appStore?.winW <= $winW) ? 'ArrowLeftBold' : ''"
   >
     <router-view :name="dialogStore?.dialogRouter" />

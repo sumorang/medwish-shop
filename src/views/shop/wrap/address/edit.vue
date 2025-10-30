@@ -12,6 +12,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="adressForm.recipientLastName"
@@ -21,6 +23,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="adressForm.nationStr"
@@ -32,6 +36,8 @@
           required
           :rules="[{ required: true, message: $t('common.selectHint') }]"
           @click="showCompanyPicker = true"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <!-- phone组合框 -->
         <van-field
@@ -45,6 +51,8 @@
           :rules="[{ required: true, message: $t('common.selectHint') }]"
           class="top-wide"
           @click="showCountryPhonenumberPicker = true"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <div class="bot-wide-box">
           <div class="van-field__control left" v-show="adressForm?.countryPhonenumber">+{{ adressForm?.countryPhonenumber }}</div>
@@ -57,6 +65,8 @@
             placeholder=" "
             class="bot-wide"
             :rules="[{ required: true, message: $t('common.inputHint') }]"
+            @focus="dialogStore?.fnIsKeyboardOpen(true)"
+            @blur="dialogStore?.fnIsKeyboardOpen(false)"
           />
         </div>
         <!-- phone组合框结束 -->
@@ -68,6 +78,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="adressForm.address2"
@@ -77,6 +89,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="adressForm.stateProvince"
@@ -86,6 +100,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="adressForm.city"
@@ -95,6 +111,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="adressForm.port"
@@ -104,6 +122,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
         <van-field
           v-model="adressForm.postCode"
@@ -113,6 +133,8 @@
           placeholder=" "
           required
           :rules="[{ required: true, message: $t('common.inputHint') }]"
+          @focus="dialogStore?.fnIsKeyboardOpen(true)"
+          @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
       </van-form>
       <div class="btn-box com-vanform-btn-box">
