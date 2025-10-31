@@ -838,6 +838,7 @@ watch(() => userStore.token, (val) => {
     }
 
     .text {
+      width: 100%;
       font-weight: 500;
       font-size: 12px;
       color: var(--theme-green);
