@@ -18,7 +18,8 @@
             <div class="text-uniline money-iem">
               {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
             </div>
-            <div class="text-uniline money-iem gray">
+            <!-- 价格横线 -->
+            <div class="text-uniline money-iem gray" v-if="!(item?.activityVo?.id == 17 || item?.activityVo?.id == 18)">
               {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
             </div>
           </div>
@@ -55,7 +56,7 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
-import { getProductList, getCollectFlagProductList, getProductDetailList, changeShoppingCart } from '@/api/shop/common';
+import { getProductList, getCollectFlagProductList, getProductDetailList, changeShoppingCart, getProductListIndex } from '@/api/shop/common';
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
@@ -87,6 +88,10 @@ const props = defineProps({
   productDetailId: {
     type: null,
     default: 0
+  },
+  setmealFlag: { // 套餐标识
+    type: Boolean,
+    default: false
   }
 })
 
@@ -126,6 +131,21 @@ const getList = async () => {
       if (res && res?.rows) {
         let rows = res.rows || [];
         total.value = res.total || 0;
+        listArr.value = rows || [];
+      }
+    }).catch(() => {
+      // Toast.clear();
+    });
+  } else if(props?.setmealFlag) {
+    await getProductListIndex({
+      ...queryParams.value,
+      userId: userStore?.userInfo?.userId || '',
+      id: 17,
+    }).then(res => {
+      // Toast.clear();
+      if (res && res?.data?.productVoList) {
+        let rows = res?.data?.productVoList || [];
+        total.value = res?.data?.productTotal || 0;
         listArr.value = rows || [];
       }
     }).catch(() => {

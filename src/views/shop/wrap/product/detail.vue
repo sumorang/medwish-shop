@@ -27,7 +27,12 @@
           </div>
         </template>
         <template v-else>
-          <div class="orign-price" v-if="userStore?.token && productDetailObj?.productPrice">
+          <!-- 价格横线 -->
+          <div
+            class="orign-price"
+            v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
+            v-if="userStore?.token && productDetailObj?.productPrice"
+          >
             {{ productDetailObj?.productPrice ? fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
           </div>
           <div class="article-price" v-if="userStore?.token && productDetailObj?.activityPrice">

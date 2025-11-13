@@ -879,6 +879,13 @@ export const constantRoutes: RouteOption[] = [
             name: 'afterSaleDetail',
             meta: { title: 'Medwish.com', icon: 'dashboard' }
           },
+          // set meal 套餐
+          {
+            path: '/set-meal',
+            component: () => import('@/views/shop/adapt/setmeal/index.vue'),
+            name: 'setmeal',
+            meta: { title: 'Medwish.com', icon: 'dashboard' }
+          },
           // 优惠券
           {
             path: '/coupon',

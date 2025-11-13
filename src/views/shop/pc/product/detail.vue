@@ -66,10 +66,20 @@
             </div>
           </template>
           <template v-else>
-            <div class="orign-price" v-if="userStore?.token && moneyAll">
+            <!-- 价格横线 -->
+            <div
+              class="orign-price"
+              v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
+              v-if="userStore?.token && moneyAll"
+            >
               {{ productDetailObj?.productPrice ? fnComCurrency(Number(productDetailObj?.productPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
-            <div class="orign-price" v-else-if="userStore?.token && productDetailObj?.productPrice">
+            <!-- 价格横线 -->
+            <div
+              class="orign-price"
+              v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
+              v-else-if="userStore?.token && productDetailObj?.productPrice"
+            >
               {{ productDetailObj?.productPrice ? fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
             </div>
             <div v-else-if="!userStore?.token" style="cursor: pointer;font-size: 18px;font-weight: 600;" @click="dialogStore.fnDialogLogin">

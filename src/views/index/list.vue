@@ -51,7 +51,8 @@
                       <div class="text-uniline money-iem">
                         {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                       </div>
-                      <div class="text-uniline money-iem gray">
+                      <!-- 价格横线 -->
+                      <div class="text-uniline money-iem gray" v-if="!(item?.activityVo?.id == 17 || item?.activityVo?.id == 18)">
                         {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
                       </div>
                     </div>
@@ -123,6 +124,10 @@ export default {
       default: false
     },
     boxShadow: { // 样式 - 阴影
+      type: Boolean,
+      default: false
+    },
+    setmealFlag: { // 套餐标识
       type: Boolean,
       default: false
     }
@@ -304,6 +309,31 @@ export default {
             if (res && res.rows) {
               let rows = res.rows || [];
               that.total = res.total || 0;
+              that.listArr = that.listArr.concat(rows);
+              if (that.listArr.length >= that.total) {
+                //如果列表数据条数>=总条数，不再触发滚动加载
+                that.finished = true;
+              }
+            }
+          })
+          .catch(() => {
+            // that.$toast.clear();
+            that.loading = false;
+            that.finished = true;
+          });
+      } else if(this.setmealFlag) {
+        await getProductListIndex({
+          ...this.page,
+          id: 17,
+        })
+          .then((res) => {
+            // that.$toast.clear();
+            that.loading = false;
+            that.titleStr = res?.data?.activityName || '';
+            that.titleDec = res?.data?.description || '';
+            if (res?.data && res?.data?.productVoList) {
+              let rows = res?.data?.productVoList || [];
+              that.total = res?.data?.productTotal || 0;
               that.listArr = that.listArr.concat(rows);
               if (that.listArr.length >= that.total) {
                 //如果列表数据条数>=总条数，不再触发滚动加载

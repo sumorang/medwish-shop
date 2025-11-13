@@ -100,7 +100,8 @@
                     <div class="text-uniline money-iem">
                       {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                     </div>
-                    <div class="text-uniline money-iem gray">
+                    <!-- 价格横线 -->
+                    <div class="text-uniline money-iem gray" v-if="!(item?.activityVo?.id == 17 || item?.activityVo?.id == 18)">
                       {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
                     </div>
                   </div>
