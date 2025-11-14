@@ -323,6 +323,6 @@
   setTimeout(function () {//这里是等待数据加载2秒后 在进行翻译 不然会有的翻译不出来加载慢
     translate.execute();//进行翻译
     var lang = translate.language.getCurrent();
-    window.localStorage.setItem('translateLang', 'english');
+    window.localStorage.setItem('translateLang', lang);
   }, 2000)
 </script>
