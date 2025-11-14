@@ -2,7 +2,7 @@
   <!-- 套餐 -->
   <div class="setmeal-page">
     <div class="bar-box">
-      <img src="@/assets/huodong/bar.jpg" />
+      <img style="width: 100%;" src="@/assets/huodong/bar.jpg" />
     </div>
     <div class="bg-box">
       <div class="setmeal-content">
