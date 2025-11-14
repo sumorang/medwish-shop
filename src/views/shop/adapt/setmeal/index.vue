@@ -3,6 +3,7 @@
   <div class="setmeal-page">
     <div class="bar-box">
       <img style="width: 100%;" src="@/assets/huodong/bar.jpg" />
+      <div class="text-box">© MedWish.com reserves the right to final interpretation of this event.</div>
     </div>
     <div class="bg-box">
       <div class="setmeal-content">
@@ -153,6 +154,17 @@ const fnShopping = (item: any) => {
 </script>
 
 <style scoped lang="scss">
+.bar-box {
+  position: relative;
+  .text-box {
+    position: absolute;
+    left: 50%;
+    margin-left: -148px;
+    bottom: 3%;
+    font-size: 10px;
+    color: #000;
+  }
+}
 :deep.setmeal-page {
   background-color: #3B3A3A;
   .bg-box {
@@ -386,6 +398,17 @@ const fnShopping = (item: any) => {
   }
 }
 @media (max-width: $winW) {
+  .bar-box {
+    .text-box {
+      left: 0;
+      right: 0;
+      width: 100vw;
+      text-align: center;
+      margin: 0;
+      bottom: 3px;
+      font-size: 8px;
+    }
+  }
   :deep.setmeal-page {
     .bg-box {
       padding-bottom: 0.36rem;
