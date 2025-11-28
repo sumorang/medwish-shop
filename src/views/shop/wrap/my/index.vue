@@ -53,9 +53,13 @@
             <img src="@/assets/images/wrap/img/icon_order2.png" />
             <div class="text">{{ $t('orderList.processingStr') }}</div>
           </div>
-          <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 3 } })">
+          <!-- <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 3 } })">
             <img src="@/assets/images/wrap/img/icon_order3.png" />
             <div class="text">{{ $t('orderList.shippedStr') }}</div>
+          </div> -->
+          <div class="menu-li" @click="router.push('/after-sale')">
+            <img src="@/assets/images/wrap/img/icon_order3.png" />
+            <div class="text">After Sales</div>
           </div>
           <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 5 } })">
             <img src="@/assets/images/wrap/img/icon_order4.png" />
@@ -353,7 +357,10 @@ const fnGoUrl = (url) => {
   font-size: 0.21rem;
   color: #000000;
   line-height: 0.25rem;
-
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .article-nav .menu .menu-li .text {
