@@ -140,7 +140,8 @@ const myInfoRules = {
   contactName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
 };
 // 下拉框
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 const { shop_after_sale_type } = toRefs<any>(proxy?.useDict('shop_after_sale_type'));
 // 所有国家list
 const flagIconList = ref<FlagIconInfo[]>([]);
@@ -176,7 +177,7 @@ const fnSave = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: t('common.successOperation'),
+          message: 'Your application has been submitted. Please wait for the fee calculation! You will be redirected to the after-sales list page shortly.',
           onClose: () => {
             dialogStore?.closeDialog();
             router.push('/after-sale')
