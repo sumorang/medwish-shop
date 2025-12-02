@@ -133,7 +133,9 @@ export const constantRoutes: RouteOption[] = [
           addressEditView: () => import('@/views/shop/adapt/address/edit.vue'),
           afterSaleEditView: () => import('@/views/shop/adapt/afterSale/edit.vue'),
           bankInfoView: () => import('@/views/shop/adapt/bankInfo.vue'), // pc
-          materialFlowView: () => import('@/views/shop/adapt/materialFlow.vue') // pc
+          materialFlowView: () => import('@/views/shop/adapt/materialFlow.vue'), // pc
+          payView: () => import('@/views/shop/adapt/afterSale/pay.vue'), // pay
+          evaluationView: () => import('@/views/shop/adapt/afterSale/evaluation.vue') // pay
         },
         redirect: '/index',
         hidden: true,

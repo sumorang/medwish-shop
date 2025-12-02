@@ -6,7 +6,7 @@
         <div class="confirm-box">
           <div class="cursor confirm-item">
             <h3>OrderNo</h3>
-            <p>{{ dialogStore?.dialogPares?.afterSaleObj?.orderCode || '' }}</p>
+            <p>{{ dialogStore?.dialogPares?.afterSaleObj?.id || '' }}</p>
           </div>
           <div class="cursor confirm-item">
             <h3>CreateTime</h3>

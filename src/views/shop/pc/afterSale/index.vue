@@ -13,10 +13,10 @@
             size="large"
             auto-complete="off"
             placeholder="Please enter order No."
-            @keyup.enter="onSearchOrder"
+            @keyup.enter="onSearchOrder()"
           >
             <template #suffix>
-              <el-icon @click="onSearchOrder" size="18" color="#666666">
+              <el-icon @click="onSearchOrder()" size="18" color="#666666">
                 <Search />
               </el-icon>
             </template>
@@ -28,8 +28,8 @@
           <div class="order-list-title" @click="item.detailFlag = !item?.detailFlag">
             <div class="title-text">
               <el-row :gutter="10">
-                <el-col :span="12">{{ $t("orderCom.orderIdStr") }}: {{ item?.orderCode || '' }} </el-col>
-                <el-col :span="12">{{ $t("orderCom.createTimeStr") }}: {{ item?.orderCreateTime || '' }}</el-col>
+                <el-col :span="12">{{ $t("orderCom.orderIdStr") }}: {{ item?.id || '' }} </el-col>
+                <el-col :span="12">Status: {{ item?.statusLabel || '' }}</el-col>
               </el-row>
             </div>
             <div class="right-icon">
@@ -37,154 +37,253 @@
             </div>
           </div>
           <div class="order-detail-li" v-if="item?.detailFlag">
-            <!-- 灰色top -->
-            <div class="order-detail-sale-top">
-              <el-row :gutter="0">
-                <el-col :span="12">
-                  <div class="top-box">
-                    <span class="title-text">{{ $t("orderCom.orderPiStr") }}：</span>{{ item?.piNo || '' }}
-                  </div>
-                </el-col>
-                <el-col :span="12">
-                  <div class="top-box">
-                    <span class="title-text">{{ $t("orderCom.afterSaleIdStr") }}：</span>{{ item?.id || '' }}
-                  </div>
-                </el-col>
-              </el-row>
+            <!-- 进度条 -->
+            <div class="stepper">
+              <div
+                class="step-item"
+                :class="(parseFloat(dict.value) <= parseFloat(item?.status)) ? 'completed' : ''"
+                v-for="(dict, index) in shop_after_sale_status"
+                :key="index"
+              >
+                <span class="step-number">{{ index + 1 }}</span>
+                <span>{{ dict?.label || '' }}</span>
+              </div>
             </div>
-            <div class="order-detail-sale-box">
-              <div class="titele-box">
-                After-sale Service<span>{{ item?.createTime || '' }}</span>
-              </div>
-              <div class="order-detail-sale-top">
-                <el-row :gutter="0">
-                  <el-col :span="12">
-                    <div class="top-box"><span class="title-text">Status：</span>{{ item?.statusLabel || '' }}</div>
-                  </el-col>
-                  <el-col :span="12">
-                    <div class="top-box"><span class="title-text">Type：</span>{{ item?.typesLabel || '' }}</div>
-                  </el-col>
-                </el-row>
-              </div>
-              <div class="order-detail-product" v-if="item?.orderItemVOList && item?.orderItemVOList.length > 0">
-                <div class="title-text-box">Products</div>
-                <div class="clearfix order-detail-product-item" v-for="(itemTwo, indexTwo) in item?.orderItemVOList || []" :key="indexTwo">
-                  <div class="img">
-                    <imageCom :src="itemTwo?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+            <el-collapse style="width: calc(100% - 20px);margin-left: 10px;">
+              <!-- 申请详情 -->
+              <el-collapse-item title="Application Details" name="1">
+                <div>
+                  <!-- 灰色top -->
+                  <div class="order-detail-sale-top">
+                    <el-row :gutter="0">
+                      <el-col :span="12">
+                        <div class="top-box">
+                          <span class="title-text">{{ $t("orderCom.orderPiStr") }}：</span>{{ item?.piNo || '' }}
+                        </div>
+                      </el-col>
+                      <el-col :span="12">
+                        <div class="top-box">
+                          <span class="title-text">{{ $t("orderCom.afterSaleIdStr") }}：</span>{{ item?.id || '' }}
+                        </div>
+                      </el-col>
+                    </el-row>
                   </div>
-                  <div class="text-info-box">
-                    <h3 class="text-uniline">{{ itemTwo?.productName || '' }}</h3>
-                    <p>
-                      {{ itemTwo?.productModel || '' }} <span>QTY: {{ itemTwo?.count || '' }}</span>
-                    </p>
-                    <div class="text-uniline selection-detail" style="margin-top: 5px;">
-                      <span v-for="itemThree in itemTwo?.productSelectionVoList || []" :key="itemThree?.id">
-                        {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue }}
-                        {{ itemThree?.selectionPrice ? `(${ fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
-                      </span>
+                  <div class="order-detail-sale-box">
+                    <div class="titele-box">
+                      After-sale Service<span>{{ item?.createTime || '' }}</span>
+                    </div>
+                    <div class="order-detail-sale-top">
+                      <el-row :gutter="0">
+                        <el-col :span="12">
+                          <div class="top-box"><span class="title-text">Status：</span>{{ item?.statusLabel || '' }}</div>
+                        </el-col>
+                        <el-col :span="12">
+                          <div class="top-box"><span class="title-text">Type：</span>{{ item?.typesLabel || '' }}</div>
+                        </el-col>
+                      </el-row>
+                    </div>
+                    <div class="order-detail-product" v-if="item?.orderItemVOList && item?.orderItemVOList.length > 0">
+                      <div class="title-text-box">Products</div>
+                      <div class="clearfix order-detail-product-item" v-for="(itemTwo, indexTwo) in item?.orderItemVOList || []" :key="indexTwo">
+                        <div class="img">
+                          <imageCom :src="itemTwo?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                        </div>
+                        <div class="text-info-box">
+                          <h3 class="text-uniline">{{ itemTwo?.productName || '' }}</h3>
+                          <p>
+                            {{ itemTwo?.productModel || '' }} <span>QTY: {{ itemTwo?.count || '' }}</span>
+                          </p>
+                          <div class="text-uniline selection-detail" style="margin-top: 5px;">
+                            <span v-for="itemThree in itemTwo?.productSelectionVoList || []" :key="itemThree?.id">
+                              {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue }}
+                              {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="order-detail-img-box" v-if="item?.nameplateUrls">
+                      <div class="title-box-h3">Product Nameplate</div>
+                      <div class="order-detail-img" v-for="(itemTwo, indexTwo) in item?.nameplateUrls.split(',') || []" :key="indexTwo">
+                        <imagePreview :width="80" :height="80" :src="itemTwo" :preview-src-list="[ itemTwo ]" fit="contain" />
+                      </div>
+                    </div>
+                    <div class="order-detail-sale-top" style="margin-top: 12px;">
+                      <el-row :gutter="0">
+                        <el-col :span="12">
+                          <div class="top-box"><span class="title-text">Whether the warrantry: </span>{{ item?.underWarrantyStatus || '' }}</div>
+                        </el-col>
+                        <el-col :span="12" v-if="item?.status == 2">
+                          <div class="top-box">
+                            <span class="title-text">Warranty expense: </span>
+                            <span style="color: #F86339;">{{ item?.warrantyExpense || 'To be confirmed' }}</span>
+                          </div>
+                        </el-col>
+                      </el-row>
+                    </div>
+                    <div class="order-detail-img-box">
+                      <div class="title-box-h3">Description</div>
+                      <div
+                        class="order-detail-img"
+                        v-if="item?.descriptionUrls"
+                        v-for="(itemTwo, indexTwo) in item?.descriptionUrls.split(',') || []"
+                        :key="indexTwo"
+                      >
+                        <imagePreview :width="80" :height="80" :src="itemTwo" :preview-src-list="[ itemTwo ]" fit="contain" />
+                      </div>
+                      <div style="margin-top: 12px;">{{ item?.descriptionContent }}</div>
+                    </div>
+                  </div>
+                  <div class="order-detail-sale-box">
+                    <div class="titele-box">Contact Information</div>
+                    <div class="order-detail-sale-top" style="margin-top: 12px;">
+                      <el-row :gutter="0">
+                        <el-col :span="12">
+                          <div class="top-box"><span class="title-text">Nation: </span>{{ item?.contactNation || '' }}</div>
+                        </el-col>
+                        <el-col :span="12">
+                          <div class="top-box">
+                            <span class="title-text">state/city: </span>
+                            <span>{{ item?.contactCity || '' }}</span>
+                          </div>
+                        </el-col>
+                        <el-col :span="24">
+                          <div class="top-box" style="margin-top: 11px;">
+                            <span class="title-text">Cucstomer Address: </span>
+                            <span>{{ item?.contactAddress || '' }}</span>
+                          </div>
+                        </el-col>
+                        <el-col :span="24">
+                          <div class="top-box" style="margin-top: 11px;">
+                            <span class="title-text">Call Number: </span>
+                            <span>{{ item?.contactPhone || '' }}</span>
+                          </div>
+                        </el-col>
+                        <el-col :span="24">
+                          <div class="top-box" style="margin-top: 11px;">
+                            <span class="title-text">Contact name: </span>
+                            <span>{{ item?.contactName || '' }}</span>
+                          </div>
+                        </el-col>
+                      </el-row>
+                    </div>
+                  </div>
+                  <div class="order-detail-sale-box" v-if="item?.diagnosticResults">
+                    <div class="titele-box">Diagnostic results</div>
+                    <div class="com-editor-detail html-box">
+                      <div class="ql-container ql-snow com-detail-box">
+                        <div class="ql-editor">
+                          <div v-html="item?.diagnosticResults"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="order-detail-sale-box">
+                    <div class="titele-box">Service Hotline</div>
+                    <div class="order-detail-sale-top">
+                      <el-row :gutter="0">
+                        <el-col :span="24">
+                          <div class="top-box">
+                            <span>Tangshi,Zhangjiagang,Jiangsu,China.</span>
+                          </div>
+                        </el-col>
+                        <el-col :span="24">
+                          <div class="top-box" style="margin-top: 11px;">
+                            <span>+86-512-56382825</span>
+                          </div>
+                        </el-col>
+                      </el-row>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div class="order-detail-img-box" v-if="item?.nameplateUrls">
-                <div class="title-box-h3">Product Nameplate</div>
-                <div class="order-detail-img" v-for="(itemTwo, indexTwo) in item?.nameplateUrls.split(',') || []" :key="indexTwo">
-                  <imagePreview :width="80" :height="80" :src="itemTwo" :preview-src-list="[ itemTwo ]" fit="contain" />
+              </el-collapse-item>
+              <!-- 账单详情 -->
+              <el-collapse-item title="Bill details" name="2">
+                <div class="bill-details-box">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Service Item</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Accessory Fee</td>
+                        <td>{{ proxy?.fnComCurrency(item?.pgPrice || 0).divide(100).format() }}</td>
+                      </tr>
+                      <tr>
+                        <td>Freight</td>
+                        <td>{{ proxy?.fnComCurrency(item?.ysPrice || 0).divide(100).format() }}</td>
+                      </tr>
+                      <tr>
+                        <td>Service Fee</td>
+                        <td>{{ proxy?.fnComCurrency(item?.fwPrice || 0).divide(100).format() }}</td>
+                      </tr>
+                      <tr style="background:#fff;">
+                        <td colspan="2" style="text-align:right; border-bottom:none;">
+                          <strong>Total:</strong>
+                          <span class="price-text" style="font-size:18px; color:var(--theme-green); border-bottom:none;">
+                            {{ proxy?.fnComCurrency((((parseFloat(item?.pgPrice) || 0) + (parseFloat(item?.ysPrice) || 0) + (parseFloat(item?.fwPrice) || 0)).toFixed() || 0)).divide(100).format() }}
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <el-row :gutter="0" v-if="item?.receiptFileUrl">
+                    <el-col :span="24">
+                      <div class="order-detail-info-item">
+                        <h3>{{ $t('orderCom.bankReceiptStr') }}</h3>
+                        <div class="file-info-item">
+                          <div
+                            class="file-item"
+                            v-for="(itemTwo, indexTwo) in item?.receiptFileUrl.split(',') || []"
+                            :key="indexTwo"
+                            @click="fnGoUrl(itemTwo)"
+                          >
+                            <i class="icon-shop icon-shop-certificate"></i>
+                            {{ 'proof' + (indexTwo + 1) }}
+                          </div>
+                        </div>
+                      </div>
+                    </el-col>
+                  </el-row>
                 </div>
-              </div>
-              <div class="order-detail-sale-top" style="margin-top: 12px;">
-                <el-row :gutter="0">
-                  <el-col :span="12">
-                    <div class="top-box"><span class="title-text">Whether the warrantry: </span>{{ item?.underWarrantyStatus || '' }}</div>
-                  </el-col>
-                  <el-col :span="12" v-if="item?.status == 2">
-                    <div class="top-box">
-                      <span class="title-text">Warranty expense: </span>
-                      <span style="color: #F86339;">{{ item?.warrantyExpense || 'To be confirmed' }}</span>
-                    </div>
-                  </el-col>
-                </el-row>
-              </div>
-              <div class="order-detail-img-box">
-                <div class="title-box-h3">Description</div>
-                <div
-                  class="order-detail-img"
-                  v-if="item?.descriptionUrls"
-                  v-for="(itemTwo, indexTwo) in item?.descriptionUrls.split(',') || []"
-                  :key="indexTwo"
-                >
-                  <imagePreview :width="80" :height="80" :src="itemTwo" :preview-src-list="[ itemTwo ]" fit="contain" />
-                </div>
-                <div style="margin-top: 12px;">{{ item?.descriptionContent }}</div>
-              </div>
-            </div>
-            <div class="order-detail-sale-box">
-              <div class="titele-box">Contact Information</div>
-              <div class="order-detail-sale-top" style="margin-top: 12px;">
-                <el-row :gutter="0">
-                  <el-col :span="12">
-                    <div class="top-box"><span class="title-text">Nation: </span>{{ item?.contactNation || '' }}</div>
-                  </el-col>
-                  <el-col :span="12">
-                    <div class="top-box">
-                      <span class="title-text">state/city: </span>
-                      <span>{{ item?.contactCity || '' }}</span>
-                    </div>
-                  </el-col>
-                  <el-col :span="24">
-                    <div class="top-box" style="margin-top: 11px;">
-                      <span class="title-text">Cucstomer Address: </span>
-                      <span>{{ item?.contactAddress || '' }}</span>
-                    </div>
-                  </el-col>
-                  <el-col :span="24">
-                    <div class="top-box" style="margin-top: 11px;">
-                      <span class="title-text">Call Number: </span>
-                      <span>{{ item?.contactPhone || '' }}</span>
-                    </div>
-                  </el-col>
-                  <el-col :span="24">
-                    <div class="top-box" style="margin-top: 11px;">
-                      <span class="title-text">Contact name: </span>
-                      <span>{{ item?.contactName || '' }}</span>
-                    </div>
-                  </el-col>
-                </el-row>
-              </div>
-            </div>
-            <div class="order-detail-sale-box" v-if="item?.diagnosticResults">
-              <div class="titele-box">Diagnostic results</div>
-              <div class="com-editor-detail html-box">
-                <div class="ql-container ql-snow com-detail-box">
-                  <div class="ql-editor">
-                    <div v-html="item?.diagnosticResults"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="order-detail-sale-box">
-              <div class="titele-box">Service Hotline</div>
-              <div class="order-detail-sale-top">
-                <el-row :gutter="0">
-                  <el-col :span="24">
-                    <div class="top-box">
-                      <span>Tangshi,Zhangjiagang,Jiangsu,China.</span>
-                    </div>
-                  </el-col>
-                  <el-col :span="24">
-                    <div class="top-box" style="margin-top: 11px;">
-                      <span>+86-512-56382825</span>
-                    </div>
-                  </el-col>
-                </el-row>
-              </div>
-            </div>
+              </el-collapse-item>
+              <!-- 服务情况 -->
+              <el-collapse-item title="Service situation" name="3">
+                <ServiceSituationView v-if="item?.id" :aftersaleId="item?.id"></ServiceSituationView>
+              </el-collapse-item>
+            </el-collapse>
           </div>
           <div class="cleaxfix order-list-li" v-else>
             <div class="img" v-if="item?.descriptionUrls">
               <imageCom :src="item?.descriptionUrls.split(',')[0]" :srcList="[]" fit="contain" :lazy="true" />
             </div>
             <div class="text-box">{{ item?.descriptionContent }}</div>
+          </div>
+          <div style="clear: both;"></div>
+          <!-- 按钮 -->
+          <div class="order-list-btn" style="margin-top: 12px;" v-if="item?.detailObj?.status ? (item?.detailObj?.status == 0) : (item?.status == 0)">
+            <!-- 支付 -->
+            <div class="btn-div transition-3 btn-item" @click.stop="fnDialogPay(item)">Pay now</div>
+            <!-- 上传水单 -->
+            <div class="btn-div">
+              <van-uploader
+                :max-size="314572800"
+                accept="image/*,application/pdf"
+                :max-count="1"
+                :preview-full-image="false"
+                :deletable="false"
+                :before-read="fnFileBeforeRead"
+                :after-read="(file) => fnFileAfterRead(file, item)"
+                @oversize="fnFileOversize"
+              >
+                <div class="transition-3 btn-item">
+                  <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
+                </div>
+              </van-uploader>
+            </div>
           </div>
         </div>
         <pagination
@@ -211,22 +310,29 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
-import { getAfterSaleList } from '@/api/shop/common';
+import { getAfterSaleList, uploadFile, uploadReceiptAftersale } from '@/api/shop/common';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
+import ServiceSituationView from "./serviceSituation.vue"
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
+import useDialogStore from '@/store/modules/dialog';
 const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
+const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+const { shop_after_sale_status } = toRefs<any>(proxy?.useDict("shop_after_sale_status"));
+
 // 搜索
 const searchOrderVal = ref('');
-const onSearchOrder = () => {
+const onSearchOrder = (pageNum: any = 1) => {
   listArr.value = [];
   total.value = 0;
-  queryParams.value.pageNum = 1;
+  queryParams.value.pageNum = pageNum || 1;
   queryParams.value.pageSize = 10;
   getList();
 }
@@ -236,7 +342,7 @@ const total = ref(0);
 const queryParams = ref({
   pageNum: 1,
   pageSize: 10,
-});
+} as any);
 const getList = async () => {
   // Toast.loading({
   //   duration: 0,
@@ -245,7 +351,7 @@ const getList = async () => {
   // });
   await getAfterSaleList({
     ...queryParams.value,
-    orderCode: searchOrderVal.value || ''
+    id: searchOrderVal.value || ''
   })
     .then((res) => {
       // Toast.clear();
@@ -264,6 +370,75 @@ const getList = async () => {
     });
 };
 getList();
+
+// 付钱
+const fnDialogPay = (item: any = {}) => {
+  if(!item?.id) return;
+  dialogStore.openDialog({
+    title: "Pay",
+    class: "com-dialog-box com-dialog-title",
+    router: "payView",
+    width: "600px",
+    pares: {
+      id: item?.id
+    }
+  })
+}
+
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
+
+// 上传水单
+const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
+  if (file.length > 1) {
+    Toast(t('common.fileAstrictHint'));
+    return false;
+  }
+  // 文件限制校验
+  let type = file.type || '';
+  if(!(type && (type.split("/")[0] === "image" || type == "application/pdf"))) {
+    Toast(t('common.fileFormatAstrictHint'));
+    return false;
+  }
+  return true;
+}
+const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成之后
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  // 文件上传接口
+  let flag = false, resObj = {} as any;
+  await uploadFile(file.file).then((res) => {
+    if(res.data) {
+      resObj = res.data || {};
+    }
+  });
+  if(resObj?.url) {
+    await uploadReceiptAftersale({
+      id: item?.id,
+      receiptFileUrl: item?.receiptFileUrl ? (item?.receiptFileUrl + ',' + resObj.url) : resObj.url
+    }).then((res) => {
+      Toast.clear();
+      flag = true;
+      onSearchOrder(queryParams.value?.pageNum);
+    }).catch(() => {
+      Toast.clear();
+    })
+  }
+  Toast.clear();
+  if(flag) {
+    Toast.success(t('common.fileSuccessTextHint'));
+  }else {
+    Toast.fail(t('common.fileFailTextHint'));
+  }
+}
+const fnFileOversize = () => { // 文件大小超出限制时
+  Toast(t('common.fileSizeAstrictHint'));
+}
 </script>
 
 <style lang="scss" scoped>
@@ -489,12 +664,34 @@ getList();
       align-items: center;
       margin-right: 12px;
       margin-bottom: 12px;
-      &:last-child {
-        background-color: var(--theme-green);
-        color: #fff;
+      i {
+        font-size: 12px;
+        margin-right: 3px;
+      }
+      &.uploader {
+        padding: 0;
+        .btn-uploader {
+          cursor: pointer;
+          vertical-align: top;
+          min-width: 124px;
+          min-height: 42px;
+          box-sizing: border-box;
+          padding: 6px;
+        }
       }
       &:hover {
         font-size: 14px;
+      }
+    }
+    .btn-div {
+      display: inline-flex;
+      vertical-align: top;
+      &:last-child {
+        .btn-item,
+        &.btn-item {
+          background-color: var(--theme-green);
+          color: #fff;
+        }
       }
     }
   }
@@ -628,6 +825,66 @@ getList();
   }
   &:first-child {
     border-top: 0;
+  }
+}
+// 进度条
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  padding: 20px;
+  border-radius: 4px;
+  box-shadow: var(--card-shadow);
+  .step-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #ccc;
+  }
+  .step-item.active {
+    color: var(--primary-green);
+    font-weight: bold;
+  }
+  .step-item.completed {
+    color: var(--text-dark);
+  }
+  .step-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eee;
+    color: #999;
+    text-align: center;
+    line-height: 24px;
+    margin-right: 8px;
+    font-size: 12px;
+  }
+  .step-item.active .step-number {
+    background: var(--primary-green);
+    color: #fff;
+  }
+  .step-item.completed .step-number {
+    background: #e6f4ea;
+    color: var(--primary-green);
+  }
+}
+// 账单
+.bill-details-box {
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .data-table th {
+    text-align: left;
+    background: #f9f9f9;
+    padding: 12px;
+    color: #666;
+    font-weight: 500;
+  }
+  .data-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #eee;
   }
 }
 </style>

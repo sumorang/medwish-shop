@@ -519,11 +519,29 @@ export function afterSaleAdd(data) {
   });
 }
 
+// 修改售后
+export function afterSaledit(data) {
+  return request({
+    url: `/shop/pm/sale`,
+    method: 'put',
+    data
+  });
+}
+
 // 售后详情
 export function afterSaleDetail(id) {
   return request({
     url: `/shop/pm/sale/${id}`,
     method: 'get'
+  });
+}
+
+// 上传水单 - 售后
+export function uploadReceiptAftersale(data) {
+  return request({
+    url: `/shop/pm/sale/uploadReceipt`,
+    method: 'post',
+    data
   });
 }
 
@@ -844,5 +862,28 @@ export function getAddr() {
       isToken: false
     },
     method: 'get'
+  });
+}
+
+/* 工程师 */
+
+// 订单列表
+export function getCpshOrderList(data: any = {}) {
+  return request({
+    url: `/shop/pm/cpsh/order/list`,
+    method: 'post',
+    data: {
+      ...data,
+      isSystem: '1'
+    }
+  });
+}
+
+// 订单修改
+export function getCpshOrderEdit(data: any = {}) {
+  return request({
+    url: `/shop/pm/cpsh/order`,
+    method: 'put',
+    data
   });
 }
