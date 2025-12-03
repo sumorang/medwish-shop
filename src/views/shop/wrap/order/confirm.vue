@@ -8,7 +8,10 @@
             <el-col :span="24">
               <div class="cursor confirm-item across">
                 <h3>{{ $t('orderCom.orderIdStr') }}</h3>
-                <p>{{ productObj?.orderCode }}</p>
+                <p v-if="productObj?.orderCode" @click="copyText(productObj?.orderCode)">
+                  {{ productObj?.orderCode || '' }}
+                  <el-icon style="margin-left: 5px;transform: translateY(2px);"><DocumentCopy /></el-icon>
+                </p>
               </div>
             </el-col>
             <el-col :span="24">
@@ -80,8 +83,9 @@
             <el-col :span="24">
               <div class="cursor confirm-item across">
                 <h3>{{ $t('orderCom.grandTotalStr') }}</h3>
-                <p @click.stop="pricePopupShow = true">
+                <p @click.stop="() => { pricePopupShow = true; copyText(((parseFloat(productObj?.realTotalPrice) || 0) / 100).toFixed(2)) }">
                   {{ productObj?.realTotalPrice ? proxy?.fnComCurrency(productObj?.realTotalPrice).divide(100).format() : '0' }}
+                  <el-icon style="margin-left: 5px;transform: translateY(2px);margin-right: 5px;"><DocumentCopy /></el-icon>
                   <van-icon name="arrow" />
                 </p>
               </div>
@@ -333,7 +337,10 @@
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>{{ $t('orderCom.grandTotalStr') }}</h3>
-              <p>{{ proxy?.fnComCurrency(productObj?.realTotalPrice || 0).divide(100).format() }}</p>
+              <p @click="copyText(((parseFloat(productObj?.realTotalPrice) || 0) / 100).toFixed(2))">
+                {{ proxy?.fnComCurrency(productObj?.realTotalPrice || 0).divide(100).format() }}
+                <el-icon style="margin-left: 5px;transform: translateY(2px);"><DocumentCopy /></el-icon>
+              </p>
             </div>
           </el-col>
           <el-col :span="24" v-if="productObj?.discount && productObj?.discount != 1">
@@ -366,6 +373,7 @@
 import moment from "moment";
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+import { copyText } from "@/utils/index";
 import { getOrderInfoPay, listsalesorderMaterialFlow, orderPay, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
 import { blobValidate } from '@/utils/ruoyi';
 import { fnGetDeliveryWay } from '@/api/dict';

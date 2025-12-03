@@ -46,7 +46,10 @@
               <el-col :span="8">
                 <div class="top-box">
                   <h3>{{ $t("orderCom.orderIdStr") }}</h3>
-                  <p>{{ item?.orderCode || '' }}</p>
+                  <p v-if="item?.orderCode" style="cursor: pointer;" @click="copyText(item?.orderCode)">
+                    {{ item?.orderCode || '' }}
+                    <el-icon style="margin-left: 5px;transform: translateY(2px);"><DocumentCopy /></el-icon>
+                  </p>
                 </div>
               </el-col>
               <el-col :span="8">
@@ -155,8 +158,12 @@
                       </h3>
                     </el-col>
                     <el-col :span="14">
-                      <p style="text-align: right;font-size: 16px;color: #f86339;font-weight: 600;">
+                      <p
+                        @click.stop="copyText(((parseFloat(item?.detailObj?.realTotalPrice) || 0) / 100).toFixed(2))"
+                        style="text-align: right;font-size: 16px;color: #f86339;font-weight: 600;cursor: pointer;"
+                      >
                         {{ proxy?.fnComCurrency(item?.detailObj?.realTotalPrice || item?.realTotalPrice || 0).divide(100).format() }}
+                        <el-icon style="margin-left: 5px;transform: translateY(2px);color: #000;"><DocumentCopy /></el-icon>
                       </p>
                     </el-col>
                   </el-row>
@@ -400,6 +407,7 @@
 import moment from "moment";
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+import { copyText } from "@/utils/index";
 import { getOrderList, getOrderInfoPay, listsalesorderMaterialFlow, orderPay, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
 import { blobValidate } from '@/utils/ruoyi';
 import { fnGetDeliveryWay } from '@/api/dict';

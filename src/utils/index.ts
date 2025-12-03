@@ -519,3 +519,24 @@ export const compressFileRecursive = async (file: any, maxSize: number = 1 * 102
     return file;
   }
 };
+
+// 点击复制
+import { Toast } from 'vant';
+export const copyText = (text) => {
+  if (!text) return;
+  // 调用 Clipboard API 的 writeText 方法
+  navigator.clipboard
+    .writeText(text)
+    .then(() => {
+      Toast({
+        className: 'hierarchy',
+        message: 'Copy successful.'
+      });
+    })
+    .catch((err) => {
+      Toast({
+        className: 'hierarchy',
+        message: 'Copy failed. Please do it manually.'
+      });
+    });
+};
