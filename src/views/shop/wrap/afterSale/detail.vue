@@ -92,8 +92,8 @@
           <div>
             <div class="after-sale-box">
               <div class="com-basic-item"><span>Accessory Fee</span>{{ proxy?.fnComCurrency(detailObj?.pgPrice || 0).divide(100).format() }}</div>
-              <div class="com-basic-item"><span>Freight</span>{{ proxy?.fnComCurrency(detailObj?.pgPrice || 0).divide(100).format() }}</div>
-              <div class="com-basic-item"><span>Service Fee</span>{{ proxy?.fnComCurrency(detailObj?.pgPrice || 0).divide(100).format() }}</div>
+              <div class="com-basic-item"><span>Freight</span>{{ proxy?.fnComCurrency(detailObj?.ysPrice || 0).divide(100).format() }}</div>
+              <div class="com-basic-item"><span>Service Fee</span>{{ proxy?.fnComCurrency(detailObj?.fwPrice || 0).divide(100).format() }}</div>
               <div class="com-basic-item">
                 <span>Total</span>
                 {{ proxy?.fnComCurrency((((parseFloat(detailObj?.pgPrice) || 0) + (parseFloat(detailObj?.ysPrice) || 0) + (parseFloat(detailObj?.fwPrice) || 0)).toFixed() || 0)).divide(100).format() }}
