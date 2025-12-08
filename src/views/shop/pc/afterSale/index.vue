@@ -49,7 +49,7 @@
                 <span>{{ dict?.label || '' }}</span>
               </div>
             </div>
-            <el-collapse style="width: calc(100% - 20px);margin-left: 10px;">
+            <el-collapse v-model="collapseAct" style="width: calc(100% - 20px);margin-left: 10px;">
               <!-- 申请详情 -->
               <el-collapse-item title="Application Details" name="1">
                 <div>
@@ -322,6 +322,8 @@ const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
+
+const collapseAct = ref(['2'] as any);
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
