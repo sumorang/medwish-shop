@@ -3,7 +3,7 @@
   <div class="clearfix register-pc" :class="dialogStore?.dialogPares?.dialogFlag ? 'register-pc-dialog-box': 'register-pc-page'">
     <div class="register-left-text" v-if="!dialogStore?.dialogPares?.dialogFlag">
       <h5>MedWish.com</h5>
-      <h3>Meke Medical Care Easier</h3>
+      <h3>Make Medical Care Easier</h3>
       <p>Register to get started.</p>
     </div>
     <div class="register-content">
