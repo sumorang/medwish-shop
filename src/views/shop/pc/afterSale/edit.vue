@@ -1,7 +1,7 @@
 <template>
   <div class="after-sale-pc-edit">
     <div class="after-sale-box">
-      <div class="title-box">your order</div>
+      <div class="title-box">Order Information</div>
       <div class="order-detail-top">
         <el-row :gutter="0">
           <el-col :span="8">
@@ -26,7 +26,7 @@
       </div>
     </div>
     <div class="after-sale-box">
-      <div class="title-box">After-Sale info</div>
+      <div class="title-box">After-Sale Information</div>
       <div class="com-form-box after-sale-cont">
         <el-form ref="myinfoRef" :model="myInfoForm" :rules="myInfoRules" label-position="top">
           <el-form-item prop="types" label="Type:">
@@ -47,16 +47,16 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item prop="nameplateUrls" label="Product Nameplate:">
+          <el-form-item prop="nameplateUrls" label="Product Label:">
             <imageUpload v-model="myInfoForm.nameplateUrls" :limit="9" :fileSize="30" />
           </el-form-item>
-          <el-form-item prop="underWarrantyStatus" label="Whether the warrantry:">
+          <el-form-item prop="underWarrantyStatus" label="During Warranty Period:">
             <el-switch v-model="myInfoForm.underWarrantyStatus" size="large" />
           </el-form-item>
           <el-form-item prop="descriptionUrls" label="Upload pic:">
             <imageUpload v-model="myInfoForm.descriptionUrls" :limit="9" :fileSize="30" />
           </el-form-item>
-          <el-form-item prop="descriptionContent" label="Description:">
+          <el-form-item prop="descriptionContent" label="Product Problem Description:">
             <el-input v-model="myInfoForm.descriptionContent" :rows="3" type="textarea" show-word-limit maxlength="1000" />
           </el-form-item>
           <el-form-item prop="contactNation" label="Nation:">
@@ -66,13 +66,16 @@
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item prop="contactCity" label="State/city:">
+          <el-form-item prop="contactCity" label="Regional/City:">
             <el-input v-model="myInfoForm.contactCity" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
           </el-form-item>
-          <el-form-item prop="contactAddress" label="Address:">
+          <el-form-item prop="contactAddress" label="Consignee Address:">
             <el-input v-model="myInfoForm.contactAddress" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
           </el-form-item>
-          <el-form-item prop="contactPhone" label="Contact Phone:">
+          <el-form-item prop="contactName" label="Contact Name:">
+            <el-input v-model="myInfoForm.contactName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
+          </el-form-item>
+          <el-form-item prop="contactPhone" label="Contact Number:">
             <el-input
               v-model="myInfoForm.contactPhone"
               type="text"
@@ -80,9 +83,6 @@
               auto-complete="off"
               placeholder="Please add a prefix to your phone number. ps:(+86)189xxxxxxxx"
             ></el-input>
-          </el-form-item>
-          <el-form-item prop="contactName" label="Contact Name:">
-            <el-input v-model="myInfoForm.contactName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
           </el-form-item>
         </el-form>
       </div>

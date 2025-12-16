@@ -142,6 +142,9 @@ const fnDetail = (id: any) => {
       // 总费用
       allPrice: ((parseFloat(res?.data?.pgPrice) || 0) + (parseFloat(res?.data?.ysPrice) || 0) + (parseFloat(res?.data?.fwPrice) || 0)).toFixed(),
     });
+    if(res?.data?.payType) {
+      payType.value = res?.data?.payType - 1;
+    }
   })
 }
 // 支付
@@ -157,6 +160,12 @@ const fnPayBef = async (item: any) => {
     Toast.fail('Payment failed!Please try again.');
     return;
   }
+  // 弹框消失
+  dialogStore?.closeDialog();
+  Toast.success({
+    className: 'hierarchy',
+    message: t('common.successOperation')
+  });
   // 支付
   let payTypeStr = payType.value + 1;
   if(payTypeStr == 4 || payTypeStr == 7) {
@@ -201,7 +210,7 @@ const fnPay = async (item: any) => {
     });
     await orderPay({ afOrderId: item?.id, orderIds: [item?.orderId], payType: item?.payType }).then(res => {
       Toast.clear();
-      if(res?.msg) window.location.href = res?.msg;
+      if(res?.msg) window.open(res?.msg);
       // router.push({ path: '/pay', query: { id: route?.query?.id, status: '1' } });
     }).catch(() => {
       Toast.clear();

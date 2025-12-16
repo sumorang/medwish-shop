@@ -26,65 +26,73 @@
         <!-- 产品 -->
         <div class="settlement-li-item">
           <div class="settlement-title">{{ $t("orderCom.productListTitStr") }}</div>
-          <div class="order-list-box" v-for="item in productList" :key="item?.shopId">
-            <div
-              class="clearfix product-li"
-              v-for="itemTwo in item?.shopCartItemVO || []"
-              :key="itemTwo.id"
-              @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })"
+          <div class="order-list-box">
+            <Draggable
+              :list="productList"
+              :animation="100"
+              item-key="id"
+              class="list-group"
+              :forceFallback="true"
+              ghost-class="ghost"
+              style="width: 100%;"
+              :handle="'.dragClass'"
             >
-              <div class="img">
-                <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
-              </div>
-              <div class="info info-box">
-                <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
-                <div class="text-uniline sub-title">{{ itemTwo?.productModel }}<span class="split"></span>QTY:{{ itemTwo.count || '' }}</div>
-                <div class="text-uniline selection-detail" style="margin-top: 5px;">
-                  <span v-for="itemThree in itemTwo?.productSelectionVoList || []" :key="itemThree?.id">
-                    {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue}}
-                    <!-- 积分 - 钱 -->
-                    <template v-if="route?.query?.pointexchangeFlag && itemThree?.selectionPrice">
-                      {{ 
-                        proxy?.fnComCurrency(itemThree?.selectionPrice).divide(5).format({ 
-                          symbol: '', // 不显示单位
-                          precision: 0, // 保留两位小数
-                          formatWithSymbol: false, // 不显示货币符号
-                          decimal: '.', // 小数点
-                          thousand: ',' // 千位分隔符
-                        })
-                      }}
-                    </template>
-                    <template v-if="!route?.query?.pointexchangeFlag">
-                      {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
-                    </template>
-                  </span>
-                </div>
-                <div class="money-box">
-                  <!-- 积分 - 钱 -->
-                  <template v-if="route?.query?.pointexchangeFlag">
-                    <div class="text-uniline price" v-if="itemTwo?.productPriceFee">
-                      {{ 
-                        proxy?.fnComCurrency(itemTwo?.productPriceFee).divide(5).format({ 
-                          symbol: '', // 不显示单位
-                          precision: 0, // 保留两位小数
-                          formatWithSymbol: false, // 不显示货币符号
-                          decimal: '.', // 小数点
-                          thousand: ',' // 千位分隔符
-                        })
-                      }}
+              <template #item="{ element, index }">
+                <div class="dragClass clearfix product-li" style="cursor: pointer;">
+                  <div class="img">
+                    <imageCom :src="element?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                  </div>
+                  <div class="info info-box">
+                    <div class="text-uniline-two main-title">{{ element.productName }}</div>
+                    <div class="text-uniline sub-title">{{ element?.productModel }}<span class="split"></span> QTY:{{ element.count || '' }}</div>
+                    <div class="text-uniline selection-detail" style="margin-top: 5px;">
+                      <span v-for="itemThree in element?.productSelectionVoList || []" :key="itemThree?.id">
+                        {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue}}
+                        <!-- 积分 - 钱 -->
+                        <template v-if="route?.query?.pointexchangeFlag && itemThree?.selectionPrice">
+                          {{ 
+                            proxy?.fnComCurrency(itemThree?.selectionPrice).divide(5).format({ 
+                              symbol: '', // 不显示单位
+                              precision: 0, // 保留两位小数
+                              formatWithSymbol: false, // 不显示货币符号
+                              decimal: '.', // 小数点
+                              thousand: ',' // 千位分隔符
+                            })
+                          }}
+                        </template>
+                        <template v-if="!route?.query?.pointexchangeFlag">
+                          {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
+                        </template>
+                      </span>
                     </div>
-                  </template>
-                  <template v-else>
-                    <div class="text-uniline price">
-                      {{ itemTwo?.productPriceFee ? proxy?.fnComCurrency(itemTwo?.productPriceFee).divide(100).format() : '0' }}
+                    <div class="money-box">
+                      <!-- 积分 - 钱 -->
+                      <template v-if="route?.query?.pointexchangeFlag">
+                        <div class="text-uniline price" v-if="element?.productPriceFee">
+                          {{ 
+                            proxy?.fnComCurrency(element?.productPriceFee).divide(5).format({ 
+                              symbol: '', // 不显示单位
+                              precision: 0, // 保留两位小数
+                              formatWithSymbol: false, // 不显示货币符号
+                              decimal: '.', // 小数点
+                              thousand: ',' // 千位分隔符
+                            })
+                          }}
+                        </div>
+                      </template>
+                      <template v-else>
+                        <div class="text-uniline price">
+                          {{ element?.productPriceFee ? proxy?.fnComCurrency(element?.productPriceFee).divide(100).format() : '0' }}
+                        </div>
+                      </template>
+                      <!-- <div class="text-uniline save">
+                        {{ itemTwo?.savePriceFee ? fnComCurrency(itemTwo?.savePriceFee).divide(100).format() : '0' }}
+                      </div> -->
                     </div>
-                  </template>
-                  <!-- <div class="text-uniline save">
-                    {{ itemTwo?.savePriceFee ? fnComCurrency(itemTwo?.savePriceFee).divide(100).format() : '0' }}
-                  </div> -->
+                  </div>
                 </div>
-              </div>
-            </div>
+              </template>
+            </Draggable>
           </div>
         </div>
         <!-- 运输 -->
@@ -168,6 +176,7 @@
 </template>
 
 <script setup lang="ts">
+import Draggable from 'vuedraggable';
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { getFlagIconData } from '@/api/shop/flagIcon';
@@ -240,7 +249,17 @@ const fnGetOrderInfo = (watchFlag: any) => {
   }
   getOrderInfo(dataObj).then(res => {
     Toast.clear();
-    productList.value = res?.data?.shopCartOrders || [];
+    // 排序处理
+    let productStartList = [] as any;
+    res?.data?.shopCartOrders?.forEach((item: any) => {
+      item.shopCartItemVO?.forEach((itemTwo: any) => {
+        productStartList.push({
+          ...itemTwo || {},
+          shopIdObj: { ...item || {}, shopCartItemVO: '' },
+        })
+      });
+    });
+    productList.value = productStartList || [];
     //
     moneyObj.value.totalMoney = res?.data?.total || 0;
     moneyObj.value.subtotalMoney = res?.data?.subtotal || 0;
@@ -303,11 +322,24 @@ const fnSubmit = () => {
     remark += 'Other: ';
     remark += remarkFrom.value?.abcd4;
   }
+  // 排序处理
+  let sortNum = 0 as any;
+  let productTempList = [] as any;
+  productList.value?.forEach((item: any) => {
+    if(item?.productId) {
+      productTempList.push({
+        sort: sortNum,
+        productId: item?.productId
+      });
+      sortNum += 1;
+    }
+  });
   getOrderInfoSubmit({
     reduceCode: couponVal.value || '',
     pointAreaFlag: route?.query?.pointexchangeFlag ? '1' : '',
     pointFlag: ruleFlag.value && ruleFlag.value?.length > 0 ? '1' : '',
-    remark: remark
+    remark: remark,
+    orderItemList: productTempList,
   }).then(res => {
     Toast.clear();
     Toast({

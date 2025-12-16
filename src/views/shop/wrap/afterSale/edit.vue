@@ -2,7 +2,7 @@
   <div class="after-sale-edit">
     <div class="after-sale-content">
       <div class="after-sale-box">
-        <div class="title-box">Your order</div>
+        <div class="title-box">Order Information</div>
         <div class="confirm-box">
           <div class="cursor confirm-item">
             <h3>OrderNo</h3>
@@ -19,7 +19,7 @@
         </div>
       </div>
       <div class="after-sale-box padding-none">
-        <div class="title-box" style="margin-bottom: 0;">AfterSale-info</div>
+        <div class="title-box" style="margin-bottom: 0;">After-Sale Information</div>
         <div class="com-vanform-box after-sale-cont">
           <van-form ref="afterSaleRef">
             <van-field
@@ -27,7 +27,7 @@
               right-icon="arrow"
               readonly
               name="type"
-              label="Type"
+              label="Type:"
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.selectHint') }]"
@@ -57,7 +57,7 @@
               right-icon="arrow"
               readonly
               name="products"
-              label="Products"
+              label="Products:"
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.selectHint') }]"
@@ -89,7 +89,7 @@
             </van-popup>
             <van-field
               name="nameplateUrls"
-              label="Product Nameplate:"
+              label="Product Label:"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             >
@@ -99,7 +99,7 @@
             </van-field>
             <van-field
               name="underWarrantyStatus"
-              label="Whether the warrantry:"
+              label="During Warranty Period:"
               required
               :rules="[{ required: true, message: $t('common.selectHint') }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
@@ -127,7 +127,7 @@
               rows="4"
               maxlength="1000"
               name="description"
-              label="description"
+              label="Product Problem Description:"
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
@@ -151,7 +151,7 @@
               v-model="myInfoForm.contactCity"
               type="text"
               name="contactCity"
-              label="State/city:"
+              label="Regional/City:"
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
@@ -162,18 +162,7 @@
               v-model="myInfoForm.contactAddress"
               type="text"
               name="contactAddress"
-              label="Address:"
-              placeholder=" "
-              required
-              :rules="[{ required: true, message: $t('common.inputHint') }]"
-              @focus="dialogStore?.fnIsKeyboardOpen(true)"
-              @blur="dialogStore?.fnIsKeyboardOpen(false)"
-            />
-            <van-field
-              v-model="myInfoForm.contactPhone"
-              type="text"
-              name="contactPhone"
-              label="Contact Phone:"
+              label="Consignee Address:"
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
@@ -185,6 +174,17 @@
               type="text"
               name="contactName"
               label="Contact Name:"
+              placeholder=" "
+              required
+              :rules="[{ required: true, message: $t('common.inputHint') }]"
+              @focus="dialogStore?.fnIsKeyboardOpen(true)"
+              @blur="dialogStore?.fnIsKeyboardOpen(false)"
+            />
+            <van-field
+              v-model="myInfoForm.contactPhone"
+              type="text"
+              name="contactPhone"
+              label="Contact Number:"
               placeholder=" "
               required
               :rules="[{ required: true, message: $t('common.inputHint') }]"
