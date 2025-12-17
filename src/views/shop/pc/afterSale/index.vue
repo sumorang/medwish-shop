@@ -230,6 +230,9 @@
                       </tr>
                     </tbody>
                   </table>
+                  <div v-if="!(item?.fwStart == '1' || item?.fwStart == '2')" style="color: #1890ff;font-size: 12px;margin-bottom: 10px;">
+                    The fee will be calculated and displayed within 12 hours.
+                  </div>
                   <el-row :gutter="0" v-if="item?.receiptFileUrl">
                     <el-col :span="24">
                       <div class="order-detail-info-item">
@@ -265,25 +268,33 @@
           <div style="clear: both;"></div>
           <!-- 按钮 -->
           <div class="order-list-btn" style="margin-top: 12px;" v-if="item?.detailObj?.status ? (item?.detailObj?.status == 0) : (item?.status == 0)">
-            <!-- 支付 -->
-            <div class="btn-div transition-3 btn-item" @click.stop="fnDialogPay(item)">Pay now</div>
-            <!-- 上传水单 -->
-            <div class="btn-div">
-              <van-uploader
-                :max-size="314572800"
-                accept="image/*,application/pdf"
-                :max-count="1"
-                :preview-full-image="false"
-                :deletable="false"
-                :before-read="fnFileBeforeRead"
-                :after-read="(file) => fnFileAfterRead(file, item)"
-                @oversize="fnFileOversize"
-              >
-                <div class="transition-3 btn-item">
-                  <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
-                </div>
-              </van-uploader>
-            </div>
+            <template
+              v-if="item?.fwStart == '2' && ((item?.pgPrice && parseFloat(item?.pgPrice) > 0) || (item?.ysPrice && parseFloat(item?.ysPrice) > 0) || (item?.fwPrice && parseFloat(item?.fwPrice) > 0))"
+            >
+              <!-- 支付 -->
+              <div class="btn-div transition-3 btn-item" @click.stop="fnDialogPay(item)">Pay now</div>
+              <!-- 上传水单 -->
+              <div class="btn-div">
+                <van-uploader
+                  :max-size="314572800"
+                  accept="image/*,application/pdf"
+                  :max-count="1"
+                  :preview-full-image="false"
+                  :deletable="false"
+                  :before-read="fnFileBeforeRead"
+                  :after-read="(file) => fnFileAfterRead(file, item)"
+                  @oversize="fnFileOversize"
+                >
+                  <div class="transition-3 btn-item">
+                    <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
+                  </div>
+                </van-uploader>
+              </div>
+            </template>
+            <template v-else-if="item?.fwStart == '1'">
+              <!-- 确认费用 -->
+              <div class="btn-div transition-3 btn-item" @click.stop="fnDialogFeeConfirm(item)">Fee Confirmation</div>
+            </template>
           </div>
         </div>
         <pagination
@@ -308,9 +319,9 @@
 </template>
 
 <script setup lang="ts">
-import { Toast } from "vant";
+import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
-import { getAfterSaleList, uploadFile, uploadReceiptAftersale } from '@/api/shop/common';
+import { getAfterSaleList, uploadFile, uploadReceiptAftersale, afterSaledit } from '@/api/shop/common';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
 import ServiceSituationView from "./serviceSituation.vue"
 import useUserStore from '@/store/modules/user';
@@ -384,6 +395,23 @@ const fnDialogPay = (item: any = {}) => {
     pares: {
       id: item?.id
     }
+  })
+}
+// 费用确认
+const fnDialogFeeConfirm = async(item: any) => {
+  Dialog.confirm({
+    title: ' ',
+    message: 'Please confirm the cost.',
+    confirmButtonText: t('common.dialogConfirmBtnText'),
+    cancelButtonText: t('common.dialogCancelBtnText'),
+  }).then(async () => {
+    await afterSaledit({ id: item?.id, fwStart: '2' }).then(res => {
+      item.fwStart = '2';
+      Toast.success({
+        className: 'hierarchy',
+        message: t('common.successOperation')
+      });
+    });
   })
 }
 

@@ -98,6 +98,9 @@
                 <span>Total</span>
                 {{ proxy?.fnComCurrency((((parseFloat(detailObj?.pgPrice) || 0) + (parseFloat(detailObj?.ysPrice) || 0) + (parseFloat(detailObj?.fwPrice) || 0)).toFixed() || 0)).divide(100).format() }}
               </div>
+              <div v-if="!(detailObj?.fwStart == '1' || detailObj?.fwStart == '2')" style="color: #1890ff;font-size: 12px;margin-top: 10px;">
+                The fee will be calculated and displayed within 12 hours.
+              </div>
               <div class="after-sale-box" style="padding-left: 0;padding-right: 0;" v-if="receiptFileUrlArr && receiptFileUrlArr?.length > 0">
                 <div class="title-box">{{ $t('orderCom.bankReceiptStr') }}</div>
                 <div class="detail-item-box">
@@ -114,39 +117,48 @@
       </el-collapse>
       <!-- 按钮 -->
       <div class="btn-box com-vanform-btn-box" style="padding-left: 0; padding-right: 0;" v-if="detailObj?.status == 0">
-        <!-- 支付 -->
-        <div class="btn-div">
-          <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnDialogPay(detailObj)">
-            {{ $t('common.payNowStr') }}
-          </van-button>
-        </div>
-        <!-- 上传水单 -->
-        <div class="btn-div">
-          <van-uploader
-            :max-size="314572800"
-            accept="image/*,application/pdf"
-            :max-count="1"
-            :preview-full-image="false"
-            :deletable="false"
-            :before-read="fnFileBeforeRead"
-            :after-read="(file) => fnFileAfterRead(file, detailObj)"
-            @oversize="fnFileOversize"
-          >
-            <van-button class="com-van-btn round-four" style="width: calc(100vw - 0.42rem);" type="primary" size="normal" icon="plus">
-              {{ $t("common.bankReceiptStr") }}
+        <template
+          v-if="detailObj?.fwStart == '2' && ((detailObj?.pgPrice && parseFloat(detailObj?.pgPrice) > 0) || (detailObj?.ysPrice && parseFloat(detailObj?.ysPrice) > 0) || (detailObj?.fwPrice && parseFloat(detailObj?.fwPrice) > 0))"
+        >
+          <!-- 支付 -->
+          <div class="btn-div">
+            <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnDialogPay(detailObj)">
+              {{ $t('common.payNowStr') }}
             </van-button>
-          </van-uploader>
-        </div>
+          </div>
+          <!-- 上传水单 -->
+          <div class="btn-div">
+            <van-uploader
+              :max-size="314572800"
+              accept="image/*,application/pdf"
+              :max-count="1"
+              :preview-full-image="false"
+              :deletable="false"
+              :before-read="fnFileBeforeRead"
+              :after-read="(file) => fnFileAfterRead(file, detailObj)"
+              @oversize="fnFileOversize"
+            >
+              <van-button class="com-van-btn round-four" style="width: calc(100vw - 0.42rem);" type="primary" size="normal" icon="plus">
+                {{ $t("common.bankReceiptStr") }}
+              </van-button>
+            </van-uploader>
+          </div>
+        </template>
+        <template v-else-if="detailObj?.fwStart == '1'">
+          <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnDialogFeeConfirm(detailObj)">
+            Fee Confirmation
+          </van-button>
+        </template>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Toast } from 'vant';
+import { Toast, Dialog } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { getDicts } from '@/api/system/dict/data';
-import { afterSaleDetail, uploadFile, uploadReceiptAftersale } from '@/api/shop/common';
+import { afterSaleDetail, uploadFile, uploadReceiptAftersale, afterSaledit } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import ServiceSituationView from "./serviceSituation.vue"
 import useUserStore from '@/store/modules/user';
@@ -208,6 +220,23 @@ const fnDialogPay = (item: any = {}) => {
     pares: {
       id: item?.id
     }
+  })
+}
+// 费用确认
+const fnDialogFeeConfirm = async(item: any) => {
+  Dialog.confirm({
+    title: ' ',
+    message: 'Please confirm the cost.',
+    confirmButtonText: t('common.dialogConfirmBtnText'),
+    cancelButtonText: t('common.dialogCancelBtnText'),
+  }).then(async () => {
+    await afterSaledit({ id: item?.id, fwStart: '2' }).then(res => {
+      item.fwStart = '2';
+      Toast.success({
+        className: 'hierarchy',
+        message: t('common.successOperation')
+      });
+    });
   })
 }
 
