@@ -71,7 +71,7 @@
     "vue-router": "4.1.4",
     "vue-types": "^5.0.3",
     "vue3-next-qrcode": "^3.1.0",
-    "vuedraggable": "^2.24.3",
+    "vuedraggable": "^4.1.0",
     "wow.js": "^1.2.2"
   },
   "devDependencies": {
