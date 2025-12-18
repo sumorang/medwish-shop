@@ -3,7 +3,7 @@
     <div class="card" style="border-left: 4px solid #ff9800;">
       <strong>Important:</strong> Your honest rating determines the engineer's service fee.
       <ul style="font-size:13px; color:#666; margin:5px 0 0 20px;">
-        <li>4-5 Stars: Full Payment (100%)</li>
+        <li>4-5 Stars: Full resolution & great service</li>
         <li>3 Stars: Attitude Issue (80%)</li>
         <li>2 Stars: Partial Fix (40%)</li>
         <li>1 Star: Unresolved (0%)</li>
@@ -16,7 +16,7 @@
         <div class="rating-group">
           <el-rate v-model="rateVal" />
           <div class="rate-des">
-            <p v-show="rateVal == 4 || rateVal == 5">4-5 Stars: Full Payment (100%)</p>
+            <p v-show="rateVal == 4 || rateVal == 5">4-5 Stars: Full resolution & great service</p>
             <p v-show="rateVal == 3">3 Stars: Attitude Issue (80%)</p>
             <p v-show="rateVal == 2">2 Stars: Partial Fix (40%)</p>
             <p v-show="rateVal == 1">1 Star: Unresolved (0%)</p>
