@@ -174,7 +174,7 @@ const fnShareLink = () => {
     }).then(res => {
       Toast.clear();
       if(res?.data) {
-        shareLink.value = window.location.origin + `/cartshare?id=${res?.data}`;
+        shareLink.value = window.location.origin + import.meta.env.VITE_APP_CONTEXT_PATH + `/cartshare?id=${res?.data}`;
         copyText(shareLink.value);
       } else {
         Toast({

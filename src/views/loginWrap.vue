@@ -131,8 +131,9 @@ const handleLogin = () => {
         message: t('login.loginSuccessHint'),
         onClose: async () => {
           const firstUrl = appStore.firstUrl || '/index';
+          const firstUrlObj = appStore.firstUrlObj || {};
           appStore.changeFirstUrl('/index'); // 清除登录url标识
-          router.push({ path: firstUrl || '/index' });
+          router.push({ path: firstUrl || '/index', query: firstUrlObj || {} });
           await userStore?.loginAfter();
         }
       });

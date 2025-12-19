@@ -145,7 +145,7 @@ const handleLogin = () => {
               // 如果是分享购物车链接则要跳转
               if(firstUrl == '/cartshare') router.push({ path: firstUrl, query: firstUrlObj || {} });
             }else {
-              router.push({ path: firstUrl || '/index' });
+              router.push({ path: firstUrl || '/index', query: firstUrlObj || {} });
             }
             await userStore?.loginAfter();
           }
