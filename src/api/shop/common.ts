@@ -393,6 +393,39 @@ export function deleteShoppingCart(ids: any, data: any = {}) {
   });
 }
 
+// 生成分享链接
+export function getShoppingCartShareLink(data: any = {}) {
+  return request({
+    url: `/shop/pm/cartItem/cartShare`,
+    method: 'get',
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
+  });
+}
+
+// 分享链接详情
+export function getShoppingCartShareLinkDetail(data: any = {}) {
+  return request({
+    url: `/shop/pm/cartItem/getCartShare`,
+    method: 'get',
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
+  });
+}
+
+// 分享链接加入购物车
+export function getShoppingCartShareLinkAdd(data: any = {}) {
+  return request({
+    url: `/shop/pm/cartItem/joinCartShare`,
+    method: 'post',
+    data
+  });
+}
+
 /* 订单 */
 // 订单数量
 export function getOrderCount() {

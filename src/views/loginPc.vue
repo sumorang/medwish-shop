@@ -133,6 +133,7 @@ const handleLogin = () => {
           message: t('login.loginSuccessHint'),
           onClose: async () => {
             const firstUrl = appStore.firstUrl || '/index';
+            const firstUrlObj = appStore.firstUrlObj || {};
             appStore.changeFirstUrl('/index'); // 清除登录url标识
             if(dialogStore?.dialogPares?.dialogFlag) {
               userStore.getInfo(); // 记录个人信息
@@ -141,6 +142,8 @@ const handleLogin = () => {
               userStore.fnOrderAllCount(); // 记录订单数量
               userStore.fnAfterSaleCount(); // 记录售后数量
               dialogStore?.closeDialog();
+              // 如果是分享购物车链接则要跳转
+              if(firstUrl == '/cartshare') router.push({ path: firstUrl, query: firstUrlObj || {} });
             }else {
               router.push({ path: firstUrl || '/index' });
             }

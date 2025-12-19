@@ -812,6 +812,26 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
+            // 购物车分享 - 移动
+            path: '/share',
+            component: () => import('@/views/shop/wrap/cart/share.vue'),
+            name: 'sharecart',
+            meta: {
+              title: 'Shopping Cart Share | Medwish.com',
+              icon: 'dashboard'
+            }
+          },
+          {
+            // 分享 - 购物
+            path: '/cartshare',
+            component: () => import('@/views/shop/adapt/cart/shareLink.vue'),
+            name: 'cartshare',
+            meta: {
+              title: 'Shopping Cart Share | Medwish.com',
+              icon: 'dashboard'
+            }
+          },
+          {
             // 个人中心
             path: '/my',
             component: () => import('@/views/shop/adapt/my/index.vue'),

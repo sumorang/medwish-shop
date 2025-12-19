@@ -93,7 +93,10 @@
       <div class="title-box">Shopping Cart</div>
       <!-- 购物车 -->
       <div class="shopping-box cart-rel-cont">
-        <div class="cart-del-btn" @click="fnCartDel()">{{ $t("cart.delStr") }}</div>
+        <div class="cart-del-btn">
+          <span @click="fnCartShare()" style="margin-right: 15px;">Share</span>
+          <span @click="fnCartDel()">{{ $t("cart.delStr") }}</span>
+        </div>
         <div class="shopping" v-if="cartAllList && cartAllList.length > 0">
           <van-checkbox-group v-model="checkboxList" ref="checkboxGroup">
             <div v-for="item in cartAllList" :key="item.shopId">
@@ -198,6 +201,19 @@
       <!-- 价格 -->
       <PriceAllView :priceAllObj="priceAllObj" :moneyObj="moneyObj" @btnSubmit="fnSubmit"></PriceAllView>
     </div>
+
+    <!-- 分享购物车 - 弹框 -->
+    <el-dialog
+      :key="shareKey"
+      :close-on-click-modal="false"
+      :title="dialogShare.title"
+      v-model="dialogShare.visible"
+      width="800px"
+      class="com-dialog-box com-dialog-title"
+      append-to-body
+    >
+      <ShareView></ShareView>
+    </el-dialog>
   </div>
 </template>
 
@@ -208,6 +224,7 @@ import { getCurrentInstance } from 'vue';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
 import { fnGetPriceAll, fnGetMoneyObj } from '@/api/dict';
 import PriceAllView from "@/views/common/priceAll.vue";
+import ShareView from "./share.vue"
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 const instance = getCurrentInstance() as ComponentInternalInstance;
@@ -435,6 +452,16 @@ const fnCartDel = async () => {
   } else {
     proxy?.$modal.msgWarning(t("cart.delWarnStr"));
   }
+}
+// 购物车分享
+const dialogShare = reactive<any>({
+  visible: false,
+  title: 'Share The Shopping Cart',
+});
+const shareKey = ref(0 as any);
+const fnCartShare = () => {
+  shareKey.value++;
+  dialogShare.visible = true;
 }
 //
 onMounted(() => {

@@ -62,7 +62,7 @@ const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 const { cmef_live_href } = toRefs<any>(proxy?.useDict("cmef_live_href"));
 
-const pcNoList = ['/search', '/Search', '/login', '/forgot', '/my-info', '/confirm', '/settings', '/after-sale-detail', '/product-solution'];
+const pcNoList = ['/search', '/Search', '/login', '/forgot', '/my-info', '/confirm', '/settings', '/after-sale-detail', '/product-solution', '/withdraw-list', '/share'];
 const fnWinWChange = () => {
   dialogStore?.closeDialog();
   dialogComStore?.closeDialog();

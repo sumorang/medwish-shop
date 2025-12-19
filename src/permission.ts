@@ -61,7 +61,8 @@ const pcNoList = [
   '/settings',
   '/after-sale-detail',
   '/product-solution',
-  '/withdraw-list'
+  '/withdraw-list',
+  '/share'
 ];
 
 let count = 0; // 记录进入系统跳转次数
@@ -136,7 +137,7 @@ router.beforeEach(async (to: any, from: any, next: any) => {
       NProgress.done();
     } else {
       //
-      useAppStore().changeFirstUrl(to.path || '/index');
+      useAppStore().changeFirstUrl(to.path || '/index', to.query || {});
       if (useAppStore().winW > comWinW) {
         useDialogStore().fnDialogLogin();
         next({

@@ -2,7 +2,12 @@
   <div class="cart">
     <NavBarView :title="$t('cart.titleNavStr')" :searchFlag="true"></NavBarView>
     <div class="article">
-      <div class="common-title">{{ $t('cart.titeleStr') }}</div>
+      <div class="common-title">
+        {{ $t('cart.titeleStr') }}
+        <div style="float: right;font-size: 0.3rem;font-weight: normal;color: #008016;cursor: pointer;">
+          <span @click="router.push('/share')" style="margin-right: 15px;">Share</span>
+        </div>
+      </div>
       <div class="shopping" v-if="cartAllList && cartAllList.length > 0">
         <van-checkbox-group v-model="checkboxList" ref="checkboxGroup">
           <div v-for="item in cartAllList" :key="item.shopId">

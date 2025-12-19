@@ -32,6 +32,7 @@ export const useAppStore = defineStore(
     // 移动端
     const searchHistory = ref([] as any); // 搜索历史
     const firstUrl = ref('/index' as any); // 用于登录返回
+    const firstUrlObj = ref({} as any); // 用于登录返回 - 对象形式
     const requestFlag = ref('' as any); // 订单已结算不存在bug
     const registerShow = ref(true as boolean); // 注册提醒
 
@@ -154,8 +155,9 @@ export const useAppStore = defineStore(
         }
       }
     };
-    const changeFirstUrl = (val: string): void => {
+    const changeFirstUrl = (val: string, obj: any = {}): void => {
       firstUrl.value = val || '/index';
+      firstUrlObj.value = obj || {};
     };
     const changeRequestFlag = (val: string): void => {
       requestFlag.value = val || '';
@@ -182,6 +184,7 @@ export const useAppStore = defineStore(
       navLiItemHover,
       searchHistory,
       firstUrl,
+      firstUrlObj,
       requestFlag,
       registerShow,
       language,
