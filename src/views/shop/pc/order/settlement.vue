@@ -25,8 +25,13 @@
         </div>
         <!-- 产品 -->
         <div class="settlement-li-item">
-          <div class="settlement-title">{{ $t("orderCom.productListTitStr") }}</div>
+          <div class="settlement-title">
+            {{ $t("orderCom.productListTitStr") }}
+          </div>
           <div class="order-list-box">
+            <div class="cart-del-btn">
+              <span @click="productList.reverse()">Reverse</span>
+            </div>
             <Draggable
               :list="productList"
               :animation="100"
@@ -500,6 +505,17 @@ onMounted(async () => {
 // 订单list
 .order-list-box {
   padding-top: 12px;
+  position: relative;
+  overflow: visible;
+  .cart-del-btn {
+    cursor: pointer;
+    position: absolute;
+    top: -20px;
+    right: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--theme-green);
+  }
 }
 .product-li{
   box-sizing: border-box;

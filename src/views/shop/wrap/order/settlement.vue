@@ -89,7 +89,10 @@
           <!-- 订单信息 -->
           <div>
             <div class="settlement-title">{{ $t('orderCom.productListTitStr') }}</div>
-            <div class="product">
+            <div class="product" style="position: relative;overflow: visible;">
+              <div class="cart-del-btn">
+                <span @click="productList.reverse()">Reverse</span>
+              </div>
               <Draggable
                 :list="productList"
                 :animation="100"
@@ -834,5 +837,14 @@ onMounted(async () => {
   line-height: 1.6;
   color: #000000;
 
+}
+.cart-del-btn {
+  cursor: pointer;
+  position: absolute;
+  top: -20px;
+  right: 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--theme-green);
 }
 </style>
