@@ -100,7 +100,7 @@ const showLive = ref(true as boolean);
 const fnGetAddr = async () => {
   await getAddr().then((res: any) => {
     if(res?.data?.loginLocation && res?.data?.loginLocation?.indexOf('墨西哥') !== -1) {
-      window.location.href = 'https://www.medwish.com/mxg/index';
+      window.location.href = 'https://www.medwish.com/mx/index';
     }
   })
 }

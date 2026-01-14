@@ -525,7 +525,7 @@ const fnQuotation = (item: any) => {
   });
 }
 const fnJumpCountry = () => {
-  window.location.href = 'https://www.medwish.com/mxg/index';
+  window.location.href = 'https://www.medwish.com/mx/index';
 }
 
 //
