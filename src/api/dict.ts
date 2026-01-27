@@ -242,8 +242,19 @@ import payfinImg from '@/assets/images/wrap/img/payment_icon_financing@2x.png';
 import ziyuanImg from '@/assets/images/wrap/img/ziyuan.png';
 export const fnGetPayObj = () => {
   return {
-    defaultVal: 3,
+    defaultVal: 7,
     listArr: [
+      // 本地币
+      {
+        lable: 'Local Currency',
+        subTit: '',
+        info: '',
+        infoList: [],
+        imgSrc: ziyuanImg,
+        value: 7,
+        showFlag: 0,
+        bigClass: false
+      },
       {
         lable: i18n.global.t('settlement.payPalTitleStr'),
         subTit: '',
@@ -291,17 +302,6 @@ export const fnGetPayObj = () => {
         infoList: [],
         imgSrc: paycardImg,
         value: 6,
-        showFlag: 0,
-        bigClass: false
-      },
-      // 本地币
-      {
-        lable: 'Local Currency',
-        subTit: '',
-        info: '',
-        infoList: [],
-        imgSrc: ziyuanImg,
-        value: 7,
         showFlag: 0,
         bigClass: false
       },
