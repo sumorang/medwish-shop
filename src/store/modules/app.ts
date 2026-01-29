@@ -27,6 +27,8 @@ export const useAppStore = defineStore(
     const navAloneTwoList = ref([] as any);
     const navImgObj = ref({} as any);
     const filePicSearchObj = ref({} as any); // 以图搜图文件
+    const productSortObj = ref({} as any);
+    const productQueryParams = ref({ id: '', pageNum: 1, pageSize: 12 } as any);
     // pc端
     const navLiItemHover = ref({} as object);
     // 移动端
@@ -141,6 +143,16 @@ export const useAppStore = defineStore(
     const changeFilePicSearchObj = (val: any): void => {
       filePicSearchObj.value = val || {};
     };
+    const changeProductSortObj = (val: any): void => {
+      productSortObj.value = val || {};
+    };
+    const changeProductQueryParams = (val: any): void => {
+      productQueryParams.value = val || {
+        id: '',
+        pageNum: 1,
+        pageSize: 12
+      };
+    };
     const changeNavLiItemHover = (val: any): void => {
       navLiItemHover.value = val || {};
     };
@@ -181,6 +193,8 @@ export const useAppStore = defineStore(
       navAloneTwoList,
       navImgObj,
       filePicSearchObj,
+      productSortObj,
+      productQueryParams,
       navLiItemHover,
       searchHistory,
       firstUrl,
@@ -196,6 +210,8 @@ export const useAppStore = defineStore(
       changeNavAloneTwoList,
       changeNavImgObj,
       changeFilePicSearchObj,
+      changeProductSortObj,
+      changeProductQueryParams,
       changeNavLiItemHover,
       changeSearchHistory,
       changeFirstUrl,

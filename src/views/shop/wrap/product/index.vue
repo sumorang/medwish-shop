@@ -130,7 +130,7 @@ appStore.changeNavImgObj({
   imgSrc: route?.query?.pagePlusImage || ''
 });
 // sort
-const sortObj = ref({} as any);
+const sortObj = ref((appStore.productSortObj || {}) as any);
 const sortList = [
   {
     lable: 'Popular First',
@@ -169,10 +169,13 @@ const sortList = [
     isAsc: 'desc'
   }
 ];
-sortObj.value = sortList[0];
+sortObj.value = appStore?.productSortObj?.value ? appStore?.productSortObj : sortList[0];
 const fnSortClick = (item: any) => {
   sortObj.value = item;
 }
+watch(() => sortObj.value, (val) => {
+  appStore?.changeProductSortObj(val);
+}), { deep: true };
 </script>
 
 <style lang="scss" scoped>

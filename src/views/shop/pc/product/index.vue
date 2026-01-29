@@ -98,11 +98,11 @@
                 <div class="money-cont" v-if="userStore?.token && item?.productPrice">
                   <div class="money-text">
                     <div class="text-uniline money-iem">
-                      {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                      {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                     </div>
                     <!-- 价格横线 -->
                     <div class="text-uniline money-iem gray" v-if="!(item?.activityVo?.id == 17 || item?.activityVo?.id == 18)">
-                      {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                      {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
                     </div>
                   </div>
                   <div class="flex-center transition-3 cart-box" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
@@ -163,6 +163,9 @@ const route = useRoute();
 const router = useRouter();
 const productListData = JSON.parse(JSON.stringify(productListObj));
 const productListOneData = JSON.parse(JSON.stringify(productListOneObj));
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 // 备用路由
 const navItemObj = ref({} as any);
 const routeQueryId = computed(() => {
@@ -316,7 +319,7 @@ const sortList = [
     isAsc: 'desc'
   }
 ];
-sortObj.value = sortList[0];
+sortObj.value = appStore?.productSortObj?.value ? appStore?.productSortObj : sortList[0];
 const fnSortClick = (item: any) => {
   sortObj.value = item;
 }
@@ -327,6 +330,15 @@ const queryParams = ref({
   pageNum: 1,
   pageSize: 12,
 });
+watch(queryParams, (val) => {
+  appStore?.changeProductQueryParams({
+    id: routeQueryId.value || '',
+    ...(val || {
+      pageNum: 1,
+      pageSize: 12
+    }),
+  });
+}, { deep: true });
 
 // solution
 const solutionNavList = ref([] as any);
@@ -496,6 +508,10 @@ const fnRefresh = () => {
   total.value = 0;
   queryParams.value.pageNum = 1;
   queryParams.value.pageSize = 12;
+  if(appStore?.productQueryParams?.id == routeQueryId.value) {
+    queryParams.value.pageNum = appStore?.productQueryParams?.pageNum || 1;
+    queryParams.value.pageSize = appStore?.productQueryParams?.pageSize || 12;
+  }
   getList();
 }
 const fnInit = () => {
@@ -516,7 +532,8 @@ watch(route, (val: any) => {
     fnInit();
   }
 }, { deep: true });
-watch(() => sortObj.value, () => {
+watch(() => sortObj.value, (val) => {
+  appStore?.changeProductSortObj(val);
   fnInit();
 }), { deep: true };
 
