@@ -540,3 +540,9 @@ export const copyText = (text) => {
       });
     });
 };
+/**
+ * routeData 跳转
+ */
+export const fnOpenRoute = (routeData: any) => {
+  if (routeData) window.open(routeData?.href, '_blank');
+};

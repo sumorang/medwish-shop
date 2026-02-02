@@ -45,7 +45,7 @@
                 v-for="(dict, index) in shop_after_sale_status"
                 :key="index"
               >
-                <span class="step-number">{{ index + 1 }}</span>
+                <span class="step-number">{{ parseFloat(index + '') + 1 }}</span>
                 <span>{{ dict?.label || '' }}</span>
               </div>
             </div>
@@ -245,7 +245,7 @@
                             @click="fnGoUrl(itemTwo)"
                           >
                             <i class="icon-shop icon-shop-certificate"></i>
-                            {{ 'proof' + (indexTwo + 1) }}
+                            {{ 'proof' + (parseFloat(indexTwo + '') + 1) }}
                           </div>
                         </div>
                       </div>

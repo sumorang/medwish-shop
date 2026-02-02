@@ -14,7 +14,16 @@
             :key="item.id"
             @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
           >
-            <div class="transition-3 img">
+            <div class="transition-3 img" style="position: relative;">
+              <div
+                style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;cursor: pointer;"
+                @click.stop="() => {
+                  let routeData = router.resolve({path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  }});
+                  proxy?.fnOpenRoute(routeData);
+                }"
+              >
+                <i class="icon-shop icon-shop-tiaozhuan" style="font-size: 20px;color: #dddddd;margin-right: 3px;"></i>
+              </div>
               <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
             </div>
             <div class="text-box">
@@ -22,11 +31,11 @@
               <div class="money-cont" v-if="userStore?.token && item?.productPrice">
                 <div class="money-text">
                   <div class="text-uniline money-iem">
-                    {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                    {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                   </div>
                   <!-- 价格横线 -->
                   <div class="text-uniline money-iem gray" v-if="!(item?.activityVo?.id == 17 || item?.activityVo?.id == 18)">
-                    {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                    {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
                   </div>
                 </div>
                 <div class="flex-center transition-3 cart-box" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
@@ -77,6 +86,9 @@ const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 // list
 const listArr = ref([] as any);
 const total = ref(0);

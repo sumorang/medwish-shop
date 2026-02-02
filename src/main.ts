@@ -33,6 +33,7 @@ import 'flag-icon-css/css/flag-icons.css';
 import './permission';
 
 import { useDict } from '@/utils/dict';
+import { fnOpenRoute } from '@/utils/index';
 import { fnGetLinkOutObj } from '@/api/dict';
 import { getConfigKey, updateConfigByKey } from '@/api/system/config';
 import { parseTime, addDateRange, handleTree, selectDictLabel, selectDictLabels } from '@/utils/ruoyi';
@@ -61,6 +62,7 @@ import { createMetaManager } from 'vue-meta';
 const app = createApp(App);
 // 全局方法挂载
 app.config.globalProperties.useDict = useDict;
+app.config.globalProperties.fnOpenRoute = fnOpenRoute;
 app.config.globalProperties.comLinkOutObj = fnGetLinkOutObj();
 app.config.globalProperties.getConfigKey = getConfigKey;
 app.config.globalProperties.updateConfigByKey = updateConfigByKey;

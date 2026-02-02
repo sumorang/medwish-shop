@@ -8,7 +8,16 @@
       :key="item.id"
       @click="$router.push({ path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '' } })"
     >
-      <div class="transition-3 img">
+      <div class="transition-3 img" style="position: relative;">
+        <div
+          style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;cursor: pointer;"
+          @click.stop="() => {
+            let routeData = $router.resolve({path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '' }});
+            proxy?.fnOpenRoute(routeData);
+          }"
+        >
+          <i class="icon-shop icon-shop-tiaozhuan" style="font-size: 20px;color: #dddddd;margin-right: 3px;"></i>
+        </div>
         <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
       </div>
       <div class="text-box">
