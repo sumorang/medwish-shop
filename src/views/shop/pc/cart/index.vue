@@ -156,6 +156,7 @@
                       integer
                       :min="itemTwo?.leastNum || 1"
                       :max="countMax"
+                      @focus="() => fnStepClick(itemTwo)"
                       :before-change="(val) => fnStepChangeBefore(itemTwo, val)"
                     />
                   </div>
@@ -213,6 +214,22 @@
       append-to-body
     >
       <ShareView></ShareView>
+    </el-dialog>
+
+    <!-- 修改购物车数量 - 弹框 -->
+    <el-dialog
+      :key="stepKey"
+      :close-on-click-modal="false"
+      :title="dialogStep.title"
+      v-model="dialogStep.visible"
+      width="330px"
+      class="com-dialog-box com-dialog-title"
+      append-to-body
+    >
+      <div style="display: flex;justify-content: center;align-items: center;padding-bottom: 10px;">
+        <van-stepper integer v-model="stepObj.count" :min="stepObj?.leastNum || 1" :max="countMax" />
+      </div>
+      <div class="pay-btn" @click="fnStepSub">Confirm</div>
     </el-dialog>
   </div>
 </template>
@@ -350,6 +367,21 @@ const fnStepChangeBefore = async (itemTwo: any, value: Number) => {
     Toast.clear();
   })
   return returnVal;
+}
+const dialogStep = reactive<any>({
+  visible: false,
+  title: 'Modify the quantity',
+});
+const stepKey = ref(0 as any);
+const stepObj = ref({} as any);
+const fnStepClick = async (itemTwo: any) => {
+  stepObj.value = JSON.parse(JSON.stringify(itemTwo || {}));
+  stepKey.value++;
+  dialogStep.visible = true;
+}
+const fnStepSub = () => {
+  fnStepChangeBefore(stepObj.value, stepObj.value?.count || 1);
+  dialogStep.visible = false;
 }
 // 选择
 const priceAllObj = fnGetPriceAll('cart');
@@ -790,5 +822,16 @@ onMounted(() => {
     line-height: 20px;
     color: var(--theme-green);
   }
+}
+.pay-btn {
+  width: auto;
+  padding: 8px 0;
+  background: #008016;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.3;
 }
 </style>
