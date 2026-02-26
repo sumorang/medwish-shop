@@ -1,5 +1,5 @@
 import Components from 'unplugin-vue-components/vite';
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers';
+import { ElementPlusResolver, VantResolver } from 'unplugin-vue-components/resolvers';
 import IconsResolver from 'unplugin-icons/resolver';
 
 export default (path: any) => {
@@ -7,6 +7,7 @@ export default (path: any) => {
     resolvers: [
       // 自动导入 Element Plus 组件
       ElementPlusResolver(),
+      VantResolver(),
       // 自动注册图标组件
       IconsResolver({
         enabledCollections: ['ep']

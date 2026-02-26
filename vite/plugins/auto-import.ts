@@ -1,5 +1,5 @@
 import AutoImport from 'unplugin-auto-import/vite';
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers';
+import { ElementPlusResolver, VantResolver } from 'unplugin-vue-components/resolvers';
 import IconsResolver from 'unplugin-icons/resolver';
 
 export default (path: any) => {
@@ -14,6 +14,7 @@ export default (path: any) => {
     resolvers: [
       // 自动导入 Element Plus 相关函数ElMessage, ElMessageBox... (带样式)
       ElementPlusResolver(),
+      VantResolver(),
       IconsResolver({
         prefix: 'Icon'
       })
