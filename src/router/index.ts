@@ -44,6 +44,14 @@ export const constantRoutes: RouteOption[] = [
     hidden: true,
     children: [
       {
+        path: '/mx',
+        hidden: true,
+        redirect: () => {
+          window.location.href = 'https://www.medwish.com/mx/index';
+        },
+        component: () => import('@/views/mx.vue')
+      },
+      {
         path: '/redirect',
         component: Layout,
         hidden: true,
