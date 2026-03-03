@@ -3,10 +3,10 @@ import { createApp } from 'vue';
 import 'uno.css';
 import '@/assets/styles/index.scss';
 import 'element-plus/theme-chalk/dark/css-vars.css';
-// import Vant from 'vant';
-// import { Lazyload } from 'vant';
-// import 'vant/lib/index.css';
-import Lazyload from 'vant/es/lazyload/index';
+import Vant from 'vant';
+import { Lazyload } from 'vant';
+import 'vant/lib/index.css';
+// import Lazyload from 'vant/es/lazyload/index';
 
 // App、router、store
 import App from './App.vue';
@@ -83,7 +83,7 @@ app.config.globalProperties.fnComThousandbitDivision = (val?: any) => {
 app.config.globalProperties.$winW = comWinW;
 
 app.use(ElementIcons);
-// app.use(Vant);
+app.use(Vant);
 app.use(Lazyload, {
   lazyComponent: true
 });
