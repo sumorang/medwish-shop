@@ -5,10 +5,10 @@
     <div class="com-content top-content">
       <h3>Global City Partners Recruitment</h3>
       <p v-if="appStore.winW > $winW">
-        CP is the City Partner who represents Medwish.com to sale and service hospital<br />
+        CP is the City Partner who represents Medwish to sale and service hospital<br />
         equipment for the local clients and hospitals.
       </p>
-      <p v-else>CP is the City Partner who represents Medwish.com to sale and service hospital equipment for the local clients and hospitals.</p>
+      <p v-else>CP is the City Partner who represents Medwish to sale and service hospital equipment for the local clients and hospitals.</p>
       <div class="btn-cont">
         <div class="cursor btn-item plain" @click="router.push('/financing-services-form')">Apply Now</div>
       </div>
@@ -26,9 +26,14 @@
   </div>
   <div class="city-partner-map">
     <div class="com-content">
-      <div class="map-title">Find Your City Partner</div>
+      <!-- <div class="map-title">Find Your City Partner</div> -->
+      <div class="map-title">MedWish After-sale Service Network Sitelist</div>
       <div class="img-box">
-        <img src="@/assets/images/static/map.png" />
+        <!-- <img src="@/assets/images/static/map.png" /> -->
+        <div class="google-box" style="width: 100%;height: 800px;position: relative;">
+          <input id="pac-input" class="controls" type="text" placeholder="search..." />
+          <div id="map" style="width: 100%;height: 100%;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -65,12 +70,370 @@
 </template>
 
 <script setup lang="ts">
+import { Loader } from '@googlemaps/js-api-loader';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
+const loader = new Loader({
+  apiKey: 'AIzaSyDf_6TaoKycg30L6M6jHrmA091RIfVrrMs',
+  version: 'weekly',
+  libraries: ['places']
+})
+
+// 地图初始化 - 35.799503027099526, 103.92299579645238
+const centerCoordinate = { lat: 35.799503027099526, lng: 103.92299579645238 } as any;
+let map;
+const initMap = () => {
+  map = new google.maps.Map(document.getElementById('map'), {
+    center: centerCoordinate,
+    zoom: 3,
+    language: 'en', // en-us
+  });
+}
+// 地图打点
+const dotList = [
+  {
+    title: 'China',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 35.799503027099526,
+    lng: 103.92299579645238
+  },
+  {
+    title: 'Mexico',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Mexico</div>
+      <div class="dot-cont">Address: Escandón I Secc, Miguel Hidalgo, 11800 Ciudad de México, CDMX</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 23.736938601044866,
+    lng: -102.6261433513944
+  },
+  {
+    title: 'Guanajuato',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Mexico-Guanajuato</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 21.019454379869277,
+    lng: -101.2567088911182
+  },
+  {
+    title: 'Jalisco',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Mexico-Jalisco</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 20.166621913063093,
+    lng: -103.82895080968032
+  },
+  {
+    title: 'Accra',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Accra</div>
+      <div class="dot-cont">Address: Accra</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 5.558110600422027,
+    lng: -0.20505535747720488
+  },
+  {
+    title: 'Nigeria',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Nigeria</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 9.602980036662842,
+    lng: 8.226207517050637
+  },
+  {
+    title: 'Addis Ababa',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Ethiopia-Addis Ababa</div>
+      <div class="dot-cont">Address: Addis Ababa,Kolfe Keranio,Woreda 09</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 9.023500595774884,
+    lng: 38.75683275924774
+  },
+  {
+    title: 'Luanda',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Angola-Luanda</div>
+      <div class="dot-cont">Address: Province: Luanda. Municipality: Viana</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: -8.813464683304852,
+    lng: 13.229147128856939
+  },
+  {
+    title: 'Dar es Salaam',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Tanzania-Dar es Salaam</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: -6.819934837477822,
+    lng: 39.25830636832927
+  },
+  {
+    title: 'South Africa',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@South Africa</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: -30.780879502589006,
+    lng: 24.48595138143846
+  },
+  {
+    title: 'Zimbabwe',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Zimbabwe</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: -19.085385626477525,
+    lng: 29.715796085076867
+  },
+  {
+    title: 'Cameroon',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Cameroon</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 5.539564331567156,
+    lng: 13.136303715012035
+  },
+  {
+    title: 'Namibia',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Namibia</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: -21.943321828760705,
+    lng: 18.232027586266838
+  },
+  {
+    title: 'Uganda',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Uganda</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 1.4941415147999972,
+    lng: 32.02702818721268
+  },
+  {
+    title: 'Davao',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Philippines-Davao</div>
+      <div class="dot-cont">Address: Ninoy Aquino Road, Kidapawan city</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 7.072295629158241,
+    lng: 125.59516254848555
+  },
+  {
+    title: 'Phnom Penh',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Cambodia-Phnom Penh</div>
+      <div class="dot-cont">Address: #52z,Street 402, Sangkat Tomnub Teuk, Khan Chamkarmorn, Phnom Penh,</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 11.568554746635314,
+    lng: 104.90664038838688
+  },
+  {
+    title: 'Saudi Arabia',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Saudi Arabia</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 23.729337225472868,
+    lng: 45.161679882510825
+  },
+  {
+    title: 'Colombia',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Colombia</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 3.410594190531267,
+    lng: -72.61912375270373
+  },
+  {
+    title: 'Guatemala city',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Guatemala-Guatemala city</div>
+      <div class="dot-cont">Address: GCCG+93X, 5 Av, Guatemala</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 14.63384598141818,
+    lng: -90.50595640855101
+  },
+  {
+    title: 'Chile',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Chile</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: -26.970460752423364,
+    lng: -70.61853036921985
+  },
+  {
+    title: 'Dominican Republic',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Dominican Republic</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 18.841234476654712,
+    lng: -70.29067570570734
+  },
+  {
+    title: 'Honduras',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Honduras</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 14.784382398919984,
+    lng: -86.94164883099761
+  },
+  {
+    title: 'Peru',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Peru</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: -10.557154100206262,
+    lng: -75.31629383895823
+  },
+  {
+    title: 'Caracas',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Venezuela-Caracas</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 10.487254933363353,
+    lng: -66.93090386843929
+  },
+  {
+    title: 'Trinidad and Tobago',
+    content: `<div class="com-dot-box">
+      <div class="dot-title">MedWish.com@Trinidad and Tobago</div>
+      <div class="dot-cont">Whatsapp: +8613073336659</div>
+    </div>`,
+    lat: 10.445531954267176,
+    lng: -61.33979661388725
+  },
+] as any;
+const fnDotMap = (lat: any, lng: any, title: any = '', content: any = '') => {
+  if(!(lat && lng)) return;
+  let dotCoordinate = { lat: lat, lng: lng } as any;
+  let infowindow = new google.maps.InfoWindow({
+    content: content || '',
+    ariaLabel: title || '',
+  });
+
+  let marker = new google.maps.Marker({
+    position: dotCoordinate,
+    map,
+    title: title || '',
+  });
+  marker.addListener("click", () => {
+    infowindow.open({
+      anchor: marker,
+      map,
+    });
+  });
+}
+const fnDotAllMap = () => {
+  if(dotList && dotList.length > 0) {
+    dotList.forEach((item: any) => {
+      fnDotMap(item?.lat, item?.lng, item?.title, item?.content);
+    });
+  }
+};
+// 地图搜索
+let mapInp, mapSearchBox;
+const initMapInp = () => {
+  // Create the search box and link it to the UI element.
+  mapInp = document.getElementById("pac-input") as any;
+  mapSearchBox = new google.maps.places.SearchBox(mapInp);
+
+  map.controls[google.maps.ControlPosition.TOP_LEFT].push(mapInp);
+
+  // Bias the SearchBox results towards current map's viewport.
+  map.addListener("bounds_changed", () => {
+    mapSearchBox.setBounds(map.getBounds() as any);
+  });
+
+  let markers: google.maps.Marker[] = [];
+
+  // Listen for the event fired when the user selects a prediction and retrieve
+  // more details for that place.
+  mapSearchBox.addListener("places_changed", () => {
+    const places = mapSearchBox.getPlaces();
+
+    if (places.length == 0) {
+      return;
+    }
+
+    // Clear out the old markers.
+    markers.forEach((marker) => {
+      marker.setMap(null);
+    });
+    markers = [];
+
+    // For each place, get the icon, name and location.
+    const bounds = new google.maps.LatLngBounds();
+
+    places.forEach((place) => {
+      if (!place.geometry || !place.geometry.location) {
+        console.log("Returned place contains no geometry");
+        return;
+      }
+
+      const icon = {
+        url: place.icon as string,
+        size: new google.maps.Size(71, 71),
+        origin: new google.maps.Point(0, 0),
+        anchor: new google.maps.Point(17, 34),
+        scaledSize: new google.maps.Size(25, 25),
+      };
+
+      // Create a marker for each place.
+      markers.push(
+        new google.maps.Marker({
+          map,
+          icon,
+          title: place.name,
+          position: place.geometry.location,
+        })
+      );
+
+      if (place.geometry.viewport) {
+        // Only geocodes have viewport.
+        bounds.union(place.geometry.viewport);
+      } else {
+        bounds.extend(place.geometry.location);
+      }
+    });
+    map.fitBounds(bounds);
+  });
+}
+
+onMounted(async () => {
+  await loader.load().then(google => {
+    initMap();
+    fnDotAllMap();
+    initMapInp();
+  })
+  // initMap();
+  // fnDotAllMap();
+  // initMapInp();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -252,6 +615,49 @@ const router = useRouter();
         width: calc(50% - 13px);
       }
     }
+  }
+}
+
+// 地图
+:deep.google-box {
+  .gm-style-iw-chr {
+    padding-top: 12px !important;
+  }
+  .gm-ui-hover-effect {
+    position: absolute !important;
+    right: 0 !important;
+    top: 0 !important;
+    width: 24px !important;
+    height: 24px !important;
+    &>span {
+      padding: 0 !important;
+      margin: 0 !important;
+      background-color: #000 !important;
+    }
+  }
+  .gm-style-iw-d {
+    padding-right: 20px !important;
+  }
+  .gm-style-iw-ch {
+    display: none !important;
+  }
+  // 搜索框
+  #pac-input {
+    position: absolute !important;
+    z-index: 1 !important;
+    left: 40% !important;
+    margin-top: 15px !important;
+    height: 36px !important;
+    width: 300px !important;
+    max-width: 90% !important;
+  }
+  // 街景小人隐藏
+  .gm-svpc {
+    display: none !important;
+  }
+  // 地图、卫星图像隐藏
+  .gmnoprint.gm-style-mtc-bbw {
+    display: none !important;
   }
 }
 </style>
