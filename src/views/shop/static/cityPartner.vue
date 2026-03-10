@@ -109,10 +109,12 @@ const dotList = [
     content: `<div class="com-dot-box">
       <div class="dot-title">MedWish.com@Mexico</div>
       <div class="dot-cont">Address: Escandón I Secc, Miguel Hidalgo, 11800 Ciudad de México, CDMX</div>
+      <div class="dot-cont">Contact: Alfredo Morales</div>
+      <div class="dot-cont">Phone: +5215537187040</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
     lat: 23.736938601044866,
-    lng: -102.6261433513944
+    lng: -102.88981521332202
   },
   {
     title: 'Guanajuato',
@@ -120,8 +122,8 @@ const dotList = [
       <div class="dot-title">MedWish.com@Mexico-Guanajuato</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
-    lat: 21.019454379869277,
-    lng: -101.2567088911182
+    lat: 20.91207990620556,
+    lng: -101.12202507907848
   },
   {
     title: 'Jalisco',
@@ -129,14 +131,16 @@ const dotList = [
       <div class="dot-title">MedWish.com@Mexico-Jalisco</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
-    lat: 20.166621913063093,
-    lng: -103.82895080968032
+    lat: 20.17529366881609,
+    lng: -103.92133444447124
   },
   {
     title: 'Accra',
     content: `<div class="com-dot-box">
       <div class="dot-title">MedWish.com@Accra</div>
       <div class="dot-cont">Address: Accra</div>
+      <div class="dot-cont">Contact: Philip</div>
+      <div class="dot-cont">Phone: +233261004172</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
     lat: 5.558110600422027,
@@ -156,6 +160,8 @@ const dotList = [
     content: `<div class="com-dot-box">
       <div class="dot-title">MedWish.com@Ethiopia-Addis Ababa</div>
       <div class="dot-cont">Address: Addis Ababa,Kolfe Keranio,Woreda 09</div>
+      <div class="dot-cont">Contact: Lelisa Gelana</div>
+      <div class="dot-cont">Phone: +251936234163</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
     lat: 9.023500595774884,
@@ -230,6 +236,8 @@ const dotList = [
     content: `<div class="com-dot-box">
       <div class="dot-title">MedWish.com@Philippines-Davao</div>
       <div class="dot-cont">Address: Ninoy Aquino Road, Kidapawan city</div>
+      <div class="dot-cont">Contact: Jeffery</div>
+      <div class="dot-cont">Phone: +639098044641</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
     lat: 7.072295629158241,
@@ -240,6 +248,8 @@ const dotList = [
     content: `<div class="com-dot-box">
       <div class="dot-title">MedWish.com@Cambodia-Phnom Penh</div>
       <div class="dot-cont">Address: #52z,Street 402, Sangkat Tomnub Teuk, Khan Chamkarmorn, Phnom Penh,</div>
+      <div class="dot-cont">Contact: Khenghong</div>
+      <div class="dot-cont">Phone: +85592886747</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
     lat: 11.568554746635314,
@@ -268,6 +278,8 @@ const dotList = [
     content: `<div class="com-dot-box">
       <div class="dot-title">MedWish.com@Guatemala-Guatemala city</div>
       <div class="dot-cont">Address: GCCG+93X, 5 Av, Guatemala</div>
+      <div class="dot-cont">Contact: Carlos Reyes</div>
+      <div class="dot-cont">Phone: +50258652470</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
     lat: 14.63384598141818,
@@ -322,6 +334,8 @@ const dotList = [
     title: 'Trinidad and Tobago',
     content: `<div class="com-dot-box">
       <div class="dot-title">MedWish.com@Trinidad and Tobago</div>
+      <div class="dot-cont">Contact: Kirk</div>
+      <div class="dot-cont">Phone: +1(868)3926990</div>
       <div class="dot-cont">Whatsapp: +8613073336659</div>
     </div>`,
     lat: 10.445531954267176,
