@@ -840,6 +840,16 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
+            // list匹配
+            path: '/matching',
+            component: () => import('@/views/shop/adapt/matching/index.vue'),
+            name: 'matching',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard'
+            }
+          },
+          {
             // 个人中心
             path: '/my',
             component: () => import('@/views/shop/adapt/my/index.vue'),

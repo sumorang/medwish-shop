@@ -146,6 +146,29 @@ export function uploadFile(file) {
   });
 }
 
+// list匹配
+export function uploadFileList(file) {
+  let data = new FormData();
+  data.append('file', file);
+  return request({
+    url: `/shop/pm/product/inquiryItem`,
+    method: 'post',
+    headers: {
+      'Content-Type': 'multipart/form-data'
+    },
+    data: data
+  });
+}
+
+// list匹配 - 加入购物车
+export function changeShoppingCartListPP(data) {
+  return request({
+    url: `/shop/pm/cartItem/changeItemPl`,
+    method: 'post',
+    data: data
+  });
+}
+
 /* 首页 */
 // bannar轮播和广告位 -  type  类型，1：banner; 2: advertisement
 export function getBannerListIndex(data: any) {
@@ -917,6 +940,15 @@ export function getCpshOrderEdit(data: any = {}) {
   return request({
     url: `/shop/pm/cpsh/order`,
     method: 'put',
+    data
+  });
+}
+
+// 询价单新增
+export function listenquiryAdd(data: any = {}) {
+  return request({
+    url: '/scm/inquiryOrder',
+    method: 'post',
     data
   });
 }

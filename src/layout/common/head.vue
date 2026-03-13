@@ -7,8 +7,9 @@
       <!-- 搜索 -->
       <div class="search-cont" style="position: relative;">
         <!-- 以图搜图 -->
-        <div class="font-size-16 pic-icon" @click.stop="fnPicSearch">
-          <el-icon><Camera /></el-icon>
+        <div class="font-size-16 pic-icon">
+          <el-icon style="margin-right: 3px;" v-if="userStore?.token" @click.stop="fnListSearch"><Box /></el-icon>
+          <el-icon @click.stop="fnPicSearch"><Camera /></el-icon>
         </div>
         <el-input
           v-model="searchVal"
@@ -26,6 +27,33 @@
           </template>
         </el-input>
         <!-- 搜索页面 -->
+        <!-- list匹配 -->
+        <div class="search-show-box pic-search" v-show="listSearchFlag">
+          <div class="font-size-18 close-icon" @click.stop="listSearchFlag = false">
+            <el-icon><Close /></el-icon>
+          </div>
+          <div class="pic-search-content">
+            <!-- 浏览器存文件 - 不上传至服务器 -->
+            <el-upload
+              class="upload-demo"
+              drag
+              multiple
+              :file-list="listFileList"
+              :limit="1"
+              accept=".xlsx, .xls"
+              :before-upload="listHandleUploadPush"
+              :show-file-list="false"
+              ref="listUploadRef"
+            >
+              <el-icon class="el-icon--upload" style="color: #dedfe0 !important;"><upload-filled /></el-icon>
+              <div class="el-upload__text" style="font-size: 12px !important;">
+                Please first download the template and fill in the complete product list. Then click "Upload" or drag and drop to upload.
+                <br />
+                Supported formats:excel | Max.{{ listFileSizeImg || 5 }} MB
+              </div>
+            </el-upload>
+          </div>
+        </div>
         <!-- 以图搜图 -->
         <div class="search-show-box pic-search" v-show="picSearchFlag">
           <div class="font-size-18 close-icon" @click.stop="picSearchFlag = false">
@@ -351,7 +379,7 @@
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { fnFileToBase } from "@/utils/index";
-import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList } from '@/api/shop/common';
+import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList, uploadFileList } from '@/api/shop/common';
 import { authBinding } from '@/api/system/social/auth';
 import { HttpStatus } from "@/enums/RespEnum";
 import { globalHeaders } from "@/utils/request";
@@ -650,6 +678,55 @@ watch(() => userStore.token, (val) => {
     searchVal.value = '';
   }
 }, { deep: true });
+// list匹配
+const listSearchFlag = ref(false as any); // list匹配标识
+const fnListSearch = () => {
+  listSearchFlag.value = true;
+}
+/* 上传文件开始 */
+const listFileList = ref([] as any);
+const listFileSizeImg = ref(30 as number);
+// 文件上传前拦截
+const listHandleBeforeUpload = (file: any) => {
+  const type = ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"];
+  const isJPG = type.includes(file.type?.toLowerCase());
+  //检验文件格式
+  if (!isJPG) {
+    proxy?.$modal.msgError('The file format is incorrect.');
+    return false;
+  }
+  // 校检文件大小
+  if (fileSizeImg.value) {
+    const isLt = file.size / 1024 / 1024 < fileSizeImg.value;
+    if (!isLt) {
+      proxy?.$modal.msgError(t('common.fileSizeAstrictHint'));
+      return false;
+    }
+  }
+  proxy?.$modal.loading();
+  return true;
+}
+// 不上传至服务器
+const listHandleUploadPush = async (file: any) => {
+  const isContinueFlag = await listHandleBeforeUpload(file) as any;
+  if(isContinueFlag) {
+    listSearchFlag.value = false;
+    //
+    const res = await uploadFileList(file);
+    appStore?.changeFileResultList(res?.data || []);
+    // 跳转
+    fileList.value = [];
+    proxy?.$modal.closeLoading();
+    router.push({
+      path: '/matching'
+    });
+  } else {
+    fileList.value = [];
+    proxy?.$modal.closeLoading();
+    proxy?.$modal.msgError(t('common.fileFailTextHint'));
+  }
+}
+/* 上传文件结束 */
 // 以图搜图
 const picSearchFlag = ref(false as any); // 以图搜图标识
 const fnPicSearch = () => {
@@ -838,7 +915,7 @@ onMounted(() => {
       overflow: hidden;
     }
     .el-input__wrapper {
-      padding-right: 43px;
+      padding-right: 55px;
     }
   }
   .badge-icon {

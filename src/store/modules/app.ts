@@ -29,6 +29,7 @@ export const useAppStore = defineStore(
     const filePicSearchObj = ref({} as any); // 以图搜图文件
     const productSortObj = ref({} as any);
     const productQueryParams = ref({ id: '', pageNum: 1, pageSize: 12 } as any);
+    const fileResultList = ref([] as any); // list匹配结果
     // pc端
     const navLiItemHover = ref({} as object);
     // 移动端
@@ -153,6 +154,9 @@ export const useAppStore = defineStore(
         pageSize: 12
       };
     };
+    const changeFileResultList = (val: any): void => {
+      fileResultList.value = val || [];
+    };
     const changeNavLiItemHover = (val: any): void => {
       navLiItemHover.value = val || {};
     };
@@ -195,6 +199,7 @@ export const useAppStore = defineStore(
       filePicSearchObj,
       productSortObj,
       productQueryParams,
+      fileResultList,
       navLiItemHover,
       searchHistory,
       firstUrl,
@@ -212,6 +217,7 @@ export const useAppStore = defineStore(
       changeFilePicSearchObj,
       changeProductSortObj,
       changeProductQueryParams,
+      changeFileResultList,
       changeNavLiItemHover,
       changeSearchHistory,
       changeFirstUrl,

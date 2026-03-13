@@ -1,0 +1,299 @@
+<template>
+  <div class="matching-layout">
+    <NavBarView title="Intelligent Match"></NavBarView>
+    <div>
+      <van-checkbox-group v-model="checkboxList" ref="checkboxGroup">
+        <div v-for="(item, index) in checkboxAllList" :key="item?.productModel + '' + index">
+          <!-- 标题 -->
+          <div
+            class="matching-aside-box"
+            :style="(!(item?.resultList && item?.resultList?.length > 0) || item?.checkFlag) ? 'opacity: 0.6;' : ''"
+            :class="leftCheckIndex == index ? 'active' : ''"
+            @click.stop="leftCheckIndex = index"
+          >
+            <div class="icon-box">
+              <template v-if="item?.resultList && item?.resultList?.length > 0">
+                <el-icon v-if="item?.checkFlag" style="color: #16a34a;"><CircleCheck /></el-icon>
+                <el-icon v-else><Connection /></el-icon>
+              </template>
+              <template v-else>
+                <el-icon style="color: #ea580c;"><Refresh /></el-icon>
+              </template>
+            </div>
+            <div class="right-box">
+              <h3 class="text-uniline">
+                {{ item?.productName || '' }}
+                <span class="icon-box-right" @click.stop="item.unfoldFlag = !item.unfoldFlag;">
+                  <el-icon v-show="item?.unfoldFlag"><ArrowDown /></el-icon>
+                  <el-icon v-show="!item?.unfoldFlag"><ArrowRight /></el-icon>
+                </span>
+              </h3>
+              <div v-show="item?.unfoldFlag">
+                <el-row :gutter="0">
+                  <el-col :span="12">
+                    <p>Brand: {{ item?.brand || '' }}</p>
+                  </el-col>
+                  <el-col :span="12">
+                    <p>Quantity: {{ item?.quantity || '' }}</p>
+                  </el-col>
+                  <el-col :span="12">
+                    <p>Min Price: {{ item?.minPrice || '' }}</p>
+                  </el-col>
+                  <el-col :span="12">
+                    <p>Max Price: {{ item?.maxPrice || '' }}</p>
+                  </el-col>
+                </el-row>
+              </div>
+              <p>
+                <template v-if="item?.resultList && item?.resultList?.length > 0">
+                  <span v-if="item?.checkFlag" style="color: #16a34a;">Selected</span>
+                  <span v-else>
+                    Matches: <span class="num-text">{{ item?.resultList?.length || 0 }}</span>
+                  </span>
+                </template>
+                <template v-else>
+                  <span style="color: #ea580c;">Manual Inquiry</span>
+                </template>
+                <span class="index-text">#00{{ parseFloat(index + '') + 1 }}</span>
+              </p>
+            </div>
+          </div>
+          <!-- 内容 -->
+          <div class="matching-main-box" v-if="item?.resultList && item?.resultList?.length > 0" :class="leftCheckIndex == index ? 'active' : ''">
+            <div class="cart-all-cont-el" v-for="(itemTwo, indexTwo) in item?.resultList || []" :key="itemTwo?.productModel + '' + indexTwo">
+              <div class="left-cont">
+                <div class="img-box">
+                  <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                </div>
+                <div class="text-box">
+                  <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
+                  <p>{{ itemTwo?.productModel || '' }}</p>
+                </div>
+              </div>
+              <div class="right-cont">
+                <p class="text-uniline-two">
+                  {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
+                </p>
+                <van-checkbox :name="itemTwo.id" />
+              </div>
+            </div>
+          </div>
+          <!-- 询价单 -->
+          <div v-else>
+            <div class="matching-main-box active" v-if="leftCheckIndex == index">
+              <div class="enquiry-box">
+                <EnquiryView :wrapFlag="true" :startObj="item" :key="refreshFormKey" @refreshMessageForm="refreshMessageForm"></EnquiryView>
+              </div>
+            </div>
+          </div>
+        </div>
+      </van-checkbox-group>
+    </div>
+    <div class="footer">
+      <div class="add-cart-btn-box">
+        <el-button @click.stop="fnAddCart" style="width: 100%;" type="primary" size="large" color="#008016">Add to cart</el-button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { Toast } from "vant";
+import { useI18n } from 'vue-i18n';
+import NavBarView from "@/views/common/wrap/navBar.vue";
+import { changeShoppingCartListPP } from '@/api/shop/common';
+import EnquiryView from "@/views/shop/pc/matching/enquiry.vue";
+import useUserStore from '@/store/modules/user';
+import useAppStore from '@/store/modules/app';
+const { t } = useI18n();
+const appStore = useAppStore();
+const userStore = useUserStore();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
+const checkboxAllList = computed(() => {
+  return appStore?.fileResultList || [];
+});
+
+const leftCheckIndex = ref(0 as any);
+const checkboxList = ref([] as any);
+// 加入购物车
+const fnAddCart = () => {
+  console.log(checkboxList.value);
+  Toast.loading({
+    className: 'hierarchy',
+    duration: 0,
+    forbidClick: true,
+  });
+  // 处理数据
+  let subList = checkboxList.value.map((item: any) => {
+    return {
+      productId: item,
+      count: 1,
+      flag: '1'
+    }
+  }) as any;
+  changeShoppingCartListPP(subList).then((res) => {
+    Toast.clear();
+    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation'),
+      onClose: () => {
+        checkboxList.value = [];
+        // 注意：清除缓存信息
+        // appStore.changeFileResultList([]);
+        // router.push('/after-sale')
+      }
+    });
+    userStore.fnCartCount(); // 记录购物车数量
+  }).catch(() => {
+    Toast.clear();
+  })
+}
+const refreshFormKey = ref(0 as any);
+const refreshMessageForm = () => {
+  refreshFormKey.value++;
+}
+</script>
+
+<style lang="scss" scoped>
+.footer {
+  position: fixed !important;
+  bottom: calc(env(safe-area-inset-bottom) + 50px) !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 9 !important;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1) !important;
+  background-color: #fff !important;
+}
+:deep.matching-layout {
+  box-sizing: border-box;
+  padding-bottom: 70px;
+  .add-cart-btn-box {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+  }
+  .matching-aside-box {
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    box-sizing: border-box;
+    padding: 12px;
+    overflow: hidden;
+    border-bottom: 1px solid #f9fafb;
+    .icon-box {
+      float: left;
+      margin-top: 2px;
+      font-size: 16px;
+      color: #60a5fa;
+      i {
+        vertical-align: top;
+      }
+    }
+    .right-box {
+      margin-left: 28px;
+      font-size: 12px;
+      line-height: 1.3;
+      h3 {
+        font-size: 14px;
+        color: #1f2937;
+        margin-bottom: 4px;
+        position: relative;
+        .icon-box-right {
+          position: absolute;
+          right: 0;
+          top: 0;
+          font-size: 16px;
+          color: #000;
+        }
+      }
+      p {
+        overflow: hidden;
+      }
+      .index-text {
+        float: right;
+        color: #d1d5db;
+      }
+      .num-text {
+        color: #60a5fa;
+      }
+    }
+    &.active {
+      border-left-color: #60a5fa;
+      background-color: #eff6ff;
+    }
+  }
+  .matching-main-box {
+    position: relative;
+    z-index: 9;
+    box-sizing: border-box;
+    padding: 0 10px;
+    height: 0;
+    overflow: hidden;
+    border-bottom: 1px solid #f9fafb;
+    &.active {
+      padding: 10px;
+      height: auto;
+    }
+  }
+  .cart-all-cont-el {
+    border: 2px solid #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    .left-cont {
+      box-sizing: border-box;
+      padding: 6px;
+      overflow: hidden;
+      float: left;
+      width: calc(100% - 110px);
+      .img-box {
+        float: left;
+        width: 96px;
+        margin-right: 10px;
+        height: 96px;
+        overflow: hidden;
+      }
+      .text-box {
+        min-height: 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        font-size: 14px;
+        line-height: 1.3;
+        color: #6b7280;
+      }
+      h4 {
+        font-size: 16px;
+        line-height: 1.3;
+        color: #111827;
+        margin-bottom: 5px;
+      }
+    }
+    .right-cont {
+      float: right;
+      font-size: 18px;
+      line-height: 1.3;
+      color: #ea580c;
+      height: 100%;
+      width: 108px;
+      min-height: 108px;
+      background-color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      p {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 5px;
+        text-align: center;
+        margin-bottom: 5px;
+      }
+    }
+  }
+}
+</style>
