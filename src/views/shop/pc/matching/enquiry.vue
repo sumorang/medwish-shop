@@ -59,11 +59,11 @@
               <imageUpload v-model="myInfoForm.imgOssIds" :limit="15" :fileType="['png', 'jpg', 'jpeg']" style="width: 100%;" />
             </el-form-item>
           </el-col>
-          <el-col :span="24">
+          <!-- <el-col :span="24">
             <el-form-item prop="parameters" label="Parameters">
               <el-input v-model="myInfoForm.parameters" type="textarea" :rows="3" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-          </el-col>
+          </el-col> -->
           <el-col :span="24">
             <el-form-item prop="remark" label="Remark">
               <el-input v-model="myInfoForm.remark" type="textarea" :rows="3" size="large" auto-complete="off" placeholder=" "></el-input>
