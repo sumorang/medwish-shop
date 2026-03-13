@@ -35,7 +35,7 @@
           <div class="pic-search-content">
             <!-- 浏览器存文件 - 不上传至服务器 -->
             <el-upload
-              class="upload-demo"
+              class="upload-demo list-demo"
               drag
               multiple
               :file-list="listFileList"
@@ -45,6 +45,13 @@
               :show-file-list="false"
               ref="listUploadRef"
             >
+              <div
+                class="el-upload__text"
+                style="font-size: 12px !important;"
+                @click.stop="fnGoUrl('https://medwish.oss-us-west-1.aliyuncs.com/2026/03/13/1efe7746a8f04286bfa392fe89aef935.xlsx')"
+              >
+                <em>Template Link</em>
+              </div>
               <el-icon class="el-icon--upload" style="color: #dedfe0 !important;"><upload-filled /></el-icon>
               <div class="el-upload__text" style="font-size: 12px !important;">
                 Please first download the template and fill in the complete product list. Then click "Upload" or drag and drop to upload.

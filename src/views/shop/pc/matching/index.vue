@@ -70,31 +70,31 @@
                   <div class="bottom-box">
                     <el-row :gutter="10">
                       <el-col :span="5">
-                        <div class="bg-blue-50/40 rounded border border-blue-100 title-bottom-box">
+                        <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Product Name</div>
                           <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.productName || '' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="5">
-                        <div class="bg-blue-50/40 rounded border border-blue-100 title-bottom-box">
+                        <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Brand</div>
                           <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.brand || '' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="5">
-                        <div class="bg-blue-50/40 rounded border border-blue-100 title-bottom-box">
+                        <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Min Price</div>
                           <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.minPrice || '' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="5">
-                        <div class="bg-blue-50/40 rounded border border-blue-100 title-bottom-box">
+                        <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Max Price</div>
                           <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.maxPrice || '' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="4">
-                        <div class="bg-blue-50/40 rounded border border-blue-100 title-bottom-box">
+                        <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Quantity</div>
                           <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.quantity || '' }}</div>
                         </div>
