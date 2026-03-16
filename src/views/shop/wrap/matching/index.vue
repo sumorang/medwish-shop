@@ -244,6 +244,7 @@ const refreshMessageForm = () => {
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
     .left-cont {
       box-sizing: border-box;
       padding: 6px;
