@@ -1,69 +1,108 @@
 <template>
   <!-- 浮动框 -->
   <div class="cart-pop-cont cart-float-cont" v-if="pcFlag">
-    <div class="cart-del-btn" @click="fnCartDel()">{{ $t("cart.delStr") }}</div>
+    <div class="cart-del-btn">
+      <span @click="fnAddPocket()" style="margin-right: 15px;">New pocket</span>
+      <span @click="fnCartDel()">{{ $t("cart.delStr") }}</span>
+    </div>
     <div class="cart-content-box" v-loading="loading">
       <el-scrollbar style="height: 100%" wrap-class="scrollbar-wrapper">
         <div class="shopping-box">
-          <div class="shopping" v-if="cartAllList && cartAllList.length > 0">
-            <van-checkbox-group v-model="checkboxList" ref="checkboxGroup">
-              <div v-for="item in cartAllList" :key="item.shopId">
-                <div class="shopping-item-box" v-for="itemTwo in item?.shopCartItem" :key="itemTwo.id">
-                  <div class="clearfix shopping-item">
-                    <van-checkbox :name="itemTwo.id" />
-                    <div
-                      class="clearfix shopping-li"
-                      @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } }); emit('fnDropdownCartShow')"
-                    >
-                      <div class="img">
-                        <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
-                      </div>
-                      <div class="info">
-                        <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
-                        <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
-                        <div class="text-uniline price">
-                          {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
-                        </div>
-                        <div class="text-uniline save">
-                          {{ $t("common.saveFooterStr") }}:
-                          {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
-                        </div>
-                      </div>
-                    </div>
-                    <div class="shopping-money-box">
-                      <div class="shopping-box">
-                        <van-stepper
-                          v-model="itemTwo.count"
-                          integer
-                          :min="itemTwo?.leastNum || 1"
-                          :max="countMax"
-                          :before-change="(val) => fnStepChangeBefore(itemTwo, val)"
-                        />
-                      </div>
-                    </div>
-                    <!-- <div class="delete-box">
-                      <van-icon name="delete-o" />
-                    </div> -->
-                  </div>
+          <div class="shopping" v-if="cartAllObj?.cartAllList && cartAllObj?.cartAllList.length > 0">
+            <el-collapse v-model="pocketCollapse" class="pocket-collapse">
+              <el-collapse-item
+                :class="item?.isActive ? 'pocket-item-active' : ''"
+                :name="item?.pocketId"
+                v-for="(item, index) in cartAllObj?.cartAllList || []"
+                :key="item.pocketId"
+              >
+                <template #title>
                   <div
-                    class="space-between-two-box space-between-box"
-                    v-if="itemTwo?.productSelectionKeyVOList && itemTwo?.productSelectionKeyVOList.length > 0"
+                    style="width: 100%;display: flex;justify-content: space-between;align-items: center;box-sizing: border-box;padding-right: 10px;"
                   >
-                    <div class="space-between-two-item" v-for="(itemThree, indexThree) in itemTwo?.productSelectionKeyVOList || []" :key="indexThree">
-                      <van-field
-                        v-model="itemThree.selectionValueStr"
-                        :formatter="(val) => val || 'Without'"
-                        right-icon="arrow"
-                        readonly
-                        name="id"
-                        :label="itemThree?.selectionKey"
-                        placeholder=" "
+                    <!-- 口袋标题 -->
+                    <div class="pocket-title-box" style="display: flex;">
+                      <van-checkbox
+                        style="margin-right: 8px;"
+                        v-model="item.checkedAllPocket"
+                        @click="item.checkedFlagPocket = false"
+                        @change="(val) => handleGlobalCheck(val, item)"
+                        @click.stop
                       />
+                      Cart{{ parseFloat(index + '') + 1 }}
+                    </div>
+                    <div class="pocket-del-btn">
+                      <span @click.stop="fnPocketDefault(item)">Select the pocket</span>
+                      <span @click.stop="fnPocketDel(item)">{{ $t("cart.delStr") }}</span>
                     </div>
                   </div>
+                </template>
+                <!-- 口袋内容 -->
+                <div style="padding-top: 12px;">
+                  <van-checkbox-group
+                    v-model="item.checkboxListPocket"
+                    :ref="(el) => setShopCheckboxRef(el, item.pocketId)"
+                    @change="(val) => handlePocketCheckChange(val, item)"
+                  >
+                    <div class="shopping-item-box" v-for="itemTwo in item?.shopCartItem" :key="itemTwo.id">
+                      <div class="clearfix shopping-item">
+                        <van-checkbox :name="itemTwo.id" />
+                        <div
+                          class="clearfix shopping-li"
+                          @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } }); emit('fnDropdownCartShow')"
+                        >
+                          <div class="img">
+                            <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                          </div>
+                          <div class="info">
+                            <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
+                            <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
+                            <div class="text-uniline price">
+                              {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
+                            </div>
+                            <div class="text-uniline save">
+                              {{ $t("common.saveFooterStr") }}:
+                              {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
+                            </div>
+                          </div>
+                        </div>
+                        <div class="shopping-money-box">
+                          <div class="shopping-box">
+                            <van-stepper
+                              v-model="itemTwo.count"
+                              integer
+                              :min="itemTwo?.leastNum || 1"
+                              :max="countMax"
+                              :before-change="(val) => fnStepChangeBefore(itemTwo, val)"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="space-between-two-box space-between-box"
+                        v-if="itemTwo?.productSelectionKeyVOList && itemTwo?.productSelectionKeyVOList.length > 0"
+                      >
+                        <div
+                          class="space-between-two-item"
+                          v-for="(itemThree, indexThree) in itemTwo?.productSelectionKeyVOList || []"
+                          :key="indexThree"
+                        >
+                          <van-field
+                            v-model="itemThree.selectionValueStr"
+                            :formatter="(val) => val || 'Without'"
+                            right-icon="arrow"
+                            readonly
+                            name="id"
+                            :label="itemThree?.selectionKey"
+                            placeholder=" "
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </van-checkbox-group>
                 </div>
-              </div>
-            </van-checkbox-group>
+              </el-collapse-item>
+            </el-collapse>
           </div>
           <div class="shopping-no-box" v-else>
             <img src="@/assets/images/cart_icon_empty@2x.png" />
@@ -94,89 +133,123 @@
       <!-- 购物车 -->
       <div class="shopping-box cart-rel-cont">
         <div class="cart-del-btn">
+          <span @click="fnAddPocket()" style="margin-right: 15px;">New pocket</span>
           <span @click="fnCartShare()" style="margin-right: 15px;">Share</span>
           <span @click="fnCartDel()">{{ $t("cart.delStr") }}</span>
         </div>
-        <div class="shopping" v-if="cartAllList && cartAllList.length > 0">
-          <van-checkbox-group v-model="checkboxList" ref="checkboxGroup">
-            <div v-for="item in cartAllList" :key="item.shopId">
-              <div class="clearfix shopping-item" v-for="itemTwo in item?.shopCartItem" :key="itemTwo.id">
-                <van-checkbox :name="itemTwo.id" />
-                <div
-                  class="clearfix shopping-li"
-                  @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })"
-                >
-                  <div class="img">
-                    <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+        <div class="shopping" v-if="cartAllObj?.cartAllList && cartAllObj?.cartAllList.length > 0">
+          <el-collapse v-model="pocketCollapse" class="pocket-collapse">
+            <el-collapse-item
+              :class="item?.isActive ? 'pocket-item-active' : ''"
+              :name="item?.pocketId"
+              v-for="(item, index) in cartAllObj?.cartAllList || []"
+              :key="item.pocketId"
+            >
+              <template #title>
+                <div style="width: 100%;display: flex;justify-content: space-between;align-items: center;box-sizing: border-box;padding-right: 10px;">
+                  <!-- 口袋标题 -->
+                  <div class="pocket-title-box" style="display: flex;">
+                    <van-checkbox
+                      style="margin-right: 8px;"
+                      v-model="item.checkedAllPocket"
+                      @click="item.checkedFlagPocket = false"
+                      @change="(val) => handleGlobalCheck(val, item)"
+                      @click.stop
+                    />
+                    Cart{{ parseFloat(index + '') + 1 }}
                   </div>
-                  <div class="info">
-                    <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
-                    <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
-                    <!-- 选配 -->
+                  <div class="pocket-del-btn">
+                    <span @click.stop="fnPocketDefault(item)">Select the pocket</span>
+                    <span @click.stop="fnPocketDel(item)">{{ $t("cart.delStr") }}</span>
+                  </div>
+                </div>
+              </template>
+              <!-- 口袋内容 -->
+              <div>
+                <van-checkbox-group
+                  v-model="item.checkboxListPocket"
+                  :ref="(el) => setShopCheckboxRef(el, item.pocketId)"
+                  @change="(val) => handlePocketCheckChange(val, item)"
+                >
+                  <div class="clearfix shopping-item" v-for="itemTwo in item?.shopCartItem" :key="itemTwo.id">
+                    <van-checkbox :name="itemTwo.id" />
                     <div
-                      class="space-between-two-box space-between-box"
-                      v-if="itemTwo?.productSelectionKeyVOList && itemTwo?.productSelectionKeyVOList.length > 0"
+                      class="clearfix shopping-li"
+                      @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })"
                     >
-                      <div
-                        class="space-between-two-item"
-                        v-for="(itemThree, indexThree) in itemTwo?.productSelectionKeyVOList || []"
-                        :key="indexThree"
-                      >
-                        <span class="item-lable">{{ itemThree?.selectionKey }}</span>
-                        <el-select
-                          v-model="itemThree.selectionValue"
-                          :empty-values="undefined"
-                          :value-on-clear="undefined"
-                          value-key="id"
-                          :placeholder="itemThree?.selectionKey"
-                          :clearable="false"
-                          style="width: 100%"
-                          @change="fnStepChangeBefore(itemTwo, itemTwo.count)"
+                      <div class="img">
+                        <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                      </div>
+                      <div class="info">
+                        <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
+                        <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
+                        <!-- 选配 -->
+                        <div
+                          class="space-between-two-box space-between-box"
+                          v-if="itemTwo?.productSelectionKeyVOList && itemTwo?.productSelectionKeyVOList.length > 0"
                         >
-                          <el-option label="Without" :value="undefined as any">Without</el-option>
-                          <el-option
-                            v-for="itemFour in itemThree?.productSelectionVoList || []"
-                            :key="itemFour.id"
-                            :label="itemFour.selectionValue"
-                            :value="itemFour"
+                          <div
+                            class="space-between-two-item"
+                            v-for="(itemThree, indexThree) in itemTwo?.productSelectionKeyVOList || []"
+                            :key="indexThree"
                           >
-                            {{ itemFour?.selectionValue}}
-                            {{ (userStore?.token && itemFour?.selectionPrice) ? `(${ proxy?.fnComCurrency(itemFour?.selectionPrice).divide(100).format() })` : '' }}
-                          </el-option>
-                        </el-select>
+                            <span class="item-lable">{{ itemThree?.selectionKey }}</span>
+                            <el-select
+                              v-model="itemThree.selectionValue"
+                              :empty-values="undefined"
+                              :value-on-clear="undefined"
+                              value-key="id"
+                              :placeholder="itemThree?.selectionKey"
+                              :clearable="false"
+                              style="width: 100%"
+                              @change="fnStepChangeBefore(itemTwo, itemTwo.count)"
+                            >
+                              <el-option label="Without" :value="undefined as any">Without</el-option>
+                              <el-option
+                                v-for="itemFour in itemThree?.productSelectionVoList || []"
+                                :key="itemFour.id"
+                                :label="itemFour.selectionValue"
+                                :value="itemFour"
+                              >
+                                {{ itemFour?.selectionValue}}
+                                {{ (userStore?.token && itemFour?.selectionPrice) ? `(${ proxy?.fnComCurrency(itemFour?.selectionPrice).divide(100).format() })` : '' }}
+                              </el-option>
+                            </el-select>
+                          </div>
+                        </div>
+                        <!--  -->
                       </div>
                     </div>
-                    <!--  -->
-                  </div>
-                </div>
-                <div class="shopping-money-box">
-                  <div class="shopping-box">
-                    <van-stepper
-                      v-model="itemTwo.count"
-                      integer
-                      :min="itemTwo?.leastNum || 1"
-                      :max="countMax"
-                      @focus="() => fnStepClick(itemTwo)"
-                      :before-change="(val) => fnStepChangeBefore(itemTwo, val)"
-                    />
-                  </div>
-                  <div class="text-uniline price">
-                    {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
-                  </div>
-                  <div class="text-uniline save">
-                    {{ $t("common.saveFooterStr") }}:
-                    {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
-                  </div>
-                </div>
-                <!-- <div class="delete-box">
+                    <div class="shopping-money-box">
+                      <div class="shopping-box">
+                        <van-stepper
+                          v-model="itemTwo.count"
+                          integer
+                          :min="itemTwo?.leastNum || 1"
+                          :max="countMax"
+                          @focus="() => fnStepClick(itemTwo)"
+                          :before-change="(val) => fnStepChangeBefore(itemTwo, val)"
+                        />
+                      </div>
+                      <div class="text-uniline price">
+                        {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
+                      </div>
+                      <div class="text-uniline save">
+                        {{ $t("common.saveFooterStr") }}:
+                        {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
+                      </div>
+                    </div>
+                    <!-- <div class="delete-box">
                   <van-icon name="delete-o" />
                 </div> -->
+                  </div>
+                </van-checkbox-group>
               </div>
-            </div>
-          </van-checkbox-group>
+            </el-collapse-item>
+          </el-collapse>
           <div class="clearfix footer">
             <div class="footer-left">
-              <van-checkbox v-model="checkedAll" @click="checkedFlag = false">{{ $t('cart.allFooterStr') }}</van-checkbox>
+              <van-checkbox v-model="checkedAll" @click="handleAllClick">{{ $t('cart.allFooterStr') }}</van-checkbox>
             </div>
             <div class="footer-right">
               <div class="price-box">
@@ -240,6 +313,7 @@ import { useI18n } from 'vue-i18n';
 import { getCurrentInstance } from 'vue';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
 import { fnGetPriceAll, fnGetMoneyObj } from '@/api/dict';
+import { listpocketAdd, listpocketDefault, listpocketDel } from '@/api/shop/common';
 import PriceAllView from "@/views/common/priceAll.vue";
 import ShareView from "./share.vue"
 import useUserStore from '@/store/modules/user';
@@ -257,11 +331,21 @@ const props = defineProps({
   },
 });
 const emit = defineEmits(['fnDropdownCartShow']);
+//
+const shopCheckboxRefs = ref<Record<string, any>>({});
+const setShopCheckboxRef = (el: any, pocketId: string) => {
+  if (el) {
+    shopCheckboxRefs.value[pocketId] = el;
+  }
+};
 // 所有购物车list信息
 const loading = ref(false);
 const countMax = ref(9999999);
-const cartAllList = ref([] as any);
-const cartAllIdList = ref([]);
+const cartAllObj = reactive({
+  cartAllList: [] as any[],
+  cartAllIdList: [] as any[],
+});
+const pocketCollapse = ref([] as any);
 const fnGetShoppingCartList = () => {
   // loading局部
   if(props?.pcFlag) {
@@ -274,10 +358,22 @@ const fnGetShoppingCartList = () => {
       className: props?.pcFlag ? 'com-toast-teleport' : '',
     });
   }
-  getShoppingCartList().then(res => {
+  getShoppingCartList().then(async res => {
     loading.value = false;
     Toast.clear();
-    let cartAllArr = [ ...res.data?.shopCarts || [] ];
+    // 处理数据
+    let cartAllArr = [] as any;
+    res?.data?.pocketsWithItems?.forEach((itemI: any) => {
+      let itemIArr = [] as any;
+      (itemI?.items || [])?.forEach((itemJ: any) => {
+        itemIArr = [ ...itemIArr, ...itemJ?.shopCartItem || [] ]
+      });
+      cartAllArr.push({
+        shopCartItem: itemIArr || [],
+        ...itemI?.pocket || {},
+      })
+    });
+    //
     if(cartAllArr && Array.isArray(cartAllArr)) {
       cartAllArr?.forEach(item => {
         if(item?.shopCartItem && Array.isArray(item?.shopCartItem)) {
@@ -292,6 +388,7 @@ const fnGetShoppingCartList = () => {
                     }
                   })
                 }
+                // 选配
                 itemThree.selectionValue = selectionValue || undefined;
                 itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(selectionValue?.selectionPrice).divide(100).format() })` : '');
               });
@@ -300,20 +397,37 @@ const fnGetShoppingCartList = () => {
         }
       });
     }
-    cartAllList.value = cartAllArr || [];
+    cartAllArr = cartAllArr || [];
     // 选中初始值赋值
-    if(cartAllList.value && cartAllList.value.length > 0) {
+    if(cartAllArr && cartAllArr.length > 0) {
       let arrAll = [] as any, checkAll = [] as any;
-      cartAllList.value.forEach(item => {
+      for(var i = 0; i < cartAllArr?.length; i++) {
+        let item = cartAllArr[i] || {} as any;
         if(item && item.shopCartItem && item.shopCartItem.length > 0) {
-          item.shopCartItem.forEach((itemTwo: any) => {
-            if(itemTwo.id) arrAll.push(itemTwo.id);
-            if(itemTwo.isChecked === 'Y' && itemTwo.id) checkAll.push(itemTwo.id);
-          })
+          let arrAllPocket = [] as any, checkAllPocket = [] as any;
+          let shopCartItemArr = item?.shopCartItem || [] as any;
+          for(var j = 0; j < shopCartItemArr?.length; j++) {
+            let itemTwo = shopCartItemArr[j] || {} as any;
+            if(itemTwo.id) {
+              arrAllPocket.push(itemTwo.id);
+              arrAll.push(itemTwo.id);
+            }
+            if(itemTwo.isChecked === 'Y' && itemTwo.id) {
+              checkAllPocket.push(itemTwo.id);
+              checkAll.push(itemTwo.id);
+            }
+          }
+          item.cartAllIdListPocket = arrAllPocket;
+          item.checkboxListPocket = checkAllPocket;
+          item.checkboxListOldPocket = JSON.parse(JSON.stringify(checkAllPocket));
+          item.checkedAllPocket = false;
+          item.checkedFlagPocket = false;
+          await handlePocketCheckChange(item?.checkboxListPocket, item, true);
         }
-      });
-      cartAllIdList.value = arrAll;
-      checkboxList.value = checkAll;
+      }
+      cartAllObj.cartAllIdList = arrAll;
+      cartAllObj.cartAllList = [ ...cartAllArr || [] ];
+      pocketCollapse.value = cartAllObj.cartAllList.map(item => item?.pocketId || '');
     }
   }).catch(() => {
     loading.value = false;
@@ -386,46 +500,75 @@ const fnStepSub = () => {
 // 选择
 const priceAllObj = fnGetPriceAll('cart');
 const moneyObj = ref(fnGetMoneyObj() as any);
-const checkboxGroup = ref(null as any);
-const checkboxList = ref([] as any);
 const checkedAll = ref(false); // 全选
-const checkedFlag = ref(false); // 用于全不选bug
-watch(checkedAll, (val) => {
+const checkboxList = ref([] as any); // 选中列表
+watch(() => cartAllObj.cartAllList, (val) => {
+    let resArr = [] as any;
+    for (const item of cartAllObj.cartAllList || []) {
+      if (item?.checkboxListPocket && Array.isArray(item.checkboxListPocket)) {
+        const itemArr = JSON.parse(JSON.stringify(item.checkboxListPocket));
+        resArr = resArr.concat(itemArr);
+      }
+    }
+    checkedAll.value = resArr.length > 0 && resArr.length === cartAllObj.cartAllIdList.length;
+    checkboxList.value = resArr;
+}, { deep: true, immediate: true });
+const handleAllClick = () => {
+  // 注意319 - bug - 全局全选操作了后，要触发接口
+  nextTick(() => {
+    Object.values(shopCheckboxRefs.value).forEach(checkboxGroup => {
+      if (checkboxGroup) {
+        checkboxGroup.toggleAll(checkedAll.value);
+      }
+    });
+  });
+}
+const handleGlobalCheck = (val: any, item: any) => {
   if(val) {
     nextTick(() => {
-      checkboxGroup.value.toggleAll(true);
+      const checkboxGroup = shopCheckboxRefs.value[item.pocketId];
+      checkboxGroup?.toggleAll(true);
     })
   } else {
-    if(!checkedFlag.value) {
-      checkedFlag.value = false;
+    if(!item?.checkedFlagPocket) {
+      item.checkedFlagPocket = false;
       nextTick(() => {
-        checkboxGroup.value.toggleAll(false);
+        const checkboxGroup = shopCheckboxRefs.value[item.pocketId];
+        checkboxGroup?.toggleAll(false);
       })
     }
-
   }
-})
-watch(checkboxList, (val: any, oldval: any) => {
+}
+const handlePocketCheckChange = (val: any, item: any, start: any = false) => {
+  let oldVal = JSON.parse(JSON.stringify(item.checkboxListOldPocket || [])) || [];
+  // debugger;
   let idVal, isChecked;
-  if(val.length > oldval.length) { // 选中
-    idVal = [...val].filter(x => [...oldval].every(y => y != x));
+  if(val.length > oldVal.length) { // 选中
+    idVal = [...val].filter(x => [...oldVal].every(y => y != x));
     isChecked = 'Y';
   } else { // 选出
-    idVal = [...oldval].filter(x => [...val].every(y => y != x));
+    idVal = [...oldVal].filter(x => [...val].every(y => y != x));
     isChecked = 'N';
   }
+  item.checkboxListOldPocket = val; // 更新oldVal
   fnCheckShoppingCart(idVal, isChecked);
-  // 推断全选
-  if(val.length === cartAllIdList.value.length) {
-    checkedAll.value = true;
+  // 推断局部全选
+  if(val.length === item?.cartAllIdListPocket?.length) {
+    item.checkedAllPocket = true;
   } else if(val.length === 0) {
-    checkedFlag.value = false;
-    checkedAll.value = false;
+    item.checkedFlagPocket = false;
+    item.checkedAllPocket = false;
   } else {
-    checkedFlag.value = true;
-    checkedAll.value = false;
+    item.checkedFlagPocket = true;
+    item.checkedAllPocket = false;
   }
-})
+}
+/**
+ * 选中/取消选中购物车商品
+ *
+ * @param arr - 购物车商品ID数组
+ * @param isChecked - 是否选中状态
+ */
 const fnCheckShoppingCart = (arr: any, isChecked: any) => {
   if(!(arr && arr.length > 0)) return;
   let newArr = arr.map(item => {
@@ -494,6 +637,57 @@ const shareKey = ref(0 as any);
 const fnCartShare = () => {
   shareKey.value++;
   dialogShare.visible = true;
+}
+// 口袋删除
+const fnPocketDel = async (item: any) => {
+  if(item?.pocketId) {
+    await Dialog.confirm({
+      className: 'com-logout-dialog',
+      title: t('cart.titleNavStr'),
+      message: t('cart.delPopupStr'),
+      confirmButtonText: t('common.dialogConfirmBtnText'),
+      cancelButtonText: t('common.dialogCancelBtnText'),
+    }).then(async () => {
+      await listpocketDel(item?.pocketId);
+      proxy?.$modal.msgSuccess(t('common.successOperation'));
+      fnGetShoppingCartList();
+      userStore.fnCartCount(); // 记录购物车数量
+    });
+  } else {
+    proxy?.$modal.msgWarning('The data is incorrect. Please contact us.');
+  }
+}
+// 设置默认口袋
+const fnPocketDefault = async (item: any) => {
+  if(item?.pocketId) {
+    await Dialog.confirm({
+      className: 'com-logout-dialog',
+      title: t('cart.titleNavStr'),
+      message: 'Set as Active Pocket ',
+      confirmButtonText: t('common.dialogConfirmBtnText'),
+      cancelButtonText: t('common.dialogCancelBtnText'),
+    }).then(async () => {
+      await listpocketDefault({ pocketId: item?.pocketId });
+      proxy?.$modal.msgSuccess(t('common.successOperation'));
+      fnGetShoppingCartList();
+    });
+  } else {
+    proxy?.$modal.msgWarning('The data is incorrect. Please contact us.');
+  }
+}
+// 口袋新增
+const fnAddPocket = () => {
+  Toast.loading({
+    duration: 0,
+    forbidClick: true,
+  });
+  listpocketAdd().then(res => {
+    Toast.clear();
+    proxy?.$modal.msgSuccess(t('common.successOperation'));
+    fnGetShoppingCartList();
+  }).catch(() => {
+    Toast.clear();
+  })
 }
 //
 onMounted(() => {

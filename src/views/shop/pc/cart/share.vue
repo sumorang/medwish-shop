@@ -89,7 +89,19 @@ const fnGetShoppingCartList = () => {
   loading.value = true;
   getShoppingCartList().then(res => {
     loading.value = false;
-    let cartAllArr = [ ...res.data?.shopCarts || [] ];
+    // 处理数据
+    let cartAllArr = [] as any;
+    res?.data?.pocketsWithItems?.forEach((itemI: any) => {
+      let itemIArr = [] as any;
+      (itemI?.items || [])?.forEach((itemJ: any) => {
+        itemIArr = [ ...itemIArr, ...itemJ?.shopCartItem || [] ]
+      });
+      cartAllArr.push({
+        shopCartItem: itemIArr || [],
+        ...itemI?.pocket || {},
+      })
+    });
+    //
     if(cartAllArr && Array.isArray(cartAllArr)) {
       cartAllArr?.forEach(item => {
         if(item?.shopCartItem && Array.isArray(item?.shopCartItem)) {

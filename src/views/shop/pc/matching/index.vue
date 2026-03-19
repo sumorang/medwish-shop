@@ -72,37 +72,37 @@
                       <el-col :span="5">
                         <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Product Name</div>
-                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.productName || '' }}</div>
+                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.productName || '-' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="5">
                         <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Brand</div>
-                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.brand || '' }}</div>
+                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.brand || '-' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="5">
                         <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Min Price</div>
-                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.minPrice || '' }}</div>
+                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.minPrice || '-' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="5">
                         <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Max Price</div>
-                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.maxPrice || '' }}</div>
+                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.maxPrice || '-' }}</div>
                         </div>
                       </el-col>
                       <el-col :span="4">
                         <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Quantity</div>
-                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.quantity || '' }}</div>
+                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.quantity || '-' }}</div>
                         </div>
                       </el-col>
                     </el-row>
                   </div>
                 </div>
-                <div class="cart-all-box">
+                <div class="cart-all-box" :key="leftCheckIndex">
                   <h3 class="text-[16px] font-bold text-gray-800 flex items-center" style="margin-bottom: 12px;">
                     Recommended Matches
                     <span class="text-[12px] font-normal text-gray-500 bg-gray-200 rounded-full" style="padding: 2px 8px;margin-left: 8px;">
@@ -165,22 +165,34 @@ const checkboxAllList = computed(() => {
 const leftCheckIndex = ref(0 as any);
 const checkboxList = ref([] as any);
 // 加入购物车
-const fnAddCart = () => {
-  console.log(checkboxList.value);
+const fnAddCart = async () => {
+  // console.log(checkboxList.value);
   Toast.loading({
     className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });
   // 处理数据
-  let subList = checkboxList.value.map((item: any) => {
-    return {
-      productId: item,
-      count: 1,
-      flag: '1'
+  let subArr = [] as any;
+  checkboxList.value.forEach((item: any) => {
+    if(item) {
+      checkboxAllList.value?.forEach((itemI: any) => {
+        if(itemI?.resultList && itemI?.resultList?.length > 0) {
+          itemI?.resultList.forEach((itemJ: any) => {
+            if(itemJ?.id == item) {
+              subArr.push({
+                productId: item,
+                count: itemI?.quantity || 1,
+                flag: '1'
+              });
+            }
+          });
+        }
+      });
     }
-  }) as any;
-  changeShoppingCartListPP(subList).then((res) => {
+  });
+  //
+  await changeShoppingCartListPP(subArr).then((res) => {
     Toast.clear();
     Toast.success(t('common.successOperation'));
     Toast({

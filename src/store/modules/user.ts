@@ -141,7 +141,7 @@ export const useUserStore = defineStore(
     // 获取购物车数量
     const fnCartCount = async () => {
       await getShoppingCartCount().then((res) => {
-        cartCount.value = res?.data || 0;
+        cartCount.value = res?.data?.totalCount || 0;
       });
     };
 

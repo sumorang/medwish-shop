@@ -31,16 +31,16 @@
               <div v-show="item?.unfoldFlag">
                 <el-row :gutter="0">
                   <el-col :span="12">
-                    <p>Brand: {{ item?.brand || '' }}</p>
+                    <p>Brand: {{ item?.brand || '-' }}</p>
                   </el-col>
                   <el-col :span="12">
-                    <p>Quantity: {{ item?.quantity || '' }}</p>
+                    <p>Quantity: {{ item?.quantity || '-' }}</p>
                   </el-col>
                   <el-col :span="12">
-                    <p>Min Price: {{ item?.minPrice || '' }}</p>
+                    <p>Min Price: {{ item?.minPrice || '-' }}</p>
                   </el-col>
                   <el-col :span="12">
-                    <p>Max Price: {{ item?.maxPrice || '' }}</p>
+                    <p>Max Price: {{ item?.maxPrice || '-' }}</p>
                   </el-col>
                 </el-row>
               </div>
@@ -120,21 +120,33 @@ const leftCheckIndex = ref(0 as any);
 const checkboxList = ref([] as any);
 // 加入购物车
 const fnAddCart = () => {
-  console.log(checkboxList.value);
+  // console.log(checkboxList.value);
   Toast.loading({
     className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });
   // 处理数据
-  let subList = checkboxList.value.map((item: any) => {
-    return {
-      productId: item,
-      count: 1,
-      flag: '1'
+  let subArr = [] as any;
+  checkboxList.value.forEach((item: any) => {
+    if(item) {
+      checkboxAllList.value?.forEach((itemI: any) => {
+        if(itemI?.resultList && itemI?.resultList?.length > 0) {
+          itemI?.resultList.forEach((itemJ: any) => {
+            if(itemJ?.id == item) {
+              subArr.push({
+                productId: item,
+                count: itemI?.quantity || 1,
+                flag: '1'
+              });
+            }
+          });
+        }
+      });
     }
-  }) as any;
-  changeShoppingCartListPP(subList).then((res) => {
+  });
+  //
+  changeShoppingCartListPP(subArr).then((res) => {
     Toast.clear();
     Toast.success(t('common.successOperation'));
     Toast({

@@ -952,3 +952,38 @@ export function listenquiryAdd(data: any = {}) {
     data
   });
 }
+
+// 口袋列表
+export function listpocket(data: any = {}) {
+  return request({
+    url: `/shop/pm/cartItem/pocket/list`,
+    method: 'get',
+    params: data
+  });
+}
+
+// 口袋新增
+export function listpocketAdd(data: any = {}) {
+  return request({
+    url: '/shop/pm/cartItem/pocket/create',
+    method: 'post',
+    data
+  });
+}
+
+// 口袋切换默认
+export function listpocketDefault(data: any = {}) {
+  return request({
+    url: '/shop/pm/cartItem/pocket/switch',
+    method: 'get',
+    params: data
+  });
+}
+
+// 口袋删除
+export function listpocketDel(pocketId: any = {}) {
+  return request({
+    url: `/shop/pm/cartItem/pocket/${pocketId}`,
+    method: 'delete'
+  });
+}
