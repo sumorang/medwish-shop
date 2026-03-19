@@ -363,7 +363,6 @@ watch(() => cartAllObj.cartAllList, (val) => {
     checkboxList.value = resArr;
 }, { deep: true, immediate: true });
 const handleAllClick = () => {
-  // 注意319 - bug - 全局全选操作了后，要触发接口
   nextTick(() => {
     Object.values(shopCheckboxRefs.value).forEach(checkboxGroup => {
       if (checkboxGroup) {
