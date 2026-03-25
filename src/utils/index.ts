@@ -329,7 +329,12 @@ export const removeEmptyValues = (arr: any) => {
  */
 export const fnWatermarkImg = (imageSrc: any, watermarkText: any, callback: any) => {
   // 暂时不显示水印
-  callback(imageSrc);
+  if (imageSrc && imageSrc.indexOf('https://medwish.oss-us-west-1.aliyuncs.com') !== -1) {
+    callback(imageSrc + '?x-oss-process=style/watermark');
+  } else {
+    callback(imageSrc);
+  }
+  // callback(imageSrc);
   return;
   if (imageSrc) {
     // if (imageSrc?.indexOf('https://medwish.oss-us-west-1.aliyuncs.com') !== -1) {

@@ -7,13 +7,15 @@
           <!-- 标题 -->
           <div
             class="matching-aside-box"
-            :style="(!(item?.resultList && item?.resultList?.length > 0) || item?.checkFlag) ? 'opacity: 0.6;' : ''"
+            :style="(!(item?.resultList && item?.resultList?.length > 0) || (checkRecordObj[item?.sequenceNo] && checkRecordObj[item?.sequenceNo]?.length > 0)) ? 'opacity: 0.6;' : ''"
             :class="leftCheckIndex == index ? 'active' : ''"
             @click.stop="leftCheckIndex = index"
           >
             <div class="icon-box">
               <template v-if="item?.resultList && item?.resultList?.length > 0">
-                <el-icon v-if="item?.checkFlag" style="color: #16a34a;"><CircleCheck /></el-icon>
+                <el-icon v-if="(checkRecordObj[item?.sequenceNo] && checkRecordObj[item?.sequenceNo]?.length > 0)" style="color: #16a34a;"
+                  ><CircleCheck
+                /></el-icon>
                 <el-icon v-else><Connection /></el-icon>
               </template>
               <template v-else>
@@ -46,7 +48,9 @@
               </div>
               <p>
                 <template v-if="item?.resultList && item?.resultList?.length > 0">
-                  <span v-if="item?.checkFlag" style="color: #16a34a;">Selected</span>
+                  <span v-if="(checkRecordObj[item?.sequenceNo] && checkRecordObj[item?.sequenceNo]?.length > 0)" style="color: #16a34a;"
+                    >Selected</span
+                  >
                   <span v-else>
                     Matches: <span class="num-text">{{ item?.resultList?.length || 0 }}</span>
                   </span>
@@ -74,7 +78,11 @@
                 <p class="text-uniline-two">
                   {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
                 </p>
-                <van-checkbox :name="itemTwo.id" />
+                <van-checkbox
+                  :name="itemTwo.id"
+                  :ref="(el) => setShopCheckboxRef(el, item?.sequenceNo, itemTwo.id)"
+                  @click="handleCheckClick(item, itemTwo)"
+                />
               </div>
             </div>
           </div>
@@ -112,6 +120,15 @@ const userStore = useUserStore();
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 
+//
+const shopCheckboxRefs = ref<Record<string, any>>({});
+const setShopCheckboxRef = (el: any, sequenceNo: any, id: any) => {
+  if (el) {
+    shopCheckboxRefs.value[sequenceNo + '-' + id] = el;
+  }
+};
+//
+const checkRecordObj = ref({} as any);
 const checkboxAllList = computed(() => {
   return appStore?.fileResultList || [];
 });
@@ -131,16 +148,18 @@ const fnAddCart = () => {
   checkboxList.value.forEach((item: any) => {
     if(item) {
       checkboxAllList.value?.forEach((itemI: any) => {
-        if(itemI?.resultList && itemI?.resultList?.length > 0) {
-          itemI?.resultList.forEach((itemJ: any) => {
-            if(itemJ?.id == item) {
-              subArr.push({
-                productId: item,
-                count: itemI?.quantity || 1,
-                flag: '1'
-              });
-            }
-          });
+        if(checkRecordObj.value[itemI?.sequenceNo] && checkRecordObj.value[itemI?.sequenceNo]?.indexOf(item) != -1) {
+          if(itemI?.resultList && itemI?.resultList?.length > 0) {
+            itemI?.resultList.forEach((itemJ: any) => {
+              if(itemJ?.id == item) {
+                subArr.push({
+                  productId: item,
+                  count: itemI?.quantity || 1,
+                  flag: '1'
+                });
+              }
+            });
+          }
         }
       });
     }
@@ -168,6 +187,27 @@ const fnAddCart = () => {
 const refreshFormKey = ref(0 as any);
 const refreshMessageForm = () => {
   refreshFormKey.value++;
+}
+// 点击记录
+const handleCheckClick = (item: any, itemTwo: any) => {
+  nextTick(() => {
+    const checkboxRef = shopCheckboxRefs.value[item?.sequenceNo + '-' + itemTwo?.id] as any;
+    const checkFlag = checkboxRef?.checked.value as any;
+    let sequenceNoArr = checkRecordObj.value[item?.sequenceNo] || [] as any;
+    if(checkFlag) {
+      if(sequenceNoArr.indexOf(itemTwo?.id) == -1) {
+        let newArr = JSON.parse(JSON.stringify(sequenceNoArr));
+        newArr.push(itemTwo?.id);
+        checkRecordObj.value[item?.sequenceNo] = newArr || [];
+      }
+    } else {
+      if(sequenceNoArr.indexOf(itemTwo?.id) != -1) {
+        let newArr = JSON.parse(JSON.stringify(sequenceNoArr));
+        newArr.splice(sequenceNoArr.indexOf(itemTwo?.id), 1);
+        checkRecordObj.value[item?.sequenceNo] = newArr || [];
+      }
+    }
+  });
 }
 </script>
 
