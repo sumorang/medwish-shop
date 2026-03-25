@@ -550,6 +550,10 @@ const handlePocketCheckChange = (val: any, item: any, start: any = false) => {
     idVal = [...oldVal].filter(x => [...val].every(y => y != x));
     isChecked = 'N';
   }
+  if(start) { // 兜底
+    idVal = [ ...val ];
+    isChecked = 'Y';
+  }
   item.checkboxListOldPocket = val; // 更新oldVal
   fnCheckShoppingCart(idVal, isChecked);
   // 推断局部全选
