@@ -1,5 +1,21 @@
 <template>
-  <div class="crumbs-cont">
+  <!-- 注意331：缺少左边分类 -->
+  <div class="crumbs-cont" v-if="route?.query?.brandFlag">
+    <div class="crumbs-box">
+      <el-breadcrumb separator="/">
+        <el-breadcrumb-item>
+          <div class="link-box" @click="router.push('/index')">Home</div>
+        </el-breadcrumb-item>
+        <el-breadcrumb-item>
+          <div class="link-box" @click="router.push('/brand')">brand</div>
+        </el-breadcrumb-item>
+        <el-breadcrumb-item>
+          <div class="link-box link-look">{{ route?.query?.brandname || brandObj?.name || '' }}</div>
+        </el-breadcrumb-item>
+      </el-breadcrumb>
+    </div>
+  </div>
+  <div class="crumbs-cont" v-else>
     <crumbsView v-if="routeQueryCrumbs" :crumbsStr="routeQueryCrumbs || ''"></crumbsView>
   </div>
   <!-- 商品列表 -->
@@ -7,7 +23,25 @@
     <div class="clearfix product-cont">
       <!-- list -->
       <div class="clearfix com-list-pc">
-        <el-affix target=".content-box" :offset="appStore?.winW > 1000 ? 130 : 165" class="com-left-affix" v-if="route?.query?.solutionFlag">
+        <el-affix
+          target=".product-pc-view"
+          :offset="appStore?.winW > 1000 ? 130 : 165"
+          class="com-left-affix"
+          v-if="route?.query?.brandFlag && brandTagList && brandTagList.length > 0"
+        >
+          <div class="com-left-nav">
+            <div
+              class="transition-3 left-nav-item"
+              :class="{ 'active': item?.id == navBrandId }"
+              v-for="item in brandTagList"
+              :key="item?.id"
+              @click="fnNavBrandClick(item)"
+            >
+              {{ item?.signName }}<el-icon><ArrowRight /></el-icon>
+            </div>
+          </div>
+        </el-affix>
+        <el-affix target=".content-box" :offset="appStore?.winW > 1000 ? 130 : 165" class="com-left-affix" v-else-if="route?.query?.solutionFlag">
           <div class="com-left-nav">
             <div
               class="transition-3 left-nav-item"
@@ -41,9 +75,20 @@
 
         <div
           class="clearfix com-list-all-box"
-          :class="{ 'solution-box' : route?.query?.solutionFlag || (routeQueryId && routeQueryFlag !== 'index' && navSubsetList && navSubsetList.length > 0) }"
+          :class="{ 'solution-box' : (route?.query?.brandFlag && brandTagList && brandTagList.length > 0) || route?.query?.solutionFlag || (routeQueryId && routeQueryFlag !== 'index' && navSubsetList && navSubsetList.length > 0) }"
         >
-          <div>
+          <div v-if="route?.query?.brandFlag">
+            <div class="tit-top-box" style="overflow: hidden;">
+              <div style="width: 100px;height: auto;margin-right: 12px;float: left;" v-if="brandObj?.logoUrl">
+                <imageCom :src="brandObj?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+              </div>
+              <div class="title-box">
+                {{ route?.query?.brandname || brandObj?.name || '' }}
+              </div>
+              <div class="info-box" v-html="brandObj?.description"></div>
+            </div>
+          </div>
+          <div v-else>
             <div class="title-box">
               {{ navSubsetTit || routeQueryTitleName || (routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch' ? '' : routeQuerySearchVal) || '' }}
             </div>
@@ -161,7 +206,7 @@ import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
 import productListObj from "@/api/productList.json";
 import productListOneObj from "@/api/productListOne.json";
-import { getProductList, getProductListIndex, changeShoppingCart, getSolutionDetail, getNavSubsetList, getNavAllTree, getProductListSolution, getNavParentId, getProductListPicSearch } from '@/api/shop/common';
+import { getProductList, getProductListIndex, changeShoppingCart, getSolutionDetail, getNavSubsetList, getNavAllTree, getProductListSolution, getNavParentId, getProductListPicSearch, listcooperativebrandDetail, listbrandTag } from '@/api/shop/common';
 import crumbsView from "@/views/common/crumbs.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
@@ -416,7 +461,26 @@ const getList = async () => {
   //   forbidClick: true,
   //   message: "loading...",
   // });
-  if (routeQueryFlag.value == 'index') { // 从首页活动商品过来
+  if(route?.query?.brandFlag) { // 品牌
+    await getProductList({
+      ...queryParams.value,
+      newBrandId: route?.query?.brandId || '',
+      newBrandSignId: navBrandId.value || '',
+      orderByColumn: sortObj.value?.orderByColumn || '',
+      isAsc: sortObj.value?.isAsc || ''
+    })
+      .then((res) => {
+        // Toast.clear();
+        if (res && res?.rows) {
+          let rows = res?.rows || [];
+          total.value = res?.total || 0;
+          listArr.value = rows || [];
+        }
+      })
+      .catch(() => {
+        // Toast.clear();
+      });
+  }else if (routeQueryFlag.value == 'index') { // 从首页活动商品过来
     await getProductListIndex({
       ...queryParams.value,
       userId: userStore?.userInfo?.userId || '',
@@ -480,7 +544,6 @@ const getList = async () => {
         // Toast.clear();
       });
   }else {
-
     await getProductList({
       ...queryParams.value,
       userId: userStore?.userInfo?.userId || '',
@@ -525,6 +588,28 @@ const fnRefresh = () => {
   }
   getList();
 }
+// 品牌
+const brandObj = ref({} as any);
+const fnGetBrandObj = () => {
+  if(!route?.query?.brandId) return;
+  listcooperativebrandDetail(route?.query?.brandId).then(res => {
+    brandObj.value = res?.data || {};
+  })
+}
+// 品牌标签
+const brandTagList = ref([] as any);
+const fnGetBrandTagList = () => {
+  if(!route?.query?.brandId) return;
+  listbrandTag({ brandId: route?.query?.brandId }).then(res => {
+    brandTagList.value = res?.data || [];
+  })
+}
+const navBrandId = ref(null as any);
+const fnNavBrandClick = (item: any) => {
+  navBrandId.value = item?.id;
+  fnRefresh();
+}
+//
 const fnInit = () => {
   if(routeQueryId.value && routeQueryFlag.value != 'index') {
     fnGetNavSubsetList(routeQueryId.value?.split(',')[0]);
@@ -537,6 +622,10 @@ const fnInit = () => {
 }
 onMounted(() => {
   fnInit();
+  if(route?.query?.brandFlag) {
+    fnGetBrandObj();
+    fnGetBrandTagList();
+  }
 });
 watch(route, (val: any) => {
   if(val?.name?.split('-')[0] == 'product') {
@@ -628,6 +717,10 @@ watch(() => userStore.token, (val) => {
     float: right;
     width: calc(100% - 285px);
     min-width: calc(100% - ((100% - 60px) / 4));
+    .tit-top-box {
+      box-sizing: border-box;
+      padding-left: 20px;
+    }
     .title-box,
     .info-box,
     .sort-box {
@@ -695,6 +788,39 @@ watch(() => userStore.token, (val) => {
 @media (max-width: 1200px) {
   .product-item .img {
     height: 4.9rem;
+  }
+}
+</style>
+
+<style lang="scss" scoped>
+.crumbs-box {
+  width: 1200px;
+  margin: 0 auto;
+  max-width: 96%;
+  padding-top: 23px;
+}
+.link-box {
+  cursor: pointer;
+  text-transform: capitalize;
+  &:hover {
+    color: var(--theme-green);
+  }
+  &.link-look {
+    color: var(--theme-green);
+  }
+}
+.el-breadcrumb__item {
+  margin-bottom: 3px;
+}
+@media (max-width: $winW) {
+  .crumbs-box {
+    padding-bottom: 17px;
+    padding-top: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .el-breadcrumb {
+    font-size: 12px;
   }
 }
 </style>

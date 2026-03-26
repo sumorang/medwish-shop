@@ -201,16 +201,29 @@
       </div>
       <div class="brand-gou-cont">
         <el-row :gutter="10" v-if="appStore.winW > proxy?.$winW">
-          <el-col :span="4" v-for="item in 12">
-            <div class="brand-img-box">
-              <imageCom :src="advertisementObj?.imgUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+          <el-col
+            :span="4"
+            v-for="item in brandList?.slice(0, 12)"
+            :key="item?.id"
+            style="display: flex;justify-content: center;align-items: center;"
+          >
+            <div
+              class="brand-img-box"
+              style="cursor: pointer;"
+              @click="router.push({ path: '/product', query: { brandId: item?.id, brandname: item?.name, brandFlag: '1' } })"
+            >
+              <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
             </div>
           </el-col>
         </el-row>
         <el-row :gutter="10" v-else>
-          <el-col :span="8" v-for="item in 6">
-            <div class="brand-img-box">
-              <imageCom :src="advertisementObj?.imgUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+          <el-col :span="8" v-for="item in brandList?.slice(0, 6)" :key="item?.id" style="display: flex;justify-content: center;align-items: center;">
+            <div
+              class="brand-img-box"
+              style="cursor: pointer;"
+              @click="router.push({ path: '/product', query: { brandId: item?.id, brandname: item?.name, brandFlag: '1' } })"
+            >
+              <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
             </div>
           </el-col>
         </el-row>
@@ -249,7 +262,7 @@
       <div class="activity-cont">
         <div
           class="activity-item activity-two-item"
-          v-show="index < (appStore.winW > proxy?.$winW ? 3 : 2)"
+          v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
           v-for="(item, index) in productLeftList"
           :key="item.id"
           @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
@@ -291,7 +304,7 @@
       <div class="activity-cont">
         <div
           class="activity-item activity-two-item"
-          v-show="index < (appStore.winW > proxy?.$winW ? 3 : 2)"
+          v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
           v-for="(item, index) in productRightList"
           :key="item.id"
           @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
@@ -415,7 +428,7 @@
 <script setup lang="ts">
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
-import { getBannerListIndex, getProductListIndex, getSolutionListIndex } from '@/api/shop/common';
+import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -554,8 +567,13 @@ const fnQuotation = (item: any) => {
 const fnJumpCountry = () => {
   window.location.href = 'https://www.medwish.com/mx/index';
 }
-
 // 品牌
+const brandList = ref([] as any);
+const fnGetBrandList = () => {
+  listbrand({ type: 1 }).then(res => {
+    brandList.value = res?.data || [];
+  })
+}
 
 //
 onMounted(() => {
@@ -565,6 +583,7 @@ onMounted(() => {
   fnGetProductList(3);
   fnGetProductList(15);
   fnGetSolutionList();
+  fnGetBrandList();
 });
 // token - 刷新
 watch(() => userStore.token, (val) => {

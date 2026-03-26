@@ -73,7 +73,8 @@ export default {
     },
     sortObj: {
       default: () => {}
-    }
+    },
+    navBrandId: null
   },
   data() {
     return {
@@ -194,6 +195,12 @@ export default {
       },
       deep: true
     },
+    navBrandId: {
+      handler(val) {
+        this.fnRefresh();
+      },
+      deep: true
+    }
   },
   methods: {
     fnInit() {
@@ -226,7 +233,33 @@ export default {
       //   forbidClick: true,
       //   message: "loading...",
       // });
-      if (this.routeQueryFlag === 'index') { // 从首页活动商品过来
+      if(this.$route?.query?.brandFlag) { // 品牌
+        await getProductList({
+          ...this.page,
+          newBrandId: this.$route?.query?.brandId || '',
+          newBrandSignId: this?.navBrandId || '',
+          orderByColumn: this.sortObj?.orderByColumn || '',
+          isAsc: this.sortObj?.isAsc || ''
+        })
+          .then((res) => {
+            // that.$toast.clear();
+            that.loading = false;
+            if (res && res.rows) {
+              let rows = res.rows || [];
+              that.total = res.total || 0;
+              that.listArr = that.listArr.concat(rows);
+              if (that.listArr.length >= that.total) {
+                //如果列表数据条数>=总条数，不再触发滚动加载
+                that.finished = true;
+              }
+            }
+          })
+          .catch(() => {
+            // that.$toast.clear();
+            that.loading = false;
+            that.finished = true;
+          });
+      } else if (this.routeQueryFlag === 'index') { // 从首页活动商品过来
         await getProductListIndex({
           ...this.page,
           userId: this.userStore?.userInfo?.userId || '',

@@ -1,26 +1,56 @@
 <template>
   <div class="product-view">
-    <div class="product-top" v-if="appStore.navTreeList && appStore.navTreeList.length > 0">
-      <SwiperList :bannerList="appStore.navTreeList"></SwiperList>
+    <template v-if="!route?.query?.brandFlag">
+      <div class="product-top" v-if="appStore.navTreeList && appStore.navTreeList.length > 0">
+        <SwiperList :bannerList="appStore.navTreeList"></SwiperList>
+      </div>
+    </template>
+    <div class="com-left-nav">
+      <el-scrollbar>
+        <div class="scrollbar-flex-content">
+          <div
+            class="transition-3 left-nav-item scrollbar-demo-item"
+            :class="{ 'active': item?.id == navBrandId }"
+            v-for="item in brandTagList"
+            :key="item?.id"
+            @click="fnNavBrandClick(item)"
+          >
+            {{ item?.signName }}
+          </div>
+        </div>
+      </el-scrollbar>
     </div>
     <div class="product-list">
-      <div class="product-list-title" style="margin-bottom: 0;">
+      <div class="product-list-title" style="margin-bottom: 0;" v-if="!route?.query?.brandFlag">
         <crumbsView v-if="routeQueryCrumbs" :crumbsStr="routeQueryCrumbs || ''"></crumbsView>
       </div>
-      <div class="product-list-title">
-        {{ routeQueryTitleName || (routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch' ? '' : routeQuerySearchVal) || '' }}
-      </div>
-      <!-- 以图搜图 -->
-      <div v-if="routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch'" style="margin-bottom: 10px;">
-        <imagePreviewBase
-          v-if="appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob"
-          :width="80"
-          :height="80"
-          :src="appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob"
-          :preview-src-list="[appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob]"
-          fit="contain"
-        />
-      </div>
+      <template v-if="route?.query?.brandFlag">
+        <div style="overflow: hidden;margin-bottom: 5px;">
+          <div style="width: 100px;height: auto;margin-right: 12px;float: left;" v-if="brandObj?.logoUrl">
+            <imageCom :src="brandObj?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+          </div>
+          <div class="title-box">
+            {{ route?.query?.brandname || brandObj?.name || '' }}
+          </div>
+          <div class="info-box" v-html="brandObj?.description"></div>
+        </div>
+      </template>
+      <template v-else>
+        <div class="product-list-title">
+          {{ routeQueryTitleName || (routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch' ? '' : routeQuerySearchVal) || '' }}
+        </div>
+        <!-- 以图搜图 -->
+        <div v-if="routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch'" style="margin-bottom: 10px;">
+          <imagePreviewBase
+            v-if="appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob"
+            :width="80"
+            :height="80"
+            :src="appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob"
+            :preview-src-list="[appStore?.filePicSearchObj?.url || appStore?.filePicSearchObj?.fileBlob]"
+            fit="contain"
+          />
+        </div>
+      </template>
       <div class="clearfix product-list-cont">
         <!-- 排序 -->
         <template v-if="!(routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch')">
@@ -47,13 +77,14 @@
             </el-dropdown>
           </div>
         </template>
-        <ProductList :token="userStore.token" :sortObj="sortObj"></ProductList>
+        <ProductList :token="userStore.token" :sortObj="sortObj" :navBrandId="navBrandId"></ProductList>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { listcooperativebrandDetail, listbrandTag } from '@/api/shop/common';
 import { removeEmptyValues } from '@/utils/index';
 import productListObj from "@/api/productList.json";
 import productListOneObj from "@/api/productListOne.json";
@@ -176,6 +207,33 @@ const fnSortClick = (item: any) => {
 watch(() => sortObj.value, (val) => {
   appStore?.changeProductSortObj(val);
 }), { deep: true };
+
+// 品牌
+const brandObj = ref({} as any);
+const fnGetBrandObj = () => {
+  if(!route?.query?.brandId) return;
+  listcooperativebrandDetail(route?.query?.brandId).then(res => {
+    brandObj.value = res?.data || {};
+  })
+}
+onMounted(() => {
+  if(route?.query?.brandFlag) {
+    fnGetBrandObj();
+  }
+});
+// 品牌分类
+const brandTagList = ref([] as any);
+const navBrandId = ref(null as any);
+const fnGetBrandTagList = () => {
+  if(!route?.query?.brandId) return;
+  listbrandTag({ brandId: route?.query?.brandId }).then(res => {
+    brandTagList.value = res?.data || [];
+  })
+}
+fnGetBrandTagList();
+const fnNavBrandClick = (item: any) => {
+  navBrandId.value = item?.id;
+}
 </script>
 
 <style lang="scss" scoped>
@@ -251,5 +309,69 @@ watch(() => sortObj.value, (val) => {
 .sort-box {
   padding-left: 0.21rem;
   margin-bottom: 0.15rem;
+}
+.title-box {
+  font-weight: bold;
+  font-size: 24px;
+  color: #000000;
+  line-height: 28px;
+  margin-bottom: 12px;
+}
+.info-box {
+  font-size: 14px;
+  color: #666666;
+  line-height: 16px;
+}
+:deep.com-left-nav {
+  width: 100%;
+  // height: 41px;
+  overflow-x: auto;
+  background: #F6F6F6;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 8px;
+  .left-nav-item {
+    vertical-align: top;
+    cursor: pointer;
+    padding: 8px 16px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #666666;
+    line-height: 24px;
+    text-align: left;
+    flex-shrink: 0;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ebebeb;
+    &:last-child {
+      border: 0;
+    }
+    .el-icon {
+      font-size: 14px;
+      color: #666666;
+    }
+    &:hover {
+      // font-size: 16px;
+      background-color: #fff;
+      color: var(--theme-green);
+      box-shadow: 0 0 5px rgba(0, 0, 0, .06);
+      .el-icon {
+        color: var(--theme-green);
+      }
+    }
+    &.active {
+      font-weight: bold;
+      background-color: #fff;
+      color: var(--theme-green);
+      .el-icon {
+        color: var(--theme-green);
+      }
+    }
+  }
+}
+.scrollbar-flex-content {
+  display: flex;
+  width: fit-content;
 }
 </style>

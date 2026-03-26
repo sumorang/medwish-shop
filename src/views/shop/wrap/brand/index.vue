@@ -7,22 +7,29 @@
           <div class="index-title-box pc-identical" style="color: #000;">
             Brand Zone
             <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY COOPERATION</h6>
-            <div class="cursor flex-center transition-3 more-right-box">
+            <div
+              class="cursor flex-center transition-3 more-right-box"
+              @click.stop="brandOwnShow = !brandOwnShow"
+              :style="brandOwnShow ? 'color: #008016' : ''"
+            >
               View All
-              <el-icon><ArrowRightBold /></el-icon>
+              <el-icon :style="brandOwnShow ? 'color: #008016' : ''"><ArrowRightBold /></el-icon>
             </div>
           </div>
           <div class="brand-gou-cont">
             <el-row :gutter="10">
-              <el-col :span="8" v-for="item in 12">
-                <div class="brand-img-box">
-                  <imageCom
-                    src="https://medwish.oss-us-west-1.aliyuncs.com/2025/02/27/c5f8540dfec848f1b3498bd39c9a91ca.jpg"
-                    errorFlag="0"
-                    :srcList="[]"
-                    fit="contain"
-                    :lazy="true"
-                  />
+              <el-col
+                :span="8"
+                v-for="item in brandOwnShow ? brandList : brandList?.slice(0, 6)"
+                :key="item?.id"
+                style="display: flex;justify-content: center;align-items: center;"
+              >
+                <div
+                  class="brand-img-box"
+                  style="cursor: pointer;"
+                  @click="router.push({ path: '/product', query: { brandId: item?.id, brandname: item?.name, brandFlag: '1' } })"
+                >
+                  <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
                 </div>
               </el-col>
             </el-row>
@@ -152,6 +159,7 @@
 </template>
 
 <script setup lang="ts">
+import { listbrand } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
@@ -159,6 +167,16 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
+
+// 自有品牌
+const brandOwnShow = ref(false as any);
+const brandList = ref([] as any);
+const fnGetBrandList = () => {
+  listbrand({ type: 1 }).then(res => {
+    brandList.value = res?.data || [];
+  })
+}
+fnGetBrandList();
 
 // 左边分类
 const leftNavList = ref([] as any);
