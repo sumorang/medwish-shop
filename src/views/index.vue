@@ -189,6 +189,33 @@
     <div class="solution-box" style="padding-bottom: 0;margin-bottom: 0;background-color: #fff;">
       <ZanshiView></ZanshiView>
     </div>
+    <!-- 品牌 -->
+    <div class="product-box brand-gou-box">
+      <div class="index-title-box pc-identical" style="color: #000;">
+        Brand Zone
+        <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY COOPERATION</h6>
+        <div class="cursor flex-center transition-3 more-right-box" @click.stop="router.push({ path: '/brand' })">
+          {{ $t('index.activityMoreText') }}
+          <el-icon><ArrowRightBold /></el-icon>
+        </div>
+      </div>
+      <div class="brand-gou-cont">
+        <el-row :gutter="10" v-if="appStore.winW > proxy?.$winW">
+          <el-col :span="4" v-for="item in 12">
+            <div class="brand-img-box">
+              <imageCom :src="advertisementObj?.imgUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+            </div>
+          </el-col>
+        </el-row>
+        <el-row :gutter="10" v-else>
+          <el-col :span="8" v-for="item in 6">
+            <div class="brand-img-box">
+              <imageCom :src="advertisementObj?.imgUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+            </div>
+          </el-col>
+        </el-row>
+      </div>
+    </div>
     <!-- 活动位 - pc、h5公用 -->
     <div class="activity-top-box" :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'" v-show="productList && productList.length > 0">
       <div class="index-title-box pc-identical">
@@ -527,6 +554,8 @@ const fnQuotation = (item: any) => {
 const fnJumpCountry = () => {
   window.location.href = 'https://www.medwish.com/mx/index';
 }
+
+// 品牌
 
 //
 onMounted(() => {

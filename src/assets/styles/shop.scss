@@ -2108,3 +2108,70 @@ body {
     font-size: 14px;
   }
 }
+// 品牌
+.brand-gou-box {
+  background: transparent !important;
+  padding: 0 0 24px 0 !important;
+  .index-title-box {
+    position: relative;
+    &::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 5px;
+      height: calc(100% - 20px);
+      background-color: var(--theme-green);
+    }
+  }
+}
+@media (max-width: $winW) {
+  .brand-gou-box {
+    width: 7.22rem;
+    margin: 0 auto;
+    .index-title-box {
+      &::before {
+        display: none;
+      }
+    }
+  }
+}
+.brand-img-box {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.brand-collapse {
+  border: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  .el-collapse-item {
+    margin-top: 15px !important;
+    &:first-child {
+      margin-top: 0 !important;
+    }
+    &.is-active {
+      .el-collapse-item__header {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+      }
+      .el-collapse-item__wrap {
+        border-top-left-radius: 0 !important;
+        border-top-right-radius: 0 !important;
+      }
+      .brand-model-right {
+        display: none;
+      }
+    }
+  }
+  .el-collapse-item__header,
+  .el-collapse-item__wrap {
+    border: 0 !important;
+    background-color: #f7f7f7 !important;
+    border-radius: 8px !important;
+  }
+  .el-collapse-item__content {
+    padding: 5px 0 15px !important;
+  }
+}

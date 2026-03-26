@@ -43,8 +43,11 @@
           class="clearfix com-list-all-box"
           :class="{ 'solution-box' : route?.query?.solutionFlag || (routeQueryId && routeQueryFlag !== 'index' && navSubsetList && navSubsetList.length > 0) }"
         >
-          <div class="title-box">
-            {{ navSubsetTit || routeQueryTitleName || (routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch' ? '' : routeQuerySearchVal) || '' }}
+          <div>
+            <div class="title-box">
+              {{ navSubsetTit || routeQueryTitleName || (routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch' ? '' : routeQuerySearchVal) || '' }}
+            </div>
+            <div class="info-box" v-html="navItemObj?.desc || seoDesc"></div>
           </div>
           <!-- 以图搜图 -->
           <div v-if="routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch'">
@@ -57,7 +60,6 @@
               fit="contain"
             />
           </div>
-          <div class="info-box" v-html="navItemObj?.desc || seoDesc"></div>
           <!-- 排序 -->
           <template v-if="!(routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch')">
             <div class="sort-box" style="margin-top: 20px;">
