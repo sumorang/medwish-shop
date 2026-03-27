@@ -25,10 +25,27 @@
         <div class="center-cont">
           <h3 style="cursor: pointer;" @click="fnOenLink">About MedWish.com</h3>
           <h5>
+            Jiangsu Medwish Network Technology Co., Ltd. is a subsidiary of Aegean Holdings Group, which independently operates MedWish.com, a global
+            cross-border e-commerce platform for medical devices and equipment. It is a one-stop ecosystem platform for medical devices and equipment
+            dedicated to supporting overseas hospital construction, and also a benchmark for China's medical device and equipment exports.
+            <br />Based on nearly 20 years of industry experience, we have upgraded and restructured the traditional medical trade model to build a
+            one-stop digital procurement and sales system for medical devices and equipment, connecting the entire online procurement chain for
+            overseas hospitals and enabling integrated digital services for product selection, payment, logistics, installation and after-sales
+            support, thus constructing a full-ecosystem service platform. Meanwhile, the platform integrates multiple capabilities such as
+            cross-border finance, international logistics and a global after-sales service network. Guided by the accompanying service philosophy of
+            "Where There is a Hospital, We Are Always There", we continuously upgrade the Work@MedWish.com ecosystem to provide long-term and stable
+            full-cycle professional support for overseas hospitals. <br />Up to now, the platform has served130+ countries and regions and 4,500+
+            overseas hospitals and medical institutions, and has carefully selected nearly 10,000 Chinese medical device and equipment
+            manufacturers/brands to serve hospitals worldwide. As a local representative of medical device and equipment export platforms, we have
+            been interviewed by CCTV, and maintain in-depth cooperation with health departments, international NGOs and the China-Africa Forum in many
+            countries. Through reliable, professional and full-process platform services, we practice the mission of Make Medical Care Easier and
+            strive to become a trusted long-term partner for global overseas hospital construction.
+          </h5>
+          <!-- <h5>
             Medwish.com provides one-stop solution for hospitals worldwide, including a full range of solutions for products, logistics, payments,
             financing, construction, and after-sales support.Become the world's most valuable medical industry platform and realize our dream of
             "making medical care easier"!
-          </h5>
+          </h5> -->
           <div style="text-align: center;">
             <div class="center-box">
               <div class="icon">
@@ -122,15 +139,18 @@
               </div>
               <div class="bottom-box">
                 <div class="top-box-cont">
-                  <h3>Proactive and <br />Accountable</h3>
+                  <h3>
+                    Mission committed<br />
+                    & accountable
+                  </h3>
                   <!-- <p>
                     We possess a sense of initiative and curiosity in our work, with positive and optimistic attitude, keep continuously improvement
                     to enhance overall organizational effectiveness.
                   </p> -->
                   <p>
-                    We pursue growth with curiosity and optimism, elevating both individual capabilities and collective performance. Grounding actions
-                    in reality, Result-oriented, responsible for work, do not escape from problems, have the courage to face and solve, and complete
-                    each task with quality and quantity.
+                    Committed to delivering and taking responsibility: proactive, positive, aligns goals, works with the end in mind, iterates
+                    continuously, treats 100% completion as duty—every issue gets a response and every task resolved. Pragmatic and accountable:
+                    results-oriented, faces problems, breaks through obstacles, reliably completes work with quality and timeliness.
                   </p>
                 </div>
                 <div class="bom-box-cont">
@@ -232,7 +252,7 @@ const fnOenLink = () => {
       text-align: center;
     }
     &>h5 {
-      width: 73%;
+      width: 83%;
       margin: 0 auto;
       margin-bottom: 37px;
       font-weight: 500;
@@ -308,7 +328,7 @@ const fnOenLink = () => {
         height: 290px;
         overflow: hidden;
         box-sizing: border-box;
-        padding: 30px 23px 0 30px;
+        padding: 30px 16px 0 16px;
         h3 {
           margin-bottom: 15px;
           font-weight: bold;
