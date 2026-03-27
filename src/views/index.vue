@@ -190,7 +190,7 @@
       <ZanshiView></ZanshiView>
     </div>
     <!-- 品牌 -->
-    <div class="product-box brand-gou-box">
+    <div class="product-box brand-gou-box" v-if="brandList && brandList?.length > 0">
       <div class="index-title-box pc-identical" style="color: #000;">
         Brand Zone
         <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY COOPERATION</h6>
