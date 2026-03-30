@@ -697,7 +697,9 @@ export const constantRoutes: RouteOption[] = [
               let timestamp = new Date().getTime();
               let idSingle = to?.query?.id?.split(',');
               // 如果json数据里面有则重定向，没有就不
-              if (to?.query?.solutionFlag || to?.query?.searchVal || to?.query?.flag) {
+              if (to?.query?.brandFlag) {
+                return { path: '/product-alias', query: { ...to?.query, v: timestamp } };
+              } else if (to?.query?.solutionFlag || to?.query?.searchVal || to?.query?.flag) {
                 return { path: '/product-alias', query: { ...to?.query, v: timestamp } };
               } else if (productListToData && idSingle && idSingle.length > 0 && productListToData[idSingle[0]]) {
                 return { path: productListToData[idSingle[0]], query: {} };

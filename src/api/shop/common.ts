@@ -257,16 +257,16 @@ export function quotationSubmit(data) {
 // 商品列表 - 多语言1
 export function getProductList(data) {
   return request({
-    url: '/shop/pm/product/list',
+    url: '/shop/pm/product/list', // 产品列表接口地址
     headers: {
-      isToken: false,
-      haveToken: true,
-      isLanguage: true
+      isToken: false, // 不强制要求token
+      haveToken: true, // 存在token则带上
+      isLanguage: true // 带上语言参数
     },
-    method: 'post',
+    method: 'post', // 使用POST方法
     data: {
-      ...(data || {}),
-      exNation: '0' // city主站
+      ...(data || {}), // 合并传入的参数
+      exNation: '0' // city主站标识
     }
   });
 }
@@ -985,5 +985,39 @@ export function listpocketDel(pocketId: any = {}) {
   return request({
     url: `/shop/pm/cartItem/pocket/${pocketId}`,
     method: 'delete'
+  });
+}
+
+// 品牌列表
+export function listbrand(data: any = {}) {
+  return request({
+    url: `/shop/pm/brand/list`,
+    method: 'post',
+    data
+  });
+}
+
+// 品牌详情
+export function listcooperativebrandDetail(id: any) {
+  return request({
+    url: `/shop/pm/brand/${id}`,
+    method: 'get'
+  });
+}
+// 品牌标签 - 自有
+export function listbrandTag(data: any = {}) {
+  return request({
+    url: `/shop/pm/sign/signList`,
+    method: 'post',
+    data
+  });
+}
+
+// 外部品牌科室列表
+export function listbrandOutClassify(data: any = {}) {
+  return request({
+    url: `/shop/pm/brand/listArea`, // 品牌区域列表接口
+    method: 'get',
+    params: data // 查询参数
   });
 }

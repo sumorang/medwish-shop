@@ -72,7 +72,7 @@
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
               v-if="userStore?.token && moneyAll"
             >
-              {{ productDetailObj?.productPrice ? fnComCurrency(Number(productDetailObj?.productPrice) + Number(moneyAll)).divide(100).format() : '0' }}
+              {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(Number(productDetailObj?.productPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
             <!-- 价格横线 -->
             <div
@@ -80,23 +80,23 @@
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
               v-else-if="userStore?.token && productDetailObj?.productPrice"
             >
-              {{ productDetailObj?.productPrice ? fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
+              {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
             </div>
             <div v-else-if="!userStore?.token" style="cursor: pointer;font-size: 18px;font-weight: 600;" @click="dialogStore.fnDialogLogin">
               Price: click <span style="color: #1890FF;">login</span> to view
             </div>
             <div class="article-price" v-if="userStore?.token && moneyAll">
               USD
-              {{ productDetailObj?.activityPrice ? fnComCurrency(Number(productDetailObj?.activityPrice) + Number(moneyAll)).divide(100).format() : '0' }}
+              {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(Number(productDetailObj?.activityPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
             <div class="article-price" v-else-if="userStore?.token && productDetailObj?.activityPrice">
-              USD {{ productDetailObj?.activityPrice ? fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
+              USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
             </div>
             <div class="article-save" v-if="userStore?.token && productDetailObj?.savePrice">
               {{ $t('product.saveStr') }}:
               <span
                 class="save-price"
-                >{{ productDetailObj?.savePrice ? fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
+                >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
               >
             </div>
           </template>
@@ -162,7 +162,9 @@
                 </div>
                 <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                   <div class="left-text">{{ item?.quantity }}+</div>
-                  <div class="right-text">{{ item?.discountUnitPrice ? fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}</div>
+                  <div class="right-text">
+                    {{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}
+                  </div>
                 </div>
               </div>
             </div>
@@ -230,7 +232,7 @@
                     }}
                   </template>
                   <template v-if="!route?.query?.pointexchangeFlag">
-                    {{ (userStore?.token && itemTwo?.selectionPrice) ? `(${ fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
+                    {{ (userStore?.token && itemTwo?.selectionPrice) ? `(${ proxy?.fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
                   </template>
                 </el-option>
               </el-select>
@@ -285,7 +287,7 @@
               >
                 <svg-icon icon-class="pdf1" />
                 {{ 'E-catalogue' }}
-                {{ (productDetailObj?.colorPages && productDetailObj?.colorPages.length > 1) ? '-' + (index + 1) : '' }}
+                {{ (productDetailObj?.colorPages && productDetailObj?.colorPages.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
               </div>
             </div>
             <!-- 产品资料 -->
@@ -298,7 +300,7 @@
               >
                 <svg-icon icon-class="pdf1" />
                 {{ 'Operation Manual' }}
-                {{ (productDetailObj?.brochure && productDetailObj?.brochure.length > 1) ? '-' + (index + 1) : '' }}
+                {{ (productDetailObj?.brochure && productDetailObj?.brochure.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
               </div>
             </div>
             <!-- 证书 -->
@@ -311,7 +313,7 @@
               >
                 <i class="icon-shop icon-shop-certificate"></i>
                 {{ 'Certificate' }}
-                {{ (productDetailObj?.certificate && productDetailObj?.certificate.length > 1) ? '-' + (index + 1) : '' }}
+                {{ (productDetailObj?.certificate && productDetailObj?.certificate.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
               </div>
             </div>
           </div>

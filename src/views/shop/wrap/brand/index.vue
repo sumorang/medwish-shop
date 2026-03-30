@@ -42,18 +42,18 @@
             Popular Products Recommendation
             <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY PRODUCTS</h6>
           </div>
-          <div class="brand-list-box">
+          <div class="brand-list-box" v-if="leftNavList && leftNavList?.length > 0">
             <div class="com-left-nav">
               <el-scrollbar>
                 <div class="scrollbar-flex-content">
                   <div
                     class="transition-3 left-nav-item scrollbar-demo-item"
-                    :class="{ 'active': item?.typeId == leftNavId }"
+                    :class="{ 'active': item?.id == leftNavIdObj?.departmentId || item?.id == leftNavIdBaObj?.id }"
                     v-for="item in leftNavList"
-                    :key="item?.typeId"
-                    @click="fnLeftNavClick(item)"
+                    :key="item?.id"
+                    @click="fnLeftNavBaClick(item)"
                   >
-                    {{ item?.typeName }}
+                    {{ item?.name }}
                   </div>
                 </div>
               </el-scrollbar>
@@ -63,12 +63,12 @@
                 <div class="scrollbar-flex-content">
                   <div
                     class="transition-3 left-nav-item scrollbar-demo-item"
-                    :class="{ 'active': item?.typeId == leftNavId }"
-                    v-for="item in leftNavList"
-                    :key="item?.typeId"
+                    :class="{ 'active': item?.id == leftNavIdObj?.id }"
+                    v-for="item in leftNavIdBaObj.deviceCategoryVos || []"
+                    :key="item?.id"
                     @click="fnLeftNavClick(item)"
                   >
-                    {{ item?.typeName }}
+                    {{ item?.name }}
                   </div>
                 </div>
               </el-scrollbar>
@@ -80,27 +80,28 @@
                     <div class="brand-model-left">BRAND NAME</div>
                   </div>
                   <el-collapse class="brand-collapse">
-                    <el-collapse-item title="Application Details" :name="index" v-for="(item, index) in 3">
+                    <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
                       <template #title>
                         <div style="width: 100%;" class="clearfix">
                           <div class="brand-model-left">
                             <div class="brand-model-img-box">
                               <div class="img-box">
-                                <imageCom
-                                  src="https://medwish.oss-us-west-1.aliyuncs.com/2025/02/27/c5f8540dfec848f1b3498bd39c9a91ca.jpg"
-                                  errorFlag="0"
-                                  :srcList="[]"
-                                  fit="contain"
-                                  :lazy="true"
-                                />
+                                <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
                               </div>
-                              <div class="text-uniline text-box" :title="'Mindray'">Mindray</div>
+                              <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                             </div>
                           </div>
                         </div>
                       </template>
                       <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
-                        <div class="xinghao-box" v-for="item in 10">BY-003C</div>
+                        <div
+                          class="xinghao-box"
+                          v-for="itemTwo in (item?.productVoList || [])"
+                          :key="itemTwo?.id"
+                          @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                        >
+                          {{ itemTwo?.productModel }}
+                        </div>
                       </div>
                     </el-collapse-item>
                   </el-collapse>
@@ -147,7 +148,7 @@
             </div>
 
             <!-- 右侧 Apply Now 按钮 -->
-            <button class="btn-gys">
+            <button class="btn-gys" @click="fnGoUrl('https://www.medwish.com/gys/login')">
               Apply Now
               <el-icon style="font-size: 16px;"><ArrowRightBold /></el-icon>
             </button>
@@ -159,7 +160,7 @@
 </template>
 
 <script setup lang="ts">
-import { listbrand } from '@/api/shop/common';
+import { listbrand, listbrandOutClassify } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
@@ -172,38 +173,81 @@ const router = useRouter();
 const brandOwnShow = ref(false as any);
 const brandList = ref([] as any);
 const fnGetBrandList = () => {
-  listbrand({ type: 1 }).then(res => {
-    brandList.value = res?.data || [];
+  listbrand({ type: 1, pageNum: 1, pageSize: 10000 }).then(res => {
+    brandList.value = res?.rows || [];
   })
 }
 fnGetBrandList();
 
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
+
 // 左边分类
 const leftNavList = ref([] as any);
-const leftNavId = ref(null as any);
+const leftNavIdObj = ref({} as any);
 const fnGetLeftNavList = () => {
-  leftNavList.value = [
-    { typeId: 1, typeName: '热门推荐' },
-    { typeId: 2, typeName: '热门推荐' },
-    { typeId: 3, typeName: '热门推荐' },
-    { typeId: 4, typeName: '热门推荐' },
-    { typeId: 5, typeName: '热门推荐' },
-    { typeId: 6, typeName: '热门推荐' },
-  ];
+  listbrandOutClassify().then(res => {
+    leftNavList.value = res?.data || [];
+    if(leftNavList.value && leftNavList.value?.length > 0) {
+      // 处理数据
+      let count = 0;
+      for(var i = 0; i < leftNavList.value?.length; i++) {
+        let item = leftNavList.value[i] || {};
+        let itemArr = item?.deviceCategoryVos || [];
+        for(var j = 0; j < itemArr?.length; j++) {
+          let itemTwo = itemArr[j] || {};
+          if(itemTwo?.departmentId && count == 0) {
+            leftNavIdObj.value = {
+              departmentId: itemTwo?.departmentId,
+              id: itemTwo?.id,
+            };
+            leftNavIdBaObj.value = item || {};
+            fnRefresh();
+            count++;
+            break;
+          }
+        }
+      }
+    }
+  })
 }
 fnGetLeftNavList();
-const fnLeftNavClick = (item: any) => {
-
+const leftNavIdBaObj = ref({} as any);
+const fnLeftNavBaClick = (item: any) => {
+  leftNavIdBaObj.value = item || {};
+}
+const fnLeftNavClick = (itemTwo: any, item: any = {}) => {
+  leftNavIdObj.value = {
+    departmentId: itemTwo?.departmentId,
+    id: itemTwo?.id,
+  };
+  fnRefresh();
 }
 // list
-const listArr = ref([{}] as any);
-const total = ref(1);
+const listArr = ref([] as any);
+const total = ref(0);
 const queryParams = ref({
   pageNum: 1,
-  pageSize: 12,
+  pageSize: 10,
 });
 const getList = () => {
-
+  listbrand({
+    ...queryParams.value,
+    type: 2,
+    deviceCategoryId: leftNavIdObj.value?.id || '',
+  }).then(res => {
+    listArr.value = res.rows || [];
+    total.value = res.total;
+  })
+}
+const fnRefresh = () => {
+  queryParams.value = {
+    pageNum: 1,
+    pageSize: 10,
+  };
+  getList();
 }
 </script>
 
@@ -246,7 +290,7 @@ const getList = () => {
     }
     &:hover {
       // font-size: 16px;
-      background-color: #fff;
+      background-color: #e9e7e7;
       color: var(--theme-green);
       box-shadow: 0 0 5px rgba(0, 0, 0, .06);
       .el-icon {
@@ -255,7 +299,7 @@ const getList = () => {
     }
     &.active {
       font-weight: bold;
-      background-color: #fff;
+      background-color: #e9e7e7;
       color: var(--theme-green);
       .el-icon {
         color: var(--theme-green);

@@ -50,15 +50,20 @@
             > -->
             <div class="com-left-affix" v-if="leftNavList && leftNavList?.length > 0">
               <div class="com-left-nav">
-                <div v-for="item in leftNavList" :key="item?.typeId">
-                  <div class="transition-3 left-nav-item" :class="{ 'active': item?.typeId == leftNavId }" @click="fnLeftNavClick(item)">
-                    {{ item?.typeName }}<el-icon><ArrowRight /></el-icon>
+                <div v-for="item in leftNavList" :key="item?.id">
+                  <div class="transition-3 left-nav-item" :class="{ 'active': item?.id == leftNavIdObj?.departmentId }">
+                    {{ item?.name }}<el-icon><ArrowRight /></el-icon>
                   </div>
-                  <!-- <div v-for="item in leftNavList" :key="item?.typeId" style="box-sizing: border-box;padding-left: 10px;">
-                    <div class="transition-3 left-nav-item" :class="{ 'active': item?.typeId == leftNavId }" @click="fnLeftNavClick(item)">
-                      {{ item?.typeName }}<el-icon><ArrowRight /></el-icon>
+                  <div v-for="itemTwo in item?.deviceCategoryVos || []" :key="itemTwo?.id">
+                    <div
+                      class="transition-3 left-nav-item"
+                      :class="{ 'active': itemTwo?.id == leftNavIdObj?.id }"
+                      @click="fnLeftNavClick(itemTwo, item)"
+                      style="padding-left: 26px;"
+                    >
+                      {{ itemTwo?.name }}<el-icon><ArrowRight /></el-icon>
                     </div>
-                  </div> -->
+                  </div>
                 </div>
               </div>
             </div>
@@ -72,31 +77,39 @@
                     <div class="brand-model-right">RECOMMENDATION MODELS</div>
                   </div>
                   <el-collapse class="brand-collapse">
-                    <el-collapse-item title="Application Details" :name="index" v-for="(item, index) in 3">
+                    <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
                       <template #title>
                         <div style="width: 100%;" class="clearfix">
                           <div class="brand-model-left">
                             <div class="brand-model-img-box">
                               <div class="img-box">
-                                <imageCom
-                                  src="https://medwish.oss-us-west-1.aliyuncs.com/2025/02/27/c5f8540dfec848f1b3498bd39c9a91ca.jpg"
-                                  errorFlag="0"
-                                  :srcList="[]"
-                                  fit="contain"
-                                  :lazy="true"
-                                />
+                                <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
                               </div>
-                              <div class="text-uniline text-box" :title="'Mindray'">Mindray</div>
+                              <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                             </div>
                           </div>
                           <div class="brand-model-right" style="height: 48px;overflow: hidden;">
                             <!-- 最多显示10个 -->
-                            <div class="xinghao-box" v-for="item in 10">BY-003C</div>
+                            <div
+                              class="xinghao-box"
+                              v-for="itemTwo in (item?.productVoList || [])?.slice(0, 10)"
+                              :key="itemTwo?.id"
+                              @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                            >
+                              {{ itemTwo?.productModel }}
+                            </div>
                           </div>
                         </div>
                       </template>
                       <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
-                        <div class="xinghao-box" v-for="item in 10">BY-003C</div>
+                        <div
+                          class="xinghao-box"
+                          v-for="itemTwo in (item?.productVoList || [])"
+                          :key="itemTwo?.id"
+                          @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                        >
+                          {{ itemTwo?.productModel }}
+                        </div>
                       </div>
                     </el-collapse-item>
                   </el-collapse>
@@ -142,7 +155,7 @@
           </div>
 
           <!-- 右侧 Apply Now 按钮 -->
-          <button class="btn-gys">
+          <button class="btn-gys" @click="fnGoUrl('https://www.medwish.com/gys/login')">
             Apply Now
             <el-icon style="font-size: 16px;"><ArrowRightBold /></el-icon>
           </button>
@@ -165,41 +178,76 @@ const router = useRouter();
 const brandOwnShow = ref(false as any);
 const brandList = ref([] as any);
 const fnGetBrandList = () => {
-  listbrand({ type: 1 }).then(res => {
-    brandList.value = res?.data || [];
+  listbrand({ type: 1, pageNum: 1, pageSize: 10000 }).then(res => {
+    brandList.value = res?.rows || [];
   })
 }
 fnGetBrandList();
 
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
+
 // 左边分类
 const leftNavList = ref([] as any);
-const leftNavId = ref(null as any);
+const leftNavIdObj = ref({} as any);
 const fnGetLeftNavList = () => {
   listbrandOutClassify().then(res => {
-
+    leftNavList.value = res?.data || [];
+    if(leftNavList.value && leftNavList.value?.length > 0) {
+      // 处理数据
+      let count = 0;
+      for(var i = 0; i < leftNavList.value?.length; i++) {
+        let item = leftNavList.value[i] || {};
+        let itemArr = item?.deviceCategoryVos || [];
+        for(var j = 0; j < itemArr?.length; j++) {
+          let itemTwo = itemArr[j] || {};
+          if(itemTwo?.departmentId && count == 0) {
+            leftNavIdObj.value = {
+              departmentId: itemTwo?.departmentId,
+              id: itemTwo?.id,
+            };
+            fnRefresh();
+            count++;
+            break;
+          }
+        }
+      }
+    }
   })
-  leftNavList.value = [
-    { typeId: 1, typeName: '热门推荐' },
-    { typeId: 2, typeName: '热门推荐' },
-    { typeId: 3, typeName: '热门推荐' },
-    { typeId: 4, typeName: '热门推荐' },
-    { typeId: 5, typeName: '热门推荐' },
-    { typeId: 6, typeName: '热门推荐' },
-  ];
 }
 fnGetLeftNavList();
-const fnLeftNavClick = (item: any) => {
-
+const fnLeftNavClick = (itemTwo: any, item: any = {}) => {
+  leftNavIdObj.value = {
+    departmentId: itemTwo?.departmentId,
+    id: itemTwo?.id,
+  };
+  fnRefresh();
 }
 // list
-const listArr = ref([{}] as any);
-const total = ref(1);
+const listArr = ref([] as any);
+const total = ref(0);
 const queryParams = ref({
   pageNum: 1,
-  pageSize: 12,
+  pageSize: 10,
 });
 const getList = () => {
-
+  listbrand({
+    ...queryParams.value,
+    type: 2,
+    deviceCategoryId: leftNavIdObj.value?.id || '',
+  }).then(res => {
+    listArr.value = res.rows || [];
+    total.value = res.total;
+  })
+}
+const fnRefresh = () => {
+  queryParams.value = {
+    pageNum: 1,
+    pageSize: 10,
+  };
+  getList();
 }
 </script>
 
@@ -239,6 +287,7 @@ const getList = () => {
   box-sizing: border-box;
   padding: 0;
   border-radius: 8px;
+  overflow: hidden;
   .left-nav-item {
     cursor: pointer;
     padding: 8px 16px;
@@ -269,7 +318,7 @@ const getList = () => {
     }
     &.active {
       font-weight: bold;
-      background-color: #fff;
+      background-color: #e9e7e7;
       color: var(--theme-green);
       .el-icon {
         color: var(--theme-green);

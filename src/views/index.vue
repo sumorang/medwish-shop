@@ -570,8 +570,8 @@ const fnJumpCountry = () => {
 // 品牌
 const brandList = ref([] as any);
 const fnGetBrandList = () => {
-  listbrand({ type: 1 }).then(res => {
-    brandList.value = res?.data || [];
+  listbrand({ type: 1, pageNum: 1, pageSize: 10000 }).then(res => {
+    brandList.value = res?.rows || [];
   })
 }
 
@@ -588,10 +588,13 @@ onMounted(() => {
 // token - 刷新
 watch(() => userStore.token, (val) => {
   if(val) {
+    fnGetAdvertisementObj();
     fnGetProductList(1);
     fnGetProductList(2);
     fnGetProductList(3);
     fnGetProductList(15);
+    fnGetSolutionList();
+    fnGetBrandList();
   }
 }, { deep: true });
 </script>

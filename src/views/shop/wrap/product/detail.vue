@@ -33,16 +33,16 @@
             v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
             v-if="userStore?.token && productDetailObj?.productPrice"
           >
-            {{ productDetailObj?.productPrice ? fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
+            {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
           </div>
           <div class="article-price" v-if="userStore?.token && productDetailObj?.activityPrice">
-            USD {{ productDetailObj?.activityPrice ? fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
+            USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
             <span class="unit">/{{ $t('product.setStr') }}</span>
             <div class="article-save">
               {{ $t('product.saveStr') }}:
               <span
                 class="save-price"
-                >{{ productDetailObj?.savePrice ? fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
+                >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
               >
             </div>
             <div class="sold">{{ $t('product.soldStr') }}: {{ productDetailObj?.sold || 0 }}</div>
@@ -109,7 +109,7 @@
               </div>
               <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                 <div class="left-text">{{ item?.quantity }}+</div>
-                <div class="right-text">{{ item?.discountUnitPrice ? fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}</div>
+                <div class="right-text">{{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}</div>
               </div>
             </div>
           </div>
@@ -178,7 +178,7 @@
                   }}
                 </template>
                 <template v-if="!route?.query?.pointexchangeFlag">
-                  {{ (userStore?.token && option?.selectionPrice) ? `(${ fnComCurrency(option?.selectionPrice).divide(100).format() })` : '' }}
+                  {{ (userStore?.token && option?.selectionPrice) ? `(${ proxy?.fnComCurrency(option?.selectionPrice).divide(100).format() })` : '' }}
                 </template>
               </template>
             </van-picker>
@@ -199,7 +199,7 @@
             >
               <svg-icon icon-class="pdf1" />
               {{ 'E-catalogue' }}
-              {{ (productDetailObj?.colorPages && productDetailObj?.colorPages.length > 1) ? '-' + (index + 1) : '' }}
+              {{ (productDetailObj?.colorPages && productDetailObj?.colorPages.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
             </div>
           </div>
           <!-- 产品资料 -->
@@ -212,7 +212,7 @@
             >
               <svg-icon icon-class="pdf1" />
               {{ 'Operation Manual' }}
-              {{ (productDetailObj?.brochure && productDetailObj?.brochure.length > 1) ? '-' + (index + 1) : '' }}
+              {{ (productDetailObj?.brochure && productDetailObj?.brochure.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
             </div>
           </div>
           <!-- 证书 -->
@@ -225,7 +225,7 @@
             >
               <i class="icon-shop icon-shop-certificate"></i>
               {{ 'Certificate' }}
-              {{ (productDetailObj?.certificate && productDetailObj?.certificate.length > 1) ? '-' + (index + 1) : '' }}
+              {{ (productDetailObj?.certificate && productDetailObj?.certificate.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
             </div>
           </div>
         </div>
@@ -405,10 +405,10 @@
       <div class="price-box">
         <div class="text-uniline">
           <span>{{ $t('common.totalFooterStr') }}:</span>
-          <span class="price">{{ activityPriceTotal ? fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
+          <span class="price">{{ activityPriceTotal ? proxy?.fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
         </div>
         <div class="text-uniline save">
-          {{ $t('common.saveFooterStr') }}: {{ savePriceTotal ? fnComCurrency(savePriceTotal).divide(100).format() : '0' }}
+          {{ $t('common.saveFooterStr') }}: {{ savePriceTotal ? proxy?.fnComCurrency(savePriceTotal).divide(100).format() : '0' }}
         </div>
       </div>
       <!-- 积分 - 钱 -->
