@@ -49,9 +49,9 @@
         <div style="width: 100%;margin-right: 0;" class="cursor flex-center other-login-item" @click="doSocialLogin('google')">
           <img src="@/assets/images/wrap/Login_icon_google@2x.png" alt="" />
         </div>
-        <!-- <div style="width: 50%;margin-right: 0;" class="cursor flex-center other-login-item" @click="doSocialLogin('facebook')">
+        <div style="width: 50%;margin-right: 0;" class="cursor flex-center other-login-item" @click="doSocialLogin('facebook')">
           <img src="@/assets/images/wrap/Login_icon_facebook@2x.png" alt="" />
-        </div> -->
+        </div>
         <!-- <div class="cursor flex-center other-login-item">
           <img src="@/assets/images/wrap/Login_icon_apple@2x.png" alt="" />
         </div> -->

@@ -862,25 +862,6 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
-            path: '/product-detail-brand',
-            component: () => import('@/views/shop/adapt/product/detailbrand.vue'),
-            name: 'productDetailBrand',
-            meta: {
-              title: 'Product Detail | Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: false,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              },
-              scrollTop: true, // 回到顶部按钮样式
-              bubbleFlag: true
-            }
-          },
-          {
             // 个人中心
             path: '/my',
             component: () => import('@/views/shop/adapt/my/index.vue'),

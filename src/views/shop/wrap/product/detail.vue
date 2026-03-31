@@ -11,11 +11,38 @@
         <div class="article-desc">
           {{ productDetailObj?.productName }}
         </div>
-        <!-- 积分 - 钱 -->
-        <template v-if="route?.query?.pointexchangeFlag">
-          <div class="article-price" v-if="productDetailObj?.activityPrice">
-            POINTS
-            {{ 
+        <template v-if="productDetailObj?.isForeignBrand == 1">
+          <div class="article-tip">
+            <div class="tip-li">
+              <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+              <span>High-resolution imaging technology for precise diagnosis.</span>
+            </div>
+            <div class="tip-li">
+              <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+              <span>Optimized workflow efficiency for high-volume clinics.</span>
+            </div>
+            <div class="tip-li">
+              <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+              <span>Comprehensive warranty and service support included.</span>
+            </div>
+          </div>
+          <div class="consult-box">
+            <div class="tit-text">Designated Assistance & Procurement</div>
+            <div class="info-text">Need help purchasing this specific model? Our team provides dedicated assistance for verified procurement.</div>
+            <button class="consult-btn-el" @click.stop="router.push('/contact-us')">
+              <span style="font-size: 16px;">
+                <van-icon name="phone-o" />
+              </span>
+              Consult Immediately
+            </button>
+          </div>
+        </template>
+        <template v-else>
+          <!-- 积分 - 钱 -->
+          <template v-if="route?.query?.pointexchangeFlag">
+            <div class="article-price" v-if="productDetailObj?.activityPrice">
+              POINTS
+              {{ 
             proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(5).format({ 
               symbol: '', // 不显示单位
               precision: 0, // 保留两位小数
@@ -23,57 +50,57 @@
               decimal: '.', // 小数点
               thousand: ',' // 千位分隔符
             })
-            }}
-          </div>
-        </template>
-        <template v-else>
-          <!-- 价格横线 -->
-          <div
-            class="orign-price"
-            v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
-            v-if="userStore?.token && productDetailObj?.productPrice"
-          >
-            {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
-          </div>
-          <div class="article-price" v-if="userStore?.token && productDetailObj?.activityPrice">
-            USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
-            <span class="unit">/{{ $t('product.setStr') }}</span>
-            <div class="article-save">
-              {{ $t('product.saveStr') }}:
-              <span
-                class="save-price"
-                >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
-              >
+              }}
             </div>
-            <div class="sold">{{ $t('product.soldStr') }}: {{ productDetailObj?.sold || 0 }}</div>
-          </div>
-        </template>
-        <!-- 起售量和批发信息 -->
-        <!-- 积分 - 钱 -->
-        <template v-if="route?.query?.pointexchangeFlag">
-          <div class="new-price-box" v-if="userStore?.token">
-            <div class="min-count">Min.Order {{ productDetailObj?.leastNum || 1 }} set</div>
+          </template>
+          <template v-else>
+            <!-- 价格横线 -->
             <div
-              class="price-btn"
-              @click="batchPriceShow = !batchPriceShow"
-              v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
+              class="orign-price"
+              v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
+              v-if="userStore?.token && productDetailObj?.productPrice"
             >
-              Quantity Price
+              {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
             </div>
-            <div
-              class="batch-price-box"
-              v-show="batchPriceShow"
-              v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
-            >
-              <div class="batch-price-title">Our quantity disocunts:</div>
-              <div class="batch-price-item title-box">
-                <div class="left-text">quantity</div>
-                <div class="right-text">points</div>
+            <div class="article-price" v-if="userStore?.token && productDetailObj?.activityPrice">
+              USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
+              <span class="unit">/{{ $t('product.setStr') }}</span>
+              <div class="article-save">
+                {{ $t('product.saveStr') }}:
+                <span
+                  class="save-price"
+                  >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
+                >
               </div>
-              <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
-                <div class="left-text">{{ item?.quantity }}+</div>
-                <div class="right-text" v-if="item?.discountUnitPrice">
-                  {{ 
+              <div class="sold">{{ $t('product.soldStr') }}: {{ productDetailObj?.sold || 0 }}</div>
+            </div>
+          </template>
+          <!-- 起售量和批发信息 -->
+          <!-- 积分 - 钱 -->
+          <template v-if="route?.query?.pointexchangeFlag">
+            <div class="new-price-box" v-if="userStore?.token">
+              <div class="min-count">Min.Order {{ productDetailObj?.leastNum || 1 }} set</div>
+              <div
+                class="price-btn"
+                @click="batchPriceShow = !batchPriceShow"
+                v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
+              >
+                Quantity Price
+              </div>
+              <div
+                class="batch-price-box"
+                v-show="batchPriceShow"
+                v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
+              >
+                <div class="batch-price-title">Our quantity disocunts:</div>
+                <div class="batch-price-item title-box">
+                  <div class="left-text">quantity</div>
+                  <div class="right-text">points</div>
+                </div>
+                <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
+                  <div class="left-text">{{ item?.quantity }}+</div>
+                  <div class="right-text" v-if="item?.discountUnitPrice">
+                    {{ 
                     proxy?.fnComCurrency(item?.discountUnitPrice).divide(5).format({ 
                       symbol: '', // 不显示单位
                       precision: 0, // 保留两位小数
@@ -81,93 +108,95 @@
                       decimal: '.', // 小数点
                       thousand: ',' // 千位分隔符
                     })
-                  }}
+                    }}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </template>
-        <template v-else>
-          <div class="new-price-box" v-if="userStore?.token">
-            <div class="min-count">Min.Order {{ productDetailObj?.leastNum || 1 }} set</div>
-            <div
-              class="price-btn"
-              @click="batchPriceShow = !batchPriceShow"
-              v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
-            >
-              Quantity Price
-            </div>
-            <div
-              class="batch-price-box"
-              v-show="batchPriceShow"
-              v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
-            >
-              <div class="batch-price-title">Our quantity disocunts:</div>
-              <div class="batch-price-item title-box">
-                <div class="left-text">quantity</div>
-                <div class="right-text">unit price</div>
+          </template>
+          <template v-else>
+            <div class="new-price-box" v-if="userStore?.token">
+              <div class="min-count">Min.Order {{ productDetailObj?.leastNum || 1 }} set</div>
+              <div
+                class="price-btn"
+                @click="batchPriceShow = !batchPriceShow"
+                v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
+              >
+                Quantity Price
               </div>
-              <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
-                <div class="left-text">{{ item?.quantity }}+</div>
-                <div class="right-text">{{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}</div>
+              <div
+                class="batch-price-box"
+                v-show="batchPriceShow"
+                v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
+              >
+                <div class="batch-price-title">Our quantity disocunts:</div>
+                <div class="batch-price-item title-box">
+                  <div class="left-text">quantity</div>
+                  <div class="right-text">unit price</div>
+                </div>
+                <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
+                  <div class="left-text">{{ item?.quantity }}+</div>
+                  <div class="right-text">
+                    {{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}
+                  </div>
+                </div>
               </div>
             </div>
+          </template>
+          <!-- 售后信息 -->
+          <div class="article-tip" v-if="productDetailObj?.warrantyInfo">
+            <div class="tip-li" v-for="(item, index) in productDetailObj?.warrantyInfo?.split('^&^')" :key="index">
+              <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+              <span>{{ item }}</span>
+            </div>
           </div>
-        </template>
-        <!-- 售后信息 -->
-        <div class="article-tip" v-if="productDetailObj?.warrantyInfo">
-          <div class="tip-li" v-for="(item, index) in productDetailObj?.warrantyInfo?.split('^&^')" :key="index">
-            <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
-            <span>{{ item }}</span>
+          <!-- 其他信息 -->
+          <div class="other-info-box" style="margin-top: 0.13rem;">
+            <div class="other-info-item" v-if="productDetailObj?.size">
+              <span class="other-info-tite">Product Size:</span>
+              <span>{{ productDetailObj?.size }}</span>
+            </div>
+            <div class="other-info-item" v-if="productDetailObj?.packingSize">
+              <span class="other-info-tite">Packing Size:</span>
+              <span>{{ productDetailObj?.packingSize }}</span>
+            </div>
+            <div class="other-info-item" v-if="productDetailObj?.port">
+              <span class="other-info-tite">Port:</span>
+              <span>{{ productDetailObj?.port }}</span>
+            </div>
           </div>
-        </div>
-        <!-- 其他信息 -->
-        <div class="other-info-box" style="margin-top: 0.13rem;">
-          <div class="other-info-item" v-if="productDetailObj?.size">
-            <span class="other-info-tite">Product Size:</span>
-            <span>{{ productDetailObj?.size }}</span>
-          </div>
-          <div class="other-info-item" v-if="productDetailObj?.packingSize">
-            <span class="other-info-tite">Packing Size:</span>
-            <span>{{ productDetailObj?.packingSize }}</span>
-          </div>
-          <div class="other-info-item" v-if="productDetailObj?.port">
-            <span class="other-info-tite">Port:</span>
-            <span>{{ productDetailObj?.port }}</span>
-          </div>
-        </div>
-        <!-- 选配 -->
-        <!-- 积分 - 钱 -->
-        <div
-          class="space-between-two-box com-vanform-box form-box"
-          v-if="productDetailObj?.productSelectionKeyVOList && productDetailObj?.productSelectionKeyVOList.length > 0"
-        >
-          <div class="space-between-two-item" v-for="(item, index) in productDetailObj?.productSelectionKeyVOList || []" :key="index">
-            <van-field
-              v-model="item.selectionValueStr"
-              :formatter="(val) => val || 'Without'"
-              right-icon="arrow"
-              readonly
-              name="id"
-              :label="item?.selectionKey"
-              placeholder=" "
-              :rules="[{ required: true, message: $t('common.selectHint') }]"
-              @click="showSelectionObj = { ...item, indexes: index }; showSelectionKey++; showSelectionPicker = true"
-            />
-          </div>
-          <van-popup v-model:show="showSelectionPicker" :key="showSelectionKey" position="bottom">
-            <!-- :columns-field-names="{ text: 'selectionValue'  }" -->
-            <van-picker
-              :confirm-button-text="$t('common.pickerConfirmBtnText')"
-              :cancel-button-text="$t('common.pickerCancelBtnText')"
-              :columns="[ { selectionValue: 'Without' }, ...(showSelectionObj?.productSelectionVoList || []) ]"
-              @confirm="onSelectionConfirm"
-              @cancel="showSelectionPicker = false"
-            >
-              <template #option="option">
-                {{ option?.selectionValue }}
-                <template v-if="route?.query?.pointexchangeFlag && userStore?.token && option?.selectionPrice">
-                  {{
+          <!-- 选配 -->
+          <!-- 积分 - 钱 -->
+          <div
+            class="space-between-two-box com-vanform-box form-box"
+            v-if="productDetailObj?.productSelectionKeyVOList && productDetailObj?.productSelectionKeyVOList.length > 0"
+          >
+            <div class="space-between-two-item" v-for="(item, index) in productDetailObj?.productSelectionKeyVOList || []" :key="index">
+              <van-field
+                v-model="item.selectionValueStr"
+                :formatter="(val) => val || 'Without'"
+                right-icon="arrow"
+                readonly
+                name="id"
+                :label="item?.selectionKey"
+                placeholder=" "
+                :rules="[{ required: true, message: $t('common.selectHint') }]"
+                @click="showSelectionObj = { ...item, indexes: index }; showSelectionKey++; showSelectionPicker = true"
+              />
+            </div>
+            <van-popup v-model:show="showSelectionPicker" :key="showSelectionKey" position="bottom">
+              <!-- :columns-field-names="{ text: 'selectionValue'  }" -->
+              <van-picker
+                :confirm-button-text="$t('common.pickerConfirmBtnText')"
+                :cancel-button-text="$t('common.pickerCancelBtnText')"
+                :columns="[ { selectionValue: 'Without' }, ...(showSelectionObj?.productSelectionVoList || []) ]"
+                @confirm="onSelectionConfirm"
+                @cancel="showSelectionPicker = false"
+              >
+                <template #option="option">
+                  {{ option?.selectionValue }}
+                  <template v-if="route?.query?.pointexchangeFlag && userStore?.token && option?.selectionPrice">
+                    {{
                     proxy?.fnComCurrency(option?.selectionPrice).divide(5).format({ 
                       symbol: '', // 不显示单位
                       precision: 0, // 保留两位小数
@@ -175,162 +204,187 @@
                       decimal: '.', // 小数点
                       thousand: ',' // 千位分隔符
                     })
-                  }}
+                    }}
+                  </template>
+                  <template v-if="!route?.query?.pointexchangeFlag">
+                    {{ (userStore?.token && option?.selectionPrice) ? `(${ proxy?.fnComCurrency(option?.selectionPrice).divide(100).format() })` : '' }}
+                  </template>
                 </template>
-                <template v-if="!route?.query?.pointexchangeFlag">
-                  {{ (userStore?.token && option?.selectionPrice) ? `(${ proxy?.fnComCurrency(option?.selectionPrice).divide(100).format() })` : '' }}
-                </template>
-              </template>
-            </van-picker>
-          </van-popup>
-        </div>
-        <!-- 证书和产品说明资料 -->
-        <div
-          class="file-info-box"
-          v-if="(productDetailObj?.colorPages && productDetailObj?.colorPages.length > 0) || (productDetailObj?.brochure && productDetailObj?.brochure.length > 0) || (productDetailObj?.certificate && productDetailObj?.certificate.length > 0)"
-        >
-          <!-- 产品彩页 -->
-          <div class="file-info-item">
-            <div
-              class="file-item red"
-              v-for="(item, index) in productDetailObj?.colorPages || []"
-              :key="index"
-              @click="fnGoUrl(item?.fileUrl || item?.url)"
-            >
-              <svg-icon icon-class="pdf1" />
-              {{ 'E-catalogue' }}
-              {{ (productDetailObj?.colorPages && productDetailObj?.colorPages.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
+              </van-picker>
+            </van-popup>
+          </div>
+          <!-- 证书和产品说明资料 -->
+          <div
+            class="file-info-box"
+            v-if="(productDetailObj?.colorPages && productDetailObj?.colorPages.length > 0) || (productDetailObj?.brochure && productDetailObj?.brochure.length > 0) || (productDetailObj?.certificate && productDetailObj?.certificate.length > 0)"
+          >
+            <!-- 产品彩页 -->
+            <div class="file-info-item">
+              <div
+                class="file-item red"
+                v-for="(item, index) in productDetailObj?.colorPages || []"
+                :key="index"
+                @click="fnGoUrl(item?.fileUrl || item?.url)"
+              >
+                <svg-icon icon-class="pdf1" />
+                {{ 'E-catalogue' }}
+                {{ (productDetailObj?.colorPages && productDetailObj?.colorPages.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
+              </div>
+            </div>
+            <!-- 产品资料 -->
+            <div class="file-info-item">
+              <div
+                class="file-item red"
+                v-for="(item, index) in productDetailObj?.brochure || []"
+                :key="index"
+                @click="fnGoUrl(item?.fileUrl || item?.url)"
+              >
+                <svg-icon icon-class="pdf1" />
+                {{ 'Operation Manual' }}
+                {{ (productDetailObj?.brochure && productDetailObj?.brochure.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
+              </div>
+            </div>
+            <!-- 证书 -->
+            <div class="file-info-item">
+              <div
+                class="file-item"
+                v-for="(item, index) in productDetailObj?.certificate || []"
+                :key="index"
+                @click="fnGoUrl(item?.fileUrl || item?.url)"
+              >
+                <i class="icon-shop icon-shop-certificate"></i>
+                {{ 'Certificate' }}
+                {{ (productDetailObj?.certificate && productDetailObj?.certificate.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
+              </div>
             </div>
           </div>
-          <!-- 产品资料 -->
-          <div class="file-info-item">
-            <div
-              class="file-item red"
-              v-for="(item, index) in productDetailObj?.brochure || []"
-              :key="index"
-              @click="fnGoUrl(item?.fileUrl || item?.url)"
-            >
-              <svg-icon icon-class="pdf1" />
-              {{ 'Operation Manual' }}
-              {{ (productDetailObj?.brochure && productDetailObj?.brochure.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
-            </div>
-          </div>
-          <!-- 证书 -->
-          <div class="file-info-item">
-            <div
-              class="file-item"
-              v-for="(item, index) in productDetailObj?.certificate || []"
-              :key="index"
-              @click="fnGoUrl(item?.fileUrl || item?.url)"
-            >
-              <i class="icon-shop icon-shop-certificate"></i>
-              {{ 'Certificate' }}
-              {{ (productDetailObj?.certificate && productDetailObj?.certificate.length > 1) ? '-' + (parseFloat(index + '') + 1) : '' }}
-            </div>
-          </div>
-        </div>
+        </template>
         <el-divider style="margin: 0.33rem auto;" />
         <div class="tab-box">
           <div class="tab-item" :class="{ 'active': scoreActive == 0 }" @click="scoreActive = 0">Description</div>
           <div class="tab-item" :class="{ 'active': scoreActive == 1 }" @click="scoreActive = 1">Reviews</div>
         </div>
         <div class="tab-content" v-show="scoreActive == 0">
-          <!-- 型号-品牌-原产地 -->
-          <div class="other-info-box" style="margin-bottom: 0.15rem;">
-            <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.productModel">
-              <span class="other-info-tite">Model:</span>
-              <span>{{ productDetailObj?.productModel }}</span>
-            </div>
-            <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.brand">
-              <span class="other-info-tite">Brand:</span>
-              <span>{{ productDetailObj?.brand }}</span>
-            </div>
-            <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.countryOfOrigin">
-              <span class="other-info-tite">Country of origin:</span>
-              <span>{{ productDetailObj?.countryOfOrigin }}</span>
-            </div>
-          </div>
-          <!-- 描述 -->
-          <div class="article-info">
-            <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
-            <div class="com-editor-detail">
-              <div class="ql-container ql-snow com-detail-box">
-                <div class="ql-editor">
-                  <div v-html="productDetailObj?.productDescribe"></div>
+          <template v-if="productDetailObj?.isForeignBrand == 1">
+            <!-- 描述 -->
+            <div class="article-info">
+              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <div class="com-editor-detail">
+                <div class="ql-container ql-snow com-detail-box">
+                  <div class="ql-editor">
+                    <div v-html="productDetailObj?.productDescribe"></div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <!-- 购买理由 -->
-          <div class="article-info">
-            <div class="main-title">Reason To Buy</div>
-            <div class="com-stats-box" v-if="productDetailObj?.purchaseReason">
-              <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.purchaseReason?.split('^&^')" :key="index">
-                <!-- <span></span> -->
-                {{ item }}
+            <!-- 免责说明 -->
+            <div class="liability-exemption-box">
+              <p style="margin-bottom: 10px;">[Disclaimer]</p>
+              <p>
+                Disclaimer: All Product-Related Data In This Section Is Sourced From Publicly Available Information From The Brand Or Other Legally
+                Disclosed Third-Party Information Channels. This Information Is For Reference Only. The brands and logos listed in this section belong
+                to their respective owners and are for industry information reference only.
+              </p>
+            </div>
+          </template>
+          <template v-else>
+            <!-- 型号-品牌-原产地 -->
+            <div class="other-info-box" style="margin-bottom: 0.15rem;">
+              <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.productModel">
+                <span class="other-info-tite">Model:</span>
+                <span>{{ productDetailObj?.productModel }}</span>
+              </div>
+              <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.brand">
+                <span class="other-info-tite">Brand:</span>
+                <span>{{ productDetailObj?.brand }}</span>
+              </div>
+              <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.countryOfOrigin">
+                <span class="other-info-tite">Country of origin:</span>
+                <span>{{ productDetailObj?.countryOfOrigin }}</span>
               </div>
             </div>
-          </div>
-          <!-- 技术参数 -->
-          <div class="article-info">
-            <div class="main-title">Parameters</div>
-            <div class="com-stats-box" v-if="productDetailObj?.size">
-              <div class="clearfix stats-item">
-                <span>Product Size:</span>
-                {{ productDetailObj?.size }}
+            <!-- 描述 -->
+            <div class="article-info">
+              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <div class="com-editor-detail">
+                <div class="ql-container ql-snow com-detail-box">
+                  <div class="ql-editor">
+                    <div v-html="productDetailObj?.productDescribe"></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.material">
-              <div class="clearfix stats-item">
-                <span>Materials:</span>
-                {{ productDetailObj?.material }}
+            <!-- 购买理由 -->
+            <div class="article-info">
+              <div class="main-title">Reason To Buy</div>
+              <div class="com-stats-box" v-if="productDetailObj?.purchaseReason">
+                <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.purchaseReason?.split('^&^')" :key="index">
+                  <!-- <span></span> -->
+                  {{ item }}
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.countryOfOrigin">
-              <div class="clearfix stats-item">
-                <span>Country of origin:</span>
-                {{ productDetailObj?.countryOfOrigin }}
+            <!-- 技术参数 -->
+            <div class="article-info">
+              <div class="main-title">Parameters</div>
+              <div class="com-stats-box" v-if="productDetailObj?.size">
+                <div class="clearfix stats-item">
+                  <span>Product Size:</span>
+                  {{ productDetailObj?.size }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.material">
+                <div class="clearfix stats-item">
+                  <span>Materials:</span>
+                  {{ productDetailObj?.material }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.countryOfOrigin">
+                <div class="clearfix stats-item">
+                  <span>Country of origin:</span>
+                  {{ productDetailObj?.countryOfOrigin }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.productAttrTpInfoList && productDetailObj?.productAttrTpInfoList.length > 0">
+                <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrTpInfoList || []" :key="item?.id">
+                  <span>{{ item?.attrKey }}:</span>
+                  {{ item?.attrValue }}
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.productAttrTpInfoList && productDetailObj?.productAttrTpInfoList.length > 0">
-              <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrTpInfoList || []" :key="item?.id">
-                <span>{{ item?.attrKey }}:</span>
-                {{ item?.attrValue }}
+            <!-- 包装说明 -->
+            <div class="article-info">
+              <div class="main-title">Packing Desrciption</div>
+              <div class="com-stats-box" v-if="productDetailObj?.productAttrPiInfoList && productDetailObj?.productAttrPiInfoList.length > 0">
+                <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrPiInfoList || []" :key="item?.id">
+                  <span>{{ item?.attrKey }}:</span>
+                  {{ item?.attrValue }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.packingSize">
+                <div class="clearfix stats-item">
+                  <span>Packing Size:</span>
+                  {{ productDetailObj?.packingSize }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.packingWay">
+                <div class="clearfix stats-item">
+                  <span>Package:</span>
+                  {{ productDetailObj?.packingWay }}
+                </div>
               </div>
             </div>
-          </div>
-          <!-- 包装说明 -->
-          <div class="article-info">
-            <div class="main-title">Packing Desrciption</div>
-            <div class="com-stats-box" v-if="productDetailObj?.productAttrPiInfoList && productDetailObj?.productAttrPiInfoList.length > 0">
-              <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrPiInfoList || []" :key="item?.id">
-                <span>{{ item?.attrKey }}:</span>
-                {{ item?.attrValue }}
+            <!-- 其他服务 -->
+            <div class="article-info">
+              <div class="main-title">Other Services</div>
+              <div class="com-stats-box" v-if="productDetailObj?.otherServices">
+                <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.otherServices?.split('^&^')" :key="index">
+                  <!-- <span></span> -->
+                  {{ item }}
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.packingSize">
-              <div class="clearfix stats-item">
-                <span>Packing Size:</span>
-                {{ productDetailObj?.packingSize }}
-              </div>
-            </div>
-            <div class="com-stats-box" v-if="productDetailObj?.packingWay">
-              <div class="clearfix stats-item">
-                <span>Package:</span>
-                {{ productDetailObj?.packingWay }}
-              </div>
-            </div>
-          </div>
-          <!-- 其他服务 -->
-          <div class="article-info">
-            <div class="main-title">Other Services</div>
-            <div class="com-stats-box" v-if="productDetailObj?.otherServices">
-              <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.otherServices?.split('^&^')" :key="index">
-                <!-- <span></span> -->
-                {{ item }}
-              </div>
-            </div>
-          </div>
+          </template>
         </div>
         <div class="clearfix tab-content score-cont-box" v-show="scoreActive == 1">
           <div class="title-box">Customer Review</div>
@@ -390,68 +444,81 @@
       </div>
     </div>
   </div>
-  <div class="footer" v-if="userStore?.token && activityPriceTotal">
-    <div class="footer-top">
-      <div class="footer-stepper-box">
-        <van-stepper v-model="stepNum" integer :min="productDetailObj?.leastNum || 1" :max="countMax" />
-      </div>
-      <div class="footer-top-colect" :class="{ 'active': collectFlag }" @click="fnCollectFlagChange(routeQueryId)">
-        <img v-if="collectFlag" src="@/assets/images/wrap/img/product_icon_like@2x.png" />
-        <img v-else src="@/assets/images/wrap/img/icon_collect.png" />
-        <span>{{ $t('product.wishlistStr') }}</span>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="price-box">
-        <div class="text-uniline">
-          <span>{{ $t('common.totalFooterStr') }}:</span>
-          <span class="price">{{ activityPriceTotal ? proxy?.fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
-        </div>
-        <div class="text-uniline save">
-          {{ $t('common.saveFooterStr') }}: {{ savePriceTotal ? proxy?.fnComCurrency(savePriceTotal).divide(100).format() : '0' }}
+  <template v-if="productDetailObj?.isForeignBrand == 1">
+    <div class="footer" v-if="userStore?.token">
+      <div class="footer-top" style="margin-bottom: 0;">
+        <div style="width: 100%;" class="footer-top-colect" :class="{ 'active': collectFlag }" @click="fnCollectFlagChange(routeQueryId)">
+          <img v-if="collectFlag" src="@/assets/images/wrap/img/product_icon_like@2x.png" />
+          <img v-else src="@/assets/images/wrap/img/icon_collect.png" />
+          <span>{{ $t('product.wishlistStr') }}</span>
         </div>
       </div>
-      <!-- 积分 - 钱 -->
-      <div class="btn-right">
-        <template v-if="route?.query?.pointexchangeFlag">
-          <!-- 到订单结算页 -->
-          <span class="pay-btn" @click="fnSettlement('pointexchangeFlag')">{{ $t('product.checkFooterStr') }}</span>
-        </template>
-        <template v-else>
-          <!-- 在购物车加，但不跳转至购物车 -->
-          <span class="add-btn" @click="fnAddShopCart">{{ $t('product.cartFooterStr') }}</span>
-          <!-- 到订单结算页 -->
-          <span class="pay-btn" @click="fnSettlement">{{ $t('product.checkFooterStr') }}</span>
-        </template>
+    </div>
+  </template>
+  <template v-else>
+    <div class="footer" v-if="userStore?.token && activityPriceTotal">
+      <div class="footer-top">
+        <div class="footer-stepper-box">
+          <van-stepper v-model="stepNum" integer :min="productDetailObj?.leastNum || 1" :max="countMax" />
+        </div>
+        <div class="footer-top-colect" :class="{ 'active': collectFlag }" @click="fnCollectFlagChange(routeQueryId)">
+          <img v-if="collectFlag" src="@/assets/images/wrap/img/product_icon_like@2x.png" />
+          <img v-else src="@/assets/images/wrap/img/icon_collect.png" />
+          <span>{{ $t('product.wishlistStr') }}</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="price-box">
+          <div class="text-uniline">
+            <span>{{ $t('common.totalFooterStr') }}:</span>
+            <span class="price">{{ activityPriceTotal ? proxy?.fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
+          </div>
+          <div class="text-uniline save">
+            {{ $t('common.saveFooterStr') }}: {{ savePriceTotal ? proxy?.fnComCurrency(savePriceTotal).divide(100).format() : '0' }}
+          </div>
+        </div>
+        <!-- 积分 - 钱 -->
+        <div class="btn-right">
+          <template v-if="route?.query?.pointexchangeFlag">
+            <!-- 到订单结算页 -->
+            <span class="pay-btn" @click="fnSettlement('pointexchangeFlag')">{{ $t('product.checkFooterStr') }}</span>
+          </template>
+          <template v-else>
+            <!-- 在购物车加，但不跳转至购物车 -->
+            <span class="add-btn" @click="fnAddShopCart">{{ $t('product.cartFooterStr') }}</span>
+            <!-- 到订单结算页 -->
+            <span class="pay-btn" @click="fnSettlement">{{ $t('product.checkFooterStr') }}</span>
+          </template>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="btn-box footer quotation-box" v-else-if="userStore?.token">
-    <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnQuotation(productDetailObj)">
-      {{ $t("common.quotationStr") }}
-    </van-button>
-  </div>
-  <div class="btn-box footer quotation-box" v-else>
-    <van-button
-      class="com-van-btn round-four"
-      style="width: calc(50% - 6px); padding: 0; margin-right: 12px;"
-      type="primary"
-      size="normal"
-      @click.stop="router.push('/login')"
-    >
-      {{ $t("common.loginToViewThePriceStr") }}
-    </van-button>
-    <van-button
-      class="com-van-btn round-four"
-      style="width: calc(50% - 6px); padding: 0;"
-      type="primary"
-      size="normal"
-      plain
-      @click.stop="fnQuotation(productDetailObj)"
-    >
-      {{ $t("common.quotationStr") }}
-    </van-button>
-  </div>
+    <div class="btn-box footer quotation-box" v-else-if="userStore?.token">
+      <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnQuotation(productDetailObj)">
+        {{ $t("common.quotationStr") }}
+      </van-button>
+    </div>
+    <div class="btn-box footer quotation-box" v-else>
+      <van-button
+        class="com-van-btn round-four"
+        style="width: calc(50% - 6px); padding: 0; margin-right: 12px;"
+        type="primary"
+        size="normal"
+        @click.stop="router.push('/login')"
+      >
+        {{ $t("common.loginToViewThePriceStr") }}
+      </van-button>
+      <van-button
+        class="com-van-btn round-four"
+        style="width: calc(50% - 6px); padding: 0;"
+        type="primary"
+        size="normal"
+        plain
+        @click.stop="fnQuotation(productDetailObj)"
+      >
+        {{ $t("common.quotationStr") }}
+      </van-button>
+    </div>
+  </template>
 </template>
 
 <script setup lang="ts">
@@ -1424,5 +1491,66 @@ onMounted(() => {
     padding-right: 5px;
     text-transform: capitalize;
   }
+}
+// 外商产品
+.consult-box {
+  margin-top: 10px;
+  background-color: #f0f9f0;
+  border: 1px solid #81c784;
+  border-radius: 12px;
+  padding: 15px;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 36px;
+    opacity: 0.1;
+    width: 60px;
+    height: 60px;
+    background: url(@/assets/icons/png/customer-service-line.png) center no-repeat;
+    background-size: contain;
+  }
+  .tit-text {
+    font-size: 16px;
+    color: #2e7d32;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+  }
+  .info-text {
+    font-size: 14px;
+    color: #558b58;
+    margin: 0 0 12px 0;
+    line-height: 1.5;
+    max-width: 80%;
+  }
+  .consult-btn-el {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+    transition: background-color 0.2s ease;
+    &:hover {
+      background-color: #388e3c;
+    }
+  }
+}
+.liability-exemption-box {
+  box-sizing: border-box;
+  padding: 0px 0 30px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.4;
 }
 </style>

@@ -79,32 +79,39 @@
                   <div class="clearfix brand-model-title" style="padding-top: 0;">
                     <div class="brand-model-left">BRAND NAME</div>
                   </div>
-                  <el-collapse class="brand-collapse">
-                    <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
-                      <template #title>
-                        <div style="width: 100%;" class="clearfix">
-                          <div class="brand-model-left">
-                            <div class="brand-model-img-box">
-                              <div class="img-box">
-                                <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                  <div v-loading="loading">
+                    <el-collapse class="brand-collapse">
+                      <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
+                        <template #title>
+                          <div style="width: 100%;" class="clearfix">
+                            <div class="brand-model-left">
+                              <div class="brand-model-img-box">
+                                <div class="img-box">
+                                  <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                                </div>
+                                <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                               </div>
-                              <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                             </div>
                           </div>
+                        </template>
+                        <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
+                          <div
+                            class="xinghao-box"
+                            v-for="itemTwo in (item?.productVoList || [])"
+                            :key="itemTwo?.id"
+                            @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                          >
+                            {{ itemTwo?.productModel }}
+                          </div>
                         </div>
-                      </template>
-                      <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
-                        <div
-                          class="xinghao-box"
-                          v-for="itemTwo in (item?.productVoList || [])"
-                          :key="itemTwo?.id"
-                          @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
-                        >
-                          {{ itemTwo?.productModel }}
-                        </div>
+                      </el-collapse-item>
+                    </el-collapse>
+                    <div class="com-list-no" style="padding: 0 10px;" v-if="!(listArr && listArr.length > 0)">
+                      <div class="img">
+                        <img src="@/assets/images/wishlistImg.png" alt="" />
                       </div>
-                    </el-collapse-item>
-                  </el-collapse>
+                    </div>
+                  </div>
                   <div class="note-box">
                     Note: The Top Ten brand data is sourced from global medical device market share reports, industry authority rankings, and MedWish
                     platform transactiondata
@@ -226,6 +233,7 @@ const fnLeftNavClick = (itemTwo: any, item: any = {}) => {
   fnRefresh();
 }
 // list
+const loading = ref(false as boolean);
 const listArr = ref([] as any);
 const total = ref(0);
 const queryParams = ref({
@@ -233,13 +241,17 @@ const queryParams = ref({
   pageSize: 10,
 });
 const getList = () => {
+  loading.value = true;
   listbrand({
     ...queryParams.value,
     type: 2,
     deviceCategoryId: leftNavIdObj.value?.id || '',
   }).then(res => {
+    loading.value = false;
     listArr.value = res.rows || [];
     total.value = res.total;
+  }).catch(() => {
+    loading.value = false;
   })
 }
 const fnRefresh = () => {

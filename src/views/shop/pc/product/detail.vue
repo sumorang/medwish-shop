@@ -10,7 +10,7 @@
   <div class="article product-detail">
     <template v-if="productShowFlag == 'true'">
       <div class="detail-item-box detail-img-box">
-        <div class="title-box">{{ productDetailObj?.productName }}</div>
+        <div class="title-box" v-if="!(productDetailObj?.isForeignBrand == 1)">{{ productDetailObj?.productName }}</div>
         <div class="img-cont" style="text-align: center;">
           <!-- (Number(appStore.winW) * 0.96 - 136) -->
           <SwiperDetail
@@ -45,8 +45,36 @@
             </div>
           </div>
         </div>
-        <div class="info-cont">
-          <!-- CODE:{{ productDetailObj?.productCode || '' }} -->
+        <!-- 外商产品 -->
+        <div class="info-cont" v-if="productDetailObj?.isForeignBrand == 1">
+          <div style="font-size: 16px; color: #4CAF50; margin-bottom: 10px;">{{ productDetailObj?.productModel || '' }}</div>
+          <div class="title-box" style="padding: 0;">{{ productDetailObj?.productName }}</div>
+          <div class="article-tip">
+            <div class="tip-li">
+              <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+              <span>High-resolution imaging technology for precise diagnosis.</span>
+            </div>
+            <div class="tip-li">
+              <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+              <span>Optimized workflow efficiency for high-volume clinics.</span>
+            </div>
+            <div class="tip-li">
+              <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+              <span>Comprehensive warranty and service support included.</span>
+            </div>
+          </div>
+          <div class="consult-box">
+            <div class="tit-text">Designated Assistance & Procurement</div>
+            <div class="info-text">Need help purchasing this specific model? Our team provides dedicated assistance for verified procurement.</div>
+            <button class="consult-btn-el" @click.stop="router.push('/contact-us')">
+              <span style="font-size: 28px;">
+                <van-icon name="phone-o" />
+              </span>
+              Consult Immediately
+            </button>
+          </div>
+        </div>
+        <div class="info-cont" v-else>
           <div class="info-top">
             <el-rate v-model="rateAll" disabled /><span>Min.Order {{ productDetailObj?.leastNum || 1 }}set</span>
           </div>
@@ -325,102 +353,126 @@
           <div class="tab-item" :class="{ 'active': scoreActive == 1 }" @click="scoreActive = 1">Reviews</div>
         </div>
         <div class="tab-content" v-show="scoreActive == 0">
-          <!-- 型号-品牌-原产地 -->
-          <div class="other-info-box" style="margin-top: 20px;">
-            <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.productModel">
-              <span class="other-info-tite">Model:</span>
-              <span>{{ productDetailObj?.productModel }}</span>
-            </div>
-            <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.brand">
-              <span class="other-info-tite">Brand:</span>
-              <span>{{ productDetailObj?.brand }}</span>
-            </div>
-            <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.countryOfOrigin">
-              <span class="other-info-tite">Country of origin:</span>
-              <span>{{ productDetailObj?.countryOfOrigin }}</span>
-            </div>
-          </div>
-          <!-- 描述 -->
-          <div class="article-info">
-            <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
-            <div class="com-editor-detail">
-              <div class="ql-container ql-snow com-detail-box">
-                <div class="ql-editor">
-                  <div v-html="productDetailObj?.productDescribe"></div>
+          <template v-if="productDetailObj?.isForeignBrand == 1">
+            <!-- 描述 -->
+            <div class="article-info">
+              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <div class="com-editor-detail">
+                <div class="ql-container ql-snow com-detail-box">
+                  <div class="ql-editor">
+                    <div v-html="productDetailObj?.productDescribe"></div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <!-- 购买理由 -->
-          <div class="article-info">
-            <div class="main-title">Reason To Buy</div>
-            <div class="com-stats-box" v-if="productDetailObj?.purchaseReason">
-              <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.purchaseReason?.split('^&^')" :key="index">
-                <!-- <span></span> -->
-                {{ item }}
+            <!-- 免责说明 -->
+            <div class="liability-exemption-box">
+              <p style="margin-bottom: 10px;">[Disclaimer]</p>
+              <p>
+                Disclaimer: All Product-Related Data In This Section Is Sourced From Publicly Available Information From The Brand Or Other Legally
+                Disclosed Third-Party Information Channels. This Information Is For Reference Only. The brands and logos listed in this section belong
+                to their respective owners and are for industry information reference only.
+              </p>
+            </div>
+          </template>
+          <template v-else>
+            <!-- 型号-品牌-原产地 -->
+            <div class="other-info-box" style="margin-top: 20px;">
+              <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.productModel">
+                <span class="other-info-tite">Model:</span>
+                <span>{{ productDetailObj?.productModel }}</span>
+              </div>
+              <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.brand">
+                <span class="other-info-tite">Brand:</span>
+                <span>{{ productDetailObj?.brand }}</span>
+              </div>
+              <div class="other-info-item" style="color: #000; display: inline-block; margin-right: 20px;" v-if="productDetailObj?.countryOfOrigin">
+                <span class="other-info-tite">Country of origin:</span>
+                <span>{{ productDetailObj?.countryOfOrigin }}</span>
               </div>
             </div>
-          </div>
-          <!-- 技术参数 -->
-          <div class="article-info">
-            <div class="main-title">Parameters</div>
-            <div class="com-stats-box" v-if="productDetailObj?.size">
-              <div class="clearfix stats-item">
-                <span>Product Size:</span>
-                {{ productDetailObj?.size }}
+            <!-- 描述 -->
+            <div class="article-info">
+              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <div class="com-editor-detail">
+                <div class="ql-container ql-snow com-detail-box">
+                  <div class="ql-editor">
+                    <div v-html="productDetailObj?.productDescribe"></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.material">
-              <div class="clearfix stats-item">
-                <span>Materials:</span>
-                {{ productDetailObj?.material }}
+            <!-- 购买理由 -->
+            <div class="article-info">
+              <div class="main-title">Reason To Buy</div>
+              <div class="com-stats-box" v-if="productDetailObj?.purchaseReason">
+                <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.purchaseReason?.split('^&^')" :key="index">
+                  <!-- <span></span> -->
+                  {{ item }}
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.countryOfOrigin">
-              <div class="clearfix stats-item">
-                <span>Country of origin:</span>
-                {{ productDetailObj?.countryOfOrigin }}
+            <!-- 技术参数 -->
+            <div class="article-info">
+              <div class="main-title">Parameters</div>
+              <div class="com-stats-box" v-if="productDetailObj?.size">
+                <div class="clearfix stats-item">
+                  <span>Product Size:</span>
+                  {{ productDetailObj?.size }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.material">
+                <div class="clearfix stats-item">
+                  <span>Materials:</span>
+                  {{ productDetailObj?.material }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.countryOfOrigin">
+                <div class="clearfix stats-item">
+                  <span>Country of origin:</span>
+                  {{ productDetailObj?.countryOfOrigin }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.productAttrTpInfoList && productDetailObj?.productAttrTpInfoList.length > 0">
+                <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrTpInfoList || []" :key="item?.id">
+                  <span>{{ item?.attrKey }}:</span>
+                  {{ item?.attrValue }}
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.productAttrTpInfoList && productDetailObj?.productAttrTpInfoList.length > 0">
-              <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrTpInfoList || []" :key="item?.id">
-                <span>{{ item?.attrKey }}:</span>
-                {{ item?.attrValue }}
+            <!-- 包装说明 -->
+            <div class="article-info">
+              <div class="main-title">Packing Desrciption</div>
+              <div class="com-stats-box" v-if="productDetailObj?.productAttrPiInfoList && productDetailObj?.productAttrPiInfoList.length > 0">
+                <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrPiInfoList || []" :key="item?.id">
+                  <span>{{ item?.attrKey }}:</span>
+                  {{ item?.attrValue }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.packingSize">
+                <div class="clearfix stats-item">
+                  <span>Packing Size:</span>
+                  {{ productDetailObj?.packingSize }}
+                </div>
+              </div>
+              <div class="com-stats-box" v-if="productDetailObj?.packingWay">
+                <div class="clearfix stats-item">
+                  <span>Package:</span>
+                  {{ productDetailObj?.packingWay }}
+                </div>
               </div>
             </div>
-          </div>
-          <!-- 包装说明 -->
-          <div class="article-info">
-            <div class="main-title">Packing Desrciption</div>
-            <div class="com-stats-box" v-if="productDetailObj?.productAttrPiInfoList && productDetailObj?.productAttrPiInfoList.length > 0">
-              <div class="clearfix stats-item" v-for="item in productDetailObj?.productAttrPiInfoList || []" :key="item?.id">
-                <span>{{ item?.attrKey }}:</span>
-                {{ item?.attrValue }}
+            <!-- 其他服务 -->
+            <div class="article-info">
+              <div class="main-title">Other Services</div>
+              <div class="com-stats-box" v-if="productDetailObj?.otherServices">
+                <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.otherServices?.split('^&^')" :key="index">
+                  <!-- <span></span> -->
+                  {{ item }}
+                </div>
               </div>
             </div>
-            <div class="com-stats-box" v-if="productDetailObj?.packingSize">
-              <div class="clearfix stats-item">
-                <span>Packing Size:</span>
-                {{ productDetailObj?.packingSize }}
-              </div>
-            </div>
-            <div class="com-stats-box" v-if="productDetailObj?.packingWay">
-              <div class="clearfix stats-item">
-                <span>Package:</span>
-                {{ productDetailObj?.packingWay }}
-              </div>
-            </div>
-          </div>
-          <!-- 其他服务 -->
-          <div class="article-info">
-            <div class="main-title">Other Services</div>
-            <div class="com-stats-box" v-if="productDetailObj?.otherServices">
-              <div class="clearfix stats-item" v-for="(item, index) in productDetailObj?.otherServices?.split('^&^')" :key="index">
-                <!-- <span></span> -->
-                {{ item }}
-              </div>
-            </div>
-          </div>
+          </template>
         </div>
         <div class="clearfix tab-content score-cont-box" v-show="scoreActive == 1">
           <div class="title-box" style="text-transform: capitalize;">customer review</div>
@@ -1399,5 +1451,65 @@ watch(() => userStore.token, (val) => {
     padding-right: 5px;
     text-transform: capitalize;
   }
+}
+// 外商产品
+.consult-box {
+  background-color: #f0f9f0;
+  border: 1px solid #81c784;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 26px;
+    opacity: 0.1;
+    width: 80px;
+    height: 80px;
+    background: url(@/assets/icons/png/customer-service-line.png) center no-repeat;
+    background-size: contain;
+  }
+  .tit-text {
+    font-size: 22px;
+    color: #2e7d32;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    line-height: 1.3;
+  }
+  .info-text {
+    font-size: 16px;
+    color: #558b58;
+    margin: 0 0 24px 0;
+    line-height: 1.5;
+    max-width: 80%;
+  }
+  .consult-btn-el {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 48px;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+    transition: background-color 0.2s ease;
+    &:hover {
+      background-color: #388e3c;
+    }
+  }
+}
+.liability-exemption-box {
+  box-sizing: border-box;
+  padding: 50px 0 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.4;
 }
 </style>

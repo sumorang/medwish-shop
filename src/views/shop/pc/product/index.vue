@@ -1,5 +1,4 @@
 <template>
-  <!-- 注意331：缺少左边分类 -->
   <div class="crumbs-cont" v-if="route?.query?.brandFlag">
     <div class="crumbs-box">
       <el-breadcrumb separator="/">
