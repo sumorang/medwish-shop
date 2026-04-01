@@ -36,7 +36,7 @@
           </div>
         </div>
       </div>
-      <div class="brand-gou-bg" style="margin-top: 15px;">
+      <div class="brand-gou-bg" style="margin-top: 15px;" v-if="leftNavList && leftNavList?.length > 0">
         <div class="brand-gou-box brand-gou-pc">
           <div class="index-title-box pc-identical" style="color: #000;margin-bottom: 10px;">
             Popular Products Recommendation

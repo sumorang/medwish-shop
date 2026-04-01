@@ -316,7 +316,7 @@ const fnGetShoppingCartList = () => {
   getShoppingCartList().then(async res => {
     loading.value = false;
     Toast.clear();
-    // 假数据开始 - 注意319
+    // 假数据开始
     let cartAllArr = [ ...res.data?.shopCarts || [] ];
     cartAllArr.push({
       ...res.data?.shopCarts?.[0],
@@ -466,7 +466,6 @@ watch(() => cartAllObj.cartAllList, (val) => {
     checkboxList.value = resArr;
 }, { deep: true, immediate: true });
 const handleAllClick = () => {
-  // 注意319 - bug - 全局全选操作了后，要触发接口
   nextTick(() => {
     Object.values(shopCheckboxRefs.value).forEach(checkboxGroup => {
       if (checkboxGroup) {
@@ -592,11 +591,9 @@ const fnCartShare = () => {
 }
 // 口袋删除
 const fnPocketDel = () => {
-  // 注意319 - 参考购物车删除
 }
 // 设置默认口袋
 const fnPocketDefault = () => {
-  // 注意319 - 参考购物车删除
 }
 // 口袋新增
 const fnAddPocket = () => {
