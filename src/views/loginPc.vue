@@ -42,7 +42,7 @@
           <div class="cursor flex-center other-login-item" style="width: 100%;" @click="doSocialLogin('google')">
             <img src="@/assets/images/wrap/Login_icon_google@2x.png" alt="" />
           </div>
-          <div class="cursor flex-center other-login-item" @click="doSocialLogin('facebook')">
+          <div class="cursor flex-center other-login-item" style="width: 100%;margin-top: 10px;" @click="doSocialLogin('facebook')">
             <img src="@/assets/images/wrap/Login_icon_facebook@2x.png" alt="" />
           </div>
           <!-- <div class="cursor flex-center other-login-item">

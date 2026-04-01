@@ -45,11 +45,11 @@
         {{ $t('login.dividerStr') }}
       </van-divider>
       <!-- 注意老功能：第三方登录没写完 -->
-      <div class="other-login-cont" style="display: flex; justify-content: space-between;">
+      <div class="other-login-cont">
         <div style="width: 100%;margin-right: 0;" class="cursor flex-center other-login-item" @click="doSocialLogin('google')">
           <img src="@/assets/images/wrap/Login_icon_google@2x.png" alt="" />
         </div>
-        <div style="width: 50%;margin-right: 0;" class="cursor flex-center other-login-item" @click="doSocialLogin('facebook')">
+        <div style="width: 100%;margin-right: 0;margin-top: 10px;" class="cursor flex-center other-login-item" @click="doSocialLogin('facebook')">
           <img src="@/assets/images/wrap/Login_icon_facebook@2x.png" alt="" />
         </div>
         <!-- <div class="cursor flex-center other-login-item">
@@ -257,7 +257,8 @@ onMounted(() => {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: calc(100% - 2.64rem);
+    // height: calc(100% - 2.64rem);
+    height: calc(100% - 2.3rem);
     background: #FFFFFF;
     border-radius: 0.35rem 0.35rem 0 0;
 

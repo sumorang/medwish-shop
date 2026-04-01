@@ -201,6 +201,9 @@
                     <div class="cursor flex-center other-login-item" @click="doSocialLogin('google')">
                       <img src="@/assets/images/wrap/Login_icon_google@2x.png" alt="" />
                     </div>
+                    <div class="cursor flex-center other-login-item" style="margin-top: 5px;" @click="doSocialLogin('facebook')">
+                      <img src="@/assets/images/wrap/Login_icon_facebook@2x.png" alt="" />
+                    </div>
                   </div>
                 </div>
               </div>

@@ -570,7 +570,7 @@ const fnJumpCountry = () => {
 // 品牌
 const brandList = ref([] as any);
 const fnGetBrandList = () => {
-  listbrand({ type: 1, pageNum: 1, pageSize: 10000 }).then(res => {
+  listbrand({ type: 1, pageNum: 1, pageSize: 10000, status: '1' }).then(res => {
     brandList.value = res?.rows || [];
   })
 }
