@@ -58,7 +58,7 @@ export enum HttpStatus {
   /**
    * 系统内部错误
    */
-  SERVER_ERROR = 500,
+  SERVER_ERROR = 550,
   /**
    * 接口未实现
    */

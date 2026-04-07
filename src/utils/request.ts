@@ -199,7 +199,7 @@ service.interceptors.response.use(
     } else if (code === HttpStatus.WARN) {
       // 统一报错
       let magStr = msg && msg.length < 255 ? msg : 'operation failure';
-      ElMessage({ message: magStr || 'network error,please try again later', type: 'warning' });
+      // ElMessage({ message: magStr || 'network error,please try again later', type: 'warning' });
       // ElMessage({ message: 'network error,please try again later', type: 'warning' });
       return Promise.reject(new Error(msg));
     } else if (code !== HttpStatus.SUCCESS) {
@@ -223,7 +223,7 @@ service.interceptors.response.use(
     }
     // 统一报错
     let magStr = message && message.length < 255 ? message : 'operation failure';
-    ElMessage({ message: magStr || 'network error,please try again later', type: 'error', duration: 5 * 1000 });
+    // ElMessage({ message: magStr || 'network error,please try again later', type: 'error', duration: 5 * 1000 });
     // ElMessage({ message: 'network error,please try again later', type: 'error', duration: 5 * 1000 });
     return Promise.reject(error);
   }
@@ -250,13 +250,13 @@ export function download(url: string, params: any, fileName: string) {
         const resText = await resp.data.text();
         const rspObj = JSON.parse(resText);
         const errMsg = errorCode[rspObj.code] || rspObj.msg || errorCode['default'];
-        ElMessage.error(errMsg);
+        // ElMessage.error(errMsg);
       }
       downloadLoadingInstance.close();
     }).catch((r: any) => {
       console.error(r);
       //  中文提示 - 下载文件出现错误，请联系管理员！
-      ElMessage.error('Error downloading file, please contact administrator!');
+      // ElMessage.error('Error downloading file, please contact administrator!');
       downloadLoadingInstance.close();
     });
 }
