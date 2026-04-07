@@ -2243,3 +2243,17 @@ body {
 .van-dialog {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
+
+.huangguang-bef {
+  position: relative;
+}
+.huangguang-box {
+  position: absolute;
+  z-index: 3;
+  top: -10px;
+  right: 10px;
+  i {
+    font-size: 24px;
+    color: #fdb722;
+  }
+}

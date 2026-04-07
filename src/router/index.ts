@@ -136,7 +136,7 @@ export const constantRoutes: RouteOption[] = [
           // 常用弹框
           subscriptionView: () => import('@/views/shop/pc/subscription.vue'), // 订阅 - pc
           quotationView: () => import('@/views/shop/adapt/product/quotation.vue'), // quotation
-          registerView: () => import('@/views/register.vue'), // pc
+          registerView: () => import('@/views/signin.vue'), // pc
           loginView: () => import('@/views/login.vue'), // pc
           forgotView: () => import('@/views/forgot.vue'), // pc
           addressEditView: () => import('@/views/shop/adapt/address/edit.vue'),

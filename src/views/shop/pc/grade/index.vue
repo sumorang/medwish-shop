@@ -15,8 +15,13 @@
           <!-- 头部 -->
           <div class="flex-normal grade-top-box" style="justify-content: space-between;">
             <div class="flex-normal left-img-cont" style="justify-content: flex-start;">
-              <div class="profile-img">
-                <imageCom :src="userStore.userInfo?.avatar" errorFlag="6" :srcList="[]" fit="cover" :lazy="true" :watermarkFlag="true" />
+              <div class="huangguang-bef">
+                <div class="huangguang-box" v-if="userStore?.userInfo?.yearCard">
+                  <i class="icon-shop icon-shop-huangguan2"></i>
+                </div>
+                <div class="profile-img">
+                  <imageCom :src="userStore.userInfo?.avatar" errorFlag="6" :srcList="[]" fit="cover" :lazy="true" :watermarkFlag="true" />
+                </div>
               </div>
               <div class="font-size-12 font-line-1-6 font-align-left text-cont">
                 <h3 class="font-size-22 font-line-1-2 font-weight-600">
