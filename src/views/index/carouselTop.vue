@@ -20,7 +20,7 @@
       :watchSlidesProgress="true"
       :watchSlidesVisibility="true"
     >
-      <swiper-slide v-for="(item, index) in bannerList" :key="item.id" @click="fnGoBack(item.url, item?.pagePlusImage)">
+      <swiper-slide v-for="(item, index) in bannerList" :key="item.id" @click="() => fnImgClick(item)">
         <div class="item-img">
           <imageCom :src="item?.imgUrl" errorFlag="1" :srcList="[]" fit="cover" :lazy="!(index === 0)" :swiperFlag="true" />
         </div>
@@ -41,6 +41,7 @@ import 'swiper/css/lazy';
 // import 'swiper/css/Direction';
 import { getCurrentInstance } from 'vue';
 import useAppStore from '@/store/modules/app';
+import useUserStore from '@/store/modules/user';
 
 export default {
   components: {
@@ -55,6 +56,7 @@ export default {
   setup() {
     const instance = getCurrentInstance();
     const appStore = useAppStore();
+    const userStore = useUserStore();
     watch(() => appStore.winW, (val, oldVal) => {
       let newPc = val > instance.appContext.config.globalProperties.$winW;
       let oldPc = oldVal > instance.appContext.config.globalProperties.$winW;
@@ -65,6 +67,7 @@ export default {
     return {
       swiperTopModules: [Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y],
       appStore,
+      userStore,
     };
   },
   created() {
@@ -86,6 +89,14 @@ export default {
     },
     fnGoBack(url, pagePlusImage) {
       if(url) window.open(url + (pagePlusImage ? `&pagePlusImage=${pagePlusImage}` : ''), '_blank')
+    },
+    fnImgClick(item) {
+      if(item?.url == "annualcard") {
+        // 年卡
+        this.userStore?.loginBefore();
+      } else {
+        this.fnGoBack(item?.url, item?.pagePlusImage);
+      }
     }
   }
 };

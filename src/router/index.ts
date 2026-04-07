@@ -89,7 +89,7 @@ export const constantRoutes: RouteOption[] = [
       {
         path: '/register',
         components: {
-          default: () => import('@/views/register.vue'),
+          default: () => import('@/views/signin.vue'),
           // 公共弹框
           termsConditionsView: () => import('@/views/shop/static/termsConditions.vue'), // 规则
           privacyPolicyView: () => import('@/views/shop/static/privacyPolicy.vue') // 规则
@@ -113,7 +113,8 @@ export const constantRoutes: RouteOption[] = [
       //     title: 'Register | Medwish.com',
       //     icon: 'dashboard'
       //   },
-      //   hidden: true
+      //   hidden: true,
+      //   alias: ['/profiles-add']
       // },
       {
         path: '/forgot',

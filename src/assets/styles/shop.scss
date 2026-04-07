@@ -514,6 +514,20 @@ body {
   }
 }
 // 空白弹框样式 - h5(vant确认)
+@keyframes breathe {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.9);
+  }
+}
+.van-overlay.nianka-box-modal {
+  opacity: 0.8 !important;
+}
 .van-dialog.com-empty-dialog {
   top: auto !important;
   bottom: 0 !important;
@@ -562,6 +576,38 @@ body {
       color: #fff;
     }
   }
+  &.nianka-box {
+    // width: 600px !important;
+    // left: calc(50% - 300px) !important;
+    // top: calc(50vh - 200px) !important;
+    background-color: transparent !important;
+    animation: breathe 1.5s infinite ease-in-out;
+    .van-dialog__message {
+      height: auto;
+      max-height: none !important;
+    }
+    .nianka-btn {
+      display: inline-block;
+      vertical-align: top;
+      margin-right: 50px;
+      // padding: 15px 46px;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 999px;
+      // font-size: 24px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(180deg, #00bf2c 0%, #008016 100%);
+    }
+    .van-dialog__content {
+      animation: breathe 1.5s infinite ease-in-out;
+    }
+    .van-dialog__footer {
+      text-align: center;
+    }
+  }
 }
 @media (min-width: $winW) {
   .van-dialog.com-empty-dialog {
@@ -570,6 +616,9 @@ body {
     left: calc(50% - 200px) !important;
     border-radius: 16px !important;
     width: 400px !important;
+    // &.nianka-box {
+    //   width: 100% !important;
+    // }
   }
 }
 // 优惠券详情 - h5(vant确认)
@@ -2173,5 +2222,20 @@ body {
   }
   .el-collapse-item__content {
     padding: 5px 0 15px !important;
+  }
+}
+
+.live-btn-all-box {
+  margin-top: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .live-btn-el-box {
+    cursor: pointer;
+    margin: 0 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
   }
 }

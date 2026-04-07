@@ -17,6 +17,7 @@ import {
 } from '@/api/shop/common';
 import { LoginData } from '@/api/types';
 import lihuaPng from '@/assets/images/lihua.png';
+import niankaPng from '@/assets/images/nianka.png';
 import { Dialog } from 'vant';
 import router from '@/router';
 import moment from 'moment';
@@ -62,7 +63,37 @@ export const useUserStore = defineStore(
       return Promise.reject(err);
     };
 
+    const loginBefore = async () => {
+      // 年卡信息弹框
+      const handleGetCoupon = () => {
+        Dialog.close();
+        router.push({ path: '/profiles-add' });
+      };
+      // @ts-ignore
+      window.handleGetCoupon = handleGetCoupon;
+      //
+      console.log(window.location.href);
+      console.log(router?.currentRoute.value, 'router');
+      Dialog.alert({
+        className: 'com-empty-dialog btn-show nianka-box',
+        title: 'coupon',
+        message: `<div class="com-coupon-dialog-box">
+            <div class="nianka-img-box">
+              <img src="${niankaPng}" />
+            </div>
+            <div class="nianka-btn" onclick="handleGetCoupon()">Get It Now</div>
+          </div>`,
+        // confirmButtonText: 'Get It Now',
+        // cancelButtonText: 'cancel',
+        overlayClass: 'nianka-box-modal',
+        showConfirmButton: false,
+        showCancelButton: false,
+        closeOnClickOverlay: true,
+        allowHtml: true
+      });
+    };
     const loginAfter = async () => {
+      // 年卡信息弹框
       // 优惠券信息弹框
       const resUser = await getCouponExist();
       if (resUser?.msg == '1' || resUser?.msg == '2') {
@@ -268,6 +299,7 @@ export const useUserStore = defineStore(
       orderAllCount,
       afterSaleCount,
       login,
+      loginBefore,
       loginAfter,
       loginFun,
       getInfo,

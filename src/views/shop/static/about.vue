@@ -58,7 +58,7 @@
               <div class="icon">
                 <i class="transition-3 icon-shop icon-shop-cross"></i>
               </div>
-              <h3>2500+</h3>
+              <h3>4500+</h3>
               <p>Hospitals</p>
             </div>
             <div class="center-box">
@@ -66,7 +66,7 @@
                 <i class="transition-3 icon-shop icon-shop-ubox"></i>
               </div>
               <h3>10k+</h3>
-              <p>SKUs</p>
+              <p>Manufacturer Brand</p>
             </div>
           </div>
         </div>

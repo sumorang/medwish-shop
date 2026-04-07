@@ -4,41 +4,53 @@
     <router-view />
   </el-config-provider>
   <!-- 直播 -->
-  <template v-if="isPc && appStore?.winW > proxy?.$winW && cmef_live_href?.length > 0 && showLive">
-    <template v-for="(dict, index) in cmef_live_href" :key="index">
-      <template v-if="dict?.value == 'show' && dict?.remark">
-        <div class="iframe-live-box">
-          <el-icon class="btn-close" @click.stop="showLive = false"><CircleCloseFilled /></el-icon>
-          <div class="iframe-cont-box" v-if="dict?.label == 'ytb'">
-            <iframe
-              width="300"
-              height="200"
-              :src="dict.remark"
-              frameborder="0"
-              allowfullscreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              style="border:none;overflow:hidden;width:100%;height: 100%;"
-              referrerpolicy="strict-origin-when-cross-origin"
-              title="YouTube video player"
-            ></iframe>
+  <div class="iframe-live-box-all" v-if="isPc && appStore?.winW > proxy?.$winW && cmef_live_href?.length > 0">
+    <div style="display: flex;">
+      <template v-for="(dict, index) in cmef_live_href" :key="index">
+        <template v-if="dict?.value?.indexOf('show') !== -1 && dict?.remark && !dict.hiddenLive">
+          <div class="iframe-live-box">
+            <el-icon class="btn-close" @click.stop="dict.hiddenLive = true"><CircleCloseFilled /></el-icon>
+            <div class="iframe-cont-box" v-if="dict?.label == 'ytb'">
+              <iframe
+                width="300"
+                height="200"
+                :src="dict.remark"
+                frameborder="0"
+                allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                style="border:none;overflow:hidden;width:100%;height: 100%;"
+                referrerpolicy="strict-origin-when-cross-origin"
+                title="YouTube video player"
+              ></iframe>
+            </div>
+            <div class="iframe-cont-box" v-else>
+              <iframe
+                width="300"
+                height="200"
+                :src="dict.remark"
+                frameborder="0"
+                allowfullscreen="true"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                style="border:none;overflow:hidden;width:100%;height: 100%;"
+                allowFullScreen="true"
+                scrolling="no"
+              ></iframe>
+            </div>
           </div>
-          <div class="iframe-cont-box" v-else>
-            <iframe
-              width="300"
-              height="200"
-              :src="dict.remark"
-              frameborder="0"
-              allowfullscreen="true"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              style="border:none;overflow:hidden;width:100%;height: 100%;"
-              allowFullScreen="true"
-              scrolling="no"
-            ></iframe>
-          </div>
+        </template>
+      </template>
+    </div>
+    <!-- TK按钮 -->
+    <div class="live-btn-all-box" v-if="cmef_live_href_own?.length > 0">
+      <template v-for="(dict, index) in cmef_live_href_own" :key="index">
+        <div class="live-btn-el-box" v-if="dict?.value?.indexOf('show') !== -1 && dict?.remark && dict?.label" @click="fnGoUrl(dict?.remark)">
+          <img v-if="dict?.label === 'fb'" src="@/assets/icons/png/livebtn-fb.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
+          <img v-if="dict?.label === 'tk'" src="@/assets/icons/png/livebtn-tk.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
+          <img v-if="dict?.label === 'ytb'" src="@/assets/icons/png/livebtn-ytb.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
         </div>
       </template>
-    </template>
-  </template>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -48,11 +60,13 @@ import useSettingsStore from '@/store/modules/settings';
 import { handleThemeStyle } from '@/utils/theme';
 import { getCurrentInstance } from 'vue';
 import useAppStore from '@/store/modules/app';
+import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 import useDialogComStore from '@/store/modules/dialogCom';
 const { locale } = useI18n();
 import router from './router';
 const appStore = useAppStore();
+const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const dialogComStore = useDialogComStore();
 const route = useRoute();
@@ -61,6 +75,12 @@ const size = computed(() => appStore.size as any);
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 const { cmef_live_href } = toRefs<any>(proxy?.useDict("cmef_live_href"));
+const { cmef_live_href_own } = toRefs<any>(proxy?.useDict("cmef_live_href_own"));
+
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
 
 const pcNoList = ['/search', '/Search', '/login', '/forgot', '/my-info', '/confirm', '/settings', '/after-sale-detail', '/product-solution', '/withdraw-list', '/share'];
 const fnWinWChange = () => {
@@ -95,7 +115,7 @@ const fnJudgmentIsMobile = () => {
   }
 }
 fnJudgmentIsMobile();
-const showLive = ref(true as boolean);
+const showLive = ref('' as any);
 // 专属站点
 const fnGetAddr = async () => {
   await getAddr().then((res: any) => {
@@ -106,14 +126,21 @@ const fnGetAddr = async () => {
 }
 fnGetAddr();
 
+/**
+ * 组件挂载后的初始化逻辑
+ * - 设置注册弹窗显示状态
+ * - 判断设备类型（PC/H5）并响应窗口变化
+ * - 初始化主题样式
+ */
 onMounted(() => {
   appStore.changeRegisterShow(true)
   // 通过winW判断pc和h5
   fnWinWChange();
   window.addEventListener('resize', fnWinWChange);
+
   nextTick(() => {
     // 初始化主题样式
-    handleThemeStyle(useSettingsStore().theme)
+    handleThemeStyle(useSettingsStore().theme);
   })
 })
 onBeforeUnmount(() => {
@@ -122,14 +149,27 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-:deep.iframe-live-box {
+:deep.iframe-live-box-all {
   position: fixed;
   z-index: 999999;
   right: 3px;
   bottom: 10px;
+  width: auto;
+  height: auto;
+}
+:deep.iframe-live-box {
+  // position: fixed;
+  // z-index: 999999;
+  // right: 3px;
+  // bottom: 10px;
+  position: relative;
   width: 300px;
   height: 200px;
   overflow: hidden;
+  margin-left: 10px;
+  &:first-child {
+    margin-left: 0;
+  }
   .iframe-cont-box {
     position: relative;
     z-index: 111;
