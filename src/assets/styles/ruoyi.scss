@@ -114,6 +114,8 @@ h6 {
 
 /** 表格布局 **/
 .pagination-container {
+  max-width: 100%;
+  overflow: auto;
   // position: relative;
   height: 25px;
   margin-bottom: 10px;
