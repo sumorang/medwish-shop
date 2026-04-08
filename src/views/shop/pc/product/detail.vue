@@ -94,33 +94,39 @@
             </div>
           </template>
           <template v-else>
+            <!-- 注意409价格 -->
             <!-- 价格横线 -->
             <div
               class="orign-price"
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
-              v-if="userStore?.token && moneyAll"
+              v-if="moneyAll"
             >
               {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(Number(productDetailObj?.productPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
+            <!-- 注意409价格 -->
             <!-- 价格横线 -->
             <div
               class="orign-price"
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
-              v-else-if="userStore?.token && productDetailObj?.productPrice"
+              v-else-if="productDetailObj?.productPrice"
             >
               {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
             </div>
-            <div v-else-if="!userStore?.token" style="cursor: pointer;font-size: 18px;font-weight: 600;" @click="dialogStore.fnDialogLogin">
+            <!-- 注意409价格 -->
+            <!-- <div v-else-if="!userStore?.token" style="cursor: pointer;font-size: 18px;font-weight: 600;" @click="dialogStore.fnDialogLogin">
               Price: click <span style="color: #1890FF;">login</span> to view
-            </div>
-            <div class="article-price" v-if="userStore?.token && moneyAll">
+            </div> -->
+            <!-- 注意409价格 -->
+            <div class="article-price" v-if="moneyAll">
               USD
               {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(Number(productDetailObj?.activityPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
-            <div class="article-price" v-else-if="userStore?.token && productDetailObj?.activityPrice">
+            <!-- 注意409价格 -->
+            <div class="article-price" v-else-if="productDetailObj?.activityPrice">
               USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
             </div>
-            <div class="article-save" v-if="userStore?.token && productDetailObj?.savePrice">
+            <!-- 注意409价格 -->
+            <div class="article-save" v-if="productDetailObj?.savePrice">
               {{ $t('product.saveStr') }}:
               <span
                 class="save-price"

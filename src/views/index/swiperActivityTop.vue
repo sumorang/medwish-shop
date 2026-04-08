@@ -28,12 +28,14 @@
         <div class="activity-item">
           <div class="transition-3 img">
             <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :swiperFlag="true" :watermarkFlag="true" />
-            <div class="flex-center top-icon-box" v-if="bannerObj?.discount && token">
+            <!-- 注意409价格 -->
+            <div class="flex-center top-icon-box" v-if="bannerObj?.discount">
               <div class="icon-img"><img src="@/assets/images/icon/Frame.png" /></div>
               <div class="text">-{{ bannerObj?.discount }}%</div>
             </div>
           </div>
-          <div class="text-uniline text-box" v-if="token && item?.activityPrice">
+          <!-- 注意409价格 -->
+          <div class="text-uniline text-box" v-if="item?.activityPrice">
             {{ item?.activityPrice ? fnComCurrency(item?.activityPrice).divide(100).format() : '0' }}
           </div>
           <div class="btn-box quotation-btn-box" style="padding-top: 4px;padding-bottom: 0;" v-else>

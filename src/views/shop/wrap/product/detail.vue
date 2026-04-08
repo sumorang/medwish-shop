@@ -54,15 +54,17 @@
             </div>
           </template>
           <template v-else>
+            <!-- 注意409价格 -->
             <!-- 价格横线 -->
             <div
               class="orign-price"
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
-              v-if="userStore?.token && productDetailObj?.productPrice"
+              v-if="productDetailObj?.productPrice"
             >
               {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
             </div>
-            <div class="article-price" v-if="userStore?.token && productDetailObj?.activityPrice">
+            <!-- 注意409价格 -->
+            <div class="article-price" v-if="productDetailObj?.activityPrice">
               USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
               <span class="unit">/{{ $t('product.setStr') }}</span>
               <div class="article-save">

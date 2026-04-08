@@ -19,7 +19,8 @@
               </div>
               <div class="text-box">
                 <h3 class="text-uniline-two">{{ item.productName }}</h3>
-                <div class="money-cont" v-if="token && item?.productPrice">
+                <!-- 注意409价格 -->
+                <div class="money-cont" v-if="item?.productPrice">
                   <div class="money-text">
                     <div class="text-uniline money-iem">
                       <!-- <span>$</span> -->
@@ -27,7 +28,8 @@
                     </div>
                     <div class="text-uniline money-iem gray">{{ $t('product.soldStr') }}: {{ item?.sold || 0 }}</div>
                   </div>
-                  <div class="flex-center cart-box" @click.stop="fnShopping(item)">
+                  <!-- 注意409价格 -->
+                  <div class="flex-center cart-box" v-if="token" @click.stop="fnShopping(item)">
                     <van-icon name="shopping-cart-o" />
                   </div>
                 </div>

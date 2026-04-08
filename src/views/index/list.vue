@@ -28,8 +28,9 @@
               </div>
               <div class="text-box">
                 <h3 class="text-uniline">{{ item.productName }}</h3>
+                <!-- 注意409价格 -->
                 <!-- 积分 - 钱 -->
-                <div class="money-cont" v-if="token && item?.productPrice">
+                <div class="money-cont" v-if="item?.productPrice">
                   <template v-if="pointexchangeFlag">
                     <div class="money-text" style="padding-right: 0;">
                       <div class="text-uniline money-iem" v-if="item?.activityPrice">
@@ -56,7 +57,8 @@
                         {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
                       </div>
                     </div>
-                    <div class="flex-center transition-3 cart-box" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
+                    <!-- 注意409价格 -->
+                    <div class="flex-center transition-3 cart-box" v-if="token" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
                       <van-icon name="shopping-cart-o" />
                       <span class="transition-3 text-info"> Add to cart </span>
                     </div>
