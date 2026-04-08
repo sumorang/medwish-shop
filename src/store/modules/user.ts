@@ -1,7 +1,7 @@
 import { to } from 'await-to-js';
 import defAva from '@/assets/images/avatar.png';
 import store from '@/store';
-import { getShoppingCartCount, getCollectFlagProductCount, getOrderCount, getAfterSaleCount } from '@/api/shop/common';
+import { getShoppingCartCount, getCollectFlagProductCount, getOrderCount, getAfterSaleCount, getNianka } from '@/api/shop/common';
 import { getToken, removeToken, setToken } from '@/utils/auth';
 import { login as loginApi, logout as logoutApi, getInfo as getUserInfo } from '@/api/login';
 import {
@@ -66,14 +66,19 @@ export const useUserStore = defineStore(
     const loginBefore = async () => {
       // 年卡信息弹框
       const handleGetCoupon = () => {
-        Dialog.close();
-        router.push({ path: '/profiles-add' });
+        if (token.value) {
+          getNianka().then((res) => {
+            Dialog.close();
+            router.push({ path: '/grade' });
+          });
+        } else {
+          Dialog.close();
+          router.push({ path: '/profiles-add' });
+        }
       };
       // @ts-ignore
       window.handleGetCoupon = handleGetCoupon;
       //
-      console.log(window.location.href);
-      console.log(router?.currentRoute.value, 'router');
       Dialog.alert({
         className: 'com-empty-dialog btn-show nianka-box',
         title: 'coupon',
@@ -93,7 +98,6 @@ export const useUserStore = defineStore(
       });
     };
     const loginAfter = async () => {
-      // 年卡信息弹框
       // 优惠券信息弹框
       const resUser = await getCouponExist();
       if (resUser?.msg == '1' || resUser?.msg == '2') {

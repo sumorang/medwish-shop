@@ -20,7 +20,7 @@
                 {{ userStore?.rolesFlag == 'cp' ? 'City Partner' : '' }}
                 {{ userStore?.rolesFlag == 'sales' ? 'Sales' : '' }}
               </span>
-              <i v-if="userStore?.userInfo?.yearCard" style="display: inline-block;color: #fdb722;transform: rotate(-45deg);" class="icon-shop icon-shop-huangguan2"></i>
+              <i v-if="userStore?.userInfo?.yearCard == 'Y'" style="display: inline-block;color: #fdb722;transform: rotate(-45deg);" class="icon-shop icon-shop-huangguan2"></i>
             </h3>
             <p class="font-size-12 font-line-1-3" style="margin-top: 3px;display: flex;justify-content: space-between;align-items: center;" v-if="userStore?.levelObj?.startTime">
               <span style="margin-top: 3px;">Member since {{ userStore?.levelObj?.startTime || '' }}</span>

@@ -16,7 +16,7 @@
           <div class="flex-normal grade-top-box" style="justify-content: space-between;">
             <div class="flex-normal left-img-cont" style="justify-content: flex-start;">
               <div class="huangguang-bef">
-                <div class="huangguang-box" v-if="userStore?.userInfo?.yearCard">
+                <div class="huangguang-box" v-if="userStore?.userInfo?.yearCard == 'Y'">
                   <i class="icon-shop icon-shop-huangguan2"></i>
                 </div>
                 <div class="profile-img">

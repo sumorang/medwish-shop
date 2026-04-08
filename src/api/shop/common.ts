@@ -1021,3 +1021,11 @@ export function listbrandOutClassify(data: any = {}) {
     params: data // 查询参数
   });
 }
+
+// 领取年卡
+export function getNianka(data: any = {}) {
+  return request({
+    url: `/shop/pm/user/levelUpByYearCard`,
+    method: 'get'
+  });
+}
