@@ -67,10 +67,15 @@ export const useUserStore = defineStore(
       // 年卡信息弹框
       const handleGetCoupon = () => {
         if (token.value) {
-          getNianka().then((res) => {
+          if (userInfo.value?.yearCard == 'Y') {
             Dialog.close();
             router.push({ path: '/grade' });
-          });
+          } else {
+            getNianka().then((res) => {
+              Dialog.close();
+              router.push({ path: '/grade' });
+            });
+          }
         } else {
           Dialog.close();
           router.push({ path: '/profiles-add' });
