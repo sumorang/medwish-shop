@@ -4,7 +4,14 @@
     <router-view />
   </el-config-provider>
   <!-- 直播 -->
-  <div class="iframe-live-box-all" v-if="isPc && appStore?.winW > proxy?.$winW && cmef_live_href?.length > 0">
+  <!-- isPc && appStore?.winW > proxy?.$winW &&  -->
+  <div
+    class="iframe-live-box-all"
+    :class="{ 'warp-live': !isPc }"
+    v-if="cmef_live_href?.length > 0 && hiddenLive && !(route?.path == '/register' || route?.path == '/profiles-add')"
+  >
+    <el-icon class="btn-close" v-if="!isPc" style="font-size: 20px;float: right;" @click.stop="hiddenLive = false"><CircleCloseFilled /></el-icon>
+    <div style="clear: both;"></div>
     <div class="live-bg" v-if="!userStore?.token && liveBgClickCount <= 0" @click.stop="liveBgClickCount++;router.push('/profiles-add')">
       Register to view more
     </div>
@@ -80,6 +87,7 @@ const proxy = instance.proxy as any;
 const { cmef_live_href } = toRefs<any>(proxy?.useDict("cmef_live_href"));
 const { cmef_live_href_own } = toRefs<any>(proxy?.useDict("cmef_live_href_own"));
 const liveBgClickCount = ref(0 as number);
+const hiddenLive = ref(true as boolean);
 
 // 跳转
 const fnGoUrl = (url) => {
@@ -160,6 +168,9 @@ onBeforeUnmount(() => {
   bottom: 10px;
   width: auto;
   height: auto;
+  &.warp-live {
+    bottom: 56px;
+  }
   .live-bg {
     cursor: pointer;
     position: absolute;
