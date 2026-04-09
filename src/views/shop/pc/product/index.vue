@@ -162,7 +162,12 @@
                     </div>
                   </div>
                   <!-- 注意409价格 -->
-                  <div class="flex-center transition-3 cart-box" v-if="userStore?.token" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
+                  <div
+                    class="flex-center transition-3 cart-box"
+                    v-if="userStore?.token"
+                    :class="item?.isCartItem == 'Y' ? 'active' : ''"
+                    @click.stop="fnShopping(item)"
+                  >
                     <van-icon name="shopping-cart-o" />
                     <span class="transition-3 text-info"> Add to cart </span>
                   </div>
@@ -523,13 +528,19 @@ const getList = async () => {
     // 以图搜图
     let file = fnBaseToFile(appStore?.filePicSearchObj?.fileBlob || null) as any;
     if(!file) {
-      Toast("Please operate again.")
+      Toast({
+        className: 'hierarchy',
+        message: 'Please operate again.'
+      });
       return
     }
     // 压缩
     let fileNew = await compressFileRecursive(file);
     if(!fileNew) {
-      Toast("Please operate again.")
+      Toast({
+        className: 'hierarchy',
+        message: 'Please operate again.'
+      });
       return
     }
     await getProductListPicSearch(fileNew)

@@ -131,7 +131,10 @@ export default {
     fnPay(item) {
       if(!item.orderId) return;
       if(!(item?.payType && (item?.payType == 4 || item?.payType == 7))) {
-        this.$toast(this.$t('orderConfirm.payTypeHint'));
+        this.$toast({
+          className: 'hierarchy',
+          message: t('orderConfirm.payTypeHint')
+        });
         return;
       }
       let that = this;

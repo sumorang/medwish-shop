@@ -116,6 +116,7 @@ const fnSave = () => {
         ip: ipStr.value || ''
       }).then(() => {
         Toast({
+          className: 'hierarchy',
           type: 'success',
           message: t('common.formSuccessHint'),
           onClose: () => {

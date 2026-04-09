@@ -279,6 +279,7 @@ const fnGetOrderInfo = (watchFlag: any) => {
     Toast.clear();
     if (appStore.requestFlag) {
       Toast({
+        className: 'hierarchy',
         type: 'fail',
         message: t('settlement.orderNoHint'),
         onClose: () => {
@@ -348,6 +349,7 @@ const fnSubmit = () => {
   }).then(res => {
     Toast.clear();
     Toast({
+      className: 'hierarchy',
       type: 'success',
       message: t('common.successOperation'),
       onClose: () => {

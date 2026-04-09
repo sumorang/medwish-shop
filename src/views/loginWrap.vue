@@ -127,6 +127,7 @@ const handleLogin = () => {
     // 调用action的登录方法
     await userStore.login(loginForm.value).then(res => {
       Toast({
+        className: 'hierarchy',
         type: 'success',
         message: t('login.loginSuccessHint'),
         onClose: async () => {

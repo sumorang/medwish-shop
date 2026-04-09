@@ -32,13 +32,19 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
       }
     });
     if(returnFlag) {
-      Toast(t('common.fileFormatAstrictHint'));
+      Toast({
+        className: 'hierarchy',
+        message: t('common.fileFormatAstrictHint')
+      });
       return false;
     }
   }else {
     let type = file.type || '';
     if(!(type && (type.split("/")[0] === "image"))) {
-      Toast(t('common.fileFormatAstrictHint'));
+      Toast({
+        className: 'hierarchy',
+        message: t('common.fileFormatAstrictHint')
+      });
       return false;
     }
   }
@@ -75,7 +81,7 @@ const fnFileAfterReadAjax = async (file: any) => {
     // message: "loading...",
   });
   // 文件上传接口
-  let flag = false, resObj = {};
+  let flag = false, resObj = {} as any;
   await uploadFile(file.file).then((res) => {
     Toast.clear();
     if(res.data) {
@@ -99,7 +105,10 @@ const fnFileBeforeDelete = (files, item) => { // 文件删除前
   emit("update:modelValue", fileList.value);
 }
 const fnFileOversize = () => { // 文件大小超出限制时
-  Toast(t('common.fileSizeAstrictHint'));
+  Toast({
+    className: 'hierarchy',
+    message: t('common.fileSizeAstrictHint')
+  });
 }
 </script>
 

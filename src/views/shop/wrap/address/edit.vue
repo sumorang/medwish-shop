@@ -272,6 +272,7 @@ const fnSave = () => {
     }).then(() => {
       Toast.clear();
       Toast({
+        className: 'hierarchy',
         type: 'success',
         message: adressForm.value?.id ? t('addressEdit.editSuccessrHint') : t('addressEdit.editSuccessrHint'),
         onClose: () => {

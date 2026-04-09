@@ -329,6 +329,7 @@ const fnSave = () => {
     }).then(() => {
       Toast.clear();
       Toast({
+        className: 'hierarchy',
         type: 'success',
         message: t('common.formSuccessHint'),
         onClose: () => {

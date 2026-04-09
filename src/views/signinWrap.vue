@@ -226,7 +226,7 @@ const handleRegister = () => {
         // } else {
           // 之前的事件
           Toast({
-            className: 'com-toast-text-left',
+            className: 'hierarchy com-toast-text-left',
             type: 'success',
             message: t('register.registeSuccessrHint'),
             onClose: () => {
@@ -240,7 +240,10 @@ const handleRegister = () => {
       })
     } else {
       ruleRef.value?.validate()
-      Toast(t('register.rulesHint'));
+      Toast({
+        className: 'hierarchy',
+        message: t('register.rulesHint')
+      });
     }
   });
 }
@@ -255,6 +258,7 @@ const handleLogin = async(obj: any = {}) => {
   // 调用action的登录方法
   await userStore.login({ ...obj }).then(res => {
     Toast({
+      className: 'hierarchy',
       type: 'success',
       message: t('login.loginSuccessHint'),
       onClose: async () => {

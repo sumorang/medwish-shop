@@ -547,7 +547,10 @@ const fnDownload = (item: any) => {
 const fnPay = (item: any) => {
   if(!item?.orderId) return;
   if(!(item?.payType && (item?.payType == 4 || item?.payType == 7))) {
-    Toast(t('orderConfirm.payTypeHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('orderConfirm.payTypeHint')
+    });
     return;
   }
   Dialog.confirm({
@@ -575,7 +578,10 @@ const fnPay = (item: any) => {
 const fnPayLocalCurrency = (item: any) => {
   if(!item?.orderId) return;
   if(!(item?.payType && item?.payType == 8)) {
-    Toast(t('orderConfirm.payTypeHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('orderConfirm.payTypeHint')
+    });
     return;
   }
   Dialog.confirm({
@@ -591,6 +597,7 @@ const fnPayCreditCard = (item: any) => {
   if(!item?.orderId) return;
   if(!item?.exPayWay) {
     Toast({
+      className: 'hierarchy',
       message : 'Generating payment link... Please wait!',
       duration: 15000,
       overlay: true,
@@ -599,7 +606,10 @@ const fnPayCreditCard = (item: any) => {
     return;
   }
   if(!(item?.payType && item?.payType == 9)) {
-    Toast(t('orderConfirm.payTypeHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('orderConfirm.payTypeHint')
+    });
     return;
   }
   Dialog.confirm({
@@ -614,6 +624,7 @@ const fnPayCreditCard = (item: any) => {
 const fnPayShipping = (item: any) => {
   if(!item?.orderId) return;
   Toast({
+    className: 'hierarchy',
     message : item?.detailObj?.deliveryWayObj?.info || 'Shipping cost will added within 12hours',
     duration: 15000,
     overlay: true,
@@ -625,6 +636,7 @@ const fnConfirmDelivery = (id) => {
   if(!id) return;
   confirmDelivery(id).then(() => {
     Toast({
+      className: 'hierarchy',
       type: 'success',
       message: t('common.successOperation'),
       onClose: () => {
@@ -670,6 +682,7 @@ const fnDialogAfterSale = (item: any) => {
     });
   }else if (!item?.piNo) {
     Toast({
+      className: 'hierarchy',
       message: '"Download quotation" then You can see the PI.NO'
     })
   }
@@ -677,13 +690,19 @@ const fnDialogAfterSale = (item: any) => {
 // 上传水单
 const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if (file.length > 1) {
-    Toast(t('common.fileAstrictHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('common.fileAstrictHint')
+    })
     return false;
   }
   // 文件限制校验
   let type = file.type || '';
   if(!(type && (type.split("/")[0] === "image" || type == "application/pdf"))) {
-    Toast(t('common.fileFormatAstrictHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('common.fileFormatAstrictHint')
+    });
     return false;
   }
   return true;
@@ -721,7 +740,10 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时
-  Toast(t('common.fileSizeAstrictHint'));
+  Toast({
+    className: 'hierarchy',
+    message: t('common.fileSizeAstrictHint')
+  })
 }
 </script>
 

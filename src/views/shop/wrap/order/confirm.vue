@@ -460,7 +460,10 @@ const fnDownload = () => {
 const fnPay = () => {
   if(!route?.query?.id) return;
   if(!(productObj.value?.payType && (productObj.value?.payType == 4 || productObj.value?.payType == 7))) {
-    Toast(t('orderConfirm.payTypeHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('orderConfirm.payTypeHint')
+    });
     return;
   }
   Dialog.confirm({
@@ -488,7 +491,10 @@ const fnPay = () => {
 const fnPayLocalCurrency = () => {
   if(!route?.query?.id) return;
   if(!(productObj.value?.payType && productObj.value?.payType == 8)) {
-    Toast(t('orderConfirm.payTypeHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('orderConfirm.payTypeHint')
+    });
     return;
   }
   Dialog.confirm({
@@ -504,6 +510,7 @@ const fnPayCreditCard = () => {
   if(!route?.query?.id) return;
   if(!productObj.value?.exPayWay) {
     Toast({
+      className: 'hierarchy',
       message : 'Generating payment link... Please wait!',
       duration: 15000,
       overlay: true,
@@ -512,7 +519,10 @@ const fnPayCreditCard = () => {
     return;
   }
   if(!(productObj.value?.payType && productObj.value?.payType == 9)) {
-    Toast(t('orderConfirm.payTypeHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('orderConfirm.payTypeHint')
+    });
     return;
   }
   Dialog.confirm({
@@ -527,6 +537,7 @@ const fnPayCreditCard = () => {
 const fnPayShipping = () => {
   if(!route?.query?.id) return;
   Toast({
+    className: 'hierarchy',
     message : productObj.value?.deliveryWayObj?.info || 'Shipping cost will added within 12hours',
     duration: 15000,
     overlay: true,
@@ -538,6 +549,7 @@ const fnConfirmDelivery = (id) => {
   if(!id) return;
   confirmDelivery(id).then(() => {
     Toast({
+      className: 'hierarchy',
       type: 'success',
       message: t('common.successOperation'),
       onClose: () => {
@@ -564,6 +576,7 @@ const fnDialogAfterSale = (item: any) => {
     });
   }else if (!item?.piNo) {
     Toast({
+      className: 'hierarchy',
       message: '"Download quotation" then You can see the PI.NO'
     })
   }
@@ -571,13 +584,19 @@ const fnDialogAfterSale = (item: any) => {
 // 上传水单
 const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if (file.length > 1) {
-    Toast(t('common.fileAstrictHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('common.fileAstrictHint')
+    })
     return false;
   }
   // 文件限制校验
   let type = file.type || '';
   if(!(type && (type.split("/")[0] === "image" || type == "application/pdf"))) {
-    Toast(t('common.fileFormatAstrictHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('common.fileFormatAstrictHint')
+    })
     return false;
   }
   return true;
@@ -615,7 +634,10 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时
-  Toast(t('common.fileSizeAstrictHint'));
+  Toast({
+    className: 'hierarchy',
+    message: t('common.fileSizeAstrictHint')
+  })
 }
 </script>
 

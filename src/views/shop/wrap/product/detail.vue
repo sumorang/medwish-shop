@@ -734,7 +734,10 @@ const fnSettlement = (flag?: any) => {
     // 判断积分可有
     let pointCount = (parseFloat(productDetailObj.value?.productPrice) / 5 * (stepNum.value || 1)).toFixed(0) as any;
     if(!(userStore?.pointsCount >= pointCount)) {
-      Toast('Insufficient points!');
+      Toast({
+        className: 'hierarchy',
+        message: 'Insufficient points!'
+      });
       return;
     }
   }

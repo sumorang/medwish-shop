@@ -119,6 +119,7 @@ const handleForgot = () => {
     });
     await forgotPassword(forgotForm.value).then(() => {
       Toast({
+        className: 'hierarchy',
         type: 'success',
         message: t('forgot.passwordSuccessHint'),
         onClose: () => {

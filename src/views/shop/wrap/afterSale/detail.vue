@@ -248,13 +248,19 @@ const fnGoUrl = (url) => {
 // 上传水单
 const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if (file.length > 1) {
-    Toast(t('common.fileAstrictHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('common.fileAstrictHint')
+    });
     return false;
   }
   // 文件限制校验
   let type = file.type || '';
   if(!(type && (type.split("/")[0] === "image" || type == "application/pdf"))) {
-    Toast(t('common.fileFormatAstrictHint'));
+    Toast({
+      className: 'hierarchy',
+      message: t('common.fileFormatAstrictHint')
+    });
     return false;
   }
   return true;
@@ -292,7 +298,10 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时
-  Toast(t('common.fileSizeAstrictHint'));
+  Toast({
+    className: 'hierarchy',
+    message: t('common.fileSizeAstrictHint')
+  });
 }
 </script>
 
