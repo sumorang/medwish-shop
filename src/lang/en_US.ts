@@ -93,7 +93,8 @@ export default {
     rebuyStr: 'Rebuy',
     customerServiceStr: 'Customer Service',
     downloadStr: 'Download',
-    loginToViewThePriceStr: 'Login To View The Price'
+    // Login To View The Price
+    loginToViewThePriceStr: 'Log in and add to cart'
   },
   orderCom: {
     // price-all-box - 整体价格

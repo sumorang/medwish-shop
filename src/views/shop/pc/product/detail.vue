@@ -96,11 +96,7 @@
           <template v-else>
             <!-- 注意409价格 -->
             <!-- 价格横线 -->
-            <div
-              class="orign-price"
-              v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
-              v-if="moneyAll"
-            >
+            <div class="orign-price" v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)" v-if="moneyAll">
               {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(Number(productDetailObj?.productPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
             <!-- 注意409价格 -->
@@ -291,7 +287,7 @@
             </div>
           </div>
           <div class="btn-box" v-else>
-            <div class="btn-item red" @click="dialogStore.fnDialogLogin"><van-icon name="debit-pay" />Login To View The Price</div>
+            <div class="btn-item red" @click="dialogStore.fnDialogLogin"><van-icon name="debit-pay" />{{ $t("common.loginToViewThePriceStr") }}</div>
             <div class="btn-item plain" @click.stop="fnQuotation(productDetailObj)"><van-icon name="debit-pay" />Get Quotation</div>
           </div>
           <!-- 港口 -->
@@ -765,7 +761,10 @@ const fnSettlement = (flag?: any) => {
     // 判断积分可有
     let pointCount = (parseFloat(productDetailObj.value?.productPrice) / 5 * (stepNum.value || 1)).toFixed(0) as any;
     if(!(userStore?.pointsCount >= pointCount)) {
-      Toast('Insufficient points!');
+      Toast({
+        className: 'hierarchy',
+        message: 'Insufficient points!'
+      });
       return;
     }
   }
