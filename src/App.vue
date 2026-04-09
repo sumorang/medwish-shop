@@ -5,6 +5,9 @@
   </el-config-provider>
   <!-- 直播 -->
   <div class="iframe-live-box-all" v-if="isPc && appStore?.winW > proxy?.$winW && cmef_live_href?.length > 0">
+    <div class="live-bg" v-if="!userStore?.token && liveBgClickCount <= 0" @click.stop="liveBgClickCount++;router.push('/profiles-add')">
+      Register to view more
+    </div>
     <div style="display: flex;">
       <template v-for="(dict, index) in cmef_live_href" :key="index">
         <template v-if="dict?.value?.indexOf('show') !== -1 && dict?.remark && !dict.hiddenLive">
@@ -12,8 +15,8 @@
             <el-icon class="btn-close" @click.stop="dict.hiddenLive = true"><CircleCloseFilled /></el-icon>
             <div class="iframe-cont-box" v-if="dict?.label == 'ytb'">
               <iframe
-                width="300"
-                height="200"
+                width="134"
+                height="238"
                 :src="dict.remark"
                 frameborder="0"
                 allowfullscreen
@@ -25,8 +28,8 @@
             </div>
             <div class="iframe-cont-box" v-else>
               <iframe
-                width="300"
-                height="200"
+                width="134"
+                height="238"
                 :src="dict.remark"
                 frameborder="0"
                 allowfullscreen="true"
@@ -76,6 +79,7 @@ const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 const { cmef_live_href } = toRefs<any>(proxy?.useDict("cmef_live_href"));
 const { cmef_live_href_own } = toRefs<any>(proxy?.useDict("cmef_live_href_own"));
+const liveBgClickCount = ref(0 as number);
 
 // 跳转
 const fnGoUrl = (url) => {
@@ -156,6 +160,29 @@ onBeforeUnmount(() => {
   bottom: 10px;
   width: auto;
   height: auto;
+  .live-bg {
+    cursor: pointer;
+    position: absolute;
+    z-index: 99999999;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    font-size: 24px;
+    color: #FFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+  }
+  &:hover {
+    .live-bg {
+      opacity: 1;
+    }
+  }
 }
 :deep.iframe-live-box {
   // position: fixed;
@@ -163,8 +190,10 @@ onBeforeUnmount(() => {
   // right: 3px;
   // bottom: 10px;
   position: relative;
-  width: 300px;
-  height: 200px;
+  // width: 300px;
+  // height: 200px;
+  width: 134px;
+  height: 238px;
   overflow: hidden;
   margin-left: 10px;
   &:first-child {
