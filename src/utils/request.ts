@@ -203,7 +203,7 @@ service.interceptors.response.use(
       // ElMessage({ message: 'network error,please try again later', type: 'warning' });
       return Promise.reject(new Error(msg));
     } else if (code !== HttpStatus.SUCCESS) {
-      ElNotification.error({ title: msg });
+      // ElNotification.error({ title: msg });
       return Promise.reject('error');
     } else {
       return Promise.resolve(res.data);
