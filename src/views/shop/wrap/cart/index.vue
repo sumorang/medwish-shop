@@ -31,13 +31,17 @@
                   Cart{{ parseFloat(index + '') + 1 }}
                 </div>
                 <div class="pocket-del-btn">
-                  <span @click.stop="fnPocketDefault(item)">
-                    <i v-if="item?.isActive" class="icon-shop icon-shop-qizi1"></i>
-                    <i v-else class="icon-shop icon-shop-qizi"></i>
+                  <span
+                    @click.stop="() => { if(!item.isActive) fnPocketDefault(item) }"
+                    style="height: 24px;display: inline-flex;vertical-align: top;align-items: center;"
+                  >
+                    <el-switch v-model="item.isActive" disabled size="small" style="--el-switch-on-color: #008016; --el-switch-off-color: #dcdfe6" />
+                    <!-- <i v-if="item?.isActive" class="icon-shop icon-shop-qizi1"></i>
+                    <i v-else class="icon-shop icon-shop-qizi"></i> -->
                   </span>
-                  <span @click.stop="fnPocketDel(item)"
-                    ><el-icon><Delete /></el-icon
-                  ></span>
+                  <span @click.stop="fnPocketDel(item)" style="height: 24px;display: inline-flex;vertical-align: top;align-items: center;">
+                    <el-icon><Delete /></el-icon>
+                  </span>
                 </div>
               </div>
             </template>

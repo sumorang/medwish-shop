@@ -32,8 +32,23 @@
                       Cart{{ parseFloat(index + '') + 1 }}
                     </div>
                     <div class="pocket-del-btn">
-                      <span @click.stop="fnPocketDefault(item)">Select the pocket</span>
-                      <span @click.stop="fnPocketDel(item)">{{ $t("cart.delStr") }}</span>
+                      <span
+                        @click.stop="() => { if(!item.isActive) fnPocketDefault(item) }"
+                        style="position: relative;height: 24px;display: inline-flex;vertical-align: top;align-items: center;"
+                      >
+                        <div style="position: absolute;z-index: 3;top: 0;left: 0;width: 100%;height: 100%;cursor: pointer;"></div>
+                        <el-switch
+                          v-model="item.isActive"
+                          disabled
+                          size="small"
+                          style="--el-switch-on-color: #008016; --el-switch-off-color: #dcdfe6"
+                        />
+                        <!-- Select the pocket -->
+                      </span>
+                      <span @click.stop="fnPocketDel(item)" style="height: 24px;display: inline-flex;vertical-align: top;align-items: center;">
+                        <el-icon><Delete /></el-icon>
+                        <!-- {{ $t("cart.delStr") }} -->
+                      </span>
                     </div>
                   </div>
                 </template>
@@ -159,8 +174,23 @@
                     Cart{{ parseFloat(index + '') + 1 }}
                   </div>
                   <div class="pocket-del-btn">
-                    <span @click.stop="fnPocketDefault(item)">Select the pocket</span>
-                    <span @click.stop="fnPocketDel(item)">{{ $t("cart.delStr") }}</span>
+                    <span
+                      @click.stop="() => { if(!item.isActive) fnPocketDefault(item) }"
+                      style="position: relative;height: 24px;display: inline-flex;vertical-align: top;align-items: center;"
+                    >
+                      <div style="position: absolute;z-index: 3;top: 0;left: 0;width: 100%;height: 100%;cursor: pointer;"></div>
+                      <el-switch
+                        v-model="item.isActive"
+                        disabled
+                        size="small"
+                        style="--el-switch-on-color: #008016; --el-switch-off-color: #dcdfe6"
+                      />
+                      <!-- Select the pocket -->
+                    </span>
+                    <span @click.stop="fnPocketDel(item)" style="height: 24px;display: inline-flex;vertical-align: top;align-items: center;">
+                      <el-icon><Delete /></el-icon>
+                      <!-- {{ $t("cart.delStr") }} -->
+                    </span>
                   </div>
                 </div>
               </template>
