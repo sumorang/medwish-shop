@@ -89,7 +89,7 @@ export const constantRoutes: RouteOption[] = [
       {
         path: '/register',
         components: {
-          default: () => import('@/views/signin.vue'),
+          default: () => import('@/views/register.vue'),
           // 公共弹框
           termsConditionsView: () => import('@/views/shop/static/termsConditions.vue'), // 规则
           privacyPolicyView: () => import('@/views/shop/static/privacyPolicy.vue') // 规则
@@ -136,7 +136,7 @@ export const constantRoutes: RouteOption[] = [
           // 常用弹框
           subscriptionView: () => import('@/views/shop/pc/subscription.vue'), // 订阅 - pc
           quotationView: () => import('@/views/shop/adapt/product/quotation.vue'), // quotation
-          registerView: () => import('@/views/signin.vue'), // pc
+          registerView: () => import('@/views/register.vue'), // pc
           loginView: () => import('@/views/login.vue'), // pc
           forgotView: () => import('@/views/forgot.vue'), // pc
           addressEditView: () => import('@/views/shop/adapt/address/edit.vue'),
