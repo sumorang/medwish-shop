@@ -1051,6 +1051,42 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
+            path: '/blog/blog-news-article',
+            component: () => import('@/views/shop/adapt/news/index.vue'),
+            name: 'news-alias-blog-blog-news-article',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              crumbsTit: 'Classification',
+              headWrapNavBarStr: 'news'
+              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
+            }
+          },
+          {
+            path: '/blog/blog-news-video',
+            component: () => import('@/views/shop/adapt/news/index.vue'),
+            name: 'news-alias-blog-blog-news-video',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              crumbsTit: 'Classification',
+              headWrapNavBarStr: 'news'
+              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
+            }
+          },
+          {
+            path: '/blog/medwish-curated-selection',
+            component: () => import('@/views/shop/adapt/news/index.vue'),
+            name: 'news-medwish-curated-selection',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              crumbsTit: 'Classification',
+              headWrapNavBarStr: 'news'
+              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
+            }
+          },
+          {
             path: '/news',
             redirect: (to) => {
               let timestamp = new Date().getTime();
@@ -1060,6 +1096,12 @@ export const constantRoutes: RouteOption[] = [
                 return { path: '/blog/hospital-projects', query: {} };
               } else if (to?.query?.id == 4) {
                 return { path: '/blog/blog-news', query: {} };
+              } else if (to?.query?.id == 41) {
+                return { path: '/blog/blog-news-article', query: {} };
+              } else if (to?.query?.id == 42) {
+                return { path: '/blog/blog-news-video', query: {} };
+              } else if (to?.query?.id == 5) {
+                return { path: '/blog/medwish-curated-selection', query: {} };
               } else {
                 return { path: '/blog', query: {} };
               }

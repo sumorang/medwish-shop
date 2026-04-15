@@ -15,7 +15,13 @@
           class="news-list-item"
           v-for="item in listArr"
           :key="item?.articleId"
-          @click="$router.push({ path: '/news-detail', query: { id: item?.articleId } })"
+          @click="() => {
+            if(item?.webUrl) {
+              fnGoUrl(item?.webUrl);
+            } else {
+              $router.push({ path: '/news-detail', query: { id: item?.articleId } })
+            }
+          }"
         >
           <div class="flex-center img">
             <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="cover" :lazy="true" />
@@ -140,6 +146,9 @@ export default {
     // 时间
     fnMoment(time, formatStr) {
       return moment(time || '').format(formatStr || 'YYYY');
+    },
+    fnGoUrl(url) {
+      if (url) window.open(url, '_blank')
     }
   },
 };

@@ -20,7 +20,13 @@
       <swiper-slide
         v-for="(item, index) in bannerList"
         :key="item?.articleId"
-        @click="$router.push({ path: '/news-detail', query: { id: item?.articleId } })"
+        @click="() => {
+          if(item?.webUrl) {
+            fnGoUrl(item?.webUrl);
+          } else {
+            $router.push({ path: '/news-detail', query: { id: item?.articleId } })
+          }
+        }"
       >
         <div class="news-item">
           <div class="flex-center img">
@@ -88,6 +94,9 @@ export default {
       }).then(res => {
         that.bannerList = res?.rows || [];
       })
+    },
+    fnGoUrl(url) {
+      if (url) window.open(url, '_blank')
     }
   }
 };

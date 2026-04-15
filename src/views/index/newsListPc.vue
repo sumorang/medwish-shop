@@ -5,7 +5,13 @@
       class="news-item"
       v-for="item in listArr"
       :key="item?.articleId"
-      @click="router.push({ path: '/news-detail', query: { id: item?.articleId } })"
+      @click="() => {
+        if(item?.webUrl) {
+          fnGoUrl(item?.webUrl);
+        } else {
+          router.push({ path: '/news-detail', query: { id: item?.articleId } })
+        }
+      }"
     >
       <div class="flex-center img">
         <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="cover" :lazy="true" />
@@ -36,6 +42,10 @@ const props = defineProps({
     default: ''
   }
 })
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
 //
 const listArr = ref([] as any);
 const total = ref(0);

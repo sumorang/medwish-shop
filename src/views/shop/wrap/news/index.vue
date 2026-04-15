@@ -5,7 +5,7 @@
         <van-dropdown-item ref="classificationRef" :title="newsTit || 'classification'">
           <van-cell
             :title="dict.label"
-            :title-class="{ 'theme-color': routeQueryId == dict?.value }"
+            :title-class="{ 'theme-color': routeQueryId == dict?.value, 'two-box': dict?.elTagClass == 'two' }"
             v-for="dict in shop_article_type"
             :key="dict?.value"
             @click="fnNewsNavClick(dict)"
@@ -33,13 +33,17 @@ const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
 //
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 const { shop_article_type } = toRefs<any>(proxy?.useDict("shop_article_type"));
 // 备用路由
 const navLeftObj = ref({
   'buying-guide': 1,
   'hospital-projects': 2,
-  'blog-news': 4
+  'blog-news': 4,
+  'blog-news-article': 41,
+  'blog-news-video': 42,
+  'medwish-curated-selection': 5
 } as any);
 const routeQueryId = computed(() => {
   let routeStrArr = route?.path?.split('/') as any;
@@ -58,6 +62,10 @@ const routeQueryId = computed(() => {
   });
   return id;
 });
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
 //
 // 小导航 - 分类
 const classificationRef = ref(null as any);
@@ -98,6 +106,10 @@ const fnNewsNavClick = (item: any) => {
   }
   .theme-color {
     color: var(--theme-green) !important;
+  }
+  .two-box {
+    box-sizing: border-box;
+    padding-left: 15px;
   }
 }
 .news-list-cont {

@@ -6,9 +6,11 @@
         <div class="footer-nav-item">
           <div class="title-box">Medwish.com Project Services</div>
           <div class="cursor transition-3 link-box" @click="router.push('/financing-services')">Medwish.com Financing Services</div>
-          <div class="cursor transition-3 link-box" v-for="dict in shop_article_type" :key="dict?.value" @click="fnNewsNavClick(dict)">
-            {{ dict?.label }}
-          </div>
+          <template v-for="dict in shop_article_type" :key="dict?.value">
+            <div class="cursor transition-3 link-box" @click="fnNewsNavClick(dict)" v-if="!(dict?.elTagClass == 'two')">
+              {{ dict?.label }}
+            </div>
+          </template>
         </div>
         <div class="footer-nav-item">
           <div class="title-box">Buy on Medwish.com</div>

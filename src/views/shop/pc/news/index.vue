@@ -5,15 +5,15 @@
         <!-- left -->
         <el-affix target=".content-box" :offset="appStore?.winW > 1000 ? 130 : 165" class="com-left-affix">
           <div class="com-left-nav">
-            <div
-              class="transition-3 left-nav-item"
-              :class="{ 'active': dict?.value == routeQueryId }"
-              v-for="dict in shop_article_type"
-              :key="dict?.value"
-              @click="fnNewsNavClick(dict)"
-            >
-              {{ dict?.label }}<el-icon><ArrowRight /></el-icon>
-            </div>
+            <template v-for="dict in shop_article_type" :key="dict?.value">
+              <div
+                class="transition-3 left-nav-item"
+                :class="{ 'active': dict?.value == routeQueryId, 'two-box': dict?.elTagClass == 'two' }"
+                @click="fnNewsNavClick(dict)"
+              >
+                {{ dict?.label }}<el-icon><ArrowRight /></el-icon>
+              </div>
+            </template>
           </div>
         </el-affix>
       </div>
@@ -42,7 +42,13 @@
             class="news-list-item"
             v-for="item in listArr"
             :key="item?.articleId"
-            @click="router.push({ path: '/news-detail', query: { id: item?.articleId } })"
+            @click="() => {
+              if(item?.webUrl) {
+                fnGoUrl(item?.webUrl);
+              } else {
+                router.push({ path: '/news-detail', query: { id: item?.articleId } })
+              }
+            }"
           >
             <div class="flex-center img">
               <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="cover" :lazy="true" />
@@ -91,13 +97,17 @@ const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
 //
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 const { shop_article_type } = toRefs<any>(proxy?.useDict("shop_article_type"));
 // 备用路由
 const navLeftObj = ref({
   'buying-guide': 1,
   'hospital-projects': 2,
-  'blog-news': 4
+  'blog-news': 4,
+  'blog-news-article': 41,
+  'blog-news-video': 42,
+  'medwish-curated-selection': 5
 } as any);
 const routeQueryId = computed(() => {
   let routeStrArr = route?.path?.split('/') as any;
@@ -116,6 +126,10 @@ const routeQueryId = computed(() => {
   });
   return id;
 });
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
 // 搜索
 const searchVal = ref('');
 const onSearch = () => {
@@ -200,6 +214,10 @@ const fnRefresh = () => {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    &.two-box {
+      box-sizing: border-box;
+      padding-left: 15px;
+    }
     .el-icon {
       font-size: 14px;
       color: #666666;
