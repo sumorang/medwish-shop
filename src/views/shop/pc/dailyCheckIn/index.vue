@@ -246,7 +246,11 @@ const rulesList = ref([
 const fnCheckInNow = () => {
   if(userStore?.signInFlag) return;
   checkInNow().then((res: any) => {
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     refresh();
   })
 }

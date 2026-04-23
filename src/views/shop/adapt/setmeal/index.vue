@@ -135,6 +135,7 @@ fnGetSetmealListDetail();
 const fnShopping = (item: any) => {
   if (!item?.id) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -145,7 +146,11 @@ const fnShopping = (item: any) => {
     flag: '1'
   }).then(() => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     userStore.fnCartCount(); // 记录购物车数量
   }).catch(() => {
     Toast.clear();

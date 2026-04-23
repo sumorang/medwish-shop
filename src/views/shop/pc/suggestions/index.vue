@@ -89,6 +89,7 @@ const fnSave = () => {
   myinfoRef.value?.validate(async (valid: boolean, fields: any) => {
     if (valid) {
       Toast.loading({
+        className: 'hierarchy',
         duration: 0,
         forbidClick: true,
         // message: "loading...",

@@ -58,7 +58,12 @@
                       </div>
                     </div>
                     <!-- 注意409价格 -->
-                    <div class="flex-center transition-3 cart-box" v-if="token" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">
+                    <div
+                      class="flex-center transition-3 cart-box"
+                      v-if="token"
+                      :class="item?.isCartItem == 'Y' ? 'active' : ''"
+                      @click.stop="fnShopping(item)"
+                    >
                       <van-icon name="shopping-cart-o" />
                       <span class="transition-3 text-info"> Add to cart </span>
                     </div>
@@ -91,6 +96,7 @@ import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
+import { type } from 'os';
 export default {
   props: {
     token: {
@@ -227,6 +233,7 @@ export default {
     async fnGetListArr() {
       let that = this;
       // this.$toast.loading({
+      //   className: 'hierarchy',
       //   duration: 0,
       //   forbidClick: true,
       //   message: "loading...",
@@ -383,6 +390,7 @@ export default {
     fnShopping(item) {
       if (!item?.id) return;
       const loadingToast = this.$toast.loading({
+        className: 'hierarchy',
         duration: 0,
         forbidClick: true,
         // message: "loading...",
@@ -393,7 +401,11 @@ export default {
         flag: '1'
       }).then(() => {
         loadingToast.clear();
-        this.$toast.success(this.$t('common.successOperation'));
+        this.$toast({
+          className: 'hierarchy',
+          type: 'success',
+          message: this.$t('common.successOperation')
+        });
         if(item?.isCartItem == 'N') item.isCartItem = 'Y';
         this.userStore.fnCartCount(); // 记录购物车数量
       }).catch(() => {

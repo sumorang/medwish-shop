@@ -271,7 +271,7 @@ const fnGetShoppingCartList = () => {
       duration: 0,
       forbidClick: true,
       teleport: props?.pcFlag ? '#cartPopCont' : '',
-      className: props?.pcFlag ? 'com-toast-teleport' : '',
+      className: props?.pcFlag ? 'hierarchy com-toast-teleport' : 'hierarchy',
     });
   }
   getShoppingCartList().then(res => {
@@ -335,7 +335,7 @@ const fnStepChangeBefore = async (itemTwo: any, value: Number) => {
       duration: 0,
       forbidClick: true,
       teleport: props?.pcFlag ? '#cartPopCont' : '',
-      className: props?.pcFlag ? 'com-toast-teleport' : '',
+      className: props?.pcFlag ? 'hierarchy com-toast-teleport' : 'hierarchy',
     });
   }
   let returnVal = false;
@@ -443,7 +443,7 @@ const fnCheckShoppingCart = (arr: any, isChecked: any) => {
       duration: 0,
       forbidClick: true,
       teleport: props?.pcFlag ? '#cartPopCont' : '',
-      className: props?.pcFlag ? 'com-toast-teleport' : '',
+      className: props?.pcFlag ? 'hierarchy com-toast-teleport' : 'hierarchy',
     });
   }
   checkShoppingCart([...newArr]).then(res => {

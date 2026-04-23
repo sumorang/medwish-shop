@@ -385,7 +385,7 @@ const fnGetShoppingCartList = () => {
       duration: 0,
       forbidClick: true,
       teleport: props?.pcFlag ? '#cartPopCont' : '',
-      className: props?.pcFlag ? 'com-toast-teleport' : '',
+      className: props?.pcFlag ? 'hierarchy com-toast-teleport' : 'hierarchy',
     });
   }
   getShoppingCartList().then(async res => {
@@ -479,7 +479,7 @@ const fnStepChangeBefore = async (itemTwo: any, value: Number) => {
       duration: 0,
       forbidClick: true,
       teleport: props?.pcFlag ? '#cartPopCont' : '',
-      className: props?.pcFlag ? 'com-toast-teleport' : '',
+      className: props?.pcFlag ? 'hierarchy com-toast-teleport' : 'hierarchy',
     });
   }
   let returnVal = false;
@@ -584,7 +584,7 @@ const handlePocketCheckChange = (val: any, item: any, start: any = false) => {
     isChecked = 'Y';
   }
   item.checkboxListOldPocket = val; // 更新oldVal
-  fnCheckShoppingCart(idVal, isChecked);
+  fnCheckShoppingCart(idVal, isChecked, start);
   // 推断局部全选
   if(val.length === item?.cartAllIdListPocket?.length) {
     item.checkedAllPocket = true;
@@ -602,8 +602,10 @@ const handlePocketCheckChange = (val: any, item: any, start: any = false) => {
  * @param arr - 购物车商品ID数组
  * @param isChecked - 是否选中状态
  */
-const fnCheckShoppingCart = (arr: any, isChecked: any) => {
-  if(!(arr && arr.length > 0)) return;
+const fnCheckShoppingCart = (arr: any, isChecked: any, start: any = false) => {
+  if(!start) {
+    if(!(arr && arr.length > 0)) return;
+  }
   let newArr = arr.map(item => {
     return {
       shopCartItemId: item,
@@ -619,7 +621,7 @@ const fnCheckShoppingCart = (arr: any, isChecked: any) => {
       duration: 0,
       forbidClick: true,
       teleport: props?.pcFlag ? '#cartPopCont' : '',
-      className: props?.pcFlag ? 'com-toast-teleport' : '',
+      className: props?.pcFlag ? 'hierarchy com-toast-teleport' : 'hierarchy',
     });
   }
   checkShoppingCart([...newArr]).then(res => {
@@ -711,6 +713,7 @@ const fnPocketDefault = async (item: any) => {
 // 口袋新增
 const fnAddPocket = () => {
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });

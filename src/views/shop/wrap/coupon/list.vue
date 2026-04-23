@@ -79,6 +79,7 @@ export default {
     async fnGetListArr() {
       let that = this;
       // this.$toast.loading({
+      //   className: 'hierarchy',
       //   duration: 0,
       //   forbidClick: true,
       //   message: "loading...",

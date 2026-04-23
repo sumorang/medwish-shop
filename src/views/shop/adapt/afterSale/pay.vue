@@ -157,13 +157,18 @@ const fnPayBef = async (item: any) => {
     fsType: payType.value == 5 ? fsType.value + 1 : '',
   });
   if(resBef?.code != 200) {
-    Toast.fail('Payment failed!Please try again.');
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: 'Payment failed!Please try again.'
+    });
     return;
   }
   // 弹框消失
   dialogStore?.closeDialog();
-  Toast.success({
+  Toast({
     className: 'hierarchy',
+    type: 'success',
     message: t('common.successOperation')
   });
   // 支付
@@ -207,6 +212,7 @@ const fnPay = async (item: any) => {
   // }).then(async () => {
     // 支付接口
     Toast.loading({
+      className: 'hierarchy',
       duration: 0,
       forbidClick: true,
       // message: "loading...",
@@ -217,7 +223,11 @@ const fnPay = async (item: any) => {
       // router.push({ path: '/pay', query: { id: route?.query?.id, status: '1' } });
     }).catch(() => {
       Toast.clear();
-      Toast.fail('Payment failed!Please try again.');
+      Toast({
+        className: 'hierarchy',
+        type: 'fail',
+        message: 'Payment failed!Please try again.'
+      });
     });
   // })
 }
@@ -289,6 +299,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
 }
 const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成之后
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -313,11 +324,19 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
   }
   Toast.clear();
   if(flag) {
-    Toast.success(t('common.fileSuccessTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.fileSuccessTextHint')
+    });
     // 弹框消失
     dialogStore?.closeDialog();
   }else {
-    Toast.fail(t('common.fileFailTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('common.fileFailTextHint')
+    });
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时

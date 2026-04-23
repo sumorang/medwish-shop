@@ -85,14 +85,22 @@ const codeLoading = ref(false);
 const codeLoadingTime = ref(-1 as number);
 const fnGetCode = async () => {
   if (!forgotForm.value.email) {
-    Toast.fail(t('forgot.emailHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('forgot.emailHint')
+    });
     return;
   }
   // codeLoading.value = true;
   startCountdown();
   await getForgotPasswordCode({ email: forgotForm.value.email }).then(() => {
     // codeLoading.value = false;
-    // Toast.success(t('forgot.codeSuccessHint'));
+    // Toast({
+    //   className: 'hierarchy',
+    //   type: 'success',
+    //   message: t('forgot.codeSuccessHint')
+    // });
   }).catch(() => {
     // codeLoading.value = false;
     Toast.clear();
@@ -114,6 +122,7 @@ const forgotRef = ref<ElFormInstance>();
 const handleForgot = () => {
   forgotRef.value?.validate().then(async () => {
     Toast.loading({
+      className: 'hierarchy',
       // message: 'loading...',
       forbidClick: true,
     });

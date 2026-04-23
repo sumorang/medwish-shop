@@ -213,7 +213,6 @@ const fnAddCart = async () => {
   //
   await changeShoppingCartListPP(subArr).then((res) => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
     Toast({
       className: 'hierarchy',
       type: 'success',

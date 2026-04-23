@@ -214,6 +214,7 @@ const fnStepChangeBefore = async (itemTwo: any, value: Number) => {
   if(!itemTwo.count) return false;
   if(Number(itemTwo.count) > Number(countMax.value)) return false; // 不得超过countMax最大值
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });
@@ -313,6 +314,7 @@ const fnCheckShoppingCart = (arr: any, isChecked: any) => {
     }
   })
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });

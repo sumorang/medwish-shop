@@ -38,6 +38,7 @@ import { getSolutionListIndex } from '@/api/shop/common';
 const solutionList = ref([] as any);
 const fnGetSolutionList = () => {
   // Toast.loading({
+  //   className: 'hierarchy',
   //   duration: 0,
   //   forbidClick: true,
   //   message: "loading...",

@@ -107,6 +107,7 @@ watch(() => router.currentRoute.value, (newRoute: any) => {
 const handleLogin = () => {
   loginRef.value?.validate().then(async () => {
     Toast.loading({
+      className: 'hierarchy',
       duration: 0,
       forbidClick: true,
       // message: "loading...",

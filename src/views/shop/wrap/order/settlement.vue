@@ -263,10 +263,15 @@ const fnGetOrderInfo = (watchFlag: any) => {
   moneyObj.value.deliveryWayObj = deliveryWayObj.value || {};
   // 第一次进来没有地址id的
   if (watchFlag && !addressItem.value?.id) {
-    Toast.fail(t('settlement.addressHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('settlement.addressHint')
+    });
     return;
   }
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });
@@ -340,10 +345,15 @@ const fnRuleFlag = (val: any = '') => {
 const fnSubmit = () => {
   // 判断地址是否填写
   if(!addressItem.value?.id) {
-    Toast.fail(t('settlement.addressHint'))
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('settlement.addressHint')
+    });
     return;
   }
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });
@@ -400,6 +410,7 @@ const fnGetFlagIconData = async () => {
 // 获取默认地址
 const fnGetDefaultAddress = async () => {
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true
   });

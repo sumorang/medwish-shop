@@ -147,6 +147,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
 }
 const fnFileAfterRead = async (file: any) => { // 文件读取完成之后
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -172,10 +173,18 @@ const fnFileAfterRead = async (file: any) => { // 文件读取完成之后
     file.name = resObj.fileName || '';
     file.content = "";
     fileList.value = [];
-    Toast.success(t('common.fileSuccessTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.fileSuccessTextHint')
+    });
   }else {
     fileList.value = [];
-    Toast.fail(t('common.fileFailTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('common.fileFailTextHint')
+    });
   }
 }
 const fnFileBeforeDelete = (files, item) => { // 文件删除前
@@ -254,6 +263,7 @@ const fnSave = () => {
   myinfoRef.value?.validate(async (valid: boolean) => {
     if(valid) {
       Toast.loading({
+        className: 'hierarchy',
         duration: 0,
         forbidClick: true,
         // message: "loading...",

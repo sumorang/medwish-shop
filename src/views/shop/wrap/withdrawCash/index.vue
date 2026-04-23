@@ -357,8 +357,9 @@ const fnGetCode = async () => {
     return;
   }
   if (!(userStore?.userInfo?.email || userStore?.userInfo?.userName)) {
-    Toast.fail({
+    Toast({
       className: 'hierarchy',
+      type: 'fail',
       message: 'The personal information email is missing'
     });
     return;
@@ -367,8 +368,9 @@ const fnGetCode = async () => {
   startCountdown();
   await getForgotPasswordCode({ email: userStore?.userInfo?.email || userStore?.userInfo?.userName }).then(() => {
     // codeLoading.value = false;
-    // Toast.success({
+    // Toast({
     //   className: 'hierarchy',
+    //   type: 'success',
     //   message: t('forgot.codeSuccessHint')
     // });
   }).catch(() => {

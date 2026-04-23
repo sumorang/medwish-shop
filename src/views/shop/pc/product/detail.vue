@@ -583,6 +583,7 @@ const productShowFlag = ref('' as any); // 商品显示标识 err-错误 outage-
 const fnGetProductDetail = async (id) => {
   if (!id) return;
   // Toast.loading({
+  //   className: 'hierarchy',
   //   duration: 0,
   //   forbidClick: true,
   // });
@@ -668,6 +669,7 @@ const fnGetCollectProductInfo = async (id) => {
 const fnCollectFlagChange = async (id) => {
   if (!id) return
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -732,6 +734,7 @@ watch(stepNum, (val) => {
 const fnAddShopCart = () => {
   if (!routeQueryId.value) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -749,7 +752,11 @@ const fnAddShopCart = () => {
     productSelectionIds: productSelectionIdsArr.join(',')
   }).then(() => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     userStore.fnCartCount(); // 记录购物车数量
   }).catch(() => {
     Toast.clear();

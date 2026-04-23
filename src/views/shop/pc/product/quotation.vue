@@ -108,6 +108,7 @@ const fnSave = () => {
   quotationFormRef.value?.validate(async (valid: boolean) => {
     if(valid) {
       Toast.loading({
+        className: 'hierarchy',
         // message: 'loading...',
         forbidClick: true,
       });

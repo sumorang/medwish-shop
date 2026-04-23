@@ -101,6 +101,7 @@ const fnSubscription = (flag: any) => {
       return;
     }
     Toast.loading({
+       className: 'hierarchy',
       duration: 0,
       forbidClick: true,
       // message: "loading...",
@@ -131,6 +132,7 @@ const fnSubscription = (flag: any) => {
       return;
     }
     Toast.loading({
+       className: 'hierarchy',
       duration: 0,
       forbidClick: true,
       // message: "loading...",

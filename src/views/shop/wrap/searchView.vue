@@ -132,6 +132,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
 const fnFileAfterRead1 = async (file: any) => { // 文件读取完成之后
   debugger;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -146,7 +147,11 @@ const fnFileAfterRead1 = async (file: any) => { // 文件读取完成之后
   });
   Toast.clear();
   if(flag) {
-    // Toast.success(t('common.fileSuccessTextHint'));
+    // Toast({
+    //   className: 'hierarchy',
+    //   type: 'success',
+    //   message: t('common.fileSuccessTextHint')
+    // });
     fileList.value = [];
     const fileBase = await fnFileToBase(file?.file);
     appStore?.changeFilePicSearchObj({
@@ -164,7 +169,12 @@ const fnFileAfterRead1 = async (file: any) => { // 文件读取完成之后
     });
   }else {
     fileList.value = [];
-    Toast.fail(t('common.fileFailTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('common.fileFailTextHint')
+    });
+
   }
 }
 // 浏览器存图片 - 不上传至服务器

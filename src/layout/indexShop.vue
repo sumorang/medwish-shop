@@ -187,7 +187,11 @@ const fnDownloadLink = async(fileUrl: any, fileName: any) => {
     //
     fnGoUrl(fileUrl);
   }else {
-    Toast.fail(t('common.failOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('common.failOperation')
+    });
   }
 }
 // subscribe弹框

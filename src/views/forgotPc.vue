@@ -80,8 +80,9 @@ const codeLoading = ref(false);
 const codeLoadingTime = ref(-1 as number);
 const fnGetCode = async () => {
   if (!forgotForm.value.email) {
-    Toast.fail({
+    Toast({
       className: 'hierarchy',
+      type: 'fail',
       message: t('forgot.emailHint')
     });
     return;
@@ -90,8 +91,9 @@ const fnGetCode = async () => {
   startCountdown();
   await getForgotPasswordCode({ email: forgotForm.value.email }).then(() => {
     // codeLoading.value = false;
-    // Toast.success({
+    // Toast({
     //   className: 'hierarchy',
+    //   type: 'success',
     //   message: t('forgot.codeSuccessHint')
     // });
   }).catch(() => {

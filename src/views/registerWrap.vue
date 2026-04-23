@@ -267,6 +267,7 @@ const handleRegister = () => {
   registerRef.value?.validate().then(async () => {
     if (ruleFlag.value && ruleFlag.value.length > 0) {
       Toast.loading({
+        className: 'hierarchy',
         duration: 0,
         forbidClick: true,
         // message: "loading...",

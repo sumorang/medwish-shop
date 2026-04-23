@@ -190,7 +190,11 @@ const updatePreviewDebounced = debounce(async () => {
 const handlePdfUpload = async (event, file) => {
   pdfFile.value = file || event?.target?.files[0];
   if(!pdfFile.value) {
-    Toast.fail("The data is incorrect. Please contact customer service!");
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: "The data is incorrect. Please contact customer service!"
+    });
     return;
   }
   await updatePageCount(); // 先更新页数
@@ -203,7 +207,11 @@ const handlePdfUpload = async (event, file) => {
 const handleStampUpload = (event, file) => {
   stampFile.value = file || event.target.files[0];
   if(!stampFile.value) {
-    Toast.fail("The data is incorrect. Please contact customer service!");
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: "The data is incorrect. Please contact customer service!"
+    });
     return;
   }
   const reader = new FileReader();
@@ -417,7 +425,11 @@ const urlToBlob = async (url) => {
 /* 生成新的pdf */
 const fnSetNewpdf = async () => {
   if(!pdfFile.value) {
-    Toast.fail("The data is incorrect. Please contact customer service!");
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: "The data is incorrect. Please contact customer service!"
+    });
     return;
   }
   let imgData = await signaturePadRef.value?.fnGetNewImg();
@@ -436,10 +448,18 @@ const fnSetNewpdf = async () => {
     if(fileBlob) {
       handleStampUpload('', fileBlob);
     } else {
-      Toast.fail("The signature content cannot be empty!");
+      Toast({
+        className: 'hierarchy',
+        type: 'fail',
+        message: "The signature content cannot be empty!"
+      });
     }
   } else {
-    Toast.fail("The signature content cannot be empty!");
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: "The signature content cannot be empty!"
+    });
   }
 }
 //

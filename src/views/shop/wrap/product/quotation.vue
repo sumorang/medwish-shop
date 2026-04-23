@@ -154,6 +154,7 @@ const fnSave = () => {
   if(!quotationForm.value?.productId) return;
   quotationFormRef.value?.validate().then(async () => {
     Toast.loading({
+      className: 'hierarchy',
       // message: 'loading...',
       forbidClick: true,
     });

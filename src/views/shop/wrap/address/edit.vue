@@ -263,6 +263,7 @@ const adressRef = ref();
 const fnSave = () => {
   adressRef.value?.validate().then(async () => {
     Toast.loading({
+      className: 'hierarchy',
       duration: 0,
       forbidClick: true,
       // message: "loading...",
@@ -292,6 +293,7 @@ const fnSave = () => {
 // 获取默认地址
 const fnGetDefaultAddress = () => {
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true
   });

@@ -100,6 +100,7 @@ export default {
     async fnGetListArr() {
       let that = this;
       // this.$toast.loading({
+      //   className: 'hierarchy',
       //   duration: 0,
       //   forbidClick: true,
       //   message: "loading...",
@@ -146,6 +147,7 @@ export default {
       }).then(async () => {
         // 支付接口
         that.$toast.loading({
+          className: 'hierarchy',
           duration: 0,
           forbidClick: true,
           // message: "loading...",

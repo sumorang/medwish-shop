@@ -127,6 +127,7 @@ const fnArrDispose = (arr: any, ids: string) => {
 };
 const getList = async () => {
   // Toast.loading({
+  //   className: 'hierarchy',
   //   duration: 0,
   //   forbidClick: true,
   //   // message: "loading...",
@@ -203,6 +204,7 @@ watch(() => props.productDetailId, () => {
 const fnShopping = (item: any) => {
   if (!item?.id) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -213,7 +215,11 @@ const fnShopping = (item: any) => {
     flag: '1'
   }).then(() => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     getList();
     userStore.fnCartCount(); // 记录购物车数量
   }).catch(() => {

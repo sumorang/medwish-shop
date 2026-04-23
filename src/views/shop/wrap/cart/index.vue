@@ -304,6 +304,7 @@ const fnStepChangeBefore = async (itemTwo: any, value: Number) => {
   if(!itemTwo.count) return false;
   if(Number(itemTwo.count) > Number(countMax.value)) return false; // 不得超过countMax最大值
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });
@@ -407,7 +408,7 @@ const handlePocketCheckChange = (val: any, item: any, start: any = false) => {
     isChecked = 'Y';
   }
   item.checkboxListOldPocket = val; // 更新oldVal
-  fnCheckShoppingCart(idVal, isChecked);
+  fnCheckShoppingCart(idVal, isChecked, start);
   // 推断局部全选
   if(val.length === item?.cartAllIdListPocket?.length) {
     item.checkedAllPocket = true;
@@ -425,8 +426,10 @@ const handlePocketCheckChange = (val: any, item: any, start: any = false) => {
  * @param arr - 购物车商品ID数组
  * @param isChecked - 是否选中状态
  */
-const fnCheckShoppingCart = (arr: any, isChecked: any) => {
-  if(!(arr && arr.length > 0)) return;
+const fnCheckShoppingCart = (arr: any, isChecked: any, start: any = false) => {
+  if(!start) {
+    if(!(arr && arr.length > 0)) return;
+  }
   let newArr = arr.map(item => {
     return {
       shopCartItemId: item,
@@ -435,6 +438,7 @@ const fnCheckShoppingCart = (arr: any, isChecked: any) => {
     }
   })
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });
@@ -508,6 +512,7 @@ const fnPocketDefault = async (item: any) => {
 // 口袋新增
 const fnAddPocket = () => {
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
   });

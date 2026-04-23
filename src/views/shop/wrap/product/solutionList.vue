@@ -142,6 +142,7 @@ export default {
     async fnGetListArr() {
       let that = this;
       // this.$toast.loading({
+      //   className: 'hierarchy',
       //   duration: 0,
       //   forbidClick: true,
       //   message: "loading...",
@@ -173,6 +174,7 @@ export default {
     fnShopping(item) {
       if (!item?.id) return;
       const loadingToast = this.$toast.loading({
+        className: 'hierarchy',
         duration: 0,
         forbidClick: true,
         // message: "loading...",
@@ -183,7 +185,11 @@ export default {
         flag: '1'
       }).then(() => {
         loadingToast.clear();
-        this.$toast.success(this.$t('common.successOperation'));
+        this.$toast({
+          className: 'hierarchy',
+          type: 'success',
+          message: this.$t('common.successOperation')
+        });
         if(item?.isCartItem == 'N') item.isCartItem = 'Y';
         this.userStore.fnCartCount(); // 记录购物车数量
       }).catch(() => {

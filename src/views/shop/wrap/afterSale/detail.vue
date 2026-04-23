@@ -232,8 +232,9 @@ const fnDialogFeeConfirm = async(item: any) => {
   }).then(async () => {
     await afterSaledit({ id: item?.id, fwStart: '2' }).then(res => {
       item.fwStart = '2';
-      Toast.success({
+      Toast({
         className: 'hierarchy',
+        type: 'success',
         message: t('common.successOperation')
       });
     });
@@ -267,6 +268,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
 }
 const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成之后
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -292,9 +294,17 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
   }
   Toast.clear();
   if(flag) {
-    Toast.success(t('common.fileSuccessTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.fileSuccessTextHint')
+    });
   }else {
-    Toast.fail(t('common.fileFailTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('common.fileFailTextHint')
+    });
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时

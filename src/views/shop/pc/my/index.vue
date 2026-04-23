@@ -98,6 +98,7 @@ const queryParams = ref({
 });
 const getList = async () => {
   // Toast.loading({
+  //   className: 'hierarchy',
   //   duration: 0,
   //   forbidClick: true,
   //   message: "loading...",
@@ -129,6 +130,7 @@ const fnRefresh = () => {
 const fnShopping = (item: any) => {
   if (!item?.id) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -139,7 +141,11 @@ const fnShopping = (item: any) => {
     flag: '1'
   }).then(() => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     getList();
     userStore.fnCartCount(); // 记录购物车数量
   }).catch(() => {
@@ -150,13 +156,18 @@ const fnShopping = (item: any) => {
 const fnCollectFlagChange = async (id) => {
   if (!id) return
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
   });
   await changeCollectProduct({ productId: id }).then(res => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     getList();
     userStore.fnCollectCount(); // 记录收藏数量
   }).catch(() => {

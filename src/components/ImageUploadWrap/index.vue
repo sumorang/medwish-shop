@@ -60,22 +60,39 @@ const fnFileAfterRead = async (file: any) => { // 文件读取完成之后
       if(!ajaxFlagItem) ajaxFlag = false;
     });
     if(ajaxFlag) {
-      Toast.success(t('common.fileSuccessTextHint'));
+      Toast({
+        className: 'hierarchy',
+        type: 'success',
+        message: t('common.fileSuccessTextHint')
+      });
     }else {
-      Toast.fail(t('common.fileFailTextHint'));
+      Toast({
+        className: 'hierarchy',
+        type: 'fail',
+        message: t('common.fileFailTextHint')
+      });
     }
   }else {
     let ajaxFlag = await fnFileAfterReadAjax(file);
     if(ajaxFlag) {
-      Toast.success(t('common.fileSuccessTextHint'));
+      Toast({
+        className: 'hierarchy',
+        type: 'success',
+        message: t('common.fileSuccessTextHint')
+      });
     }else {
-      Toast.fail(t('common.fileFailTextHint'));
+      Toast({
+        className: 'hierarchy',
+        type: 'fail',
+        message: t('common.fileFailTextHint')
+      });
     }
   }
   emit("update:modelValue", fileList.value);
 }
 const fnFileAfterReadAjax = async (file: any) => {
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",

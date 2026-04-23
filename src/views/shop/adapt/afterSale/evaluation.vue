@@ -63,6 +63,7 @@ const desVal = ref('' as any);
 const fnSubmit = async() => {
   if(!mainId.value) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -73,7 +74,11 @@ const fnSubmit = async() => {
     pinfenDsc: desVal.value || '',
   }).then(res => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     proxy.mittBus.emit('fnResAftersale');
     dialogStore?.closeDialog();
   }).catch(() => {

@@ -617,6 +617,7 @@ const refreshItemKey = ref(0);
 const fnShopping = (item: any) => {
   if (!item?.id) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -627,7 +628,11 @@ const fnShopping = (item: any) => {
     flag: '1'
   }).then(() => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     if(item?.isCartItem == 'N') item.isCartItem = 'Y';
     userStore.fnCartCount(); // 记录购物车数量
   }).catch(() => {
@@ -638,13 +643,18 @@ const fnShopping = (item: any) => {
 const fnCollect = (item: any) => {
   if (!item?.id) return
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
   });
   changeCollectProduct({ productId: item?.id }).then(res => {
     Toast.clear();
-    Toast.success(t('common.successOperation'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.successOperation')
+    });
     if(item?.isCollect == 'N') item.isCollect = 'Y';
     userStore.fnCollectCount(); // 记录收藏数量
   }).catch(() => {

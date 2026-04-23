@@ -447,6 +447,7 @@ const queryParams = ref({
 });
 const getList = async () => {
   // Toast.loading({
+  //   className: 'hierarchy',
   //   duration: 0,
   //   forbidClick: true,
   //   message: "loading...",
@@ -477,6 +478,7 @@ getList();
 const fnGetOrderInfoPay = (item: any) => {
   if(!item?.orderId) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -498,6 +500,7 @@ const fnGetOrderInfoPay = (item: any) => {
 const fnGetOrderInfoMaterialFlow = (item: any) => {
   if(!item?.orderId) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -524,6 +527,7 @@ const fnGetOrderInfoMaterialFlow = (item: any) => {
 const fnDownload = (item: any) => {
   if(!item?.orderId) return;
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -536,7 +540,11 @@ const fnDownload = (item: any) => {
       let dateStr = moment().format("YYYYMMDDHHmmss");
       FileSaver.saveAs(blob, `${dateStr}.xlsx`);
     } else {
-      Toast.fail(t('common.failOperation'));
+      Toast({
+        className: 'hierarchy',
+        type: 'fail',
+        message: t('common.failOperation')
+      });
     }
     onSearchOrder(queryParams.value.pageNum);
   }).catch(() => {
@@ -561,6 +569,7 @@ const fnPay = (item: any) => {
   }).then(async () => {
     // 支付接口
     Toast.loading({
+      className: 'hierarchy',
       duration: 0,
       forbidClick: true,
       // message: "loading...",
@@ -709,6 +718,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
 }
 const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成之后
   Toast.loading({
+    className: 'hierarchy',
     duration: 0,
     forbidClick: true,
     // message: "loading...",
@@ -734,9 +744,17 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
   }
   Toast.clear();
   if(flag) {
-    Toast.success(t('common.fileSuccessTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: t('common.fileSuccessTextHint')
+    });
   }else {
-    Toast.fail(t('common.fileFailTextHint'));
+    Toast({
+      className: 'hierarchy',
+      type: 'fail',
+      message: t('common.fileFailTextHint')
+    });
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时
