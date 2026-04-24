@@ -96,7 +96,6 @@ import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-import { type } from 'os';
 export default {
   props: {
     token: {
