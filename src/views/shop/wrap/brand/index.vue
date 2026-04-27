@@ -36,109 +36,111 @@
           </div>
         </div>
       </div>
-      <div class="brand-gou-bg" style="margin-top: 15px;" v-if="leftNavList && leftNavList?.length > 0">
+      <div class="brand-gou-bg" style="margin-top: 15px;">
         <div class="brand-gou-box brand-gou-pc">
-          <div class="index-title-box pc-identical" style="color: #000;margin-bottom: 10px;">
-            Popular Products Recommendation
-            <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY PRODUCTS</h6>
-          </div>
-          <div class="brand-list-box" v-if="leftNavList && leftNavList?.length > 0">
-            <div class="com-left-nav">
-              <el-scrollbar>
-                <div class="scrollbar-flex-content">
-                  <div
-                    class="transition-3 left-nav-item scrollbar-demo-item"
-                    :class="{ 'active': item?.id == leftNavIdObj?.departmentId || item?.id == leftNavIdBaObj?.id }"
-                    v-for="item in leftNavList"
-                    :key="item?.id"
-                    @click="fnLeftNavBaClick(item)"
-                  >
-                    {{ item?.name }}
-                  </div>
-                </div>
-              </el-scrollbar>
+          <div v-if="leftNavList && leftNavList?.length > 0">
+            <div class="index-title-box pc-identical" style="color: #000;margin-bottom: 10px;">
+              Popular Products Recommendation
+              <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY PRODUCTS</h6>
             </div>
-            <div class="com-left-nav" style="margin-top: 5px;">
-              <el-scrollbar>
-                <div class="scrollbar-flex-content">
-                  <div
-                    class="transition-3 left-nav-item scrollbar-demo-item"
-                    :class="{ 'active': item?.id == leftNavIdObj?.id }"
-                    v-for="item in leftNavIdBaObj.deviceCategoryVos || []"
-                    :key="item?.id"
-                    @click="fnLeftNavClick(item)"
-                  >
-                    {{ item?.name }}
+            <div class="brand-list-box" v-if="leftNavList && leftNavList?.length > 0">
+              <div class="com-left-nav">
+                <el-scrollbar>
+                  <div class="scrollbar-flex-content">
+                    <div
+                      class="transition-3 left-nav-item scrollbar-demo-item"
+                      :class="{ 'active': item?.id == leftNavIdObj?.departmentId || item?.id == leftNavIdBaObj?.id }"
+                      v-for="item in leftNavList"
+                      :key="item?.id"
+                      @click="fnLeftNavBaClick(item)"
+                    >
+                      {{ item?.name }}
+                    </div>
                   </div>
-                </div>
-              </el-scrollbar>
-            </div>
-            <div class="clearfix com-list-all-box">
-              <div style="margin-top: 20px;">
-                <div class="brand-model-box">
-                  <div class="clearfix brand-model-title" style="padding-top: 0;">
-                    <div class="brand-model-left">BRAND NAME</div>
+                </el-scrollbar>
+              </div>
+              <div class="com-left-nav" style="margin-top: 5px;">
+                <el-scrollbar>
+                  <div class="scrollbar-flex-content">
+                    <div
+                      class="transition-3 left-nav-item scrollbar-demo-item"
+                      :class="{ 'active': item?.id == leftNavIdObj?.id }"
+                      v-for="item in leftNavIdBaObj.deviceCategoryVos || []"
+                      :key="item?.id"
+                      @click="fnLeftNavClick(item)"
+                    >
+                      {{ item?.name }}
+                    </div>
                   </div>
-                  <div v-loading="loading">
-                    <el-collapse class="brand-collapse">
-                      <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
-                        <template #title>
-                          <div style="width: 100%;" class="clearfix">
-                            <div class="brand-model-left">
-                              <div class="brand-model-img-box">
-                                <div class="img-box">
-                                  <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                </el-scrollbar>
+              </div>
+              <div class="clearfix com-list-all-box">
+                <div style="margin-top: 20px;">
+                  <div class="brand-model-box">
+                    <div class="clearfix brand-model-title" style="padding-top: 0;">
+                      <div class="brand-model-left">BRAND NAME</div>
+                    </div>
+                    <div v-loading="loading">
+                      <el-collapse class="brand-collapse">
+                        <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
+                          <template #title>
+                            <div style="width: 100%;" class="clearfix">
+                              <div class="brand-model-left">
+                                <div class="brand-model-img-box">
+                                  <div class="img-box">
+                                    <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                                  </div>
+                                  <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                                 </div>
-                                <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                               </div>
                             </div>
+                          </template>
+                          <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
+                            <div
+                              class="xinghao-box"
+                              v-for="itemTwo in (item?.productVoList || [])"
+                              :key="itemTwo?.id"
+                              @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                            >
+                              {{ itemTwo?.productModel }}
+                            </div>
                           </div>
-                        </template>
-                        <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
-                          <div
-                            class="xinghao-box"
-                            v-for="itemTwo in (item?.productVoList || [])"
-                            :key="itemTwo?.id"
-                            @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
-                          >
-                            {{ itemTwo?.productModel }}
-                          </div>
+                        </el-collapse-item>
+                      </el-collapse>
+                      <div class="com-list-no" style="padding: 0 10px;" v-if="!(listArr && listArr.length > 0)">
+                        <div class="img">
+                          <img src="@/assets/images/wishlistImg.png" alt="" />
                         </div>
-                      </el-collapse-item>
-                    </el-collapse>
-                    <div class="com-list-no" style="padding: 0 10px;" v-if="!(listArr && listArr.length > 0)">
-                      <div class="img">
-                        <img src="@/assets/images/wishlistImg.png" alt="" />
+                      </div>
+                    </div>
+                    <div class="note-box">
+                      Note: The Top Ten brand data is sourced from global medical device market share reports, industry authority rankings, and
+                      MedWish platform transactiondata
+                    </div>
+                    <!-- 分页 -->
+                    <div style="margin-top: 10px;text-align: center;">
+                      <div style="display: inline-block;vertical-align: top;">
+                        <paginationFeature
+                          style="margin-top: 0;"
+                          v-show="total > 0"
+                          :total="total"
+                          layout="prev, pager, next"
+                          v-model:page="queryParams.pageNum"
+                          v-model:limit="queryParams.pageSize"
+                          @pagination="getList"
+                        />
                       </div>
                     </div>
                   </div>
-                  <div class="note-box">
-                    Note: The Top Ten brand data is sourced from global medical device market share reports, industry authority rankings, and MedWish
-                    platform transactiondata
+                  <!-- 免责说明 -->
+                  <div class="liability-exemption-box">
+                    <p style="margin-bottom: 10px;">[Disclaimer]</p>
+                    <p>
+                      Disclaimer: All Product-Related Data In This Section is Sourced From Publicly Available Information From The Brand Or Other
+                      Legally Disclosed Third-Party Information Channels. This Information is For Reference Only. The brands and logos listed in this
+                      section belong to their respective owners and are for industry information reference only.
+                    </p>
                   </div>
-                  <!-- 分页 -->
-                  <div style="margin-top: 10px;text-align: center;">
-                    <div style="display: inline-block;vertical-align: top;">
-                      <paginationFeature
-                        style="margin-top: 0;"
-                        v-show="total > 0"
-                        :total="total"
-                        layout="prev, pager, next"
-                        v-model:page="queryParams.pageNum"
-                        v-model:limit="queryParams.pageSize"
-                        @pagination="getList"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <!-- 免责说明 -->
-                <div class="liability-exemption-box">
-                  <p style="margin-bottom: 10px;">[Disclaimer]</p>
-                  <p>
-                    Disclaimer: All Product-Related Data In This Section is Sourced From Publicly Available Information From The Brand Or Other
-                    Legally Disclosed Third-Party Information Channels. This Information is For Reference Only. The brands and logos listed in this
-                    section belong to their respective owners and are for industry information reference only.
-                  </p>
                 </div>
               </div>
             </div>

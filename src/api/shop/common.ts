@@ -993,7 +993,10 @@ export function listbrand(data: any = {}) {
   return request({
     url: `/shop/pm/brand/list`,
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
   });
 }
 

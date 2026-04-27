@@ -34,122 +34,125 @@
         </div>
       </div>
     </div>
-    <div class="brand-gou-bg" style="margin-top: 15px;" v-if="leftNavList && leftNavList?.length > 0">
+    <div class="brand-gou-bg" style="margin-top: 15px;">
       <div class="brand-gou-box brand-gou-pc">
-        <div class="index-title-box pc-identical" style="color: #000;margin-bottom: 10px;">
-          Popular Products Recommendation
-          <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY PRODUCTS</h6>
-        </div>
-        <div class="clearfix product-cont">
-          <div class="clearfix com-list-pc">
-            <!-- <el-affix
+        <div v-if="leftNavList && leftNavList?.length > 0">
+          <div class="index-title-box pc-identical" style="color: #000;margin-bottom: 10px;">
+            Popular Products Recommendation
+            <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY PRODUCTS</h6>
+          </div>
+          <div class="clearfix product-cont">
+            <div class="clearfix com-list-pc">
+              <!-- <el-affix
               v-if="leftNavList && leftNavList?.length > 0"
               target=".content-box"
               :offset="appStore?.winW > 1000 ? 130 : 165"
               class="com-left-affix"
             > -->
-            <div class="com-left-affix" v-if="leftNavList && leftNavList?.length > 0">
-              <div class="com-left-nav">
-                <div v-for="item in leftNavList" :key="item?.id">
-                  <div class="transition-3 left-nav-item" :class="{ 'active': item?.id == leftNavIdObj?.departmentId }">
-                    {{ item?.name }}<el-icon><ArrowRight /></el-icon>
-                  </div>
-                  <div v-for="itemTwo in item?.deviceCategoryVos || []" :key="itemTwo?.id">
-                    <div
-                      class="transition-3 left-nav-item"
-                      :class="{ 'active': itemTwo?.id == leftNavIdObj?.id }"
-                      @click="fnLeftNavClick(itemTwo, item)"
-                      style="padding-left: 26px;"
-                    >
-                      {{ itemTwo?.name }}<el-icon><ArrowRight /></el-icon>
+              <div class="com-left-affix" v-if="leftNavList && leftNavList?.length > 0">
+                <div class="com-left-nav">
+                  <div v-for="item in leftNavList" :key="item?.id">
+                    <div class="transition-3 left-nav-item" :class="{ 'active': item?.id == leftNavIdObj?.departmentId }">
+                      {{ item?.name }}<el-icon><ArrowRight /></el-icon>
+                    </div>
+                    <div v-for="itemTwo in item?.deviceCategoryVos || []" :key="itemTwo?.id">
+                      <div
+                        class="transition-3 left-nav-item"
+                        :class="{ 'active': itemTwo?.id == leftNavIdObj?.id }"
+                        @click="fnLeftNavClick(itemTwo, item)"
+                        style="padding-left: 26px;"
+                      >
+                        {{ itemTwo?.name }}<el-icon><ArrowRight /></el-icon>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <!-- </el-affix> -->
+              <!-- </el-affix> -->
 
-            <div class="clearfix com-list-all-box" :class="{ 'solution-box' : leftNavList && leftNavList?.length > 0 }">
-              <div style="box-sizing: border-box;padding-left: 24px;">
-                <div class="brand-model-box">
-                  <div class="clearfix brand-model-title">
-                    <div class="brand-model-left">BRAND NAME</div>
-                    <div class="brand-model-right">RECOMMENDATION MODELS</div>
-                  </div>
-                  <div v-loading="loading">
-                    <el-collapse class="brand-collapse">
-                      <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
-                        <template #title>
-                          <div style="width: 100%;" class="clearfix">
-                            <div class="brand-model-left">
-                              <div class="brand-model-img-box">
-                                <div class="img-box">
-                                  <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+              <div class="clearfix com-list-all-box" :class="{ 'solution-box' : leftNavList && leftNavList?.length > 0 }">
+                <div style="box-sizing: border-box;padding-left: 24px;">
+                  <div class="brand-model-box">
+                    <div class="clearfix brand-model-title">
+                      <div class="brand-model-left">BRAND NAME</div>
+                      <div class="brand-model-right">RECOMMENDATION MODELS</div>
+                    </div>
+                    <div v-loading="loading">
+                      <el-collapse class="brand-collapse">
+                        <el-collapse-item title="Application Details" :name="item?.id" v-for="(item, index) in listArr" :key="item?.id">
+                          <template #title>
+                            <div style="width: 100%;" class="clearfix">
+                              <div class="brand-model-left">
+                                <div class="brand-model-img-box">
+                                  <div class="img-box">
+                                    <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                                  </div>
+                                  <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                                 </div>
-                                <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
+                              </div>
+                              <div class="brand-model-right" style="height: 48px;overflow: hidden;">
+                                <!-- 最多显示10个 -->
+                                <div
+                                  class="xinghao-box"
+                                  v-for="itemTwo in (item?.productVoList || [])?.slice(0, 10)"
+                                  :key="itemTwo?.id"
+                                  @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                                >
+                                  {{ itemTwo?.productModel }}
+                                </div>
                               </div>
                             </div>
-                            <div class="brand-model-right" style="height: 48px;overflow: hidden;">
-                              <!-- 最多显示10个 -->
-                              <div
-                                class="xinghao-box"
-                                v-for="itemTwo in (item?.productVoList || [])?.slice(0, 10)"
-                                :key="itemTwo?.id"
-                                @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
-                              >
-                                {{ itemTwo?.productModel }}
-                              </div>
+                          </template>
+                          <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
+                            <div
+                              class="xinghao-box"
+                              v-for="itemTwo in (item?.productVoList || [])"
+                              :key="itemTwo?.id"
+                              @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                            >
+                              {{ itemTwo?.productModel }}
                             </div>
                           </div>
-                        </template>
-                        <div style="overflow: hidden;box-sizing: border-box;padding: 0 6px 0 12px;">
-                          <div
-                            class="xinghao-box"
-                            v-for="itemTwo in (item?.productVoList || [])"
-                            :key="itemTwo?.id"
-                            @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
-                          >
-                            {{ itemTwo?.productModel }}
-                          </div>
+                        </el-collapse-item>
+                      </el-collapse>
+                      <div class="com-list-no" style="padding: 0 10px;" v-if="!(listArr && listArr.length > 0)">
+                        <div class="img">
+                          <img src="@/assets/images/wishlistImg.png" alt="" />
                         </div>
-                      </el-collapse-item>
-                    </el-collapse>
-                    <div class="com-list-no" style="padding: 0 10px;" v-if="!(listArr && listArr.length > 0)">
-                      <div class="img">
-                        <img src="@/assets/images/wishlistImg.png" alt="" />
                       </div>
                     </div>
+                    <div class="note-box">
+                      Note: The Top Ten brand data is sourced from global medical device market share reports, industry authority rankings, and
+                      MedWish platform transactiondata
+                    </div>
+                    <!-- 分页 -->
+                    <pagination
+                      v-if="listArr && listArr.length > 0"
+                      class="com-page-pc"
+                      v-show="total > 0"
+                      :total="total"
+                      v-model:page="queryParams.pageNum"
+                      v-model:limit="queryParams.pageSize"
+                      @pagination="getList"
+                      :autoScroll="false"
+                      :pageSizes="[12, 24, 36, 60]"
+                    />
                   </div>
-                  <div class="note-box">
-                    Note: The Top Ten brand data is sourced from global medical device market share reports, industry authority rankings, and MedWish
-                    platform transactiondata
+                  <!-- 免责说明 -->
+                  <div class="liability-exemption-box">
+                    <p style="margin-bottom: 10px;">[Disclaimer]</p>
+                    <p>
+                      Disclaimer: All Product-Related Data In This Section is Sourced From Publicly Available Information From The Brand Or Other
+                      Legally Disclosed Third-Party Information Channels. This Information is For Reference Only. The brands and logos listed in this
+                      section belong to their respective owners and are for industry information reference only.
+                    </p>
                   </div>
-                  <!-- 分页 -->
-                  <pagination
-                    v-if="listArr && listArr.length > 0"
-                    class="com-page-pc"
-                    v-show="total > 0"
-                    :total="total"
-                    v-model:page="queryParams.pageNum"
-                    v-model:limit="queryParams.pageSize"
-                    @pagination="getList"
-                    :autoScroll="false"
-                    :pageSizes="[12, 24, 36, 60]"
-                  />
-                </div>
-                <!-- 免责说明 -->
-                <div class="liability-exemption-box">
-                  <p style="margin-bottom: 10px;">[Disclaimer]</p>
-                  <p>
-                    Disclaimer: All Product-Related Data In This Section is Sourced From Publicly Available Information From The Brand Or Other
-                    Legally Disclosed Third-Party Information Channels. This Information is For Reference Only. The brands and logos listed in this
-                    section belong to their respective owners and are for industry information reference only.
-                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
         <!-- 跳转供应商 -->
         <div class="gys-box">
           <!-- 左侧文本区域 -->
