@@ -732,14 +732,17 @@ const listHandleUploadPush = async (file: any) => {
   if(isContinueFlag) {
     listSearchFlag.value = false;
     //
-    const res = await uploadFileList(file);
-    appStore?.changeFileResultList(res?.data || []);
-    // 跳转
-    fileList.value = [];
-    proxy?.$modal.closeLoading();
-    router.push({
-      path: '/matching'
-    });
+    await uploadFileList(file).then(res => {
+      appStore?.changeFileResultList(res?.data || []);
+      // 跳转
+      fileList.value = [];
+      proxy?.$modal.closeLoading();
+      router.push({
+        path: '/matching'
+      });
+    }).catch(() => {
+      proxy?.$modal.closeLoading();
+    })
   } else {
     fileList.value = [];
     proxy?.$modal.closeLoading();

@@ -63,34 +63,80 @@
             </div>
           </div>
           <!-- 内容 -->
-          <div class="matching-main-box" v-if="item?.resultList && item?.resultList?.length > 0" :class="leftCheckIndex == index ? 'active' : ''">
-            <div class="cart-all-cont-el" v-for="(itemTwo, indexTwo) in item?.resultList || []" :key="itemTwo?.productModel + '' + indexTwo">
-              <div class="left-cont">
-                <div class="img-box">
-                  <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+          <template v-if="(item?.resultList && item?.resultList?.length > 0) && !item?.searchFlag">
+            <div class="matching-main-box" :class="leftCheckIndex == index ? 'active' : ''">
+              <div class="cart-all-cont-el" v-for="(itemTwo, indexTwo) in item?.resultList || []" :key="itemTwo?.productModel + '' + indexTwo">
+                <div class="left-cont">
+                  <div class="img-box">
+                    <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                  </div>
+                  <div class="text-box">
+                    <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
+                    <p>{{ itemTwo?.productModel || '' }}</p>
+                  </div>
                 </div>
-                <div class="text-box">
-                  <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
-                  <p>{{ itemTwo?.productModel || '' }}</p>
+                <div class="right-cont">
+                  <p class="text-uniline-two">
+                    {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
+                  </p>
+                  <van-checkbox
+                    :name="itemTwo.id"
+                    :ref="(el) => setShopCheckboxRef(el, item?.sequenceNo, itemTwo.id)"
+                    @click="handleCheckClick(item, itemTwo)"
+                  />
                 </div>
-              </div>
-              <div class="right-cont">
-                <p class="text-uniline-two">
-                  {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
-                </p>
-                <van-checkbox
-                  :name="itemTwo.id"
-                  :ref="(el) => setShopCheckboxRef(el, item?.sequenceNo, itemTwo.id)"
-                  @click="handleCheckClick(item, itemTwo)"
-                />
               </div>
             </div>
-          </div>
+          </template>
           <!-- 询价单 -->
-          <div v-else>
+          <div v-if="!(item?.resultList  && item?.resultList?.length > 0) || item?.searchFlag">
             <div class="matching-main-box active" v-if="leftCheckIndex == index">
-              <div class="enquiry-box">
-                <EnquiryView :wrapFlag="true" :startObj="item" :key="refreshFormKey" @refreshMessageForm="refreshMessageForm"></EnquiryView>
+              <div>
+                <h3 class="text-[14px] font-bold text-gray-800 flex items-center" style="padding: 0 10px;">Add Manually</h3>
+                <div style="margin-top: 10px;padding: 0 10px;">
+                  <el-input
+                    v-model="item.searchVal"
+                    type="text"
+                    ref="searchValRef"
+                    size="large"
+                    auto-complete="off"
+                    placeholder="Search by name or model"
+                  >
+                    <template #append>
+                      <el-button @click="onSearch(item?.searchVal, item)" size="large">Search</el-button>
+                    </template>
+                  </el-input>
+                </div>
+                <!--  -->
+                <div class="matching-main-box" :class="leftCheckIndex == index ? 'active' : ''">
+                  <div class="cart-all-cont-el" v-for="(itemTwo, indexTwo) in item?.resultList || []" :key="itemTwo?.productModel + '' + indexTwo">
+                    <div class="left-cont">
+                      <div class="img-box">
+                        <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                      </div>
+                      <div class="text-box">
+                        <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
+                        <p>{{ itemTwo?.productModel || '' }}</p>
+                      </div>
+                    </div>
+                    <div class="right-cont">
+                      <p class="text-uniline-two">
+                        {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
+                      </p>
+                      <van-checkbox
+                        :name="itemTwo.id"
+                        :ref="(el) => setShopCheckboxRef(el, item?.sequenceNo, itemTwo.id)"
+                        @click="handleCheckClick(item, itemTwo)"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-[14px] font-bold text-gray-800 flex items-center" style="padding: 0 10px;">Create Inquiry</h3>
+                <div class="enquiry-box">
+                  <EnquiryView :wrapFlag="true" :startObj="item" :key="refreshFormKey" @refreshMessageForm="refreshMessageForm"></EnquiryView>
+                </div>
               </div>
             </div>
           </div>
@@ -109,7 +155,7 @@
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import NavBarView from "@/views/common/wrap/navBar.vue";
-import { changeShoppingCartListPP } from '@/api/shop/common';
+import { changeShoppingCartListPP, getProductList } from '@/api/shop/common';
 import EnquiryView from "@/views/shop/pc/matching/enquiry.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
@@ -205,6 +251,23 @@ const handleCheckClick = (item: any, itemTwo: any) => {
         newArr.splice(sequenceNoArr.indexOf(itemTwo?.id), 1);
         checkRecordObj.value[item?.sequenceNo] = newArr || [];
       }
+    }
+  });
+}
+
+// 搜索
+const onSearch = (val: any, item: any) => {
+  if (!val) return;
+  getProductList({
+    pageNum: 1,
+    pageSize: 10000,
+    userId: userStore?.userInfo?.userId || '',
+    productName: val,
+  }).then((res) => {
+    if (res && res?.rows) {
+      item.searchFlag = true;
+      item.searchVal = val;
+      item.resultList = res?.rows;
     }
   });
 }
