@@ -262,7 +262,7 @@
           </div>
         </template>
         <el-divider style="margin: 0.33rem auto;" />
-        <div class="tab-box">
+        <div class="tab-box" v-if="!(productDetailObj?.isForeignBrand == 1)">
           <div class="tab-item" :class="{ 'active': scoreActive == 0 }" @click="scoreActive = 0">Description</div>
           <div class="tab-item" :class="{ 'active': scoreActive == 1 }" @click="scoreActive = 1">Reviews</div>
         </div>
