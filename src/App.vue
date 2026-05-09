@@ -5,62 +5,69 @@
   </el-config-provider>
   <!-- 直播 -->
   <!-- isPc && appStore?.winW > proxy?.$winW &&  -->
-  <div
-    class="iframe-live-box-all"
-    :class="{ 'warp-live': !isPc }"
-    v-if="cmef_live_href?.length > 0 && hiddenLive && !(route?.path == '/register' || route?.path == '/profiles-add')"
-  >
-    <el-icon class="btn-close" v-if="!isPc" style="font-size: 20px;float: right;" @click.stop="hiddenLive = false"><CircleCloseFilled /></el-icon>
-    <div style="clear: both;"></div>
-    <div class="live-bg" v-if="!userStore?.token && liveBgClickCount <= 0" @click.stop="liveBgClickCount++;router.push('/profiles-add')">
-      Register to view more
-    </div>
-    <div style="display: flex;">
-      <template v-for="(dict, index) in cmef_live_href" :key="index">
-        <template v-if="dict?.value?.indexOf('show') !== -1 && dict?.remark && !dict.hiddenLive">
-          <div class="iframe-live-box">
-            <el-icon class="btn-close" @click.stop="dict.hiddenLive = true"><CircleCloseFilled /></el-icon>
-            <div class="iframe-cont-box" v-if="dict?.label == 'ytb'">
-              <iframe
-                width="134"
-                height="238"
-                :src="dict.remark"
-                frameborder="0"
-                allowfullscreen
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                style="border:none;overflow:hidden;width:100%;height: 100%;"
-                referrerpolicy="strict-origin-when-cross-origin"
-                title="YouTube video player"
-              ></iframe>
+  <template v-if="false">
+    <div
+      class="iframe-live-box-all"
+      :class="{ 'warp-live': !isPc }"
+      v-if="cmef_live_href?.length > 0 && hiddenLive && !(route?.path == '/register' || route?.path == '/profiles-add')"
+    >
+      <el-icon class="btn-close" v-if="!isPc" style="font-size: 20px;float: right;" @click.stop="hiddenLive = false"><CircleCloseFilled /></el-icon>
+      <div style="clear: both;"></div>
+      <div class="live-bg" v-if="!userStore?.token && liveBgClickCount <= 0" @click.stop="liveBgClickCount++;router.push('/profiles-add')">
+        Register to view more
+      </div>
+      <div style="display: flex;">
+        <template v-for="(dict, index) in cmef_live_href" :key="index">
+          <template v-if="dict?.value?.indexOf('show') !== -1 && dict?.remark && !dict.hiddenLive">
+            <div class="iframe-live-box">
+              <el-icon class="btn-close" @click.stop="dict.hiddenLive = true"><CircleCloseFilled /></el-icon>
+              <div class="iframe-cont-box" v-if="dict?.label == 'ytb'">
+                <iframe
+                  width="134"
+                  height="238"
+                  :src="dict.remark"
+                  frameborder="0"
+                  allowfullscreen
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  style="border:none;overflow:hidden;width:100%;height: 100%;"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  title="YouTube video player"
+                ></iframe>
+              </div>
+              <div class="iframe-cont-box" v-else>
+                <iframe
+                  width="134"
+                  height="238"
+                  :src="dict.remark"
+                  frameborder="0"
+                  allowfullscreen="true"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  style="border:none;overflow:hidden;width:100%;height: 100%;"
+                  allowFullScreen="true"
+                  scrolling="no"
+                ></iframe>
+              </div>
             </div>
-            <div class="iframe-cont-box" v-else>
-              <iframe
-                width="134"
-                height="238"
-                :src="dict.remark"
-                frameborder="0"
-                allowfullscreen="true"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                style="border:none;overflow:hidden;width:100%;height: 100%;"
-                allowFullScreen="true"
-                scrolling="no"
-              ></iframe>
-            </div>
+          </template>
+        </template>
+      </div>
+      <!-- TK按钮 -->
+      <div class="live-btn-all-box" v-if="cmef_live_href_own?.length > 0">
+        <template v-for="(dict, index) in cmef_live_href_own" :key="index">
+          <div class="live-btn-el-box" v-if="dict?.value?.indexOf('show') !== -1 && dict?.remark && dict?.label" @click="fnGoUrl(dict?.remark)">
+            <img v-if="dict?.label === 'fb'" src="@/assets/icons/png/livebtn-fb.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
+            <img v-if="dict?.label === 'tk'" src="@/assets/icons/png/livebtn-tk.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
+            <img
+              v-if="dict?.label === 'ytb'"
+              src="@/assets/icons/png/livebtn-ytb.png"
+              alt=""
+              style="width: 100%; height: 100%; object-fit: contain;"
+            />
           </div>
         </template>
-      </template>
+      </div>
     </div>
-    <!-- TK按钮 -->
-    <div class="live-btn-all-box" v-if="cmef_live_href_own?.length > 0">
-      <template v-for="(dict, index) in cmef_live_href_own" :key="index">
-        <div class="live-btn-el-box" v-if="dict?.value?.indexOf('show') !== -1 && dict?.remark && dict?.label" @click="fnGoUrl(dict?.remark)">
-          <img v-if="dict?.label === 'fb'" src="@/assets/icons/png/livebtn-fb.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
-          <img v-if="dict?.label === 'tk'" src="@/assets/icons/png/livebtn-tk.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
-          <img v-if="dict?.label === 'ytb'" src="@/assets/icons/png/livebtn-ytb.png" alt="" style="width: 100%; height: 100%; object-fit: contain;" />
-        </div>
-      </template>
-    </div>
-  </div>
+  </template>
 </template>
 
 <script setup lang="ts">
