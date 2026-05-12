@@ -356,12 +356,14 @@
               </div>
             </div>
             <template #dropdown>
-              <div class="com-dropdown-cont-box" v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActChange(item)">
-                <a
-                  class="ignore com-dropdown-item"
-                  :class="{ 'active': item?.value == translatejsAct }"
-                  :href="`javascript:translate.changeLanguage('${ item?.lang }');`"
-                >
+              <div
+                class="notranslate com-dropdown-cont-box"
+                v-for="(item, index) in translatejsList"
+                :key="index"
+                @click="fnTranslatejsActChange(item)"
+              >
+                <!-- :href="`javascript:translate.changeLanguage('${ item?.lang }');`" -->
+                <a class="ignore com-dropdown-item" :class="{ 'active': item?.value == translatejsAct }" href="#">
                   {{ item?.label || '' }}
                 </a>
               </div>
@@ -466,47 +468,57 @@ const translatejsList = ref([
     label: 'English',
     value: 0,
     lang: 'english',
+    gglang: 'en'
   },
   {
     label: 'Español',
     value: 1,
     lang: 'spanish',
+    gglang: 'es'
   },
   {
     label: 'Français',
     value: 2,
-    lang: 'french'
+    lang: 'french',
+    gglang: 'fr'
   },
   {
     label: 'Português',
     value: 3,
-    lang: 'portuguese'
+    lang: 'portuguese',
+    gglang: 'pt'
   },
   {
     label: '简体中文',
     value: 4,
     lang: 'chinese_simplified',
+    gglang: 'zh-CN'
   },
-  // {
-  //   label: '繁體中文',
-  //   value: 5,
-  //   lang: 'chinese_traditional',
-  // },
 ] as any);
 const fnGetTranslatejsActStart = () => {
   let lang = localStorage.getItem('translateLang') || 'english';
   let langIndex = translatejsList.value.findIndex((item: any) => item.lang == lang);
   if(langIndex == -1) langIndex = 0;
   translatejsAct.value = langIndex;
+  fnTranslatejsActChange(translatejsList.value[translatejsAct.value || 0]);
 }
 const fnTranslatejsActChange = (item: any) => {
   if(item?.value) {
     translatejsAct.value = item?.value;
     window.localStorage.setItem('translateLang', item?.lang);
+    changeLang(item?.gglang);
   } else {
     translatejsAct.value = 0;
     window.localStorage.setItem('translateLang', translatejsList.value[0]?.lang);
+    changeLang(translatejsList.value[0]?.gglang);
   }
+};
+const changeLang = (lang: any) => {
+  const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
+  if (!combo) return;
+
+  combo.value = lang;
+  combo.dispatchEvent(new Event('change'));
 };
 // 购物车
 const dropdownCartRef = ref();

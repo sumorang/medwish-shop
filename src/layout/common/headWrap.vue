@@ -111,9 +111,10 @@
     @select="fnTranslatejsActSelect"
   /> -->
   <van-action-sheet v-model:show="translatejsShow" :cancel-text="$t('common.actionCancelBtnText')" @cancel="translatejsShow = false">
-    <div class="content">
+    <div class="notranslate content">
       <div v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActSelect(item)">
-        <a class="ignore" :href="`javascript:translate.changeLanguage('${ item?.lang }');`">
+        <!-- :href="`javascript:translate.changeLanguage('${ item?.lang }');`" -->
+        <a class="ignore">
           <button type="button" class="van-action-sheet__item" :style="item?.color ? `color: ${ item?.color }` : ''">
             <span class="van-action-sheet__name">{{ item?.name || '' }}</span>
           </button>
@@ -207,32 +208,32 @@ const translatejsListStart = [
     name: 'English',
     value: 0,
     lang: 'english',
+    gglang: 'en'
   },
   {
     name: 'Español',
     value: 1,
     lang: 'spanish',
+    gglang: 'es'
   },
   {
     name: 'Français',
     value: 2,
-    lang: 'french'
+    lang: 'french',
+    gglang: 'fr'
   },
   {
     name: 'Português',
     value: 3,
-    lang: 'portuguese'
+    lang: 'portuguese',
+    gglang: 'pt'
   },
   {
     name: '简体中文',
     value: 4,
     lang: 'chinese_simplified',
+    gglang: 'zh-CN'
   },
-  // {
-  //   name: '繁體中文',
-  //   value: 5,
-  //   lang: 'chinese_traditional',
-  // },
 ] as any;
 const translatejsList = ref(JSON.parse(JSON.stringify(translatejsListStart)) as any);
 const fnGetTranslatejsActStart = () => {
@@ -240,6 +241,7 @@ const fnGetTranslatejsActStart = () => {
   let langIndex = translatejsList.value.findIndex((item: any) => item.lang == lang);
   if(langIndex == -1) langIndex = 0;
   translatejsList.value[langIndex].color = '#008016';
+  fnTranslatejsActSelect(translatejsList.value[langIndex || 0]);
 }
 const fnTranslatejsActSelect = (item: any) => {
   let langIndex = item?.value || 0;
@@ -247,7 +249,15 @@ const fnTranslatejsActSelect = (item: any) => {
   translatejsList.value = JSON.parse(JSON.stringify(translatejsListStart));
   translatejsList.value[langIndex].color = '#008016';
   translatejsShow.value = false;
+  changeLang(translatejsList.value[langIndex || 0]?.gglang);
 }
+const changeLang = (lang: any) => {
+  const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
+  if (!combo) return;
+
+  combo.value = lang;
+  combo.dispatchEvent(new Event('change'));
+};
 
 onMounted(() => {
   // 语言
