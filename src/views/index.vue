@@ -175,7 +175,7 @@
     <div class="solution-box" v-if="solutionList && solutionList.length > 0">
       <div class="index-title-box wrap-no-more">
         hospital solution
-        <h6 class="text-uniline" style="padding-left: 0;">Served global 2500+ hospitals and medical institutions</h6>
+        <h6 class="text-uniline" style="padding-left: 0;">Served global 4500+ hospitals and medical institutions</h6>
         <div class="cursor flex-center transition-3 more-right-box" @click.stop="router.push({ path: '/solution' })">
           {{ $t('index.activityMoreText') }}
           <el-icon><ArrowRightBold /></el-icon>
