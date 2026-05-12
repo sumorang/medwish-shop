@@ -80,7 +80,7 @@ export default {
         'Saint Yared General Hospital',
         'Omar Hospital',
         'Yeboah Hospital',
-        'IUM university ',
+        'IUM university',
       ],
     };
   },
