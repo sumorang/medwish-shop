@@ -325,7 +325,7 @@
   // translate.setAutoDiscriminateLocalLanguage(); //设置用户第一次用时，自动识别其所在国家的语种进行切换
   translate.language.setLocal('english'); //设置本地语种（当前网页的语种）。
   translate.language.setDefaultTo('english'); //设置默认语种（当前网页的语种）。
-  translate.service.use('client.edge');//设置使用的翻译服务 我这里是使用的免费无上限
+  translate.service.use('giteeAI');//设置使用的翻译服务 我这里是使用的免费无上限 - client.edge
   translate.listener.start();
   setTimeout(function () {//这里是等待数据加载2秒后 在进行翻译 不然会有的翻译不出来加载慢
     translate.execute();//进行翻译
