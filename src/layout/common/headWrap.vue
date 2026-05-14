@@ -114,7 +114,7 @@
     <div class="notranslate content">
       <div v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActSelect(item)">
         <!-- :href="`javascript:translate.changeLanguage('${ item?.lang }');`" -->
-        <a class="ignore">
+        <a class="ignore" href="#">
           <button type="button" class="van-action-sheet__item" :style="item?.color ? `color: ${ item?.color }` : ''">
             <span class="van-action-sheet__name">{{ item?.name || '' }}</span>
           </button>
