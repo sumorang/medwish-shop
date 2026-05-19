@@ -379,6 +379,12 @@
         </div>
       </div>
     </template>
+    <!-- 入驻 - h5 -->
+    <template v-if="appStore.winW <= proxy?.$winW">
+      <div class="news-box">
+        <JoinWrap></JoinWrap>
+      </div>
+    </template>
     <!-- 产品 - pc、h5公用 -->
     <div class="product-box">
       <div class="index-title-box wrap-no-more">
@@ -421,6 +427,10 @@
         </div>
       </div>
     </template>
+    <!-- 入驻 -->
+    <template v-if="appStore.winW > proxy?.$winW">
+      <JoinPc></JoinPc>
+    </template>
     <!-- 注册提醒 - h5独有 -->
     <div class="register-box" v-if="appStore.registerShow && !userStore.token && appStore.winW <= proxy?.$winW">
       <van-icon name="cross" @click="appStore.changeRegisterShow(false)" />{{ $t('index.registerShowText') }}
@@ -448,6 +458,8 @@ import SolutionWrap from "./index/solution.vue";
 import SolutionPc from "./index/solutionPc.vue";
 import NewsListWrap from "./index/newsList.vue";
 import NewsListPc from "./index/newsListPc.vue";
+import JoinPc from "./index/joinPc.vue";
+import JoinWrap from "./index/joinWrap.vue";
 const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
