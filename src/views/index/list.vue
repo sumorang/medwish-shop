@@ -23,7 +23,20 @@
               :style="boxShadow ? 'box-shadow: 0 0 10px rgba(0, 0, 0, 0.1)' : ''"
               @click="$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '', pointexchangeFlag: pointexchangeFlag ? '1' : '' } })"
             >
-              <div class="img">
+              <div class="img" style="position: relative;">
+                <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
+                  <i
+                    @click.stop="() => {
+                      let routeData = this.$router.resolve({path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '' }});
+                      this.proxy?.fnOpenRoute(routeData);
+                    }"
+                    class="icon-shop icon-shop-tiaozhuan"
+                    style="font-size: 20px;color: #dddddd;margin-right: 3px;cursor: pointer;"
+                  ></i>
+                  <el-tag v-if="item?.isPrivate == '1'" type="success" effect="dark" size="small" round style="margin-top: 6px;margin-right: 3px;">
+                    private
+                  </el-tag>
+                </div>
                 <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="text-box">

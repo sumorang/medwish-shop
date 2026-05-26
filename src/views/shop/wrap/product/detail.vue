@@ -10,6 +10,9 @@
         <SwiperImg :bannerList="productDetailObj?.productMediumInfoList"></SwiperImg>
         <div class="article-desc">
           {{ productDetailObj?.productName }}
+          <el-tag v-if="productDetailObj?.isPrivate == '1'" type="success" effect="dark" size="small" round style="margin-left: 3px;">
+            private
+          </el-tag>
         </div>
         <template v-if="productDetailObj?.isForeignBrand == 1">
           <div class="article-tip">

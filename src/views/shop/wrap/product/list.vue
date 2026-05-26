@@ -14,7 +14,17 @@
         <div class="waterfall-container">
           <div class="product-item-box" v-for="item in listArr" :key="item.id">
             <div class="product-item" @click="fnDetail(item)">
-              <div class="transition-3 img">
+              <div class="transition-3 img" style="position: relative;">
+                <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
+                  <i
+                    @click.stop="fnDetail(item, 'open')"
+                    class="icon-shop icon-shop-tiaozhuan"
+                    style="font-size: 20px;color: #dddddd;margin-right: 3px;cursor: pointer;"
+                  ></i>
+                  <el-tag v-if="item?.isPrivate == '1'" type="success" effect="dark" size="small" round style="margin-top: 6px;margin-right: 3px;">
+                    private
+                  </el-tag>
+                </div>
                 <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="text-box">
@@ -100,6 +110,8 @@ export default {
     };
   },
   setup() {
+    const instance = getCurrentInstance();
+    const proxy = instance.proxy;
     const { t } = useI18n();
     const appStore = useAppStore();
     const userStore = useUserStore();
@@ -109,6 +121,7 @@ export default {
       appStore,
       userStore,
       dialogStore,
+      proxy,
     };
   },
   computed: {
@@ -388,16 +401,22 @@ export default {
       })
     },
     // 跳转商品详情
-    fnDetail(item) {
-      this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: this.routeQueryCrumbs || '' } })
+    fnDetail(item, flag = '') {
+      if(flag == 'open') {
+        let routeData = this.$router.resolve({path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: this.routeQueryCrumbs || '' }});
+        this.proxy?.fnOpenRoute(routeData);
+      } else {
+        this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: this.routeQueryCrumbs || '' } })
+      }
     },
+// 打开报价弹窗
     fnQuotation(item) {
       this.dialogStore.openDialog({
-        title: this.t("quotation.titleStr"),
-        class: "com-dialog-box com-dialog-title com-dialog-pull",
-        router: "quotationView",
-        width: "500px",
-        pares: item || {}
+        title: this.t("quotation.titleStr"), // 弹窗标题（国际化）
+        class: "com-dialog-box com-dialog-title com-dialog-pull", // 弹窗样式
+        router: "quotationView", // 弹窗路由
+        width: "500px", // 弹窗宽度
+        pares: item || {} // 传递给弹窗的商品数据
       });
     },
     fnArrDispose(arr, ids) {

@@ -10,7 +10,19 @@
   <div class="article product-detail">
     <template v-if="productShowFlag == 'true'">
       <div class="detail-item-box detail-img-box">
-        <div class="title-box" v-if="!(productDetailObj?.isForeignBrand == 1)">{{ productDetailObj?.productName }}</div>
+        <div class="title-box" v-if="!(productDetailObj?.isForeignBrand == 1)">
+          {{ productDetailObj?.productName }}
+          <el-tag
+            v-if="productDetailObj?.isPrivate == '1'"
+            type="success"
+            effect="dark"
+            size="small"
+            round
+            style="margin-left: 3px;transform: translateY(-5px);"
+          >
+            private
+          </el-tag>
+        </div>
         <div class="img-cont" style="text-align: center;">
           <!-- (Number(appStore.winW) * 0.96 - 136) -->
           <SwiperDetail
