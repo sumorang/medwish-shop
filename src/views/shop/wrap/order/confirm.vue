@@ -101,7 +101,7 @@
                     @click="fnGoUrl(itemTwo)"
                   >
                     <i class="icon-shop icon-shop-certificate"></i>
-                    {{ 'proof' + (indexTwo + 1) }}
+                    {{ 'proof' + (parseFloat(indexTwo + '') + 1) }}
                   </div>
                 </div>
                 <!-- <div
@@ -136,7 +136,7 @@
                     @click="fnGoUrl(itemTwo)"
                   >
                     <i class="icon-shop icon-shop-certificate"></i>
-                    {{ 'file' + (indexTwo + 1) }}
+                    {{ 'file' + (parseFloat(indexTwo + '') + 1) }}
                   </div>
                 </div>
               </div>
@@ -329,7 +329,7 @@
           <template v-else>
             <el-col :span="24" v-if="productObj?.reducePrice">
               <div class="cursor confirm-item across">
-                <h3>CMEF 2025</h3>
+                <h3><!-- CMEF 2025 -->Coupon</h3>
                 <p>-{{ proxy?.fnComCurrency(productObj?.reducePrice || 0).divide(100).format() }}</p>
               </div>
             </el-col>

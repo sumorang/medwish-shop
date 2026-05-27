@@ -234,7 +234,7 @@
                     </template>
                     <template v-else>
                       <el-col :span="10" v-if="item?.detailObj?.reducePrice">
-                        <p style="color: #000;">CMEF 2025</p>
+                        <p style="color: #000;"><!-- CMEF 2025 -->Coupon</p>
                       </el-col>
                       <el-col :span="14" v-if="item?.detailObj?.reducePrice">
                         <p style="text-align: right;">-{{ proxy?.fnComCurrency(item?.detailObj?.reducePrice || 0).divide(100).format() }}</p>
@@ -256,7 +256,7 @@
                       @click="fnGoUrl(itemTwo)"
                     >
                       <i class="icon-shop icon-shop-certificate"></i>
-                      {{ 'proof' + (indexTwo + 1) }}
+                      {{ 'proof' + (parseFloat(indexTwo + '') + 1) }}
                     </div>
                   </div>
                   <!-- <div
@@ -295,7 +295,7 @@
                       @click="fnGoUrl(itemTwo)"
                     >
                       <i class="icon-shop icon-shop-certificate"></i>
-                      {{ 'file' + (indexTwo + 1) }}
+                      {{ 'file' + (parseFloat(indexTwo + '') + 1) }}
                     </div>
                   </div>
                 </div>
