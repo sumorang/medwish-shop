@@ -244,6 +244,7 @@
                 </div>
               </el-col>
             </el-row>
+            <!-- 水单 -->
             <el-row :gutter="0" v-if="item?.detailObj?.receiptFileUrl">
               <el-col :span="24">
                 <div class="order-detail-info-item">
@@ -269,20 +270,33 @@
                 </div>
               </el-col>
             </el-row>
+            <!-- 验货图 -->
             <el-row :gutter="0" v-if="item?.detailObj?.inspectionImgUrl">
               <el-col :span="24">
                 <div class="order-detail-info-item">
                   <h3>Inspection Drawing</h3>
-                  <div
+                  <!-- <div
                     style="float: left;margin-right: 8px;margin-bottom: 8px;"
                     v-for="(itemTwo, indexTwo) in item?.detailObj?.inspectionImgUrl.split(',') || []"
                     :key="indexTwo"
                   >
                     <imagePreview :width="80" :height="80" :src="itemTwo" :preview-src-list="[ itemTwo ]" fit="contain" />
+                  </div> -->
+                  <div class="file-info-item">
+                    <div
+                      class="file-item"
+                      v-for="(itemTwo, indexTwo) in item?.detailObj?.inspectionImgUrl.split(',') || []"
+                      :key="indexTwo"
+                      @click="fnGoUrl(itemTwo)"
+                    >
+                      <i class="icon-shop icon-shop-certificate"></i>
+                      {{ 'file' + (parseFloat(indexTwo + '') + 1) }}
+                    </div>
                   </div>
                 </div>
               </el-col>
             </el-row>
+            <!-- 发货凭证 -->
             <el-row :gutter="0" v-if="item?.detailObj?.deliveryImgUrl">
               <el-col :span="24">
                 <div class="order-detail-info-item">

@@ -116,12 +116,23 @@
             <el-col :span="24" v-if="productObj?.inspectionImgUrl">
               <div class="cursor confirm-item" style="text-align: left;">
                 <h3>Inspection Drawing</h3>
-                <div
+                <!-- <div
                   style="float: left;margin-right: 8px;margin-bottom: 8px;"
                   v-for="(item, index) in productObj?.inspectionImgUrl.split(',') || []"
                   :key="index"
                 >
                   <imagePreview :width="80" :height="80" :src="item" :preview-src-list="[ item ]" fit="contain" />
+                </div> -->
+                <div class="file-info-item">
+                  <div
+                    class="file-item"
+                    v-for="(itemTwo, indexTwo) in productObj?.inspectionImgUrl.split(',') || []"
+                    :key="indexTwo"
+                    @click="fnGoUrl(itemTwo)"
+                  >
+                    <i class="icon-shop icon-shop-certificate"></i>
+                    {{ 'file' + (parseFloat(indexTwo + '') + 1) }}
+                  </div>
                 </div>
               </div>
             </el-col>
