@@ -7,7 +7,7 @@
         <div>
           You can click this
           <el-link
-            href="https://medwish.oss-us-west-1.aliyuncs.com/2025/04/01/2eb5c4160577412e9192100b91fdffae.pdf"
+            href="https://medwish.oss-us-west-1.aliyuncs.com/2026/06/03/ed2951de69f0431187093f76e8b7938d.pdf"
             target="_blank"
             type="primary"
             :underline="false"
