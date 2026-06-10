@@ -20,7 +20,7 @@
             <div class="contact-left-item-box">
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-phone"></i>
-                <a style="text-decoration: underline;" href="tel:+862013812988917" title="+86 13812988917">0086 13812988917</a>
+                <a style="text-decoration: underline;" href="tel:+862013073336659" title="+86 13073336659">0086 13073336659</a>
                 {{ appStore.winW > $winW ? '&nbsp;/&nbsp;' : '' }}
                 <a style="text-decoration: underline;" href="tel:008651256382825" title="0086-512-56382825">0086-512-56382825</a>
               </div>
@@ -30,7 +30,7 @@
               </div>
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-whatsapp"></i>
-                <a rel="nofollow" href="https://wa.me/+8613812988917" target="_blank">+8613812988917</a>
+                <a rel="nofollow" href="https://wa.me/+8613073336659" target="_blank">+8613073336659</a>
               </div>
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-skype"></i>

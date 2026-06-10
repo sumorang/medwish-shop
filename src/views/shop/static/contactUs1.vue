@@ -6,7 +6,7 @@
         <div class="ty-wysiwyg-content" data-ca-live-editor-object-id="0" data-ca-live-editor-object-type="">
           <ul class="ino-help-buttons">
             <li class="li-1"><span>Need Help?</span>Talk to our Experts!</li>
-            <li class="li-2"><a href="tel:008613812988917">Give Us A Call</a></li>
+            <li class="li-2"><a href="tel:008613073336659">Give Us A Call</a></li>
             <li class="li-3"><a href="mailto:info@medwish.com">info@medwish.com</a></li>
             <!-- 外链 -->
             <li class="li-5"><a @click="router.push('/financing-services')">Financial Service</a></li>
@@ -36,13 +36,13 @@
               </tr>
               <tr>
                 <td><strong>WhatsApp:</strong></td>
-                <td><strong>+8613812988917</strong></td>
+                <td><strong>+8613073336659</strong></td>
               </tr>
               <tr>
                 <td><strong>Tel：</strong></td>
                 <td>
                   <strong>
-                    <a class="com-pages-link" href="tel:+862013812988917" title="+86 13812988917">0086 13812988917</a> /
+                    <a class="com-pages-link" href="tel:+862013073336659" title="+86 13073336659">0086 13073336659</a> /
                     <a class="com-pages-link" href="tel:008651256382825" title="0086-512-56382825">0086-512-56382825</a>&nbsp;
                   </strong>
                 </td>
