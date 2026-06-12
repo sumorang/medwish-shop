@@ -107,7 +107,7 @@
                 Mexico
               </div>
               <p>Free Shipping</p>
-              <p>Compensation Included</p>
+              <p>Mexican spot inventory</p>
               <p>Payment In Local Currency</p>
             </div>
           </div>
@@ -442,6 +442,7 @@
 <script setup lang="ts">
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+import { useMeta } from 'vue-meta';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
@@ -590,9 +591,65 @@ const fnGetBrandList = () => {
     brandList.value = res?.rows || [];
   })
 }
+// seo
+const { meta } = useMeta({
+  title: 'Medwish.com',
+  meta: [
+    { name: 'keywords', content: 'medwish' },
+    { name: 'description', content: 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async () => {
+  // Schema
+  const dynamicSchema: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@graph": [
+      // 企业组织
+      {
+        "@type": "Organization",
+        "name": "MedWish",
+        "url": "https://www.medwish.com",
+        "logo": "https://www.medwish.com/favicon.ico",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-13073336659",
+          "email": "info@medwish.com",
+          "availableLanguage": ["English", "Chinese", "Spanish"],
+          "contactType": "customer service"
+        },
+        "certification": ["CE","ISO 13485","FDA"],
+        "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aoyang International Building",
+          "addressLocality": "Zhangjiagang",
+          "addressRegion": "Jiangsu",
+          "postalCode": "215600",
+          "addressCountry": "CN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/medicalequipmentmarketplace",
+          "https://www.youtube.com/@medwishchina"
+        ],
+        "industry": "Medical Device Supply",
+        "foundingLocation": "Suzhou, China"
+      }
+    ],
+  };
+
+  // 手动触发插入Schema
+  schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(dynamicSchema);
+  document.head.appendChild(schemaScript);
+}
 
 //
-onMounted(() => {
+onMounted(async () => {
+  await fnGetSeoData();
+  //
   fnGetAdvertisementObj();
   fnGetProductList(1);
   fnGetProductList(2);
@@ -600,6 +657,9 @@ onMounted(() => {
   fnGetProductList(15);
   fnGetSolutionList();
   fnGetBrandList();
+});
+onUnmounted(() => {
+  if (schemaScript) schemaScript.remove();
 });
 // token - 刷新
 watch(() => userStore.token, (val) => {
