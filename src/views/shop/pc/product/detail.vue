@@ -960,6 +960,7 @@ const fnGetSeoData = async (id) => {
     document.head.appendChild(schemaScript);
   })
 }
+//
 onMounted(async () => {
   await fnGetSeoData(routeQueryId.value);
   //

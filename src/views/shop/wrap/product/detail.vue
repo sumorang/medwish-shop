@@ -530,11 +530,12 @@
 import moment from "moment";
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+import { useMeta } from 'vue-meta';
 import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
 import { getCurrentInstance } from 'vue';
 import { scoreTypeObj } from '@/api/types';
-import { getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId } from '@/api/shop/common';
+import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId } from '@/api/shop/common';
 import crumbsView from "@/views/common/crumbs.vue";
 import SwiperImg from "./swiperImg.vue";
 import ProductListView from "../../../index/list.vue"
@@ -815,7 +816,108 @@ const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
 }
 //
-onMounted(() => {
+// seo
+const { meta } = useMeta({
+  title: route?.query?.titleStr ? route?.query?.titleStr + ' | Medwish.com' : 'Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async (id) => {
+  if(!id) return;
+  await getSeoProduct(id).then(res => {
+    seoObj.value = {
+      ...res?.data,
+      pageTittle: res?.data?.pageTittle || '',
+      metaName: res?.data?.metaName || '',
+      metaDescription: res?.data?.metaDescription || '',
+      keyWords: res?.data?.keyWords || '',
+    };
+    //
+    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+    meta.meta = [
+      { name: 'keywords', content: seoObj.value?.keyWords },
+      { name: 'description', content: seoObj.value?.metaDescription }
+    ];
+    // Schema
+    const dynamicSchema: Record<string, any> = {
+      "@context": "https://schema.org",
+      "@graph": [
+        // 医疗设备
+        {
+          "@type": "MedicalDevice",
+          "name": seoObj.value?.productName || '',
+          "url": window.location.href,
+          "image":seoObj.value?.mainImgUrl ? [ seoObj.value.mainImgUrl ] : [],
+          "manufacturer": {
+            "@type": "Organization",
+            "name": "MedWish"
+          },
+          "model": seoObj.value?.productModel || '',
+          "identifier": seoObj.value?.productModel || '',
+          "description": seoObj.value?.metaDescription || '',
+        },
+        // 产品
+        {
+          "@type": "Product",
+          "name": seoObj.value?.productName || '',
+          "url": window.location.href,
+          "image":seoObj.value?.mainImgUrl ? [ seoObj.value.mainImgUrl ] : [],
+          "sku": seoObj.value?.productModel || '',
+          "brand": {
+            "@type": "Brand",
+            "name": "MedWish"
+          },
+          "description": seoObj.value?.metaDescription || '',
+          "keywords": (seoObj.value?.keyWords || '')?.split(',')?.map(item => item.trim()).filter(item => item) || [],
+        },
+        // 企业组织
+        {
+          "@type": "Organization",
+          "name": "MedWish",
+          "url": "https://www.medwish.com",
+          "logo": "https://www.medwish.com/favicon.ico",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-13073336659",
+            "email": "info@medwish.com",
+            "availableLanguage": ["English", "Chinese", "Spanish"],
+            "contactType": "customer service"
+          },
+          "certification": ["CE","ISO 13485","FDA"],
+          "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Aoyang International Building",
+            "addressLocality": "Zhangjiagang",
+            "addressRegion": "Jiangsu",
+            "postalCode": "215600",
+            "addressCountry": "CN"
+          },
+          "sameAs": [
+            "https://www.facebook.com/medicalequipmentmarketplace",
+            "https://www.youtube.com/@medwishchina"
+          ],
+          "industry": "Medical Device Supply",
+          "foundingLocation": "Suzhou, China"
+        }
+      ],
+    };
+
+    // 手动触发插入Schema
+    schemaScript = document.createElement('script');
+    schemaScript.type = 'application/ld+json';
+    schemaScript.textContent = JSON.stringify(dynamicSchema);
+    document.head.appendChild(schemaScript);
+  })
+}
+//
+onMounted(async () => {
+  await fnGetSeoData(routeQueryId.value);
+  //
   if(route?.query?.pointexchangeFlag) userStore?.fnPointsCount();
   //
   fnGetProductDetail(routeQueryId.value);
@@ -823,6 +925,9 @@ onMounted(() => {
     fnGetCollectProductInfo(routeQueryId.value);
     fnGetProductPrice(stepNum.value);
   }
+});
+onUnmounted(() => {
+  if (schemaScript) schemaScript.remove();
 });
 </script>
 
