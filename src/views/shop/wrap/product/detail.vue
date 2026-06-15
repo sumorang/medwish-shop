@@ -390,6 +390,40 @@
               </div>
             </div>
           </template>
+          <!-- FAQ -->
+          <div class="article-info">
+            <div class="main-title">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                data-lucide="message-circle-question"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"
+                ></path>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+              Frequently Asked Questions
+            </div>
+            <div class="com-stats-box">
+              <div class="faq-collapse-box" v-for="(item, index) in faqList" :key="index">
+                <el-collapse style="width: 100%;">
+                  <el-collapse-item :title="item?.name" :name="index">
+                    {{ item?.text || '' }}
+                  </el-collapse-item>
+                </el-collapse>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="clearfix tab-content score-cont-box" v-show="scoreActive == 1">
           <div class="title-box">Customer Review</div>
@@ -815,6 +849,29 @@ const getRandomTime = () => {
 const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
 }
+// FAQ
+const faqList = ref([
+  {
+    "name": "What international quality certifications do the medical devices on this platform hold?",
+    "text": "The medical equipment we provide meets international medical standards, including CE and ISO certifications. Depending on the specific product, FDA clearance, Mexico's COFEPRIS, and Colombia's INVIMA certifications are also available. Please refer to the 'Specifications' tab to view the exact certification details for this specific model."
+  },
+  {
+    "name": "What is the warranty period and after-sales support policy for this equipment?",
+    "text": "Yes, we provide a standard 12-18 month warranty for all main medical devices starting from the date of delivery. During this period, we offer free replacement parts for non-human damage. Lifetime online technical support and video troubleshooting guides are also provided."
+  },
+  {
+    "name": "Do you offer global shipping and assist with customs clearance for medical equipment?",
+    "text": "We support global shipping via sea freight, air freight, and international express (e.g., DHL, FedEx). Delivery times typically range from 7 to 30 days depending on the destination and shipping method. We provide all necessary commercial invoices, packing lists, and origin certificates to assist your local customs clearance process."
+  },
+  {
+    "name": "Is there a discount for bulk hospital procurement or B2B wholesale orders?",
+    "text": "Yes, we offer tiered pricing discounts for bulk hospital procurement and long-term distributor partnerships. For orders exceeding our standard MOQ (Minimum Order Quantity), please contact our sales team directly for a customized quotation and project support."
+  },
+  {
+    "name": "How do you handle the installation, training, and after-sales service for your medical equipment?",
+    "text": "For standard equipment, we provide detailed English user manuals and step-by-step installation videos. For complex systems (e.g., imaging or surgical equipment), we offer free live remote training sessions hosted by our technical engineers. If needed, you can schedule paid on-site services with our local engineers, as we have contracted after-sales professionals in over 150 countries. For specific large-scale hospital and smart operating room projects, we can also arrange for our Chinese engineers to provide on-site installation and training."
+  }
+] as any);
 //
 // seo
 const { meta } = useMeta({
@@ -843,6 +900,16 @@ const fnGetSeoData = async (id) => {
       { name: 'description', content: seoObj.value?.metaDescription }
     ];
     // Schema
+    let faqSchemaList = faqList.value?.map(item => {
+      return {
+        "@type": "Question",
+        "name": item?.name || '',
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item?.text || ''
+        }
+      }
+    });
     const dynamicSchema: Record<string, any> = {
       "@context": "https://schema.org",
       "@graph": [
@@ -873,6 +940,11 @@ const fnGetSeoData = async (id) => {
           },
           "description": seoObj.value?.metaDescription || '',
           "keywords": (seoObj.value?.keyWords || '')?.split(',')?.map(item => item.trim()).filter(item => item) || [],
+        },
+        // FAQ
+        {
+          "@type": "FAQPage",
+          "mainEntity": faqSchemaList || [],
         },
         // 企业组织
         {
@@ -1270,6 +1342,12 @@ onUnmounted(() => {
   line-height: 0.42rem;
   margin-bottom: 0.03rem;
   font-weight: bold;
+  svg {
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 3px;
+    color: var(--theme-green);
+  }
 }
 
 .article-info .sub-title {
@@ -1672,5 +1750,30 @@ onUnmounted(() => {
   color: #666;
   font-size: 12px;
   line-height: 1.4;
+}
+:deep.faq-collapse-box {
+  margin-top: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  .el-collapse {
+    border: 0 !important;
+  }
+  .el-collapse-item__header {
+    box-sizing: border-box;
+    padding: 10px 0;
+    padding-left: 15px;
+    padding-right: 10px;
+    height: auto !important;
+    line-height: 1.5 !important;
+  }
+  .el-collapse-item__arrow.is-active {
+    color: var(--theme-green) !important;
+  }
+  .el-collapse-item__content {
+    background-color: #f8fbf8;
+    box-sizing: border-box;
+    padding: 10px 20px 15px;
+  }
 }
 </style>
