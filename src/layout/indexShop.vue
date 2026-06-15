@@ -45,6 +45,12 @@
           </div>
           <div class="text-cont">WhatsApp</div>
         </div>
+        <div class="transition-3 top-fixed-item" @click="fnGoUrl('https://www.medwish.com/gys/login')">
+          <div class="icon">
+            <i class="transition-3 icon-shop icon-shop-tianjiagongyingshang"></i>
+          </div>
+          <div class="text-cont">Supplier</div>
+        </div>
         <div
           class="transition-3 top-fixed-item"
           @click="fnDownloadLink('https://medwish.oss-us-west-1.aliyuncs.com/2025/03/11/99e2eb3716ae40b180a45bf125ce1bb0.pdf', 'MedWish.com medical service technology platform Operation manual MedWish.com.pdf')"
@@ -252,7 +258,7 @@ onUnmounted(() => {
   z-index: 999;
   top: 50%;
   right: 0;
-  margin-top: -166px;
+  margin-top: -208px;
   min-height: 332px;
   display: flex;
   justify-content: center;
