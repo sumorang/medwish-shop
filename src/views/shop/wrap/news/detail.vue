@@ -19,6 +19,7 @@
 import moment from "moment";
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+import { useMeta } from 'vue-meta';
 import { removeEmptyValues } from '@/utils/index';
 import blogObj from "@/api/blog.json";
 import { getNewsDetail } from '@/api/shop/common';
@@ -46,7 +47,107 @@ const fnGetNewsDetail = (id) => {
     newsDetail.value = res?.data || {};
   })
 }
-fnGetNewsDetail(routeQueryId.value);
+// fnGetNewsDetail(routeQueryId.value);
+// seo
+const { meta } = useMeta({
+  title: 'Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async (id) => {
+  if(!id) return;
+  await getNewsDetail(id).then(res => {
+    newsDetail.value = res?.data || {};
+    //
+    seoObj.value = {
+      ...res?.data,
+      pageTittle: res?.data?.pageTitle || '',
+      metaName: res?.data?.seoName || '',
+      metaDescription: res?.data?.metaDescription || '',
+      keyWords: res?.data?.metaKeywords || '',
+      articleBody: res?.data?.articleBody || '',
+    };
+    //
+    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+    meta.meta = [
+      { name: 'keywords', content: seoObj.value?.keyWords },
+      { name: 'description', content: seoObj.value?.metaDescription }
+    ];
+    // Schema
+    const dynamicSchema: Record<string, any> = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": seoObj.value?.pageTittle || '',
+          "title": seoObj.value?.pageTittle || '',
+          "description": seoObj.value?.metaDescription || '',
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": window.location.href,
+          },
+          "url": window.location.href,
+          "publisher": {
+            "@type": "Organization",
+            "name": "Medwish",
+          },
+          "thumbnailUrl": seoObj.value?.mainImgUrl || '',
+          "image": seoObj.value?.mainImgUrl || '',
+          "datePublished": seoObj.value?.publicationTime || '',
+          "keywords": seoObj.value?.keyWords || '',
+          "articleBody": seoObj.value?.articleBody || '',
+        },
+        // 企业组织
+        {
+          "@type": "Organization",
+          "name": "MedWish",
+          "url": "https://www.medwish.com",
+          "logo": "https://www.medwish.com/favicon.ico",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-13073336659",
+            "email": "info@medwish.com",
+            "availableLanguage": ["English", "Chinese", "Spanish"],
+            "contactType": "customer service"
+          },
+          "certification": ["CE","ISO 13485","FDA"],
+          "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Aoyang International Building",
+            "addressLocality": "Zhangjiagang",
+            "addressRegion": "Jiangsu",
+            "postalCode": "215600",
+            "addressCountry": "CN"
+          },
+          "sameAs": [
+            "https://www.facebook.com/medicalequipmentmarketplace",
+            "https://www.youtube.com/@medwishchina"
+          ],
+          "industry": "Medical Device Supply",
+          "foundingLocation": "Suzhou, China"
+        }
+      ],
+    };
+
+    // 手动触发插入Schema
+    schemaScript = document.createElement('script');
+    schemaScript.type = 'application/ld+json';
+    schemaScript.textContent = JSON.stringify(dynamicSchema);
+    document.head.appendChild(schemaScript);
+  })
+}
+//
+onMounted(async () => {
+  await fnGetSeoData(routeQueryId.value);
+});
+onUnmounted(() => {
+  if (schemaScript) schemaScript.remove();
+});
 </script>
 
 <style lang="scss" scoped>
