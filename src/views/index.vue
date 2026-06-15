@@ -385,6 +385,27 @@
         <JoinWrap></JoinWrap>
       </div>
     </template>
+    <!-- 跳转供应商 - h5 -->
+    <template v-if="appStore.winW <= proxy?.$winW">
+      <div class="wrap-gys-cont">
+        <div class="gys-box">
+          <!-- 左侧文本区域 -->
+          <div style="color: #212121; line-height: 1.5;">
+            <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">WE LOOK FORWARD TO MORE HIGH-QUALITY BRANDS JOINING US</div>
+            <div style="font-size: 14px; color: #424242;">
+              Join Our Premium Supply Chain Network To Access A Wealth Of Precise Sourcing Leads And<br />
+              Enhance Your Industry Influence.
+            </div>
+          </div>
+
+          <!-- 右侧 Apply Now 按钮 -->
+          <button class="btn-gys" @click="fnGoUrl('https://www.medwish.com/gys/login')">
+            Apply Now
+            <el-icon style="font-size: 16px;"><ArrowRightBold /></el-icon>
+          </button>
+        </div>
+      </div>
+    </template>
     <!-- 产品 - pc、h5公用 -->
     <div class="product-box">
       <div class="index-title-box wrap-no-more">
@@ -427,9 +448,30 @@
         </div>
       </div>
     </template>
-    <!-- 入驻 -->
+    <!-- 入驻 - pc -->
     <template v-if="appStore.winW > proxy?.$winW">
       <JoinPc></JoinPc>
+    </template>
+    <!-- 跳转供应商 - pc -->
+    <template v-if="appStore.winW > proxy?.$winW">
+      <div class="pc-gys-cont">
+        <div class="gys-box">
+          <!-- 左侧文本区域 -->
+          <div style="color: #212121; line-height: 1.5;">
+            <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">WE LOOK FORWARD TO MORE HIGH-QUALITY BRANDS JOINING US</div>
+            <div style="font-size: 14px; color: #424242;">
+              Join Our Premium Supply Chain Network To Access A Wealth Of Precise Sourcing Leads And<br />
+              Enhance Your Industry Influence.
+            </div>
+          </div>
+
+          <!-- 右侧 Apply Now 按钮 -->
+          <button class="btn-gys" @click="fnGoUrl('https://www.medwish.com/gys/login')">
+            Apply Now
+            <el-icon style="font-size: 16px;"><ArrowRightBold /></el-icon>
+          </button>
+        </div>
+      </div>
     </template>
     <!-- 注册提醒 - h5独有 -->
     <div class="register-box" v-if="appStore.registerShow && !userStore.token && appStore.winW <= proxy?.$winW">
@@ -1431,7 +1473,6 @@ watch(() => userStore.token, (val) => {
   }
 }
 </style>
-
 <style scoped lang="scss">
 .nav-all-li {
   position: relative;
@@ -1521,5 +1562,57 @@ watch(() => userStore.token, (val) => {
 }
 .margin-top {
   margin-top: 0.21rem !important;
+}
+</style>
+<style scoped lang="scss">
+// 跳转供应商
+.pc-gys-cont {
+  .gys-box {
+    margin-bottom: 50px;
+    background-color: #e8f5e9;
+    padding: 30px 30px 30px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    .btn-gys {
+      background-color: #2e7d32; /* 深绿色按钮背景 */
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+}
+.wrap-gys-cont {
+  .gys-box {
+    background-color: #e8f5e9;
+    padding: 20px 20px;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+    .btn-gys {
+      margin-top: 12px;
+      background-color: #2e7d32; /* 深绿色按钮背景 */
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
 }
 </style>
