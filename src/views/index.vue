@@ -107,7 +107,7 @@
                 Mexico
               </div>
               <p>Free Shipping</p>
-              <p>Mexican spot inventory</p>
+              <p>Mexican Spot Inventory</p>
               <p>Payment In Local Currency</p>
             </div>
           </div>
