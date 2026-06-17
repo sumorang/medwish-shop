@@ -157,10 +157,10 @@
         <div class="gys-box">
           <!-- 左侧文本区域 -->
           <div style="color: #212121; line-height: 1.5;">
-            <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">WE LOOK FORWARD TO MORE HIGH-QUALITY BRANDS JOINING US</div>
+            <div style="font-size: 16px; font-weight: 600; margin-bottom: 4px;">SUPPLIER ONBOARDING</div>
             <div style="font-size: 14px; color: #424242;">
-              Join Our Premium Supply Chain Network To Access A Wealth Of Precise Sourcing Leads And<br />
-              Enhance Your Industry Influence.
+              Connect Directly With High-Intent Buyers, Access Exclusive Procurement Leads,
+              <br />And Grow Your Sales Channels Through Our Trusted Network.
             </div>
           </div>
 
