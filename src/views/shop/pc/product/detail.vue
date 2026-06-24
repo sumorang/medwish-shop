@@ -931,7 +931,8 @@ const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
 const fnGetSeoData = async (id) => {
   if(!id) return;
-  await getSeoProduct(id).then(res => {
+  await getSeoProduct(id).then(async res => {
+    let detailData = await getProductDetail(id);
     seoObj.value = {
       ...res?.data,
       pageTittle: res?.data?.pageTittle || '',
@@ -986,6 +987,16 @@ const fnGetSeoData = async (id) => {
           },
           "description": seoObj.value?.metaDescription || '',
           "keywords": (seoObj.value?.keyWords || '')?.split(',')?.map(item => item.trim()).filter(item => item) || [],
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": window.location.href,
+            "priceCurrency": "USD",
+            "price": ((parseFloat(detailData?.data?.productPrice) || 0) / 100).toFixed(2),
+          },
         },
         // FAQ
         {
