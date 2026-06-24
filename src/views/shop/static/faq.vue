@@ -25,6 +25,10 @@
 </template>
 
 <script lang="ts" setup>
+import { useMeta } from 'vue-meta';
+const route = useRoute();
+const router = useRouter();
+//
 const allOpenNames = computed(() => (faqList.value || [])?.map((item: any, index: any) => index));
 // FAQ
 const faqList = ref([
@@ -53,6 +57,94 @@ const faqList = ref([
     "text": "For standard equipment, we provide detailed English user manuals and step-by-step installation videos. For complex systems (e.g., imaging or surgical equipment), we offer free live remote training sessions hosted by our technical engineers. If needed, you can schedule paid on-site services with our local engineers, as we have contracted after-sales professionals in over 150 countries. For specific large-scale hospital and smart operating room projects, we can also arrange for our Chinese engineers to provide on-site installation and training."
   }
 ] as any);
+// seo
+const { meta } = useMeta({
+  title: route?.query?.titleStr ? route?.query?.titleStr + ' | Medwish.com' : 'Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async () => {
+  seoObj.value = {
+    pageTittle: 'FAQ',
+    metaName: 'FAQ',
+    metaDescription: 'FAQ',
+    keyWords: 'FAQ',
+  };
+  //
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  meta.meta = [
+    { name: 'keywords', content: seoObj.value?.keyWords },
+    { name: 'description', content: seoObj.value?.metaDescription }
+  ];
+  // Schema
+  let faqSchemaList = faqList.value?.map(item => {
+    return {
+      "@type": "Question",
+      "name": item?.name || '',
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item?.text || ''
+      }
+    }
+  });
+  const dynamicSchema: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@graph": [
+      // FAQ
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqSchemaList || [],
+      },
+      // 企业组织
+      {
+        "@type": "Organization",
+        "name": "MedWish",
+        "url": "https://www.medwish.com",
+        "logo": "https://www.medwish.com/favicon.ico",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-13073336659",
+          "email": "info@medwish.com",
+          "availableLanguage": ["English", "Chinese", "Spanish"],
+          "contactType": "customer service"
+        },
+        "certification": ["CE","ISO 13485","FDA"],
+        "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aoyang International Building",
+          "addressLocality": "Zhangjiagang",
+          "addressRegion": "Jiangsu",
+          "postalCode": "215600",
+          "addressCountry": "CN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/medicalequipmentmarketplace",
+          "https://www.youtube.com/@medwishchina"
+        ],
+        "industry": "Medical Device Supply",
+        "foundingLocation": "Suzhou, China"
+      }
+    ],
+  };
+
+  // 手动触发插入Schema
+  schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(dynamicSchema);
+  document.head.appendChild(schemaScript);
+}
+//
+onMounted(async () => {
+  await fnGetSeoData();
+});
+onUnmounted(() => {
+  if (schemaScript) schemaScript.remove();
+});
 </script>
 
 <style lang="scss" scoped>
