@@ -59,7 +59,7 @@ const faqList = ref([
 ] as any);
 // seo
 const { meta } = useMeta({
-  title: route?.query?.titleStr ? route?.query?.titleStr + ' | Medwish.com' : 'Medwish.com',
+  title: 'FAQ | Medwish.com',
   meta: [
     { name: 'keywords', content: '' },
     { name: 'description', content: '' }
@@ -69,7 +69,7 @@ const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
 const fnGetSeoData = async () => {
   seoObj.value = {
-    pageTittle: 'FAQ',
+    pageTittle: '',
     metaName: 'FAQ',
     metaDescription: 'FAQ',
     keyWords: 'FAQ',

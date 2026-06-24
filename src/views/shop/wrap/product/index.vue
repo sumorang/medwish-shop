@@ -317,7 +317,7 @@ const fnGetSeoData = async () => {
     let res = await getSolutionDetail(routeQueryId.value) as any;
     seoObj.value = {
       ...res?.data,
-      pageTittle: res?.data?.solutionTheme || '',
+      pageTittle: '',
       metaName: res?.data?.solutionTheme || '',
       metaDescription: res?.data?.description || '',
       keyWords: res?.data?.solutionTheme || '',
