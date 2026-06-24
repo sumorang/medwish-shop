@@ -85,7 +85,7 @@
 
 <script setup lang="ts">
 import { useMeta } from 'vue-meta';
-import { listcooperativebrandDetail, listbrandTag, getNavParentId } from '@/api/shop/common';
+import { listcooperativebrandDetail, listbrandTag, getNavParentId, getSolutionDetail } from '@/api/shop/common';
 import { removeEmptyValues } from '@/utils/index';
 import productListObj from "@/api/productList.json";
 import productListOneObj from "@/api/productListOne.json";
@@ -307,24 +307,30 @@ const { meta } = useMeta({
 const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
 const fnGetSeoData = async () => {
-  let id;
+  let id, res: any = {};
   // 判断情况
   if(route?.query?.brandFlag) { // 品牌
     return;
   }else if (routeQueryFlag.value == 'index') { // 首页活动商品
     return;
   }else if(route?.query?.solutionFlag) {
-    return;
+    let res = await getSolutionDetail(routeQueryId.value) as any;
+    seoObj.value = {
+      ...res?.data,
+      pageTittle: res?.data?.solutionTheme || '',
+      metaName: res?.data?.solutionTheme || '',
+      metaDescription: res?.data?.description || '',
+      keyWords: res?.data?.solutionTheme || '',
+    };
   }else if (routeQuerySearchVal.value == 'picSearch' && route?.query?.picSearchVal == 'picSearch') {
     // 以图搜图
     return;
   } else {
     id = routeQuerySearchVal.value ? "" : (routeQueryId.value || "");
     id = id?.split(",")[0] || '';
-  }
-  //
-  if(!id) return;
-  await getNavParentId(id).then(res => {
+    if(!id) return;
+    res = await getNavParentId(id);
+    //
     seoObj.value = {
       ...res?.data,
       pageTittle: '',
@@ -332,61 +338,60 @@ const fnGetSeoData = async () => {
       metaDescription: res?.data?.description || '',
       keyWords: res?.data?.typeName || '',
     };
-    //
-    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
-    meta.meta = [
-      { name: 'keywords', content: seoObj.value?.keyWords },
-      { name: 'description', content: seoObj.value?.metaDescription }
-    ];
-    // Schema
-    const dynamicSchema: Record<string, any> = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "name": seoObj.value?.keyWords || '',
-          "url": window.location.href,
-          "description": seoObj.value?.metaDescription || '',
+  }
+  //
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  meta.meta = [
+    { name: 'keywords', content: seoObj.value?.keyWords },
+    { name: 'description', content: seoObj.value?.metaDescription }
+  ];
+  // Schema
+  const dynamicSchema: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": seoObj.value?.keyWords || '',
+        "url": window.location.href,
+        "description": seoObj.value?.metaDescription || '',
+      },
+      // 企业组织
+      {
+        "@type": "Organization",
+        "name": "MedWish",
+        "url": "https://www.medwish.com",
+        "logo": "https://www.medwish.com/favicon.ico",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-13073336659",
+          "email": "info@medwish.com",
+          "availableLanguage": ["English", "Chinese", "Spanish"],
+          "contactType": "customer service"
         },
-        // 企业组织
-        {
-          "@type": "Organization",
-          "name": "MedWish",
-          "url": "https://www.medwish.com",
-          "logo": "https://www.medwish.com/favicon.ico",
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+86-13073336659",
-            "email": "info@medwish.com",
-            "availableLanguage": ["English", "Chinese", "Spanish"],
-            "contactType": "customer service"
-          },
-          "certification": ["CE","ISO 13485","FDA"],
-          "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Aoyang International Building",
-            "addressLocality": "Zhangjiagang",
-            "addressRegion": "Jiangsu",
-            "postalCode": "215600",
-            "addressCountry": "CN"
-          },
-          "sameAs": [
-            "https://www.facebook.com/medicalequipmentmarketplace",
-            "https://www.youtube.com/@medwishchina"
-          ],
-          "industry": "Medical Device Supply",
-          "foundingLocation": "Suzhou, China"
-        }
-      ],
-    };
-
-    // 手动触发插入Schema
-    schemaScript = document.createElement('script');
-    schemaScript.type = 'application/ld+json';
-    schemaScript.textContent = JSON.stringify(dynamicSchema);
-    document.head.appendChild(schemaScript);
-  })
+        "certification": ["CE","ISO 13485","FDA"],
+        "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aoyang International Building",
+          "addressLocality": "Zhangjiagang",
+          "addressRegion": "Jiangsu",
+          "postalCode": "215600",
+          "addressCountry": "CN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/medicalequipmentmarketplace",
+          "https://www.youtube.com/@medwishchina"
+        ],
+        "industry": "Medical Device Supply",
+        "foundingLocation": "Suzhou, China"
+      }
+    ],
+  };
+  // 手动触发插入Schema
+  schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(dynamicSchema);
+  document.head.appendChild(schemaScript);
 }
 //
 onMounted(async () => {
