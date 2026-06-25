@@ -5,7 +5,7 @@
       <div class="contact-us-cont">
         <div class="contact-title">
           <h3>{{ $t('static.contactUsStr') }}</h3>
-          <p v-if="appStore.winW > $winW">Any question ? Just write us a message!</p>
+          <p v-if="appStore.winW > proxy?.$winW">Any question ? Just write us a message!</p>
           <p v-else>Any question ?<br />Just write us a message!</p>
         </div>
         <div class="contact-main-content">
@@ -21,7 +21,7 @@
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-phone"></i>
                 <a style="text-decoration: underline;" href="tel:+862013073336659" title="+86 13073336659">0086 13073336659</a>
-                {{ appStore.winW > $winW ? '&nbsp;/&nbsp;' : '' }}
+                {{ appStore.winW > proxy?.$winW ? '&nbsp;/&nbsp;' : '' }}
                 <a style="text-decoration: underline;" href="tel:008651256382825" title="0086-512-56382825">0086-512-56382825</a>
               </div>
               <div class="contact-left-item">
@@ -51,7 +51,7 @@
           </div>
           <!-- 表单 -->
           <div class="message-form-cont">
-            <MessageForm v-if="appStore.winW > $winW" :key="refreshMessageFormPcIndex" @refreshMessageForm="refreshMessageForm"></MessageForm>
+            <MessageForm v-if="appStore.winW > proxy?.$winW" :key="refreshMessageFormPcIndex" @refreshMessageForm="refreshMessageForm"></MessageForm>
             <MessageFormWrap v-else :key="refreshMessageFormIndex" @refreshMessageForm="refreshMessageForm"></MessageFormWrap>
           </div>
         </div>
@@ -64,10 +64,12 @@
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import MessageForm from './components/messageForm.vue';
 import MessageFormWrap from './components/messageFormWrap.vue';
+import { useMeta } from 'vue-meta';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 const appStore = useAppStore();
 const userStore = useUserStore();
+const route = useRoute();
 const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
@@ -83,6 +85,91 @@ const refreshMessageForm = () => {
 const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
 }
+// seo
+const { meta } = useMeta({
+  title: 'Contact Us | Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async () => {
+  seoObj.value = {
+    pageTittle: '',
+    metaName: 'Contact Us',
+    metaDescription: 'Contact Medwish.com for professional B2B medical equipment sourcing, wholesale hospital furniture, global logistics, and customized hospital turnkey project solutions.',
+    keyWords: 'Contact Us',
+  };
+  //
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  meta.meta = [
+    { name: 'keywords', content: seoObj.value?.keyWords },
+    { name: 'description', content: seoObj.value?.metaDescription }
+  ];
+  // Schema
+  const dynamicSchema: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "url": window.location.href,
+        "name": seoObj.value?.metaName || '',
+        "keywords": seoObj.value?.keyWords || '',
+        "description": seoObj.value?.metaDescription || '',
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Medwish.com",
+          "url": "https://www.medwish.com"
+        },
+      },
+      // 企业组织
+      {
+        "@type": "Organization",
+        "name": "MedWish",
+        "url": "https://www.medwish.com",
+        "logo": "https://www.medwish.com/favicon.ico",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-13073336659",
+          "email": "info@medwish.com",
+          "availableLanguage": ["English", "Chinese", "Spanish"],
+          "contactType": "customer service"
+        },
+        "certification": ["CE","ISO 13485","FDA"],
+        "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aoyang International Building",
+          "addressLocality": "Zhangjiagang",
+          "addressRegion": "Jiangsu",
+          "postalCode": "215600",
+          "addressCountry": "CN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/medicalequipmentmarketplace",
+          "https://www.youtube.com/@medwishchina"
+        ],
+        "industry": "Medical Device Supply",
+        "foundingLocation": "Suzhou, China"
+      }
+    ],
+  };
+
+  // 手动触发插入Schema
+  schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(dynamicSchema);
+  document.head.appendChild(schemaScript);
+}
+//
+onMounted(async () => {
+  await fnGetSeoData();
+});
+onUnmounted(() => {
+  if (schemaScript) schemaScript.remove();
+});
 </script>
 
 <style lang="scss" scoped>

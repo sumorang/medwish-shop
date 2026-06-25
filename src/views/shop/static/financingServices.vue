@@ -3,9 +3,9 @@
   <div class="financing-services">
     <NavBarView :title="$t('static.financingServiceStr')"></NavBarView>
     <div class="financing-services-top">
-      <h1 v-if="appStore.winW > $winW">MEDICAL FINANCING SERVICE</h1>
+      <h1 v-if="appStore.winW > proxy?.$winW">MEDICAL FINANCING SERVICE</h1>
       <h1 v-else>MEDICAL FINANCING<br />SERVICE</h1>
-      <p v-if="appStore.winW > $winW">
+      <p v-if="appStore.winW > proxy?.$winW">
         Financial solutions to medical equipment, hospital construction projects,<br />and hospital gas supply projects.
       </p>
       <p v-else>Financial solutions to medical equipment, <br />hospital construction projects,<br />and hospital gas supply projects.</p>
@@ -93,11 +93,16 @@
 
 <script setup lang="ts">
 import NavBarView from "@/views/common/wrap/navBar.vue";
+import { useMeta } from 'vue-meta';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 const appStore = useAppStore();
 const userStore = useUserStore();
+const route = useRoute();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 // 锚点
 const scrollToSection = (sectionId: any) => {
@@ -106,6 +111,92 @@ const scrollToSection = (sectionId: any) => {
     section.scrollIntoView({ behavior: 'smooth' });
   }
 }
+
+// seo
+const { meta } = useMeta({
+  title: 'Financing Services | Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async () => {
+  seoObj.value = {
+    pageTittle: '',
+    metaName: 'Financing Services',
+    metaDescription: 'Explore flexible medical equipment financing options on Medwish.com. We provide customized B2B order financing and hospital turnkey project financing to ease cash flow for healthcare facilities worldwide.',
+    keyWords: 'Financing Services',
+  };
+  //
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  meta.meta = [
+    { name: 'keywords', content: seoObj.value?.keyWords },
+    { name: 'description', content: seoObj.value?.metaDescription }
+  ];
+  // Schema
+  const dynamicSchema: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": window.location.href,
+        "name": seoObj.value?.metaName || '',
+        "keywords": seoObj.value?.keyWords || '',
+        "description": seoObj.value?.metaDescription || '',
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Medwish.com",
+          "url": "https://www.medwish.com"
+        },
+      },
+      // 企业组织
+      {
+        "@type": "Organization",
+        "name": "MedWish",
+        "url": "https://www.medwish.com",
+        "logo": "https://www.medwish.com/favicon.ico",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-13073336659",
+          "email": "info@medwish.com",
+          "availableLanguage": ["English", "Chinese", "Spanish"],
+          "contactType": "customer service"
+        },
+        "certification": ["CE","ISO 13485","FDA"],
+        "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aoyang International Building",
+          "addressLocality": "Zhangjiagang",
+          "addressRegion": "Jiangsu",
+          "postalCode": "215600",
+          "addressCountry": "CN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/medicalequipmentmarketplace",
+          "https://www.youtube.com/@medwishchina"
+        ],
+        "industry": "Medical Device Supply",
+        "foundingLocation": "Suzhou, China"
+      }
+    ],
+  };
+
+  // 手动触发插入Schema
+  schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(dynamicSchema);
+  document.head.appendChild(schemaScript);
+}
+//
+onMounted(async () => {
+  await fnGetSeoData();
+});
+onUnmounted(() => {
+  if (schemaScript) schemaScript.remove();
+});
 </script>
 
 <style lang="scss" scoped>

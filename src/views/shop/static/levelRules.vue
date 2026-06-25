@@ -444,16 +444,98 @@
 <script setup>
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { onMounted, onUnmounted, ref } from 'vue';
+import { useMeta } from 'vue-meta';
+const route = useRoute();
+const router = useRouter();
 
 // 定义需要添加的 HTML class 名
 const htmlClass = 'html-fixation';
+// seo
+const { meta } = useMeta({
+  title: 'Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({});
+let schemaScript = null;
+const fnGetSeoData = async () => {
+  seoObj.value = {
+    pageTittle: '',
+    metaName: '',
+    metaDescription: 'Join the Medwish.com City Partner (CP) Program. We connect global B2B medical equipment buyers with local agents in over 100 countries to facilitate seamless localized procurement, installation, and after-sales technical support.',
+    keyWords: '',
+  };
+  //
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  meta.meta = [
+    { name: 'keywords', content: seoObj.value?.keyWords },
+    { name: 'description', content: seoObj.value?.metaDescription }
+  ];
+  // Schema
+  const dynamicSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": window.location.href,
+        "name": seoObj.value?.metaName || '',
+        "keywords": seoObj.value?.keyWords || '',
+        "description": seoObj.value?.metaDescription || '',
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Medwish.com",
+          "url": "https://www.medwish.com"
+        },
+      },
+      // 企业组织
+      {
+        "@type": "Organization",
+        "name": "MedWish",
+        "url": "https://www.medwish.com",
+        "logo": "https://www.medwish.com/favicon.ico",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-13073336659",
+          "email": "info@medwish.com",
+          "availableLanguage": ["English", "Chinese", "Spanish"],
+          "contactType": "customer service"
+        },
+        "certification": ["CE","ISO 13485","FDA"],
+        "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aoyang International Building",
+          "addressLocality": "Zhangjiagang",
+          "addressRegion": "Jiangsu",
+          "postalCode": "215600",
+          "addressCountry": "CN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/medicalequipmentmarketplace",
+          "https://www.youtube.com/@medwishchina"
+        ],
+        "industry": "Medical Device Supply",
+        "foundingLocation": "Suzhou, China"
+      }
+    ],
+  };
 
-onMounted(() => {
+  // 手动触发插入Schema
+  schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(dynamicSchema);
+  document.head.appendChild(schemaScript);
+}
+//
+onMounted(async () => {
+  await fnGetSeoData();
   // 组件挂载时，为 HTML 元素添加 class
   document.documentElement.classList.add(htmlClass);
 });
-
 onUnmounted(() => {
+  if (schemaScript) schemaScript.remove();
   // 组件卸载时，移除 HTML class
   document.documentElement.classList.remove(htmlClass);
 });
