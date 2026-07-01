@@ -103,7 +103,7 @@ const fnGetSeoData = async () => {
     keyWords: 'Contact Us',
   };
   //
-  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle + ' | Medwish.com';
   meta.meta = [
     { name: 'keywords', content: seoObj.value?.keyWords },
     { name: 'description', content: seoObj.value?.metaDescription }

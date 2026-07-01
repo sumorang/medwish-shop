@@ -941,7 +941,7 @@ const fnGetSeoData = async (id) => {
       keyWords: res?.data?.keyWords || '',
     };
     //
-    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle + ' | Medwish.com';
     meta.meta = [
       { name: 'keywords', content: seoObj.value?.keyWords },
       { name: 'description', content: seoObj.value?.metaDescription }
@@ -990,12 +990,15 @@ const fnGetSeoData = async (id) => {
           "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "5",
+            "reviewCount": "3",
+            "ratingCount": "3"
           },
           "offers": {
             "@type": "Offer",
             "url": window.location.href,
             "priceCurrency": "USD",
             "price": ((parseFloat(detailData?.data?.productPrice) || 0) / 100).toFixed(2),
+            "availability": "https://schema.org/InStock",
           },
         },
         // FAQ

@@ -65,14 +65,14 @@ const fnGetSeoData = async (id) => {
     //
     seoObj.value = {
       ...res?.data,
-      pageTittle: res?.data?.pageTitle || '',
+      pageTittle: res?.data?.pageTitle || res?.data?.title || '',
       metaName: res?.data?.seoName || '',
       metaDescription: res?.data?.metaDescription || '',
       keyWords: res?.data?.metaKeywords || '',
       articleBody: res?.data?.articleBody || '',
     };
     //
-    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle + ' | Medwish.com';
     meta.meta = [
       { name: 'keywords', content: seoObj.value?.keyWords },
       { name: 'description', content: seoObj.value?.metaDescription }
@@ -91,13 +91,17 @@ const fnGetSeoData = async (id) => {
             "@id": window.location.href,
           },
           "url": window.location.href,
+          "author": {
+            "@type": "Organization",
+            "name": "Medwish"
+          },
           "publisher": {
             "@type": "Organization",
             "name": "Medwish",
           },
           "thumbnailUrl": seoObj.value?.mainImgUrl || '',
           "image": seoObj.value?.mainImgUrl || '',
-          "datePublished": seoObj.value?.publicationTime || '',
+          "datePublished": seoObj.value?.publicationTime ? (moment.utc(seoObj.value?.publicationTime)) : '',
           "keywords": seoObj.value?.keyWords || '',
           "articleBody": seoObj.value?.articleBody || '',
         },
