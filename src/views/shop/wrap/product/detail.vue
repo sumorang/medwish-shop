@@ -200,9 +200,9 @@
               >
                 <template #option="option">
                   {{ option?.selectionValue }}
-                  <template v-if="route?.query?.pointexchangeFlag && userStore?.token && option?.selectionPrice">
+                  <template v-if="route?.query?.pointexchangeFlag && userStore?.token && option?.selectionDiscountPrice">
                     {{
-                    proxy?.fnComCurrency(option?.selectionPrice).divide(5).format({ 
+                    proxy?.fnComCurrency(option?.selectionDiscountPrice).divide(5).format({ 
                       symbol: '', // 不显示单位
                       precision: 0, // 保留两位小数
                       formatWithSymbol: false, // 不显示货币符号
@@ -212,7 +212,7 @@
                     }}
                   </template>
                   <template v-if="!route?.query?.pointexchangeFlag">
-                    {{ (userStore?.token && option?.selectionPrice) ? `(${ proxy?.fnComCurrency(option?.selectionPrice).divide(100).format() })` : '' }}
+                    {{ (userStore?.token && option?.selectionDiscountPrice) ? `(${ proxy?.fnComCurrency(option?.selectionDiscountPrice).divide(100).format() })` : '' }}
                   </template>
                 </template>
               </van-picker>
@@ -708,7 +708,7 @@ const showSelectionObj = ref({} as any);
 const onSelectionConfirm = (value, index) => {
   selectionArr.value[showSelectionObj.value?.indexes] = value || {};
   productDetailObj.value.productSelectionKeyVOList[showSelectionObj.value?.indexes].selectionValue = value.selectionValue || '';
-  productDetailObj.value.productSelectionKeyVOList[showSelectionObj.value?.indexes].selectionValueStr = (value?.selectionValue || '') + '' + ((userStore?.token && value?.selectionPrice) ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(value?.selectionPrice).divide(100).format() })` : '');
+  productDetailObj.value.productSelectionKeyVOList[showSelectionObj.value?.indexes].selectionValueStr = (value?.selectionValue || '') + '' + ((userStore?.token && value?.selectionDiscountPrice) ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(value?.selectionDiscountPrice).divide(100).format() })` : '');
   showSelectionPicker.value = false;
 }
 watch(selectionArr, (val) => {

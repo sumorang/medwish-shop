@@ -262,9 +262,9 @@
                 <el-option label="Without" :value="undefined as any">Without</el-option>
                 <el-option v-for="itemTwo in item?.productSelectionVoList || []" :key="itemTwo.id" :label="itemTwo.selectionValue" :value="itemTwo">
                   {{ itemTwo?.selectionValue}}
-                  <template v-if="route?.query?.pointexchangeFlag && userStore?.token && itemTwo?.selectionPrice">
+                  <template v-if="route?.query?.pointexchangeFlag && userStore?.token && itemTwo?.selectionDiscountPrice">
                     {{
-                    proxy?.fnComCurrency(itemTwo?.selectionPrice).divide(5).format({ 
+                    proxy?.fnComCurrency(itemTwo?.selectionDiscountPrice).divide(5).format({ 
                       symbol: '', // 不显示单位
                       precision: 0, // 保留两位小数
                       formatWithSymbol: false, // 不显示货币符号
@@ -274,7 +274,7 @@
                     }}
                   </template>
                   <template v-if="!route?.query?.pointexchangeFlag">
-                    {{ (userStore?.token && itemTwo?.selectionPrice) ? `(${ proxy?.fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
+                    {{ (userStore?.token && itemTwo?.selectionDiscountPrice) ? `(${ proxy?.fnComCurrency(itemTwo?.selectionDiscountPrice).divide(100).format() })` : '' }}
                   </template>
                 </el-option>
               </el-select>
@@ -740,7 +740,7 @@ watch(selectionArr, (val) => {
     // 获取单价随选配价格变化
     let priceAll = 0;
     val?.forEach((item) => {
-      priceAll += Number(item?.selectionPrice || 0)
+      priceAll += Number(item?.selectionDiscountPrice || 0)
     });
     moneyAll.value = priceAll;
     fnGetProductPrice(stepNum.value);
