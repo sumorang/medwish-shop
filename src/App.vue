@@ -136,15 +136,15 @@ const fnJudgmentIsMobile = () => {
 fnJudgmentIsMobile();
 const showLive = ref('' as any);
 // 专属站点
-const fnGetAddr = async () => {
-  if(route?.query?.cityflag == "main") return;
-  await getAddr().then((res: any) => {
-    if(res?.data?.loginLocation && res?.data?.loginLocation?.indexOf('墨西哥') !== -1) {
-      window.location.href = 'https://www.medwish.com/mx/index';
-    }
-  })
-}
-fnGetAddr();
+// const fnGetAddr = async () => {
+//   if(route?.query?.cityflag == "main") return;
+//   await getAddr().then((res: any) => {
+//     if(res?.data?.loginLocation && res?.data?.loginLocation?.indexOf('墨西哥') !== -1) {
+//       window.location.href = 'https://www.medwish.com/mx/index';
+//     }
+//   })
+// }
+// fnGetAddr();
 
 /**
  * 组件挂载后的初始化逻辑
