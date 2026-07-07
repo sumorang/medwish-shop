@@ -27,7 +27,6 @@
                         v-model="item.checkedAllPocket"
                         @click="item.checkedFlagPocket = false"
                         @change="(val) => handleGlobalCheck(val, item)"
-                        @click.stop
                       />
                       Cart{{ parseFloat(index + '') + 1 }}
                     </div>
@@ -169,7 +168,6 @@
                       v-model="item.checkedAllPocket"
                       @click="item.checkedFlagPocket = false"
                       @change="(val) => handleGlobalCheck(val, item)"
-                      @click.stop
                     />
                     Cart{{ parseFloat(index + '') + 1 }}
                   </div>
@@ -677,7 +675,7 @@ const fnCartShare = () => {
 const fnPocketDel = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
-      className: 'com-logout-dialog',
+      className: 'com-logout-dialog z-index-9999',
       title: t('cart.titleNavStr'),
       message: t('cart.delPopupStr'),
       confirmButtonText: t('common.dialogConfirmBtnText'),
@@ -696,7 +694,7 @@ const fnPocketDel = async (item: any) => {
 const fnPocketDefault = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
-      className: 'com-logout-dialog',
+      className: 'com-logout-dialog z-index-9999',
       title: t('cart.titleNavStr'),
       message: 'Set as Active Pocket ',
       confirmButtonText: t('common.dialogConfirmBtnText'),

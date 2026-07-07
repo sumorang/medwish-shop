@@ -328,8 +328,8 @@
           <div class="order-list-btn">
             <div class="btn-div transition-3 btn-item" @click.stop="fnDownload(item)">Download</div>
             <div class="btn-div transition-3 btn-item" @click.stop="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">Customer<br />Service</div>
-            <!-- 注意老功能：回到支付列表 - 再来一单 -->
-            <!-- <div class="btn-div transition-3 btn-item">Rebuy</div> -->
+            <!-- 再来一单 -->
+            <div class="btn-div transition-3 btn-item" @click.stop="fnDialogCart(item)">Rebuy</div>
             <div
               class="btn-div transition-3 btn-item"
               @click.stop="fnDialogAfterSale(item)"
@@ -775,6 +775,20 @@ const fnFileOversize = () => { // 文件大小超出限制时
   Toast({
     className: 'hierarchy',
     message: t('common.fileSizeAstrictHint')
+  })
+}
+
+// 再来一单
+const fnDialogCart = (item: any) => {
+  if(!item?.orderId) return;
+  dialogStore.openDialog({
+    title: "Rebuy",
+    class: "com-dialog-box com-dialog-title",
+    router: "cartpacketView",
+    width: "600px",
+    pares: {
+      id: item?.orderId
+    }
   })
 }
 </script>

@@ -218,6 +218,9 @@ aside {
 .hierarchy {
   background: rgba(0, 0, 0, 0.6) !important;
 }
+.z-index-9999 {
+  z-index: 9999 !important;
+}
 
 .list-demo {
   .el-upload-dragger {

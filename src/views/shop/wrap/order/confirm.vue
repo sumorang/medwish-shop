@@ -250,12 +250,12 @@
               {{ $t('common.confirmDeliveryStr') }}
             </van-button>
           </div>
-          <!-- 注意老功能：回到支付列表 - 再来一单 -->
-          <!-- <div class="btn-div">
-            <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal">
+          <!-- 再来一单 -->
+          <div class="btn-div">
+            <van-button @click.stop="fnDialogCart(productObj)" class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal">
               {{ $t('common.rebuyStr') }}
             </van-button>
-          </div> -->
+          </div>
           <div class="btn-div">
             <van-button
               class="com-van-btn round-four"
@@ -663,6 +663,20 @@ const fnFileOversize = () => { // 文件大小超出限制时
   Toast({
     className: 'hierarchy',
     message: t('common.fileSizeAstrictHint')
+  })
+}
+
+// 再来一单
+const fnDialogCart = (item: any) => {
+  if(!item?.orderId) return;
+  dialogStore.openDialog({
+    title: "Rebuy",
+    class: "com-dialog-box com-dialog-title com-dialog-pull",
+    router: "cartpacketView",
+    width: "600px",
+    pares: {
+      id: item?.orderId
+    }
   })
 }
 </script>

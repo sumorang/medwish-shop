@@ -26,7 +26,6 @@
                     v-model="item.checkedAllPocket"
                     @click="item.checkedFlagPocket = false"
                     @change="(val) => handleGlobalCheck(val, item)"
-                    @click.stop
                   />
                   Cart{{ parseFloat(index + '') + 1 }}
                 </div>

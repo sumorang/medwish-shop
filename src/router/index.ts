@@ -144,7 +144,8 @@ export const constantRoutes: RouteOption[] = [
           bankInfoView: () => import('@/views/shop/adapt/bankInfo.vue'), // pc
           materialFlowView: () => import('@/views/shop/adapt/materialFlow.vue'), // pc
           payView: () => import('@/views/shop/adapt/afterSale/pay.vue'), // pay
-          evaluationView: () => import('@/views/shop/adapt/afterSale/evaluation.vue') // pay
+          evaluationView: () => import('@/views/shop/adapt/afterSale/evaluation.vue'), // pay
+          cartpacketView: () => import('@/views/shop/wrap/cart/packet.vue')
         },
         redirect: '/index',
         hidden: true,
