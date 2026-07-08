@@ -437,6 +437,7 @@ onMounted(() => {
       font-size: 0.28rem;
       line-height: 0.4rem;
       -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
 
     &>i {
