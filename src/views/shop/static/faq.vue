@@ -6,15 +6,18 @@
       <el-collapse-item title="Do you have catalog?" name="-1">
         <div>
           You can click this
-          <el-link
-            href="https://medwish.oss-us-west-1.aliyuncs.com/2026/06/03/ed2951de69f0431187093f76e8b7938d.pdf"
-            target="_blank"
-            type="primary"
-            :underline="false"
-            style="margin-left: 5px;margin-top: -2px;color: var(--theme-green);"
-          >
-            catalog
-          </el-link>
+          <template v-if="samplebookHref">
+            <el-link
+              :href="samplebookHref"
+              target="_blank"
+              type="primary"
+              :underline="false"
+              style="margin-left: 5px;margin-top: -2px;color: var(--theme-green);"
+            >
+              catalog
+            </el-link>
+          </template>
+          <template v-else>catalog</template>
         </div>
       </el-collapse-item>
       <el-collapse-item :title="item?.name || ''" :name="index" v-for="(item, index) in faqList" :key="index">
@@ -29,7 +32,17 @@ import { useMeta } from 'vue-meta';
 const route = useRoute();
 const router = useRouter();
 //
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+const { cmef_sample_book } = toRefs<any>(proxy?.useDict("cmef_sample_book"));
+//
 const allOpenNames = computed(() => (faqList.value || [])?.map((item: any, index: any) => index));
+const samplebookHref = computed(() => {
+  if(cmef_sample_book.value && cmef_sample_book.value?.length > 0 && cmef_sample_book.value[0]?.label) {
+    return cmef_sample_book.value[0]?.label || '';
+  }
+  return '';
+});
 // FAQ
 const faqList = ref([
   {
@@ -160,6 +173,10 @@ onUnmounted(() => {
   .el-collapse-item__header {
     font-size: 15px !important;
     font-weight: 600 !important;
+    line-height: 1.3 !important;
+    height:  auto !important;
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
   }
 }
 </style>

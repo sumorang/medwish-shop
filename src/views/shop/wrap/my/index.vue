@@ -46,11 +46,11 @@
         </div>
         <div class="menu">
           <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 1 } })">
-            <img src="@/assets/images/wrap/img/icon_order1.png" />
+            <img src="@/assets/images/wrap/img/my/icon_services1.svg" />
             <div class="text">{{ $t('orderList.unpaidStr') }}</div>
           </div>
           <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 2 } })">
-            <img src="@/assets/images/wrap/img/icon_order2.png" />
+            <img src="@/assets/images/wrap/img/my/icon_services2.svg" />
             <div class="text">{{ $t('orderList.processingStr') }}</div>
           </div>
           <!-- <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 3 } })">
@@ -58,11 +58,11 @@
             <div class="text">{{ $t('orderList.shippedStr') }}</div>
           </div> -->
           <div class="menu-li" @click="router.push('/after-sale')">
-            <img src="@/assets/images/wrap/img/icon_order3.png" />
+            <img src="@/assets/images/wrap/img/my/icon_services3.svg" />
             <div class="text">After Sales</div>
           </div>
           <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 5 } })">
-            <img src="@/assets/images/wrap/img/icon_order4.png" />
+            <img src="@/assets/images/wrap/img/my/icon_services4.svg" />
             <div class="text">{{ $t('orderList.completedStr') }}</div>
           </div>
         </div>
@@ -72,24 +72,38 @@
         <div class="nav-common-title">{{ $t('my.servicesStr') }}</div>
         <div class="menu">
           <div class="menu-li" @click="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">
-            <img src="@/assets/images/wrap/img/icon_services1.png" />
-            <div class="text">{{ $t('my.supportStr') }}</div>
+            <img src="@/assets/images/wrap/img/my/icon_services5.svg" />
+            <div class="text">Support</div>
           </div>
-          <!-- <div class="menu-li" @click="router.push('/transaction-rules')">
-            <img src="@/assets/images/wrap/img/icon_services2.png" />
-            <div class="text">{{ $t('my.transactionRulesStr') }}</div>
-          </div> -->
-          <div class="menu-li" @click="router.push('/coupon')">
-            <img src="@/assets/images/wrap/img/icon_cop.png" />
-            <div class="text">My Coupons</div>
+          <div class="menu-li" @click="router.push('/daily-check-in')">
+            <img src="@/assets/images/wrap/img/my/icon_services6.svg" />
+            <div class="text">Check In</div>
           </div>
-          <div class="menu-li" @click="router.push('/about-medwish')">
-            <img src="@/assets/images/wrap/img/icon_services3.png" />
-            <div class="text">{{ $t('my.aboutMedwishStr') }}</div>
+          <div class="menu-li" @click="router.push('/faq-issue')">
+            <img src="@/assets/images/wrap/img/my/icon_services7.svg" />
+            <div class="text">FAQ</div>
           </div>
           <div class="menu-li" @click="router.push('/contact-us')">
-            <img src="@/assets/images/wrap/img/icon_services4.png" />
-            <div class="text">{{ $t('my.contactUsStr') }}</div>
+            <img src="@/assets/images/wrap/img/my/icon_services8.svg" />
+            <div class="text">Contact us</div>
+          </div>
+        </div>
+        <div class="menu">
+          <div class="menu-li" @click="router.push('/about-medwish')">
+            <img src="@/assets/images/wrap/img/my/icon_services9.svg" />
+            <div class="text">About MedWish.com</div>
+          </div>
+          <div class="menu-li" @click="router.push('/coupon')">
+            <img src="@/assets/images/wrap/img/my/icon_services10.svg" />
+            <div class="text">My Coupons</div>
+          </div>
+          <div class="menu-li" @click="router.push('/grade')">
+            <img src="@/assets/images/wrap/img/my/icon_services11.svg" />
+            <div class="text">Membership and Points</div>
+          </div>
+          <div class="menu-li" @click="router.push('/invite-for-rewards')">
+            <img src="@/assets/images/wrap/img/my/icon_services12.svg" />
+            <div class="text">Member Invitation</div>
           </div>
         </div>
       </nav>
@@ -351,6 +365,8 @@ const fnGoUrl = (url) => {
 }
 
 .article-nav .menu .menu-li {
+  width: 25%;
+  box-sizing: border-box;
   padding: 0 0.2rem;
   margin-top: 0.14rem;
   text-align: center;
@@ -359,8 +375,11 @@ const fnGoUrl = (url) => {
   line-height: 0.25rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
+  i {
+    font-size: 25px;
+  }
 }
 
 .article-nav .menu .menu-li .text {
@@ -452,9 +471,8 @@ const fnGoUrl = (url) => {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   text-overflow: ellipsis;
-
-
 }
 </style>
