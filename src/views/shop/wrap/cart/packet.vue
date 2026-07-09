@@ -27,10 +27,14 @@
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
-import { getShoppingCartList, listpocketDefault, listpocketDel, listpocketAdd } from '@/api/shop/common';
+import { getShoppingCartList, listpocketDefault, listpocketDel, listpocketAdd, listpocketRebuy } from '@/api/shop/common';
 import useUserStore from '@/store/modules/user';
+import useDialogStore from '@/store/modules/dialog';
 const userStore = useUserStore();
+const dialogStore = useDialogStore();
 const { t } = useI18n();
+const route = useRoute();
+const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
@@ -198,7 +202,20 @@ const fnAddPocket = () => {
 }
 // 确认
 const fnConfirm = () => {
-
+  if(!dialogStore?.dialogPares?.id) return;
+  Toast.loading({
+    className: 'hierarchy',
+    duration: 0,
+    forbidClick: true,
+  });
+  listpocketRebuy({ orderId: dialogStore?.dialogPares?.id }).then(res => {
+    Toast.clear();
+    proxy?.$modal.msgSuccess(t('common.successOperation'));
+    dialogStore?.closeDialog();
+    router?.push({ path: '/cart' });
+  }).catch(() => {
+    Toast.clear();
+  })
 }
 </script>
 

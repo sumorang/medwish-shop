@@ -988,6 +988,15 @@ export function listpocketDel(pocketId: any = {}) {
   });
 }
 
+// 口袋 - 再来一单
+export function listpocketRebuy(data: any = {}) {
+  return request({
+    url: `/shop/pm/myOrder/orderAgain`,
+    method: 'get',
+    params: data
+  });
+}
+
 // 品牌列表
 export function listbrand(data: any = {}) {
   return request({
