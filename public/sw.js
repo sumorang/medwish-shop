@@ -3,9 +3,12 @@ const CACHE_NAME = 'my-pwa-cache-v1';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/styles.css',
-  '/app.js',
-  // ... 其他关键资源
+  '/icon.png',
+  // '/assets'
+  // '/assets/.store-c22a62cb-1782958684328.css',
+  // '/assets/index-5550bb77-1782958684328.css',
+  // '/assets/js/.store-b525ca0c-1782958684328.js',
+  // '/assets/js/index-c1543cee-1782958684328.js',
 ];
 
 // 安装事件：预缓存关键资源
