@@ -3,6 +3,7 @@ const CACHE_NAME = 'my-pwa-cache-v1';
 const urlsToCache = [
   '/',
   '/index.html',
+  '/index', 
   '/icon.png',
   // '/assets'
   // '/assets/.store-c22a62cb-1782958684328.css',

@@ -1200,13 +1200,14 @@ onMounted(() => {
       padding-left: 3%;
       padding-right: 3%;
       position: relative;
-      padding-bottom: 50px;
+      padding-bottom: 15px;
     }
     .search-cont {
-      width: 91%;
+      width: calc(100% - 280px);
       position: absolute;
       bottom: 5px;
       left: 5%;
+      margin-right: 30px;
     }
   }
   .com-head-perch {
