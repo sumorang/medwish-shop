@@ -67,7 +67,8 @@ const fnSolutionNavClick = (item: any) => {
 .solution-nav-box {
   position: fixed;
   z-index: 3;
-  top: 0.84rem;
+  // top: 0.84rem;
+  top: calc(env(safe-area-inset-top, 0) + 0.84rem);
   left: 0;
   width: 2.34rem;
   height: calc(100vh - 0.84rem - 50px);

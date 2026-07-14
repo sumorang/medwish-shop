@@ -183,7 +183,8 @@ export default {
 .fixed-box {
   position: fixed;
   z-index: 999;
-  top: 46px;
+  top: calc(env(safe-area-inset-top, 0) + 46px);
+  // top: 46px;
   left: 0;
   width: 100%;
 }

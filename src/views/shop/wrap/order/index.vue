@@ -25,7 +25,7 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const route = useRoute();
 //
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const { proxy } = getCurrentInstance() as any;
 const { shop_order_status } = toRefs<any>(proxy?.useDict("shop_order_status"));
 // tab数据 - 假数据
 const tabActive = ref(route.query?.tabFlag ? (route.query?.tabFlag + '') : '0');
@@ -47,7 +47,8 @@ const tabList = computed(() => {
   border-bottom: 1px solid #DDDDDD;
   position: fixed;
   z-index: 1;
-  top: 46px;
+  // top: 46px;
+  top: calc(env(safe-area-inset-top, 0) + 46px);
   left: 0;
   width: 100%;
   background-color: #fff;

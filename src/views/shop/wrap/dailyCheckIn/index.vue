@@ -208,7 +208,8 @@ onMounted(() => {
 .points-nav-box {
   position: fixed;
   z-index: 1000;
-  top: 10px;
+  top: calc(env(safe-area-inset-top, 0) + 10px);
+  // top: 10px;
   right: 10px;
   color: #fff;
   background-color: rgba(255, 255, 255, 0.2);

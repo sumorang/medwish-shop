@@ -269,7 +269,7 @@ onMounted(() => {
 :deep.com-head-warp {
   position: fixed;
   z-index: 1999;
-  top: 0;
+  top: env(safe-area-inset-top, 0);
   left: 0;
   width: 100%;
   height: auto;

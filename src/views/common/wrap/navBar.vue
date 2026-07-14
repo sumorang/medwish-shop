@@ -71,7 +71,7 @@ const proxy = instance.proxy as any;
 :deep.wrap-nav-bar {
   position: fixed;
   z-index: 999;
-  top: 0;
+  top: env(safe-area-inset-top, 0);
   left: 0;
   width: 100%;
   background: var(--theme-green);

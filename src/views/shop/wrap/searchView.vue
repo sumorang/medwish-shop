@@ -214,7 +214,7 @@ const fnFileOversize = () => { // 文件大小超出限制时
   .search-box {
     position: fixed;
     z-index: 1000;
-    top: 0;
+    top: env(safe-area-inset-top, 0);
     left: 56px;
     width: calc(100% - 81px);
     height: 46px;
