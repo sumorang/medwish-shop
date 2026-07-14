@@ -68,9 +68,11 @@
       </div>
     </div>
   </template>
+  <PwaInstallProvider />
 </template>
 
 <script setup lang="ts">
+import PwaInstallProvider from '@/components/PwaInstallProvider/index.vue';
 import { getAddr } from "@/api/shop/common";
 import { useI18n } from 'vue-i18n';
 import useSettingsStore from '@/store/modules/settings';

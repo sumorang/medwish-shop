@@ -12,7 +12,8 @@
       <div v-if="headWrapObj?.wathsappBtnShow" class="cursor img icon-head-item" @click="fnGoUrl(proxy?.comLinkOutObj[1]?.dictValue)">
         <img src="@/assets/images/wrap/icon/icon_email@2x.png" alt="" />
       </div>
-      <div class="logo-box" @click="router.push({ path: '/index' });"></div>
+      <!-- <div class="logo-box" @click="router.push({ path: '/index' });"></div> -->
+      <div class="logo-box" v-if="canInstall" @click="install"></div>
       <div class="cursor img icon-head-item right" @click="translatejsShow = true">
         <img src="@/assets/images/wrap/icon/Slice5@2x.png" alt="" />
       </div>
@@ -129,7 +130,8 @@ import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
 import useAppStore from '@/store/modules/app';
-import { json } from 'stream/consumers';
+import { usePwaInstall } from '@/composables/usePwaInstall';
+const { canInstall, install } = usePwaInstall();
 const { locale } = useI18n();
 const appStore = useAppStore();
 const router = useRouter();

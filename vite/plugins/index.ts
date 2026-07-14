@@ -12,7 +12,15 @@ import path from 'path';
 
 export default (viteEnv: any, isBuild = false): [] => {
   const vitePlusgins: any = [];
-  vitePlusgins.push(vue());
+  vitePlusgins.push(
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => tag === 'pwa-install'
+        }
+      }
+    })
+  );
   // vitePlusgins.push(
   //   viteImagemin({
   //     gifsicle: {

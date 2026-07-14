@@ -14,6 +14,15 @@
     <link rel="icon" href="/favicon.ico" />
     <title>Medwish.com</title>
     <script>
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        window.__savedPwaPrompt = e;
+        window.defferedPromptEvent = e;
+      });
+    </script>
+    <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js')
           .then(reg => console.log('Service Worker registered!', reg))

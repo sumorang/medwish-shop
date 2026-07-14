@@ -1,4 +1,5 @@
 import { createApp } from 'vue';
+import '@khmyznikov/pwa-install/bundle';
 // global css
 import 'uno.css';
 import '@/assets/styles/index.scss';
