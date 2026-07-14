@@ -40,23 +40,22 @@ self.addEventListener('fetch', event => {
   );
 });
 
-let deferredPrompt;
+// 跳出自定义按钮内容
+// let deferredPrompt;
+// self.addEventListener('beforeinstallprompt', (e) => {
+//   e.preventDefault();
+//   // 保存事件以供后续使用
+//   deferredPrompt = e;
+//   // 显示你的自定义“安装”按钮
+//   document.getElementById('installBtn').style.display = 'block';
+// });
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  // 阻止 Chrome 自动弹出安装提示
-  e.preventDefault();
-  // 保存事件以供后续使用
-  deferredPrompt = e;
-  // 显示你的自定义“安装”按钮
-  document.getElementById('installBtn').style.display = 'block';
-});
-
-document.getElementById('installBtn').addEventListener('click', async () => {
-  if (deferredPrompt) {
-    // 显示安装提示
-    deferredPrompt.prompt();
-    const result = await deferredPrompt.userChoice;
-    // 处理用户的选择
-    deferredPrompt = null;
-  }
-});
+// document.getElementById('installBtn').addEventListener('click', async () => {
+//   if (deferredPrompt) {
+//     // 显示安装提示
+//     deferredPrompt.prompt();
+//     const result = await deferredPrompt.userChoice;
+//     // 处理用户的选择
+//     deferredPrompt = null;
+//   }
+// });

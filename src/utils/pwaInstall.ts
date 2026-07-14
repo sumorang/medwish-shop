@@ -4,10 +4,7 @@ export const PWA_INSTALL_ELEMENT_ID = 'app-pwa-install';
 
 export function isIosDevice(): boolean {
   const ua = navigator.userAgent;
-  return (
-    /iPad|iPhone|iPod/.test(ua) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  );
+  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
 
 export function isAndroidDevice(): boolean {
@@ -15,10 +12,7 @@ export function isAndroidDevice(): boolean {
 }
 
 export function isPwaStandalone(): boolean {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
+  return window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 }
 
 export function getPwaInstallElement(): PwaInstallElement | null {
@@ -60,14 +54,11 @@ export function canShowPwaInstall(el: PwaInstallElement | null): boolean {
 
   if (el.isUnderStandaloneMode) return false;
 
-  return (
-    el.isInstallAvailable ||
-    el.isAppleMobilePlatform ||
-    el.isAppleDesktopPlatform ||
-    el.isAndroid ||
-    isIosDevice() ||
-    isAndroidDevice()
-  );
+  return el.isInstallAvailable || el.isAppleMobilePlatform || el.isAppleDesktopPlatform || el.isAndroid || isIosDevice() || isAndroidDevice();
+}
+
+export function hasNativePwaPrompt(): boolean {
+  return !!getSavedPwaPrompt();
 }
 
 export function triggerPwaInstall(): void {
@@ -76,6 +67,21 @@ export function triggerPwaInstall(): void {
 
   syncPwaInstallPlatform(el);
   bindDeferredPwaPrompt();
+
+  // iOS：先弹出自定义对话框，再展示「添加到主屏幕」指引
+  if (isIosDevice()) {
+    el.showDialog(true);
+    el.install();
+    return;
+  }
+
+  // Android + 已捕获 beforeinstallprompt：直接调起系统安装弹窗
+  if (isAndroidDevice() && hasNativePwaPrompt()) {
+    el.install();
+    return;
+  }
+
+  // Android 无原生安装事件（HTTP、非 Chrome 等）：显示组件内安装说明
   el.showDialog(true);
   el.install();
 }
