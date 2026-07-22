@@ -106,12 +106,13 @@ export default {
 
 <style scoped lang="scss">
 :deep.swiper-box {
-  width: 89%;
+  // width: 89%;
+  width: 100%;
   margin: 0 auto;
   background-color: #fff;
-  box-shadow: 0px 0 10px rgba(0, 0, 0, 0.3);
-  border-radius: 8px;
-  border: 1px solid #F4F8FB;
+  // box-shadow: 0px 0 10px rgba(0, 0, 0, 0.3);
+  // border-radius: 8px;
+  // border: 1px solid #F4F8FB;
   overflow: hidden;
   .swiper-slide {
     height: auto;
