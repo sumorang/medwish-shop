@@ -5,6 +5,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <meta name="renderer" content="webkit" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <script>
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__savedPwaPrompt = e;
+        window.deferredPromptEvent = e;
+        console.log('beforeinstallprompt captured'); // 可验证是否执行
+      });
+    </script>
     <!-- IOS - PWA -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -13,15 +21,6 @@
     <!-- IOS - PWA -->
     <link rel="icon" href="/favicon.ico" />
     <title>Medwish.com</title>
-    <script>
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        window.__savedPwaPrompt = e;
-        window.defferedPromptEvent = e;
-      });
-    </script>
     <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js')

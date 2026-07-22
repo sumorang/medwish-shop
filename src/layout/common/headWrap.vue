@@ -12,8 +12,7 @@
       <div v-if="headWrapObj?.wathsappBtnShow" class="cursor img icon-head-item" @click="fnGoUrl(proxy?.comLinkOutObj[1]?.dictValue)">
         <img src="@/assets/images/wrap/icon/icon_email@2x.png" alt="" />
       </div>
-      <!-- <div class="logo-box" @click="router.push({ path: '/index' });"></div> -->
-      <div class="logo-box" v-if="canInstall" @click="install"></div>
+      <div class="logo-box" @click="router.push({ path: '/index' });"></div>
       <div class="cursor img icon-head-item right" @click="translatejsShow = true">
         <img src="@/assets/images/wrap/icon/Slice5@2x.png" alt="" />
       </div>
@@ -123,6 +122,11 @@
       </div>
     </div>
   </van-action-sheet>
+
+  <!--  -->
+  <div class="cursor scroll-top" v-if="canInstall" @click="install">
+    <el-icon><Menu /></el-icon>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -531,5 +535,21 @@ onMounted(() => {
   &.nav-show {
     height: 1.68rem;
   }
+}
+.scroll-top {
+  position: fixed;
+  z-index: 1998;
+  bottom: calc(env(safe-area-inset-bottom) + 160px);
+  right: 27px;
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  font-size: 20px;
+  color: #666666;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 </style>

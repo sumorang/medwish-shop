@@ -18,6 +18,6 @@ onMounted(async () => {
   };
 
   initPwaInstall();
-  [300, 1000].forEach((delay) => window.setTimeout(initPwaInstall, delay));
+  window.setTimeout(initPwaInstall, 500);
 });
 </script>

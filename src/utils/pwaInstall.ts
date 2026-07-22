@@ -23,7 +23,7 @@ export function getPwaInstallElement(): PwaInstallElement | null {
 }
 
 export function getSavedPwaPrompt(): BeforeInstallPromptEvent | undefined {
-  return window.defferedPromptEvent ?? window.__savedPwaPrompt;
+  return window.deferredPromptEvent ?? window.__savedPwaPrompt;
 }
 
 export function bindDeferredPwaPrompt(): void {
@@ -68,7 +68,7 @@ export function triggerPwaInstall(): void {
   syncPwaInstallPlatform(el);
   bindDeferredPwaPrompt();
 
-  // iOS：先弹出自定义对话框，再展示「添加到主屏幕」指引
+  // iOS：弹出自定义对话框，展示「添加到主屏幕」指引
   if (isIosDevice()) {
     el.showDialog(true);
     el.install();
@@ -77,11 +77,12 @@ export function triggerPwaInstall(): void {
 
   // Android + 已捕获 beforeinstallprompt：直接调起系统安装弹窗
   if (isAndroidDevice() && hasNativePwaPrompt()) {
+    getSavedPwaPrompt()!.prompt();
     el.install();
     return;
   }
 
-  // Android 无原生安装事件（HTTP、非 Chrome 等）：显示组件内安装说明
+  // 无原生安装事件（HTTP、非 Chrome 等）：显示组件内安装说明
   el.showDialog(true);
   el.install();
 }

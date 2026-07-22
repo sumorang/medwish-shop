@@ -19,7 +19,7 @@ export interface PwaInstallElement extends HTMLElement {
 
 declare global {
   interface Window {
-    defferedPromptEvent?: BeforeInstallPromptEvent;
+    deferredPromptEvent?: BeforeInstallPromptEvent;
     __savedPwaPrompt?: BeforeInstallPromptEvent;
   }
 }
