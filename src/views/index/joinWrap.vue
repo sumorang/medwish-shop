@@ -9,7 +9,7 @@
           </div>
           <div class="join-img-cont">
             <div class="join-img-box" v-for="dict in index_join_sp" :key="dict.value" @click="fnGoUrl(dict?.remark)">
-              <imageCom :src="dict.label" :srcList="[]" fit="contain" :lazy="true" />
+              <imageCom :src="dict.label" :resizeFlag="[ 330 ]" :srcList="[]" fit="contain" :lazy="true" />
             </div>
           </div>
         </div>

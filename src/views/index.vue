@@ -32,7 +32,7 @@
                   <div class="clearfix nav-right-li-box">
                     <div class="cursor nav-right-li-item" @click="fnNavItemClick(item, `${navId},${item?.id}`)">
                       <div class="img">
-                        <imageCom :src="item?.imgUrl" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
+                        <imageCom :src="item?.imgUrl" :resizeFlag="[ 100 ]" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
                         <!-- <img style="object-fit: contain;" src="@/assets/images/navAll.webp" /> -->
                       </div>
                       <div class="text-uniline-two text-box">View all</div>
@@ -44,7 +44,7 @@
                       @click="fnNavItemClick(itemTwo, `${navId},${item?.id},${itemTwo?.id}`)"
                     >
                       <div class="img">
-                        <imageCom :src="itemTwo?.imgUrl" :srcList="[]" fit="cover" :lazy="true" />
+                        <imageCom :src="itemTwo?.imgUrl" :resizeFlag="[ 100 ]" :srcList="[]" fit="cover" :lazy="true" />
                       </div>
                       <div class="text-uniline-two text-box">{{ itemTwo.label || '' }}</div>
                     </div>
@@ -92,7 +92,7 @@
         <div class="right-top-box">
           <!-- 广告位 -->
           <div class="advertising-box" :key="advertisementCount" v-if="advertisementObj?.imgUrl" @click="fnGoUrl(advertisementObj?.url)">
-            <imageCom :src="advertisementObj?.imgUrl" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
+            <imageCom :src="advertisementObj?.imgUrl" :resizeFlag="[ 240 ]" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
           </div>
           <div class="clearfix join-box" @click="fnJumpCountry" style="position: relative;">
             <!-- <i class="icon-shop icon-shop-diadema icon-bg"></i> -->
@@ -161,7 +161,7 @@
       v-if="appStore.winW <= proxy?.$winW && advertisementObj?.imgUrl"
       @click="fnGoUrl(advertisementObj?.url)"
     >
-      <imageCom :src="advertisementObj?.imgUrl" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
+      <imageCom :src="advertisementObj?.imgUrl" :resizeFlag="[ 750 ]" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
     </div>
     <!-- 二级分类轮播 - pc、h5公用 -->
     <!-- <div class="margin-bot nav-two-box">
@@ -268,7 +268,7 @@
           @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
         >
           <div class="transition-3 img">
-            <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+            <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
             <!-- 注意409价格 -->
             <div class="flex-center top-icon-box top-icon-two-box" v-if="productLeftObj?.discount">
               <div class="text">-{{ productLeftObj?.discount }}%</div>
@@ -312,7 +312,7 @@
           @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
         >
           <div class="transition-3 img">
-            <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+            <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
             <!-- 注意409价格 -->
             <div class="flex-center top-icon-box top-icon-two-box" v-if="productRightObj?.discount">
               <div class="text">-{{ productRightObj?.discount }}%</div>

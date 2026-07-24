@@ -30,7 +30,14 @@
       >
         <div class="news-item">
           <div class="flex-center img">
-            <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="cover" :lazy="!(index === 0 || index === 1)" :swiperFlag="true" />
+            <imageCom
+              :src="item?.mainImgUrl"
+              :resizeFlag="[ 440 ]"
+              :srcList="[]"
+              fit="cover"
+              :lazy="!(index === 0 || index === 1)"
+              :swiperFlag="true"
+            />
           </div>
           <div class="text-uniline-two text-box">
             {{ item?.title }}

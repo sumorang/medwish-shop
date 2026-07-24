@@ -18,10 +18,7 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
         '~': path.resolve(__dirname, './'),
         '@': path.resolve(__dirname, './src'),
         'vue-i18n': 'vue-i18n/dist/vue-i18n.cjs.js',
-        '@khmyznikov/pwa-install/bundle': path.resolve(
-          __dirname,
-          'node_modules/@khmyznikov/pwa-install/dist/pwa-install.bundle.js'
-        )
+        '@khmyznikov/pwa-install/bundle': path.resolve(__dirname, 'node_modules/@khmyznikov/pwa-install/dist/pwa-install.bundle.js')
       },
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.vue']
     },
@@ -66,8 +63,8 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
       open: true,
       proxy: {
         [env.VITE_APP_BASE_API]: {
-          target: 'http://192.168.29.206:8080',
-          // target: 'http://43.130.53.83:8080',
+          // target: 'http://192.168.29.206:8080',
+          target: 'http://43.130.53.83:8080',
           // target: 'http://47.251.4.125:8080',
           changeOrigin: true,
           ws: true,

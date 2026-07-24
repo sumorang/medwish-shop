@@ -25,7 +25,7 @@
       >
         <div class="cursor flex-center classify-item">
           <div class="img">
-            <imageCom :src="item?.bgImgUrl" :srcList="[]" fit="cover" :lazy="true" :swiperFlag="true" />
+            <imageCom :src="item?.bgImgUrl" :resizeFlag="[ 150 ]" :srcList="[]" fit="cover" :lazy="true" :swiperFlag="true" />
           </div>
           <div class="text-uniline-two text">{{ item?.solutionTheme }}</div>
         </div>

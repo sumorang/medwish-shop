@@ -3,17 +3,32 @@
     <template v-if="swiperFlag">
       <!-- 专属于swiper -->
       <template v-if="lazy">
-        <img :style="`object-fit: ${fit};`" :data-src="imgSrc" class="swiper-lazy" @error.once="handleError" />
+        <img
+          :style="`object-fit: ${fit};`"
+          :data-src="imgSrc"
+          :data-srcset="imgSrcsetList?.join(', ') || imgSrc"
+          data-sizes="(max-width: 600px) 100vw, 800px"
+          class="swiper-lazy"
+          @error.once="handleError"
+        />
         <div class="swiper-lazy-preloader"></div>
       </template>
       <template v-else>
-        <img :style="`object-fit: ${fit};`" :src="imgSrc" @error.once="handleError" />
+        <img
+          :style="`object-fit: ${fit};`"
+          :src="imgSrc"
+          :srcset="imgSrcsetList?.join(', ') || imgSrc"
+          sizes="(max-width: 600px) 100vw, 800px"
+          @error.once="handleError"
+        />
       </template>
     </template>
     <template v-else>
       <el-image
         class="img-full"
         :src="imgSrc"
+        :srcset="imgSrcsetList?.join(', ') || imgSrc"
+        sizes="(max-width: 600px) 100vw, 800px"
         :zoom-rate="1.2"
         :max-scale="7"
         :min-scale="0.2"
@@ -42,7 +57,6 @@ import imgSrc4 from "@/assets/images/avatar.png";
 import imgSrc5 from "@/assets/images/navAll.webp";
 import imgSrc6 from "@/assets/images/level.jpg";
 import { fnWatermarkImg } from "@/utils/index";
-import { any } from "vue-types";
 const props = defineProps({
   src: {
     type: [String],
@@ -76,6 +90,10 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  resizeFlag: {
+    type: Object,
+    default: () => []
+  },
   watermarkFlag: {
     type: Boolean,
     default: false
@@ -86,35 +104,61 @@ const props = defineProps({
   }
 });
 const imgSrc = ref('' as any);
+const imgSrcsetList = ref([] as any);
 const handleError = (event) => {
   event.target.src = fnErrImgSrc();
 }
 const fnErrImgSrc = () => {
-  let imgSrc = imgSrc0;
+  let imgSrcRes = imgSrc0;
   if(props?.errorFlag == '1') {
-    imgSrc = imgSrc1;
+    imgSrcRes = imgSrc1;
   }else if(props?.errorFlag == '2') {
-    imgSrc = imgSrc2;
+    imgSrcRes = imgSrc2;
   }else if(props?.errorFlag == '3') {
-    imgSrc = imgSrc3;
+    imgSrcRes = imgSrc3;
   }else if(props?.errorFlag == '4') {
-    imgSrc = imgSrc4;
+    imgSrcRes = imgSrc4;
   }else if(props?.errorFlag == '5') {
-    imgSrc = imgSrc5;
+    imgSrcRes = imgSrc5;
   }else if(props?.errorFlag == '6') {
-    imgSrc = imgSrc6;
+    imgSrcRes = imgSrc6;
   }
-  return imgSrc;
+  return imgSrcRes;
 };
+// oss图片处理
+const fnImgDispose = (src?: any, widthNum?: any) => {
+  if(src) {
+    src = src?.split('?')[0];
+    //
+    src += '?x-oss-process=image/auto-orient,1';
+    // resize
+    if(widthNum) {
+      src += `/resize,w_${widthNum}`;
+    }
+    // watermark
+    if(props?.watermarkFlag) {
+      src += '/watermark,image_MjAyNi8wMy8yMy9jMGEyMDYxNzFlYTg0OGVhOGQyZjY2Nzc1MzA5ODQ5Ni5wbmc_eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsUF8zMA,g_se,t_15,x_10,y_15';
+    }
+    // wepd
+    src += '/format,webp';
+    return src || '';
+  }
+  return '';
+}
 //
 onMounted(() => {
   if(props?.src) {
-    if(props?.watermarkFlag) {
-      fnWatermarkImg(props?.src, 'MedWish.com', (res) => {
-        imgSrc.value = res || '';
+    // resize
+    if(props?.resizeFlag && props?.resizeFlag?.length > 0) {
+      let listArr = props?.resizeFlag?.map((item: any) => {
+        return fnImgDispose(props?.src, item);
       });
+      imgSrcsetList.value = listArr;
+      imgSrc.value = listArr[listArr.length - 1];
     } else {
-      imgSrc.value = props?.src;
+      let urlStr = fnImgDispose(props?.src);
+      imgSrcsetList.value = [ urlStr ];
+      imgSrc.value = urlStr;
     }
   }
 });

@@ -27,7 +27,15 @@
       >
         <div class="activity-item">
           <div class="transition-3 img">
-            <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :swiperFlag="true" :watermarkFlag="true" />
+            <imageCom
+              :src="item?.mainImgUrl"
+              :resizeFlag="[ 230 ]"
+              :srcList="[]"
+              fit="contain"
+              :lazy="true"
+              :swiperFlag="true"
+              :watermarkFlag="true"
+            />
             <!-- 注意409价格 -->
             <div class="flex-center top-icon-box" v-if="bannerObj?.discount">
               <div class="icon-img"><img src="@/assets/images/icon/Frame.png" /></div>

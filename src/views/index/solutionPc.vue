@@ -25,7 +25,14 @@
         >
           <div class="img-box">
             <div class="transition-3 img-box-bg">
-              <imageCom :src="item?.bgImgUrl" :srcList="[]" fit="cover" :lazy="!([0, 1, 2, 3].indexOf(index) !== -1)" :swiperFlag="true" />
+              <imageCom
+                :src="item?.bgImgUrl"
+                :resizeFlag="[ 350 ]"
+                :srcList="[]"
+                fit="cover"
+                :lazy="!([0, 1, 2, 3].indexOf(index) !== -1)"
+                :swiperFlag="true"
+              />
             </div>
             <div class="img-box-text">
               <h3 class="text-uniline-two">{{ item?.solutionTheme }}</h3>
@@ -37,7 +44,14 @@
           <div class="bot-box">
             <div class="bot-item" v-show="indexTwo < 3" v-for="(itemTwo, indexTwo) in item?.productVoList || []" :key="itemTwo?.id">
               <div class="bot-img">
-                <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="cover" :lazy="!([0, 1, 2, 3].indexOf(index) !== -1)" :swiperFlag="true" />
+                <imageCom
+                  :src="itemTwo?.mainImgUrl"
+                  :resizeFlag="[ 80 ]"
+                  :srcList="[]"
+                  fit="cover"
+                  :lazy="!([0, 1, 2, 3].indexOf(index) !== -1)"
+                  :swiperFlag="true"
+                />
               </div>
               <div class="text-uniline-two bot-text">{{ itemTwo?.productName }}</div>
             </div>

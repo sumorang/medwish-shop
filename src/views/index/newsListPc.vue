@@ -3,7 +3,7 @@
   <div class="com-list-pc" :class="{ 'news-cont-two': articleType == '1' }" v-if="listArr && listArr.length > 0">
     <div
       class="news-item"
-      v-for="item in listArr"
+      v-for="(item, index) in listArr"
       :key="item?.articleId"
       @click="() => {
         if(item?.webUrl) {
@@ -13,8 +13,11 @@
         }
       }"
     >
-      <div class="flex-center img">
-        <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="cover" :lazy="true" />
+      <div class="flex-center img" v-if="articleType == '1' && index == 0">
+        <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 660 ]" :srcList="[]" fit="cover" :lazy="true" />
+      </div>
+      <div class="flex-center img" v-else>
+        <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 320 ]" :srcList="[]" fit="cover" :lazy="true" />
       </div>
       <div class="text-uniline-two text-box">{{ item?.title }}</div>
     </div>
