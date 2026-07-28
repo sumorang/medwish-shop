@@ -12,13 +12,18 @@
             </div>
             <div class="img-box-text">
               <h3 class="text-uniline-two">{{ item?.solutionTheme }}</h3>
-              <p class="text-uniline" v-show="indexTwo < 3" v-for="(itemTwo, indexTwo) in item?.productTypeVoList || []" :key="itemTwo?.typeId">
+              <p
+                class="text-uniline"
+                v-show="parseFloat(indexTwo + '') < 3"
+                v-for="(itemTwo, indexTwo) in item?.productTypeVoList || []"
+                :key="itemTwo?.typeId"
+              >
                 {{ itemTwo?.typeName }}
               </p>
             </div>
           </div>
           <div class="bot-box">
-            <div class="bot-item" v-show="indexTwo < 3" v-for="(itemTwo, indexTwo) in item?.productVoList || []" :key="itemTwo?.id">
+            <div class="bot-item" v-show="parseFloat(indexTwo + '') < 3" v-for="(itemTwo, indexTwo) in item?.productVoList || []" :key="itemTwo?.id">
               <div class="bot-img">
                 <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="cover" :lazy="true" />
               </div>
