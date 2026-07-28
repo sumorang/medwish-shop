@@ -69,6 +69,7 @@
               name="amount"
               id="amount"
               class="block w-full pl-8 pr-12 py-3 border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 text-lg"
+              style="border: 0 !important;"
               v-model="withdrawalAmount"
               placeholder="0.00"
               @input="validateAmount"
@@ -102,7 +103,7 @@
               name="codeVerification"
               id="codeVerification"
               class="block w-full pl-8 pr-12 py-3 border-gray-300 rounded-lg focus:ring-green-500 focus:border-green-500 text-lg"
-              style="padding-left: 0;padding-right: 0;"
+              style="border: 0 !important;padding-left: 0;padding-right: 0;"
               v-model="withdrawalCode"
               placeholder="Enter verification code"
               @input="validateCode"
@@ -125,9 +126,9 @@
                 <div class="text-sm text-gray-500">{{ hasBankAccountObj?.bankAccount || '' }}</div>
               </div>
             </div>
-            <button class="text-green-600 text-sm font-medium" @click="changeAccount">Change</button>
+            <div class="text-green-600 text-sm font-medium" @click="changeAccount">Change</div>
           </div>
-          <button
+          <div
             v-else
             class="w-full border border-gray-300 rounded-lg p-3 flex justify-center items-center text-green-600 font-medium"
             @click="changeAccount"
@@ -136,7 +137,7 @@
               <Plus />
             </el-icon>
             Add Bank Account
-          </button>
+          </div>
         </div>
         <!-- 赞同规则 - 注意积分 -->
         <div class="mb-4">
@@ -150,14 +151,15 @@
           </div>
         </div>
         <!-- 按钮 -->
-        <button
+        <div
           class="w-full py-3 px-4 rounded-lg text-white font-medium !rounded-button"
           :class="(isWithdrawalValid && termsAccepted && withdrawalCode) ? 'bg-green-600 hover:bg-green-700' : 'bg-gray-300 cursor-not-allowed'"
+          style="text-align: center;"
           :disabled="!(isWithdrawalValid && termsAccepted && withdrawalCode)"
           @click="fnInitiateWithdrawal"
         >
           Withdraw ${{ withdrawalAmount || '0.00' }}
-        </button>
+        </div>
         <!-- 最小积分判断 -->
         <div v-if="(userStore?.pointsCount || 0) < (pointMin || 0)" class="mt-3 flex items-center justify-center">
           <div class="text-sm text-gray-600">Need {{ (pointMin || 0) - (userStore?.pointsCount || 0) }} more points to withdraw</div>
@@ -193,7 +195,7 @@
       <div v-loading="loading" class="bg-white rounded-lg shadow-sm p-5 mt-4" v-if="tableList && tableList.length > 0">
         <div class="flex justify-between items-center mb-4">
           <h2 class="text-lg font-semibold">Recent Withdrawals</h2>
-          <button class="text-green-600 text-sm font-medium" @click="router.push('/withdraw-list')">View All</button>
+          <div class="text-green-600 text-sm font-medium" @click="router.push('/withdraw-list')">View All</div>
         </div>
 
         <div v-for="(item, index) in tableList" :key="index">

@@ -1,5 +1,10 @@
 @import '@vueup/vue-quill/dist/vue-quill.snow.css';
 
+.border {
+  border-width: 1px;
+  border-style: solid;
+}
+
 .html-fixation {
   font-size: 16px !important;
 }

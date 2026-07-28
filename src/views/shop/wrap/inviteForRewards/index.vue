@@ -22,26 +22,26 @@
             <div class="w-full mb-4">
               <div class="flex items-center bg-gray-50 rounded-lg border border-gray-200 p-3">
                 <span class="text-gray-600 text-sm truncate flex-1">{{ qrCodeLink }}</span>
-                <button @click="fnCopyLink" class="ml-2 text-green-700 hover:text-green-800 cursor-pointer !rounded-button">
+                <div @click="fnCopyLink" class="ml-2 text-green-700 hover:text-green-800 cursor-pointer !rounded-button">
                   <el-icon><CopyDocument /></el-icon>
-                </button>
+                </div>
               </div>
             </div>
             <div class="flex w-full gap-3">
-              <button
+              <div
                 @click="fnCopyLink"
                 class="bg-green-700 hover:bg-green-800 text-white py-3 px-4 rounded-lg flex-1 font-medium transition duration-300 ease-in-out !rounded-button flex items-center justify-center"
               >
                 <el-icon class="mr-2"><CopyDocument /></el-icon>
                 Copy Link
-              </button>
-              <button
+              </div>
+              <div
                 @click="fnDownloadQRCode"
                 class="bg-green-700 hover:bg-green-800 text-white py-3 px-4 rounded-lg flex-1 font-medium transition duration-300 ease-in-out !rounded-button flex items-center justify-center"
               >
                 <el-icon class="mr-2"><Download /></el-icon>
                 Download QR
-              </button>
+              </div>
             </div>
           </div>
         </div>

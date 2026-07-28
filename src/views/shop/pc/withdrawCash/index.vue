@@ -70,6 +70,7 @@
                     name="amount"
                     id="amount"
                     class="block w-full pl-7 pr-12 py-3 border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500"
+                    style="border: 0 !important;"
                     placeholder="0.00"
                     v-model="withdrawalAmount"
                     @input="validateAmount"
@@ -104,7 +105,7 @@
                     name="codeVerification"
                     id="codeVerification"
                     class="block w-full pl-7 pr-12 py-3 border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500"
-                    style="padding-left: 0.6rem;"
+                    style="border: 0 !important;padding-left: 0.6rem;"
                     placeholder="Enter verification code"
                     v-model="withdrawalCode"
                     @input="validateCode"
@@ -177,13 +178,13 @@
                 </div>
               </div>
 
-              <button
+              <div
                 v-if="hasBankAccountObj?.id"
                 @click="changeAccount"
                 class="!rounded-button whitespace-nowrap text-green-700 hover:text-green-800 font-medium cursor-pointer"
               >
                 Change Account
-              </button>
+              </div>
 
               <button
                 v-else
