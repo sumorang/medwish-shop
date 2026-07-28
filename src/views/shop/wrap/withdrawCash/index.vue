@@ -199,7 +199,7 @@
         </div>
 
         <div v-for="(item, index) in tableList" :key="index">
-          <div v-if="index < 3" class="border-b border-gray-100 py-3 last:border-0">
+          <div v-if="parseFloat(index + '') < 3" class="border-b border-gray-100 py-3 last:border-0">
             <div class="flex justify-between items-start">
               <div>
                 <div class="font-medium">
