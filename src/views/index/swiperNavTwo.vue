@@ -23,7 +23,7 @@
       <swiper-slide v-for="(item, index) in bannerList" :key="item">
         <div class="cursor flex-center classify-item" @click="fnItemClick(item, item?.id)">
           <div class="img">
-            <imageCom :src="item?.imgUrl" :srcList="[]" fit="cover" :lazy="true" :swiperFlag="true" />
+            <imageCom :src="item?.imgUrl" :resizeFlag="[]" :srcList="[]" fit="cover" :lazy="true" :swiperFlag="true" />
           </div>
           <div class="text-uniline-two text">{{ item?.label }}</div>
         </div>
@@ -50,7 +50,7 @@
       <swiper-slide v-for="(item, index) in bannerList" :key="item">
         <div class="cursor flex-center classify-item" @click="fnItemClick(item, item?.id)">
           <div class="img">
-            <imageCom :src="item?.imgUrl" :srcList="[]" fit="cover" :lazy="true" :swiperFlag="true" />
+            <imageCom :src="item?.imgUrl" :resizeFlag="[]" :srcList="[]" fit="cover" :lazy="true" :swiperFlag="true" />
           </div>
           <div class="text-uniline-two text">{{ item?.label }}</div>
         </div>

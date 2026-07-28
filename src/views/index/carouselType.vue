@@ -13,7 +13,7 @@
     >
       <swiper-slide v-for="item in bannerList" :key="item.id" @click="fnGoBack(item.activityUrl)">
         <div class="item-img">
-          <imageCom :src="item?.bgImgUrl" errorFlag="2" :srcList="[]" fit="contain" :lazy="true" :swiperFlag="true" />
+          <imageCom :src="item?.bgImgUrl" :resizeFlag="[]" errorFlag="2" :srcList="[]" fit="contain" :lazy="true" :swiperFlag="true" />
         </div>
       </swiper-slide>
     </swiper>

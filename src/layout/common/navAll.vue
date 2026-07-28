@@ -33,7 +33,7 @@
                 <div class="clearfix nav-right-li-box">
                   <div class="cursor nav-right-li-item" @click="fnNavItemClick(item, `${navId},${item?.id}`)">
                     <div class="img">
-                      <imageCom :src="item?.imgUrl" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
+                      <imageCom :src="item?.imgUrl" :resizeFlag="[ 100 ]" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
                       <!-- <img style="object-fit: contain;" src="@/assets/images/navAll.webp" /> -->
                     </div>
                     <div class="text-uniline-two text-box">View all</div>
@@ -45,7 +45,7 @@
                     @click="fnNavItemClick(itemTwo, `${navId},${item?.id},${itemTwo?.id}`)"
                   >
                     <div class="img">
-                      <imageCom :src="itemTwo?.imgUrl" :srcList="[]" fit="cover" :lazy="true" />
+                      <imageCom :src="itemTwo?.imgUrl" :resizeFlag="[ 100 ]" :srcList="[]" fit="cover" :lazy="true" />
                     </div>
                     <div class="text-uniline-two text-box">{{ itemTwo.label || '' }}</div>
                   </div>

@@ -9,7 +9,12 @@
     <div class="content-box">
       <!-- 分类图片 - 暂时用于文章和产品列表 -->
       <div class="nav-img-box" v-if="appStore?.navImgObj?.imgSrc">
-        <imageCom :src="appStore?.navImgObj?.imgSrc" :srcList="[]" fit="cover" :lazy="true" />
+        <template v-if="appStore.winW > proxy?.$winW">
+          <imageCom :src="appStore?.navImgObj?.imgSrc" :resizeFlag="[]" :srcList="[]" fit="cover" :lazy="true" />
+        </template>
+        <template v-else>
+          <imageCom :src="appStore?.navImgObj?.imgSrc" :resizeFlag="[ 750 ]" :srcList="[]" fit="cover" :lazy="true" />
+        </template>
       </div>
       <!-- 面包屑 -->
       <div class="crumbs-cont" v-if="appStore.winW > proxy?.$winW">

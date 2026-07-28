@@ -131,7 +131,7 @@
                   @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
                 >
                   <div class="img">
-                    <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" />
+                    <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 110 ]" :srcList="[]" fit="contain" :lazy="true" />
                   </div>
                   <div class="text-box" :class="{ 'hasToken': userStore?.token }">
                     <h3 class="text-uniline-two">{{ item?.productName }}</h3>

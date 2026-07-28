@@ -51,7 +51,7 @@
       <div class="nav-all-cont">
         <div class="clearfix flex-center nav-all-item" v-for="item in appStore.navTreeList" :key="item.id" @click="fnNavShowTwoChange(item)">
           <div class="img">
-            <imageCom :src="item?.imgUrl" :srcList="[]" fit="cover" :lazy="true" />
+            <imageCom :src="item?.imgUrl" :resizeFlag="[ 80 ]" :srcList="[]" fit="cover" :lazy="true" />
           </div>
           <div class="text-uniline-two text-cont">{{ item.label }}</div>
           <van-icon name="arrow" />
@@ -72,7 +72,7 @@
           <div class="nav-all-item-two-box">
             <div class="cursor nav-all-item-two-item" @click="fnNavItemClick(item, `${navTwoObj?.id},${item?.id}`, false)">
               <div class="img">
-                <imageCom :src="item?.imgUrl" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
+                <imageCom :src="item?.imgUrl" :resizeFlag="[ 140 ]" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
                 <!-- <img style="object-fit: contain;" src="@/assets/images/navAll.webp" /> -->
               </div>
               <div class="text-uniline-two text">View all</div>
@@ -84,7 +84,7 @@
               @click="fnNavItemClick(itemTwo, `${navTwoObj?.id},${item?.id},${itemTwo?.id}`, false)"
             >
               <div class="img">
-                <imageCom :src="itemTwo?.imgUrl" :srcList="[]" fit="cover" :lazy="true" />
+                <imageCom :src="itemTwo?.imgUrl" :resizeFlag="[ 140 ]" :srcList="[]" fit="cover" :lazy="true" />
               </div>
               <div class="text-uniline-two text">{{ itemTwo.label }}</div>
             </div>
