@@ -20,7 +20,15 @@
                   <i class="icon-shop icon-shop-huangguan2"></i>
                 </div>
                 <div class="profile-img">
-                  <imageCom :src="userStore.userInfo?.avatar" errorFlag="6" :srcList="[]" fit="cover" :lazy="true" :watermarkFlag="true" />
+                  <imageCom
+                    :src="userStore.userInfo?.avatar"
+                    :resizeFlag="[ 70 ]"
+                    errorFlag="6"
+                    :srcList="[]"
+                    fit="cover"
+                    :lazy="true"
+                    :watermarkFlag="true"
+                  />
                 </div>
               </div>
               <div class="font-size-12 font-line-1-6 font-align-left text-cont">

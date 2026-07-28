@@ -66,7 +66,14 @@
                           @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } }); emit('fnDropdownCartShow')"
                         >
                           <div class="img">
-                            <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                            <imageCom
+                              :src="itemTwo?.productMainImgUrl"
+                              :resizeFlag="[ 100 ]"
+                              :srcList="[]"
+                              fit="contain"
+                              :lazy="true"
+                              :watermarkFlag="true"
+                            />
                           </div>
                           <div class="info">
                             <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
@@ -206,7 +213,14 @@
                       @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })"
                     >
                       <div class="img">
-                        <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                        <imageCom
+                          :src="itemTwo?.productMainImgUrl"
+                          :resizeFlag="[ 120 ]"
+                          :srcList="[]"
+                          fit="contain"
+                          :lazy="true"
+                          :watermarkFlag="true"
+                        />
                       </div>
                       <div class="info">
                         <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>

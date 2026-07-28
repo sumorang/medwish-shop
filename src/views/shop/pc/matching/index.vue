@@ -122,7 +122,14 @@
                       >
                         <div class="left-cont">
                           <div class="img-box">
-                            <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                            <imageCom
+                              :src="itemTwo?.mainImgUrl"
+                              :resizeFlag="[ 100 ]"
+                              :srcList="[]"
+                              fit="contain"
+                              :lazy="true"
+                              :watermarkFlag="true"
+                            />
                           </div>
                           <div class="text-box">
                             <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
@@ -172,7 +179,14 @@
                           >
                             <div class="left-cont">
                               <div class="img-box">
-                                <imageCom :src="itemTwo?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                                <imageCom
+                                  :src="itemTwo?.mainImgUrl"
+                                  :resizeFlag="[ 100 ]"
+                                  :srcList="[]"
+                                  fit="contain"
+                                  :lazy="true"
+                                  :watermarkFlag="true"
+                                />
                               </div>
                               <div class="text-box">
                                 <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>

@@ -3,7 +3,7 @@
     <h1 class="news-title">{{ newsDetail?.title || '' }}</h1>
     <div class="news-info" v-if="newsDetail?.publicationTime">{{ moment(newsDetail?.publicationTime).format("YYYY-MM-DD HH:mm:ss") }}</div>
     <div class="news-img" v-if="newsDetail?.mainImgUrl">
-      <imageCom :src="newsDetail?.mainImgUrl" :srcList="[]" fit="cover" :lazy="true" />
+      <imageCom :src="newsDetail?.mainImgUrl" :resizeFlag="[ 750 ]" :srcList="[]" fit="cover" :lazy="true" />
     </div>
     <div class="com-editor-detail news-html-detail" v-if="newsDetail?.content">
       <div class="ql-container ql-snow com-detail-box">

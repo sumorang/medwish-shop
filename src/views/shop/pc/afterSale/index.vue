@@ -86,7 +86,7 @@
                       <div class="title-text-box">Products</div>
                       <div class="clearfix order-detail-product-item" v-for="(itemTwo, indexTwo) in item?.orderItemVOList || []" :key="indexTwo">
                         <div class="img">
-                          <imageCom :src="itemTwo?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                          <imageCom :src="itemTwo?.pic" :resizeFlag="[ 120 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                         </div>
                         <div class="text-info-box">
                           <h3 class="text-uniline">{{ itemTwo?.productName || '' }}</h3>
@@ -261,7 +261,7 @@
           </div>
           <div class="cleaxfix order-list-li" v-else>
             <div class="img" v-if="item?.descriptionUrls">
-              <imageCom :src="item?.descriptionUrls.split(',')[0]" :srcList="[]" fit="contain" :lazy="true" />
+              <imageCom :src="item?.descriptionUrls.split(',')[0]" :resizeFlag="[ 100 ]" :srcList="[]" fit="contain" :lazy="true" />
             </div>
             <div class="text-box">{{ item?.descriptionContent }}</div>
           </div>
