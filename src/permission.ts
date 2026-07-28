@@ -1,15 +1,11 @@
-import { to as tos } from 'await-to-js';
 import router from './router';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
 import { getToken } from '@/utils/auth';
-import { isHttp } from '@/utils/validate';
-import { isRelogin } from '@/utils/request';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 import useSettingsStore from '@/store/modules/settings';
-import usePermissionStore from '@/store/modules/permission';
 import { comWinW } from '@/utils/rem';
 //首屏加载动画
 NProgress.configure({ showSpinner: false });
@@ -66,7 +62,7 @@ const pcNoList = [
 ];
 
 let count = 0; // 记录进入系统跳转次数
-router.beforeEach(async (to: any, from: any, next: any) => {
+router.beforeEach((to: any, from: any, next: any) => {
   // seo拦截开始
   if (to?.path == '/hospital-projects-register') {
     next({ path: '/blog/hospital-projects-register' });
@@ -84,7 +80,7 @@ router.beforeEach(async (to: any, from: any, next: any) => {
   //
   NProgress.start();
   if (!(useAppStore()?.navTreeList && useAppStore()?.navTreeList?.length > 0) || count === 1) {
-    await useAppStore().getNavTreeList(); // 记录树级nav
+    useAppStore().getNavTreeList(); // 记录树级nav
   }
   useAppStore().changeNavImgObj({}); // 清空分类信息 - 分类图片
   let token = getToken();
