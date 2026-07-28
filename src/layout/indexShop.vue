@@ -2,9 +2,9 @@
   <!-- 商城公共页面 -->
   <div class="layout-box" :class="route?.meta?.layoutBg || ''">
     <!-- 头部 -->
-    <HeadView v-if="appStore.winW > $winW"></HeadView>
-    <HeadWrap v-if="appStore.winW <= $winW && headWrapShow" :headWrapObj="headWrapObj"></HeadWrap>
-    <NavBarView v-else-if="appStore.winW <= $winW && headWrapNavBarStr" :title="headWrapNavBarStr"></NavBarView>
+    <HeadView v-if="appStore.winW > proxy?.$winW"></HeadView>
+    <HeadWrap v-if="appStore.winW <= proxy?.$winW && headWrapShow" :headWrapObj="headWrapObj"></HeadWrap>
+    <NavBarView v-else-if="appStore.winW <= proxy?.$winW && headWrapNavBarStr" :title="headWrapNavBarStr"></NavBarView>
     <!-- 内容 -->
     <div class="content-box">
       <!-- 分类图片 - 暂时用于文章和产品列表 -->
@@ -12,16 +12,16 @@
         <imageCom :src="appStore?.navImgObj?.imgSrc" :srcList="[]" fit="cover" :lazy="true" />
       </div>
       <!-- 面包屑 -->
-      <div class="crumbs-cont" v-if="appStore.winW > $winW">
+      <div class="crumbs-cont" v-if="appStore.winW > proxy?.$winW">
         <crumbsCom v-if="route?.meta?.crumbsTit || route?.query?.crumbsTit"></crumbsCom>
       </div>
       <router-view />
     </div>
     <!-- 尾部 -->
-    <FooterView v-if="appStore.winW > $winW"></FooterView>
+    <FooterView v-if="appStore.winW > proxy?.$winW"></FooterView>
     <FooterWrap v-else></FooterWrap>
     <!-- 回到顶部 -->
-    <div class="top-fixed-cont" :class="{ 'show-none': !pcTopShow }" v-if="appStore.winW > $winW">
+    <div class="top-fixed-cont" :class="{ 'show-none': !pcTopShow }" v-if="appStore.winW > proxy?.$winW">
       <div class="transition-3 show-box" :class="{ 'btn-none': pcTopShow }" @click="pcTopShow = !pcTopShow">
         <el-icon v-show="!pcTopShow"><DArrowLeft /></el-icon>
         <el-icon v-show="pcTopShow"><DArrowRight /></el-icon>
@@ -70,7 +70,7 @@
     <div
       v-else
       class="cursor scroll-top"
-      :class="{ 'product-detail': (route?.meta?.scrollTop && appStore.winW <= $winW) }"
+      :class="{ 'product-detail': (route?.meta?.scrollTop && appStore.winW <= proxy?.$winW) }"
       v-show="scrollY > 0"
       @click="fnScrollTop"
     ></div>
