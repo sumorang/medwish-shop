@@ -15,7 +15,7 @@
           <div class="product-item-box" v-for="item in listArr" :key="item.id">
             <div class="cursor product-list-item" @click="fnDetail(item)">
               <div class="img">
-                <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 160 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="text-box">
                 <h3 class="text-uniline-two">{{ item.productName }}</h3>

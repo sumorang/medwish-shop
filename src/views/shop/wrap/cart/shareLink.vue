@@ -17,7 +17,14 @@
                     <!-- @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })" -->
                     <div class="shopping-li">
                       <div class="img">
-                        <imageCom :src="itemTwo?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                        <imageCom
+                          :src="itemTwo?.productMainImgUrl"
+                          :resizeFlag="[ 160 ]"
+                          :srcList="[]"
+                          fit="contain"
+                          :lazy="true"
+                          :watermarkFlag="true"
+                        />
                       </div>
                       <div class="info">
                         <div class="main-title">{{ itemTwo.productName }}</div>

@@ -41,6 +41,7 @@
           <imageCom
             v-else="item?.fileType == 'image'"
             :src="item?.fileUrl"
+            :resizeFlag="[ 740 ]"
             :srcList="[]"
             fit="contain"
             :lazy="true"

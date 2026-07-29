@@ -27,7 +27,7 @@
       <template v-if="route?.query?.brandFlag">
         <div style="overflow: hidden;margin-bottom: 5px;">
           <div style="width: 100px;height: auto;margin-right: 12px;float: left;" v-if="brandObj?.logoUrl">
-            <imageCom :src="brandObj?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+            <imageCom :src="brandObj?.logoUrl" :resizeFlag="[ 100 ]" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
           </div>
           <div class="title-box">
             {{ route?.query?.brandname || brandObj?.name || '' }}

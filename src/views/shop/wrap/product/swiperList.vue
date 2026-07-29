@@ -20,7 +20,14 @@
       <swiper-slide v-for="(item, index) in bannerList" :key="item.id">
         <div class="product-top-item" :class="{ 'active': item.id == navActiveId }" @click="fnNavClick(item)">
           <div class="flex-center img">
-            <imageCom :src="item?.imgUrl" :srcList="[]" fit="contain" :lazy="!([0, 1, 2, 3, 4].indexOf(index) !== -1)" :swiperFlag="true" />
+            <imageCom
+              :src="item?.imgUrl"
+              :resizeFlag="[ 120 ]"
+              :srcList="[]"
+              fit="contain"
+              :lazy="!([0, 1, 2, 3, 4].indexOf(index) !== -1)"
+              :swiperFlag="true"
+            />
           </div>
           <div class="text-uniline-two text-box">{{ item.label }}</div>
         </div>

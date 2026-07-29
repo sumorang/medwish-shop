@@ -24,7 +24,7 @@
           }"
         >
           <div class="flex-center img">
-            <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="cover" :lazy="true" />
+            <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 680 ]" :srcList="[]" fit="cover" :lazy="true" />
           </div>
           <div class="clearfix text-box">
             <div class="flex-center time-box" v-if="item?.publicationTime">

@@ -29,7 +29,7 @@
                   style="cursor: pointer;"
                   @click="router.push({ path: '/product', query: { brandId: item?.id, brandname: item?.name, brandFlag: '1' } })"
                 >
-                  <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                  <imageCom :src="item?.logoUrl" :resizeFlag="[]" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
                 </div>
               </el-col>
             </el-row>
@@ -88,7 +88,7 @@
                               <div class="brand-model-left">
                                 <div class="brand-model-img-box">
                                   <div class="img-box">
-                                    <imageCom :src="item?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                                    <imageCom :src="item?.logoUrl" :resizeFlag="[]" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
                                   </div>
                                   <div class="text-uniline text-box" :title="item?.name || ''">{{ item?.name || '' }}</div>
                                 </div>

@@ -7,7 +7,15 @@
           <div class="avatar">
             <!-- :style="`background-image: url(${userStore.userInfo?.avatar});`" -->
             <div class="avatar-img">
-              <imageCom :src="userStore.userInfo?.avatar" errorFlag="4" :srcList="[]" fit="cover" :lazy="true" :watermarkFlag="true" />
+              <imageCom
+                :src="userStore.userInfo?.avatar"
+                :resizeFlag="[ 120 ]"
+                errorFlag="4"
+                :srcList="[]"
+                fit="cover"
+                :lazy="true"
+                :watermarkFlag="true"
+              />
             </div>
             <img v-if="userStore.token" class="level-img" src="@/assets/images/wrap/img/icon_vip.png" />
           </div>

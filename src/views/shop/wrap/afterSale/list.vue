@@ -18,7 +18,7 @@
           @click="$router.push({ path: '/after-sale-detail', query: { id: item?.id } })"
         >
           <div class="img" v-if="item?.descriptionUrls">
-            <imageCom :src="item?.descriptionUrls.split(',')[0]" :srcList="[]" fit="contain" :lazy="true" />
+            <imageCom :src="item?.descriptionUrls.split(',')[0]" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" />
           </div>
           <div class="info info-box">
             <div class="main-title">{{ item?.descriptionContent }}</div>

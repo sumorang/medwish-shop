@@ -25,7 +25,7 @@
                     private
                   </el-tag>
                 </div>
-                <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 360 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="text-box">
                 <h3 class="text-uniline">{{ item.productName }}</h3>

@@ -4,7 +4,7 @@
       <div class="solution-box" v-for="item in solutionList" :key="item?.solutionId">
         <div class="cursor flex-center classify-item">
           <div class="img">
-            <imageCom :src="item?.bgImgUrl" :srcList="[]" fit="cover" :lazy="true" />
+            <imageCom :src="item?.bgImgUrl" :resizeFlag="[ 140 ]" :srcList="[]" fit="cover" :lazy="true" />
           </div>
           <div class="text-uniline-two text">{{ item?.solutionTheme }}</div>
         </div>

@@ -13,7 +13,7 @@
       >
         <div class="product-li" v-for="item in listArr" :key="item.orderId" @click="$router.push({ path: '/confirm', query: { id: item.orderId } })">
           <div class="img">
-            <imageCom :src="item.orderItems[0]?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+            <imageCom :src="item.orderItems[0]?.pic" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
           </div>
           <div class="info info-box">
             <div class="main-title">{{ item.orderCode + ' ' + selectDictLabel(statusList, item.status) }}</div>

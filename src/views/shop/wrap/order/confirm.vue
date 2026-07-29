@@ -171,7 +171,7 @@
               @click="router.push({ path: '/product-detail', query: { id: item.productId, titleStr: item.productName } })"
             >
               <div class="img">
-                <imageCom :src="item?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                <imageCom :src="item?.pic" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="info info-box">
                 <div class="main-title">{{ item?.productName }}</div>

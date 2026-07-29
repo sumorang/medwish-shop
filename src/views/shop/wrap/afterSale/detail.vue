@@ -38,7 +38,7 @@
               <div class="detail-item-box">
                 <div class="clearfix product-item-box" v-for="item in detailObj?.orderItemVOList" :key="item?.productId">
                   <div class="img">
-                    <imageCom :src="item?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                    <imageCom :src="item?.pic" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                   </div>
                   <div class="text-info">
                     <h3 class="text-uniline-two">{{ item?.productName || '' }}</h3>
