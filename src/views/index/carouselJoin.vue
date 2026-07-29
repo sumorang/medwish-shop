@@ -20,7 +20,7 @@
     >
       <swiper-slide v-for="item in bannerList" :key="item?.value">
         <div class="join-img-box" @click="fnGoUrl(item?.remark)">
-          <imageCom :src="item?.label" :srcList="[]" fit="contain" :lazy="false" />
+          <imageCom :src="item?.label" :resizeFlag="[ 330 ]" :srcList="[]" fit="contain" :lazy="false" />
         </div>
       </swiper-slide>
     </swiper>
