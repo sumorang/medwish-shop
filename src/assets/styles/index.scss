@@ -14,6 +14,12 @@
 @import '@vueup/vue-quill/dist/vue-quill.snow.css';
 @import 'quill-better-table/dist/quill-better-table.css';
 
+// pwa 刘海屏
+.liuhai-placeholder {
+  height: env(safe-area-inset-top, 0);
+  background-color: var(--theme-green);
+}
+
 //
 body {
   height: 100%;

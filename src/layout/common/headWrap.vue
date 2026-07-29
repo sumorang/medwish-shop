@@ -43,6 +43,7 @@
   <div class="com-head-warp-perch" :class="{ 'nav-show' : headWrapObj?.navBtnShow }" v-show="headWrapObj?.headWrapPerch"></div>
   <!-- 弹框 - 全部导航 -->
   <van-popup v-model:show="navAllShow" position="left" :style="{ width: '80%', height: '100%' }">
+    <div class="liuhai-placeholder"></div>
     <!-- 一级 -->
     <div class="nav-all-box" v-if="!navShowTwo">
       <div class="nav-all-top">

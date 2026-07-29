@@ -1,5 +1,6 @@
 <template>
-  <div class="app-div-box">
+  <div>
+    <div class="liuhai-placeholder"></div>
     <metainfo></metainfo>
     <el-config-provider v-cloak :locale="appStore.locale" :size="size">
       <router-view />
@@ -182,9 +183,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style lang="scss" scoped>
-.app-div-box {
-  padding-top: env(safe-area-inset-top, 0);
-}
 :deep.iframe-live-box-all {
   position: fixed;
   z-index: 999999;
