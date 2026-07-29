@@ -79,7 +79,7 @@
             >
               <div class="clearfix shopping-li">
                 <div class="img">
-                  <imageCom :src="itemTwo?.pic" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                  <imageCom :src="itemTwo?.pic" :resizeFlag="[ 120 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                 </div>
                 <div class="info">
                   <div class="text-uniline-two main-title">{{ itemTwo?.productName || '' }}</div>

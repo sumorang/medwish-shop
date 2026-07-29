@@ -45,7 +45,14 @@
               <template #item="{ element, index }">
                 <div class="dragClass clearfix product-li" style="cursor: pointer;">
                   <div class="img">
-                    <imageCom :src="element?.productMainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                    <imageCom
+                      :src="element?.productMainImgUrl"
+                      :resizeFlag="[ 120 ]"
+                      :srcList="[]"
+                      fit="contain"
+                      :lazy="true"
+                      :watermarkFlag="true"
+                    />
                   </div>
                   <div class="info info-box">
                     <div class="text-uniline-two main-title">{{ element.productName }}</div>

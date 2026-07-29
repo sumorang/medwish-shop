@@ -43,7 +43,16 @@
                 frameborder="0"
                 v-else-if="item?.fileType == 'iframe' && fnIsIframeLink(item?.fileUrl)"
               ></iframe>
-              <imageCom v-else :src="item?.fileUrl" :srcList="[]" fit="contain" :lazy="!(index === 0)" :watermarkFlag="true" :swiperFlag="true" />
+              <imageCom
+                v-else
+                :src="item?.fileUrl"
+                :resizeFlag="[ 600 ]"
+                :srcList="[]"
+                fit="contain"
+                :lazy="!(index === 0)"
+                :watermarkFlag="true"
+                :swiperFlag="true"
+              />
             </div>
           </swiper-slide>
         </swiper>
@@ -77,7 +86,16 @@
               <div class="thumb-video" v-if="item?.fileType == 'video' || item?.fileType == 'iframe'">
                 <van-icon name="play" />
               </div>
-              <imageCom v-else :src="item?.fileUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" :swiperFlag="true" />
+              <imageCom
+                v-else
+                :src="item?.fileUrl"
+                :resizeFlag="[ 600 ]"
+                :srcList="[]"
+                fit="contain"
+                :lazy="true"
+                :watermarkFlag="true"
+                :swiperFlag="true"
+              />
             </div>
           </swiper-slide>
         </swiper>

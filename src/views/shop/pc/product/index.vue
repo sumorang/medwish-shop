@@ -79,7 +79,7 @@
           <div v-if="route?.query?.brandFlag">
             <div class="tit-top-box" style="overflow: hidden;">
               <div style="width: 100px;height: auto;margin-right: 12px;float: left;" v-if="brandObj?.logoUrl">
-                <imageCom :src="brandObj?.logoUrl" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
+                <imageCom :src="brandObj?.logoUrl" :resizeFlag="[ 100 ]" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
               </div>
               <div class="title-box">
                 {{ route?.query?.brandname || brandObj?.name || '' }}
@@ -150,7 +150,7 @@
                     private
                   </el-tag>
                 </div>
-                <imageCom :src="item?.mainImgUrl" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 300 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="text-box">
                 <h3 class="text-uniline-two">{{ item?.productName }}</h3>
