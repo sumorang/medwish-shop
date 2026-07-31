@@ -12,7 +12,7 @@
       </van-button>
     </div>
   </div> -->
-  <div class="timeline-box" v-if="appStore.winW > $winW">
+  <div class="timeline-box" v-if="appStore.winW > proxy?.$winW">
     <el-timeline style="max-width: 600px" v-if="activities && activities.length > 0">
       <el-timeline-item
         v-for="(activity, index) in activities"
@@ -74,6 +74,10 @@ const emit = defineEmits(['fnCloseDialog']);
 const props = defineProps({
   activitiesObj: null
 })
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 //
 const activities = computed(() => {
   let arr = [] as any;
