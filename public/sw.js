@@ -83,10 +83,5 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 3. 其他请求（包括 API）：Network-First，完全不缓存，只失败回退缓存
-  event.respondWith(
-    fetch(event.request)
-      .then(response => response)
-      .catch(() => caches.match(event.request))
-  );
+  // 3. 其他请求（如 API）直接走浏览器默认网络，不经过 Service Worker，避免 Network 面板出现两条记录
 });
