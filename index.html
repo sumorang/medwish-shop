@@ -28,7 +28,19 @@
     <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js')
-          .then(reg => console.log('Service Worker registered!', reg))
+          .then(reg => {
+            console.log('Service Worker registered!', reg);
+            // 新版 Service Worker 安装完成后自动刷新页面，避免旧缓存
+            reg.addEventListener('updatefound', () => {
+              const newWorker = reg.installing;
+              newWorker.addEventListener('statechange', () => {
+                if (newWorker.state === 'activated') {
+                  console.log('New Service Worker activated, reloading for fresh content.');
+                  window.location.reload();
+                }
+              });
+            });
+          })
           .catch(err => console.error('Service Worker registration failed:', err));
       }
     </script>
