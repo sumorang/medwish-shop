@@ -45,10 +45,10 @@ const samplebookHref = computed(() => {
 });
 // FAQ
 const faqList = ref([
-  {
-    "name": "Do you have certificate?",
-    "text": "Operation feedback: enable the users to clearly perceive their operations by style updates and interactive effects;",
-  },
+  // {
+  //   "name": "Do you have certificate?",
+  //   "text": "Operation feedback: enable the users to clearly perceive their operations by style updates and interactive effects;",
+  // },
   {
     "name": "What international quality certifications do the medical devices on this platform hold?",
     "text": "The medical equipment we provide meets international medical standards, including CE and ISO certifications. Depending on the specific product, FDA clearance, Mexico's COFEPRIS, and Colombia's INVIMA certifications are also available. Please refer to the 'Specifications' tab to view the exact certification details for this specific model."
