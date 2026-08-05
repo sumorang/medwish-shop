@@ -6,7 +6,7 @@
     <HeadWrap v-if="appStore.winW <= proxy?.$winW && headWrapShow" :headWrapObj="headWrapObj"></HeadWrap>
     <NavBarView v-else-if="appStore.winW <= proxy?.$winW && headWrapNavBarStr" :title="headWrapNavBarStr"></NavBarView>
     <!-- 内容 -->
-    <div class="content-box">
+    <div class="content-box" :style="route?.meta?.bgColor ? `background-color: ${route?.meta?.bgColor}` : ''">
       <!-- 分类图片 - 暂时用于文章和产品列表 -->
       <div class="nav-img-box" v-if="appStore?.navImgObj?.imgSrc">
         <template v-if="appStore.winW > proxy?.$winW">

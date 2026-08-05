@@ -71,7 +71,8 @@
                 </p>
               </div>
             </el-col>
-            <el-col :span="24" v-if="productObj?.materialFlowObj?.abcd2">
+            <!-- 之前物流不显示 -->
+            <!-- <el-col :span="24" v-if="productObj?.materialFlowObj?.abcd2">
               <div class="cursor confirm-item across">
                 <h3>{{ $t('orderCom.materialFlowStr') }}</h3>
                 <p @click.stop="dialogMaterialFlowVisible = true">
@@ -79,7 +80,7 @@
                   <van-icon name="arrow" />
                 </p>
               </div>
-            </el-col>
+            </el-col> -->
             <el-col :span="24">
               <div class="cursor confirm-item across">
                 <h3>{{ $t('orderCom.grandTotalStr') }}</h3>
@@ -234,11 +235,28 @@
               {{ $t('common.payNowStr') }}
             </van-button>
           </div>
+          <!-- 售后 -->
           <div class="btn-div" v-if="productObj?.status == 5">
             <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnDialogAfterSale(productObj)">
               {{ $t('common.applyAfterSaleStr') }}
             </van-button>
           </div>
+          <!-- 物流 -->
+          <div class="btn-div" v-if="productObj?.bookingOrderList && productObj?.bookingOrderList?.length > 0">
+            <van-button
+              @click.stop="() => {
+                let routeData = router.resolve({ path: '/track', query: { id: productObj?.orderId } });
+                proxy?.fnOpenRoute(routeData);
+              }"
+              class="com-van-btn round-four"
+              style="width: 100%;"
+              type="primary"
+              size="normal"
+            >
+              Track Order
+            </van-button>
+          </div>
+          <!-- 确认收货 -->
           <div class="btn-div" v-if="productObj?.status == 3">
             <van-button
               class="com-van-btn round-four"

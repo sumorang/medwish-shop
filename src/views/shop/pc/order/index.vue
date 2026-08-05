@@ -130,14 +130,15 @@
                   <p style="color: #1890FF;cursor: pointer;text-decoration: underline;text-transform: capitalize;" @click="fnDialogBankInfo">
                     {{ $t("orderCom.bankInfoStr") }}
                   </p>
-                  <h3 v-if="item?.detailObj?.materialFlowObj?.abcd2">{{ $t("orderCom.materialFlowStr") }}</h3>
+                  <!-- 之前物流不显示 -->
+                  <!-- <h3 v-if="item?.detailObj?.materialFlowObj?.abcd2">{{ $t("orderCom.materialFlowStr") }}</h3>
                   <p
                     v-if="item?.detailObj?.materialFlowObj?.abcd2"
                     style="color: #1890FF;cursor: pointer;text-decoration: underline;text-transform: capitalize;"
                     @click="fnDialogMaterialFlow(item?.detailObj?.materialFlowObj || {})"
                   >
                     {{ item?.detailObj?.materialFlowObj?.abcd2 || '' }}
-                  </p>
+                  </p> -->
                   <h3>Remark</h3>
                   <p style="font-size: 12px;">{{ item?.detailObj?.remark || '' }}</p>
                 </div>
@@ -385,6 +386,17 @@
                   <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
                 </div>
               </van-uploader>
+            </div>
+            <!-- 物流信息 -->
+            <div
+              @click.stop="() => {
+                let routeData = router.resolve({ path: '/track', query: { id: item?.orderId } });
+                proxy?.fnOpenRoute(routeData);
+              }"
+              class="btn-div transition-3 btn-item"
+              v-if="item?.detailObj?.bookingOrderList && item?.detailObj?.bookingOrderList?.length > 0"
+            >
+              Track Order
             </div>
             <!-- 待收货状态要确认收货 -->
             <div

@@ -890,6 +890,13 @@ export const constantRoutes: RouteOption[] = [
             meta: { title: 'Order List | Medwish.com', icon: 'dashboard', crumbsTit: 'My Orders', layoutBg: 'layout-grey' }
           },
           {
+            // 订单物流
+            path: '/track',
+            component: () => import('@/views/shop/adapt/track/index.vue'),
+            name: 'track order',
+            meta: { title: 'Track Order | Medwish.com', icon: 'dashboard', bgColor: '#f4f7f4' }
+          },
+          {
             path: '/settlement',
             component: () => import('@/views/shop/adapt/order/settlement.vue'),
             name: 'settlement',

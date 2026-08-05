@@ -491,7 +491,25 @@ export function getOrderInfoPay(data) {
   });
 }
 
-// 查询销售订单物流列表
+// 查询物流信息 - 新 - 海运
+export function getTrackOceanInfo(data) {
+  return request({
+    url: `/scm/kdniao/seafreight/query`,
+    method: 'post',
+    data
+  });
+}
+
+// 查询物流信息 - 新 - 空运
+export function getTrackAirInfo(data) {
+  return request({
+    url: `/scm/kdniao/airfreight/query`,
+    method: 'post',
+    data
+  });
+}
+
+// 查询销售订单物流列表 - 旧
 export function listsalesorderMaterialFlow(data: any) {
   return request({
     url: '/crm/orderDvy/list',
