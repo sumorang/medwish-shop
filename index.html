@@ -263,6 +263,21 @@
         opacity: 0;
       }
       body{top:0!important}
+      /* 屏蔽谷歌翻译hover弹出原文气泡 */
+      #goog-gt-tt,
+      .goog-te-balloon-frame,
+      iframe[class*="goog-te-balloon"] {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+      /* 消除鼠标悬浮文字上出现的高亮底色 */
+      .goog-text-highlight {
+        background-color: transparent !important;
+        box-shadow: none !important;
+      }
     </style>
   </head>
 
