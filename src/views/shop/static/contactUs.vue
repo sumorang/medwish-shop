@@ -36,6 +36,12 @@
                 <i class="icon-shop icon-shop-skype"></i>
                 <a rel="nofollow" href="skype:vivianqian1991?chat" target="_blank">vivianqian1991</a>
               </div>
+              <div class="contact-left-item">
+                <el-icon><Location /></el-icon>
+                <a rel="nofollow" href="skype:vivianqian1991?chat" target="_blank">
+                  Aoyang International Building,Yangshe Town,Zhangjiagang,Jiangsu Province
+                </a>
+              </div>
             </div>
             <div class="clearfix social-box">
               <div class="social-btn" @click="fnGoUrl(proxy?.comLinkOutObj[2]?.dictValue)">
