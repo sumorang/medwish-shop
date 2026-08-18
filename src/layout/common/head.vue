@@ -397,7 +397,7 @@
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { fnFileToBase } from "@/utils/index";
-import { trackWhatsAppClick } from "@/utils/track";
+import { trackWhatsAppClick, trackSearchClick } from "@/utils/track";
 import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList, uploadFileList } from '@/api/shop/common';
 import { authBinding } from '@/api/system/social/auth';
 import { HttpStatus } from "@/enums/RespEnum";
@@ -563,6 +563,7 @@ const onSearch = (val: any) => {
   if (appStore.searchHistory.indexOf(val) === -1) {
     appStore.changeSearchHistory(val)
   }
+  trackSearchClick(val); // 埋点 - 搜索点击
   router.push({ path: '/product', query: { searchVal: val, crumbsTit: 'Search results' } });
   searchVal.value = '';
   searchKey.value++;

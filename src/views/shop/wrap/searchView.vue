@@ -57,6 +57,7 @@
 <script setup lang="ts">
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
+import { trackSearchClick } from '@/utils/track';
 import { fnFileToBase } from "@/utils/index";
 import { uploadFile } from '@/api/shop/common';
 import { getSearchProductList } from '@/api/shop/common';
@@ -73,6 +74,7 @@ const onSearch = (val: any) => {
   if (appStore.searchHistory.indexOf(val) === -1) {
     appStore.changeSearchHistory(val)
   }
+  trackSearchClick(val); // 埋点 - 搜索点击
   router.push({ path: '/product', query: { searchVal: val } })
 }
 

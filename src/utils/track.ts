@@ -4,7 +4,8 @@ export const TrackEventEnum = {
   QUOTATION_CLICK: 'product_quotation', // quotation
   WHATSAPP_CLICK: 'whatsapp', // WhatsApp调取
   PRODUCT_UPLOAD_CLICK: 'product_upload_file', // 产品详情中的文件点击
-  CATEGORY_CLICK: 'category' // 大分类点击
+  CATEGORY_CLICK: 'category', // 大分类点击
+  SEARCH_CLICK: 'search' // 搜索点击
 } as const;
 
 export type TrackEventCode = keyof typeof TrackEventEnum;
@@ -118,5 +119,12 @@ export function trackCategoryClick(categoryId?: string | number, categoryIdAll?:
   trackClick(TrackEventEnum.CATEGORY_CLICK, {
     categoryId, // 分类id
     categoryIdAll // 所有分类id - 以逗号分割
+  });
+}
+
+// 搜索点击
+export function trackSearchClick(keyword?: string) {
+  trackClick(TrackEventEnum.SEARCH_CLICK, {
+    keyword // 搜索关键词
   });
 }
