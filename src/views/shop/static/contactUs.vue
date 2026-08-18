@@ -30,7 +30,7 @@
               </div>
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-whatsapp"></i>
-                <a rel="nofollow" href="https://wa.me/+8613073336659" target="_blank">+8613073336659</a>
+                <a rel="nofollow" :href="proxy?.comLinkOutObj[0]?.dictValue" target="_blank">+8613073336659</a>
               </div>
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-skype"></i>

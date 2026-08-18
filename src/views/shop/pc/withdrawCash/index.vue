@@ -314,7 +314,7 @@
               <p class="text-gray-600">
                 Contact our support team at
                 <a href="mailto:info@medwish.com" class="text-green-600 hover:text-green-500">info@medwish.com</a> or WhatsApp
-                <a href="https://wa.me/+8613073336659" target="_blank" class="text-green-600 hover:text-green-500">+8613073336659</a>
+                <a :href="proxy?.comLinkOutObj[0]?.dictValue" target="_blank" class="text-green-600 hover:text-green-500">+8613073336659</a>
               </p>
             </div>
           </div>

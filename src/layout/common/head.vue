@@ -313,7 +313,6 @@
           </el-dropdown>
         </div>
         <!-- 客服 -->
-        <!-- https://api.whatsapp.com/send/?phone=13073336659&text&type=phone_number&app_absent=0 -->
         <div class="cursor badge-icon" title="WhatsApp" @click="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">
           <el-dropdown trigger="hover" :disabled="true">
             <div class="badge-icon dropdown-perch">
@@ -398,8 +397,8 @@ import { globalHeaders } from "@/utils/request";
 import NavAllView from './navAll.vue';
 import NavOneView from './navOne.vue';
 import CartWrap from "@/views/shop/pc/cart/index.vue";
-import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
+import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 const { t } = useI18n();
 const appStore = useAppStore();
