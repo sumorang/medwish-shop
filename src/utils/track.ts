@@ -1,7 +1,7 @@
 import { trackEvent, TrackEventData } from '@/api/track';
 
 export const TrackEventEnum = {
-  PRODUCT_QUOTATION: 'product_quotation', // 产品发起的问价
+  QUOTATION_CLICK: 'product_quotation', // 产品发起的问价
   WHATSAPP_CLICK: 'whatsapp', // WhatsApp调取
   PRODUCT_UPLOAD_CLICK: 'product_upload_file', // 产品里面上传文件点击
   PRODUCT_DETAIL_VIEW: 'product_detail', // 产品详情
@@ -85,11 +85,9 @@ export function trackLeave(page: string, durationMs: number, extra: Omit<Partial
 
 /* 点击事件开始 */
 // 产品发起的问价 - quotation
-export function trackQuotationClick(productId?: string | number, productModel?: string, productName?: string) {
-  trackClick(TrackEventEnum.PRODUCT_QUOTATION, {
-    productId,
-    productModel,
-    productName
+export function trackQuotationClick(productId?: string | number) {
+  trackClick(TrackEventEnum.QUOTATION_CLICK, {
+    productId
   });
 }
 

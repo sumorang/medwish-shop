@@ -106,7 +106,7 @@ onMounted(() => {
 const quotationFormRef = ref();
 const fnSave = () => {
   // 埋点开始
-  trackQuotationClick(quotationForm.value?.productId || '', quotationForm.value?.productModel || '', quotationForm.value?.productName || '')
+  trackQuotationClick(quotationForm.value?.productId || '')
   // 埋点结束
   if(!quotationForm.value?.productId) return;
   quotationFormRef.value?.validate(async (valid: boolean) => {
