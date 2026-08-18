@@ -485,6 +485,7 @@
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
+import { trackCategoryClick } from "@/utils/track";
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
@@ -577,6 +578,7 @@ const fnNavIdChange = (item: any) => {
 const fnNavItemClick = (item, crumbs) => {
   let id = item.id + '';
   id = fnArrDispose(item?.children, id);
+  trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
   router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
 }
 const fnArrDispose = (arr: any, ids: string) => {

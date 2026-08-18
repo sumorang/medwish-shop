@@ -14,6 +14,7 @@
 </template>
 
 <script setup lang="ts">
+import { trackCategoryClick } from '@/utils/track';
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
@@ -60,6 +61,7 @@ const fnRouterPush = (item: any) => {
   if(props?.crumbsStr) {
     crumbsStr = props?.crumbsStr.split(item?.id)[0];
   }
+  trackCategoryClick(item?.id || '', ids || ''); // 埋点 - 大分类点击
   router.push({
     path: '/product',
     query: {

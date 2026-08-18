@@ -213,6 +213,7 @@
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
+import { trackCategoryClick } from "@/utils/track";
 import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
 import productListObj from "@/api/productList.json";
@@ -446,6 +447,7 @@ const fnNavSubsetClick = (item: any) => {
       id = fnArrDispose(item?.children, id);
       let crumbs = routeQueryCrumbs.value as any;
       crumbs = crumbs ? (crumbs + ',' + item?.id) : '';
+      trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
       router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
     }else {
       navSubsetId.value = item?.id;

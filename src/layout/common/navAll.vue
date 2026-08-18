@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import { trackCategoryClick } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
 const router = useRouter();
@@ -125,6 +126,7 @@ const fnNavItemClick = (item, crumbs) => {
   let id = item.id + '';
   id = fnArrDispose(item?.children, id);
   navShow.value = !navShow.value;
+  trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
   router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
 }
 const fnArrDispose = (arr: any, ids: string) => {

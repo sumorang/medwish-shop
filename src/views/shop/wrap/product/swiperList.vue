@@ -45,6 +45,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import 'swiper/css/lazy';
 // import 'swiper/css/Direction';
+import { trackCategoryClick } from "@/utils/track";
 export default {
   components: {
     Swiper,
@@ -91,6 +92,7 @@ export default {
     fnNavClick(item) {
       let ids = item?.id + '';
       ids = this.fnArrDispose(item?.children, ids);
+      trackCategoryClick(item?.id || '', ids || ''); // 埋点 - 大分类点击
       this.$router.push({
         path: '/product',
         query: {

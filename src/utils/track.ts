@@ -114,8 +114,9 @@ export function trackProductUploadClick(productId?: string | number, fileType?: 
 }
 
 // 大分类点击
-export function trackCategoryClick(categoryId?: string | number) {
+export function trackCategoryClick(categoryId?: string | number, categoryIdAll?: string | number) {
   trackClick(TrackEventEnum.CATEGORY_CLICK, {
-    categoryId
+    categoryId, // 分类id
+    categoryIdAll // 所有分类id - 以逗号分割
   });
 }

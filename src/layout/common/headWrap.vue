@@ -34,7 +34,15 @@
     <div class="nav-box" v-show="headWrapObj?.navBtnShow">
       <!-- :class="{ 'active': 0 == appStore.navAloneId }" -->
       <!-- @click="fnNavAloneIdChange({ id: 0, label: 'All' })" -->
-      <div class="cursor transition-3 nav-item" @click="router.push({ path: '/product' });">All</div>
+      <div
+        class="cursor transition-3 nav-item"
+        @click="() => {
+          trackCategoryClick(); // 埋点 - 大分类点击
+          router.push({ path: '/product' });
+        }"
+      >
+        All
+      </div>
       <!-- :class="{ 'active': item.id == appStore.navAloneId }" -->
       <!-- @click="fnNavAloneIdChange(item)" -->
       <div
@@ -141,7 +149,7 @@
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
-import { trackWhatsAppClick } from "@/utils/track";
+import { trackWhatsAppClick, trackCategoryClick } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
 import { usePwaInstall } from '@/composables/usePwaInstall';
 const { canInstall, install } = usePwaInstall();
@@ -195,6 +203,7 @@ const fnNavItemClick = (item, crumbs, show: boolean) => {
   let id = item.id + '';
   id = fnArrDispose(item?.children, id);
   if(!show) fnNavAllShow();
+  trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
   router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
 }
 const fnArrDispose = (arr: any, ids: string) => {

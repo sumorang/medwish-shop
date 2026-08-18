@@ -14,7 +14,16 @@
       <swiper-slide>
         <!-- @click="fnNavAloneIdChange({ id: 0, label: 'All' })" -->
         <!-- :class="{ 'active': 0 == appStore.navAloneId }" navAct -->
-        <div class="cursor nav-stair-li" :class="{ 'active': 'all' == navAct }" @click="$router.push({ path: '/product' })">All</div>
+        <div
+          class="cursor nav-stair-li"
+          :class="{ 'active': 'all' == navAct }"
+          @click="() => {
+            trackCategoryClick(); // 埋点 - 大分类点击
+            $router.push({ path: '/product' })
+          }"
+        >
+          All
+        </div>
       </swiper-slide>
       <swiper-slide v-for="item in bannerList" :key="item.id">
         <!-- @click="fnNavAloneIdChange(item)" -->
@@ -47,6 +56,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 // import 'swiper/css/Direction';
 import useAppStore from '@/store/modules/app';
+import { trackCategoryClick } from '@/utils/track';
 
 export default {
   components: {
@@ -121,6 +131,7 @@ export default {
     fnNavItemClick(item, crumbs) {
       let id = item.id + '';
       id = this.fnArrDispose(item?.children, id);
+      trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
       this.$router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
     },
     fnArrDispose(arr, ids) {
