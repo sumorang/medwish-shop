@@ -85,7 +85,7 @@ export function trackLeave(page: string, durationMs: number, extra: Omit<Partial
 
 /* 点击事件开始 */
 // 产品发起的问价 - quotation
-export function trackProductQuotation(productId?: string | number, productModel?: string, productName?: string) {
+export function trackQuotationClick(productId?: string | number, productModel?: string, productName?: string) {
   trackClick(TrackEventEnum.PRODUCT_INQUIRY, {
     productId,
     productModel,
