@@ -38,6 +38,7 @@
 <script setup lang="ts">
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
+import { trackProductQuotation } from '@/utils/track';
 import { quotationSubmit } from '@/api/shop/common';
 import useDialogStore from '@/store/modules/dialog';
 const { t } = useI18n();
@@ -104,6 +105,9 @@ onMounted(() => {
 // 提交
 const quotationFormRef = ref();
 const fnSave = () => {
+  // 埋点开始
+  trackProductQuotation(quotationForm.value?.productId || '', quotationForm.value?.productModel || '', quotationForm.value?.productName || '')
+  // 埋点结束
   if(!quotationForm.value?.productId) return;
   quotationFormRef.value?.validate(async (valid: boolean) => {
     if(valid) {
