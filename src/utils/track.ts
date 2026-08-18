@@ -113,12 +113,9 @@ export function trackProductUploadClick(productId?: string | number, fileType?: 
   });
 }
 
-/**
- * 大分类点击
- */
-export function trackCategoryClick(categoryId?: string | number, categoryName?: string) {
+// 大分类点击
+export function trackCategoryClick(categoryId?: string | number) {
   trackClick(TrackEventEnum.CATEGORY_CLICK, {
-    categoryId,
-    categoryName
+    categoryId
   });
 }
