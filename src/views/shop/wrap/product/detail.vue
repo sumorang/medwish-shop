@@ -229,7 +229,10 @@
                 class="file-item red"
                 v-for="(item, index) in productDetailObj?.colorPages || []"
                 :key="index"
-                @click="fnGoUrl(item?.fileUrl || item?.url)"
+                @click="() => {
+                  trackProductUploadClick(productDetailObj?.id || '', 'colorPages', item?.fileUrl || item?.url || ''); // 埋点 - 产品详情中的文件点击
+                  fnGoUrl(item?.fileUrl || item?.url);
+                }"
               >
                 <svg-icon icon-class="pdf1" />
                 {{ 'E-catalogue' }}
@@ -242,7 +245,10 @@
                 class="file-item red"
                 v-for="(item, index) in productDetailObj?.brochure || []"
                 :key="index"
-                @click="fnGoUrl(item?.fileUrl || item?.url)"
+                @click="() => {
+                  trackProductUploadClick(productDetailObj?.id || '', 'brochure', item?.fileUrl || item?.url || ''); // 埋点 - 产品详情中的文件点击
+                  fnGoUrl(item?.fileUrl || item?.url);
+                }"
               >
                 <svg-icon icon-class="pdf1" />
                 {{ 'Operation Manual' }}
@@ -255,7 +261,10 @@
                 class="file-item"
                 v-for="(item, index) in productDetailObj?.certificate || []"
                 :key="index"
-                @click="fnGoUrl(item?.fileUrl || item?.url)"
+                @click="() => {
+                  trackProductUploadClick(productDetailObj?.id || '', 'certificate', item?.fileUrl || item?.url || ''); // 埋点 - 产品详情中的文件点击
+                  fnGoUrl(item?.fileUrl || item?.url);
+                }"
               >
                 <i class="icon-shop icon-shop-certificate"></i>
                 {{ 'Certificate' }}
@@ -565,6 +574,7 @@ import moment from "moment";
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
+import { trackProductUploadClick } from '@/utils/track';
 import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
 import { getCurrentInstance } from 'vue';

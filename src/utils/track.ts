@@ -1,9 +1,9 @@
 import { trackEvent, TrackEventData } from '@/api/track';
 
 export const TrackEventEnum = {
-  QUOTATION_CLICK: 'product_quotation', // 产品发起的问价
+  QUOTATION_CLICK: 'product_quotation', // quotation
   WHATSAPP_CLICK: 'whatsapp', // WhatsApp调取
-  PRODUCT_UPLOAD_CLICK: 'product_upload_file', // 产品里面上传文件点击
+  PRODUCT_UPLOAD_CLICK: 'product_upload_file', // 产品详情中的文件点击
   CATEGORY_CLICK: 'category' // 大分类点击
 } as const;
 
@@ -82,20 +82,21 @@ export function trackLeave(page: string, durationMs: number, extra: Omit<Partial
   trackEvent(payload).catch(() => {});
 }
 
-/* 点击事件开始
- * 产品发起的问价 - quotation
- * WhatsApp 调取
- * 产品里面上传文件点击
+/******点击事件开始
+ * quotation 点击
+ * WhatsApp 点击
+ * 产品详情中的文件点击
  * 大分类点击
  */
-// 产品发起的问价 - quotation
+
+// quotation 点击
 export function trackQuotationClick(productId?: string | number) {
   trackClick(TrackEventEnum.QUOTATION_CLICK, {
     productId // 产品id
   });
 }
 
-// WhatsApp 调取
+// WhatsApp 点击
 export function trackWhatsAppClick(orderId?: string | number, productId?: string | number) {
   trackClick(TrackEventEnum.WHATSAPP_CLICK, {
     orderId, // 订单id
@@ -103,13 +104,12 @@ export function trackWhatsAppClick(orderId?: string | number, productId?: string
   });
 }
 
-/**
- * 产品里面上传文件点击
- */
-export function trackProductUploadClick(productId?: string | number, productName?: string) {
+// 产品详情中的文件点击
+export function trackProductUploadClick(productId?: string | number, fileType?: string, fileUrl?: string) {
   trackClick(TrackEventEnum.PRODUCT_UPLOAD_CLICK, {
     productId,
-    productName
+    fileType, // 文件类型 - colorPages：产品彩页 brochure：产品资料 certificate：证书
+    fileUrl // 文件链接
   });
 }
 

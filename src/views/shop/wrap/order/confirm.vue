@@ -281,7 +281,7 @@
               type="primary"
               size="normal"
               @click.stop="() => {
-                trackWhatsAppClick(productObj?.orderId); // 埋点 - WhatsApp点击
+                trackWhatsAppClick(productObj?.orderId || ''); // 埋点 - WhatsApp点击
                 fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
               }"
             >
