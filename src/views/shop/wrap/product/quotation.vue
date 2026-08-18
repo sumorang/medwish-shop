@@ -152,9 +152,7 @@ onMounted(() => {
 // 提交
 const quotationFormRef = ref();
 const fnSave = () => {
-  // 埋点开始
-  trackQuotationClick(quotationForm.value?.productId || '')
-  // 埋点结束
+  trackQuotationClick(quotationForm.value?.productId || ''); // 埋点 - quotation点击
   if(!quotationForm.value?.productId) return;
   quotationFormRef.value?.validate().then(async () => {
     Toast.loading({

@@ -280,7 +280,10 @@
               style="width: 100%;"
               type="primary"
               size="normal"
-              @click.stop="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)"
+              @click.stop="() => {
+                trackWhatsAppClick(productObj?.orderId); // 埋点 - WhatsApp点击
+                fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
+              }"
             >
               {{ $t('common.customerServiceStr') }}
             </van-button>
@@ -402,6 +405,7 @@
 import moment from "moment";
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+import { trackWhatsAppClick } from "@/utils/track";
 import { copyText } from "@/utils/index";
 import { getOrderInfoPay, listsalesorderMaterialFlow, orderPay, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
 import { blobValidate } from '@/utils/ruoyi';

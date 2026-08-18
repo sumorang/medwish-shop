@@ -328,7 +328,15 @@
           <!-- 按钮 -->
           <div class="order-list-btn">
             <div class="btn-div transition-3 btn-item" @click.stop="fnDownload(item)">Download</div>
-            <div class="btn-div transition-3 btn-item" @click.stop="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">Customer<br />Service</div>
+            <div
+              class="btn-div transition-3 btn-item"
+              @click.stop="() => {
+                trackWhatsAppClick(item?.orderId || ''); // 埋点 - WhatsApp点击
+                fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
+              }"
+            >
+              Customer<br />Service
+            </div>
             <!-- 再来一单 -->
             <div class="btn-div transition-3 btn-item" @click.stop="fnDialogCart(item)">Rebuy</div>
             <div
@@ -434,6 +442,7 @@ import moment from "moment";
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { copyText } from "@/utils/index";
+import { trackWhatsAppClick } from "@/utils/track";
 import { getOrderList, getOrderInfoPay, listsalesorderMaterialFlow, orderPay, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
 import { blobValidate } from '@/utils/ruoyi';
 import { fnGetDeliveryWay } from '@/api/dict';

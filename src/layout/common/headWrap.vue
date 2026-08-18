@@ -9,7 +9,14 @@
       <div v-if="headWrapObj?.navStairShow" class="cursor img icon-head-item" @click="fnNavAllShow">
         <img src="@/assets/images/wrap/icon/icon_category@2x.png" alt="" />
       </div>
-      <div v-if="headWrapObj?.wathsappBtnShow" class="cursor img icon-head-item" @click="fnGoUrl(proxy?.comLinkOutObj[1]?.dictValue)">
+      <div
+        v-if="headWrapObj?.wathsappBtnShow"
+        class="cursor img icon-head-item"
+        @click="() => {
+          trackWhatsAppClick(); // 埋点 - WhatsApp点击
+          fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
+        }"
+      >
         <img src="@/assets/images/wrap/icon/icon_email@2x.png" alt="" />
       </div>
       <div class="logo-box" @click="router.push({ path: '/index' });"></div>
@@ -134,6 +141,7 @@
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
+import { trackWhatsAppClick } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
 import { usePwaInstall } from '@/composables/usePwaInstall';
 const { canInstall, install } = usePwaInstall();

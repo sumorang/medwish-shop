@@ -44,7 +44,13 @@
           </div>
           <div class="text-cont">Contact Us</div>
         </router-link>
-        <div class="transition-3 top-fixed-item" @click="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">
+        <div
+          class="transition-3 top-fixed-item"
+          @click="() => {
+            trackWhatsAppClick(); // 埋点 - WhatsApp点击
+            fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue);
+          }"
+        >
           <div class="icon">
             <i class="transition-3 icon-shop icon-shop-whatsapp"></i>
           </div>
@@ -86,6 +92,7 @@
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { blobValidate } from '@/utils/ruoyi';
+import { trackWhatsAppClick } from '@/utils/track';
 import FileSaver from 'file-saver';
 import HeadView from './common/head.vue';
 import HeadWrap from './common/headWrap.vue';

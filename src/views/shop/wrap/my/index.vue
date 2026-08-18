@@ -79,7 +79,13 @@
       <nav class="article-nav">
         <div class="nav-common-title">{{ $t('my.servicesStr') }}</div>
         <div class="menu">
-          <div class="menu-li" @click="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">
+          <div
+            class="menu-li"
+            @click="() => {
+              trackWhatsAppClick(); // 埋点 - WhatsApp点击
+              fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
+            }"
+          >
             <img src="@/assets/images/wrap/img/my/icon_services5.svg" />
             <div class="text">Support</div>
           </div>
@@ -138,6 +144,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import { trackWhatsAppClick } from "@/utils/track";
 import ProductListView from "@/views/index/list.vue";
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';

@@ -313,7 +313,14 @@
           </el-dropdown>
         </div>
         <!-- 客服 -->
-        <div class="cursor badge-icon" title="WhatsApp" @click="fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)">
+        <div
+          class="cursor badge-icon"
+          title="WhatsApp"
+          @click="() => {
+            trackWhatsAppClick(); // 埋点 - WhatsApp点击
+            fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
+          }"
+        >
           <el-dropdown trigger="hover" :disabled="true">
             <div class="badge-icon dropdown-perch">
               <div class="badge-icon-box">
@@ -390,6 +397,7 @@
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { fnFileToBase } from "@/utils/index";
+import { trackWhatsAppClick } from "@/utils/track";
 import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList, uploadFileList } from '@/api/shop/common';
 import { authBinding } from '@/api/system/social/auth';
 import { HttpStatus } from "@/enums/RespEnum";

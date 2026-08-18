@@ -314,7 +314,16 @@
               <p class="text-gray-600">
                 Contact our support team at
                 <a href="mailto:info@medwish.com" class="text-green-600 hover:text-green-500">info@medwish.com</a> or WhatsApp
-                <a :href="proxy?.comLinkOutObj[0]?.dictValue" target="_blank" class="text-green-600 hover:text-green-500">+8613073336659</a>
+                <a
+                  @click.stop="() => {
+                    trackWhatsAppClick(); // 埋点 - WhatsApp点击
+                  }"
+                  :href="proxy?.comLinkOutObj[0]?.dictValue"
+                  target="_blank"
+                  class="text-green-600 hover:text-green-500"
+                >
+                  +8613073336659
+                </a>
               </p>
             </div>
           </div>
@@ -364,6 +373,7 @@
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { ref, computed } from 'vue';
+import { trackWhatsAppClick } from "@/utils/track";
 import bankInfoListView from '@/views/shop/adapt/bankList/index.vue';
 import { getForgotPasswordCode, listwithdrawalRecordAdd, listwithdrawalRecord, listwithdrawalRecordDetail, uploadFile } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';

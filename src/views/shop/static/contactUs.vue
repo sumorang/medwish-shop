@@ -30,7 +30,16 @@
               </div>
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-whatsapp"></i>
-                <a rel="nofollow" :href="proxy?.comLinkOutObj[0]?.dictValue" target="_blank">+8613073336659</a>
+                <a
+                  @click.stop="() => {
+                    trackWhatsAppClick(); // 埋点 - WhatsApp点击
+                  }"
+                  rel="nofollow"
+                  :href="proxy?.comLinkOutObj[0]?.dictValue"
+                  target="_blank"
+                >
+                  +8613073336659
+                </a>
               </div>
               <div class="contact-left-item">
                 <i class="icon-shop icon-shop-skype"></i>
@@ -71,6 +80,7 @@ import NavBarView from "@/views/common/wrap/navBar.vue";
 import MessageForm from './components/messageForm.vue';
 import MessageFormWrap from './components/messageFormWrap.vue';
 import { useMeta } from 'vue-meta';
+import { trackWhatsAppClick } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 const appStore = useAppStore();
