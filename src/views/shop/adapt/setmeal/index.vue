@@ -72,6 +72,7 @@ import { useI18n } from 'vue-i18n';
 import ProductListView from "@/views/index/list.vue";
 import ProductListPcView from "@/views/index/listPc.vue";
 import { getProductDetail, changeShoppingCart } from '@/api/shop/common';
+import { trackCartAddClick } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 const { t } = useI18n();
@@ -134,6 +135,7 @@ fnGetSetmealListDetail();
 // 加入购物车
 const fnShopping = (item: any) => {
   if (!item?.id) return;
+  trackCartAddClick(item?.id, '1', item?.leastNum || 1); // 埋点 - 加入购物车
   Toast.loading({
     className: 'hierarchy',
     duration: 0,

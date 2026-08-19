@@ -105,6 +105,7 @@
 
 <script>
 import { getProductList, getCollectFlagProductList, getProductDetailList, changeShoppingCart, getProductListIndex } from '@/api/shop/common';
+import { trackCartAddClick } from '@/utils/track';
 import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
@@ -401,6 +402,7 @@ export default {
     // 加入购物车
     fnShopping(item) {
       if (!item?.id) return;
+      trackCartAddClick(item?.id, '1', item?.leastNum || 1); // 埋点 - 加入购物车
       const loadingToast = this.$toast.loading({
         className: 'hierarchy',
         duration: 0,

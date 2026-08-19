@@ -397,7 +397,7 @@
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { fnFileToBase } from "@/utils/index";
-import { trackWhatsAppClick, trackSearchClick } from "@/utils/track";
+import { trackWhatsAppClick, trackSearchClick, trackCartAddClick } from "@/utils/track";
 import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList, uploadFileList } from '@/api/shop/common';
 import { authBinding } from '@/api/system/social/auth';
 import { HttpStatus } from "@/enums/RespEnum";
@@ -636,6 +636,7 @@ const fnSearchInpBlur = () => {
 const refreshItemKey = ref(0);
 const fnShopping = (item: any) => {
   if (!item?.id) return;
+  trackCartAddClick(item?.id, '1', item?.leastNum || 1); // 埋点 - 加入购物车
   Toast.loading({
     className: 'hierarchy',
     duration: 0,

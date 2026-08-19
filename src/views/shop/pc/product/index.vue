@@ -213,7 +213,7 @@
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
-import { trackCategoryClick } from "@/utils/track";
+import { trackCategoryClick, trackCartAddClick } from "@/utils/track";
 import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
 import productListObj from "@/api/productList.json";
@@ -748,6 +748,7 @@ watch(() => sortObj.value, (val) => {
 // 加入购物车
 const fnShopping = (item: any) => {
   if (!item?.id) return;
+  trackCartAddClick(item?.id, '1', item?.leastNum || 1); // 埋点 - 加入购物车
   Toast.loading({
     className: 'hierarchy',
     duration: 0,

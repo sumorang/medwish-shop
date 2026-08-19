@@ -156,6 +156,7 @@ import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { changeShoppingCartListPP, getProductList } from '@/api/shop/common';
+import { trackCartAddClick } from '@/utils/track';
 import EnquiryView from "@/views/shop/pc/matching/enquiry.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
@@ -210,6 +211,9 @@ const fnAddCart = () => {
       });
     }
   });
+  trackCartAddClick('', '', 0, '', '', {
+    params: subArr,
+  }); // 埋点 - 加入购物车
   //
   changeShoppingCartListPP(subArr).then((res) => {
     Toast.clear();

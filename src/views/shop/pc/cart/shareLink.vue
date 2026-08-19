@@ -72,6 +72,7 @@ import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { getCurrentInstance } from 'vue';
 import { getShoppingCartShareLinkDetail, getShoppingCartShareLinkAdd } from '@/api/shop/common';
+import { trackCartAddClick } from '@/utils/track';
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 const instance = getCurrentInstance() as ComponentInternalInstance;
@@ -178,6 +179,10 @@ const fnShareLink = () => {
         }
       });
     }
+    trackCartAddClick('', '', 0, '', '', {
+      params: subArr,
+      uuid: route?.query?.id || ''
+    }); // 埋点 - 加入购物车
     //
     Toast.loading({
       className: 'hierarchy',

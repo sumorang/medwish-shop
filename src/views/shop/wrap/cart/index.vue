@@ -194,6 +194,7 @@
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { getCurrentInstance } from 'vue';
+import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
 import { listpocketAdd, listpocketDefault, listpocketDel } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
@@ -304,7 +305,7 @@ const fnGetShoppingCartList = () => {
 }
 fnGetShoppingCartList();
 // 修改购物车信息
-const fnStepChangeBefore = async (itemTwo: any, value: Number) => {
+const fnStepChangeBefore = async (itemTwo: any, value: number) => {
   if(!itemTwo?.id) return false;
   if(!itemTwo?.productId) return false;
   if(!itemTwo.count) return false;
@@ -323,6 +324,7 @@ const fnStepChangeBefore = async (itemTwo: any, value: Number) => {
       }
     });
   }
+  trackCartAddClick(itemTwo?.productId, '', value, productSelectionIds.join(",") || '', itemTwo?.id); // 埋点 - 加入购物车
   await changeShoppingCart({
     productId: itemTwo?.productId,
     count: value,

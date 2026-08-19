@@ -5,7 +5,8 @@ export const TrackEventEnum = {
   WHATSAPP_CLICK: 'whatsapp', // WhatsApp调取
   PRODUCT_UPLOAD_CLICK: 'product_upload_file', // 产品详情中的文件点击
   CATEGORY_CLICK: 'category', // 大分类点击
-  SEARCH_CLICK: 'search' // 搜索点击
+  SEARCH_CLICK: 'search', // 搜索点击
+  CART_ADD_CLICK: 'cart_add' // 加入购物车
 } as const;
 
 export type TrackEventCode = keyof typeof TrackEventEnum;
@@ -126,5 +127,24 @@ export function trackCategoryClick(categoryId?: string | number, categoryIdAll?:
 export function trackSearchClick(keyword?: string) {
   trackClick(TrackEventEnum.SEARCH_CLICK, {
     keyword // 搜索关键词
+  });
+}
+
+// 加入购物车
+export function trackCartAddClick(
+  productId?: string | number,
+  flag?: string,
+  count?: number,
+  productSelectionIds?: string | number,
+  shopCartItemId?: string | number,
+  shareObj?: object
+) {
+  trackClick(TrackEventEnum.CART_ADD_CLICK, {
+    productId, // 产品id
+    flag, // 加购标识 - 1：叠加 其余：替换
+    count: count || 1, // 加购数量
+    productSelectionIds, // 产品规格id - 以逗号分割
+    shopCartItemId, // 购物车项id
+    shareObj // 分享购物车加购或者list匹配加购
   });
 }

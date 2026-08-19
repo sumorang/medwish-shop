@@ -574,7 +574,7 @@ import moment from "moment";
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
-import { trackProductUploadClick } from '@/utils/track';
+import { trackProductUploadClick, trackCartAddClick } from '@/utils/track';
 import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
 import { getCurrentInstance } from 'vue';
@@ -766,6 +766,7 @@ const fnAddShopCart = () => {
       productSelectionIdsArr.push(item?.id)
     }
   });
+  trackCartAddClick(parseFloat(routeQueryId.value + ''), '1', stepNum.value, productSelectionIdsArr.join(',')); // 埋点 - 加入购物车
   changeShoppingCart({
     productId: routeQueryId.value,
     count: stepNum.value,

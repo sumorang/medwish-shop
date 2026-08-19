@@ -80,6 +80,7 @@
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { getCollectFlagProductList, changeShoppingCart, changeCollectProduct } from '@/api/shop/common';
+import { trackCartAddClick } from '@/utils/track';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
@@ -133,6 +134,7 @@ const fnRefresh = () => {
 // 加入购物车
 const fnShopping = (item: any) => {
   if (!item?.id) return;
+  trackCartAddClick(item?.id, '1', item?.leastNum || 1); // 埋点 - 加入购物车
   Toast.loading({
     className: 'hierarchy',
     duration: 0,

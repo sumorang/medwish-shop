@@ -232,6 +232,7 @@
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import { changeShoppingCartListPP, getProductList } from '@/api/shop/common';
+import { trackCartAddClick } from '@/utils/track';
 import EnquiryView from "./enquiry.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
@@ -286,6 +287,9 @@ const fnAddCart = async () => {
       });
     }
   });
+  trackCartAddClick('', '', 0, '', '', {
+    params: subArr,
+  }); // 埋点 - 加入购物车
   //
   await changeShoppingCartListPP(subArr).then((res) => {
     Toast.clear();
