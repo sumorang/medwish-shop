@@ -222,6 +222,7 @@
 import Draggable from 'vuedraggable';
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+import { trackSettlementClick } from '@/utils/track';
 import { getFlagIconData } from '@/api/shop/flagIcon';
 import { getOrderInfo, getOrderInfoSubmit, getDefaultAddress } from '@/api/shop/common';
 import { FlagIconInfo } from '@/api/types';
@@ -388,6 +389,7 @@ const fnSubmit = () => {
       sortNum += 1;
     }
   });
+  trackSettlementClick(couponVal.value || '', (route?.query?.pointexchangeFlag ? '1' : ''), (ruleFlag.value && ruleFlag.value?.length > 0 ? '1' : ''), remark, productTempList);
   getOrderInfoSubmit({
     reduceCode: couponVal.value || '',
     pointAreaFlag: route?.query?.pointexchangeFlag ? '1' : '',

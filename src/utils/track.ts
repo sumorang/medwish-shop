@@ -6,7 +6,8 @@ export const TrackEventEnum = {
   PRODUCT_UPLOAD_CLICK: 'product_upload_file', // 产品详情中的文件点击
   CATEGORY_CLICK: 'category', // 大分类点击
   SEARCH_CLICK: 'search', // 搜索点击
-  CART_ADD_CLICK: 'cart_add' // 加入购物车
+  CART_ADD_CLICK: 'cart_add', // 加入购物车点击
+  SETTLEMENT_CLICK: 'settlement' // 结算点击
 } as const;
 
 export type TrackEventCode = keyof typeof TrackEventEnum;
@@ -130,7 +131,7 @@ export function trackSearchClick(keyword?: string) {
   });
 }
 
-// 加入购物车
+// 加入购物车点击
 export function trackCartAddClick(
   productId?: string | number,
   flag?: string,
@@ -146,5 +147,16 @@ export function trackCartAddClick(
     productSelectionIds, // 产品规格id - 以逗号分割
     shopCartItemId, // 购物车项id
     shareObj // 分享购物车加购或者list匹配加购
+  });
+}
+
+// 结算点击
+export function trackSettlementClick(reduceCode?: any, pointAreaFlag?: string, pointFlag?: string, remark?: any, orderItemList?: any) {
+  trackClick(TrackEventEnum.SETTLEMENT_CLICK, {
+    reduceCode,
+    pointAreaFlag,
+    pointFlag,
+    remark,
+    orderItemList
   });
 }
