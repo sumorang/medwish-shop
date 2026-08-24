@@ -140,8 +140,19 @@
   </van-action-sheet>
 
   <!--  -->
-  <div class="cursor scroll-top" v-if="canInstall" @click="install">
-    <el-icon><Menu /></el-icon>
+  <div class="scroll-top-box">
+    <div class="cursor scroll-top" style="margin-bottom: 8px;" v-if="canInstall" @click="install">
+      <el-icon><Menu /></el-icon>
+    </div>
+    <div
+      class="cursor scroll-top"
+      @click="() => {
+        trackWhatsAppClick(); // 埋点 - WhatsApp点击
+        fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
+      }"
+    >
+      <i class="icon-shop icon-shop-whatsapp"></i>
+    </div>
   </div>
 </template>
 
@@ -554,11 +565,15 @@ onMounted(() => {
     height: 1.68rem;
   }
 }
-.scroll-top {
+.scroll-top-box {
   position: fixed;
   z-index: 1998;
   bottom: calc(env(safe-area-inset-bottom) + 160px);
   right: 27px;
+  width: 36px;
+  height: auto;
+}
+.scroll-top {
   width: 36px;
   height: 36px;
   background: #fff;
