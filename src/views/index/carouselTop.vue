@@ -22,7 +22,8 @@
     >
       <swiper-slide v-for="(item, index) in bannerList" :key="item.id" @click="() => fnImgClick(item)">
         <div class="item-img">
-          <imageCom :src="item?.imgUrl" :resizeFlag="[ 830 ]" errorFlag="1" :srcList="[]" fit="cover" :lazy="!(index === 0)" :swiperFlag="true" />
+          <!-- 830 -->
+          <imageCom :src="item?.imgUrl" :resizeFlag="[]" errorFlag="1" :srcList="[]" fit="cover" :lazy="!(index === 0)" :swiperFlag="true" />
         </div>
       </swiper-slide>
     </swiper>

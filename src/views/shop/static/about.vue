@@ -34,7 +34,7 @@
             support, thus constructing a full-ecosystem service platform. Meanwhile, the platform integrates multiple capabilities such as
             cross-border finance, international logistics and a global after-sales service network. Guided by the accompanying service philosophy of
             "Where There is a Hospital, We Are Always There", we continuously upgrade the Work@MedWish.com ecosystem to provide long-term and stable
-            full-cycle professional support for overseas hospitals. <br />Up to now, the platform has served130+ countries and regions and 4,500+
+            full-cycle professional support for overseas hospitals. <br />Up to now, the platform has served150+ countries and regions and 4,500+
             overseas hospitals and medical institutions, and has carefully selected nearly 10,000 Chinese medical device and equipment
             manufacturers/brands to serve hospitals worldwide. As a local representative of medical device and equipment export platforms, we have
             been interviewed by CCTV, and maintain in-depth cooperation with health departments, international NGOs and the China-Africa Forum in many

@@ -173,10 +173,10 @@
     <div style="padding-top: 0.21rem;" v-else></div>
     <!-- solution -->
     <div class="solution-box" v-if="solutionList && solutionList.length > 0">
-      <div class="index-title-box wrap-no-more">
+      <div class="cursor index-title-box wrap-no-more" @click.stop="router.push({ path: '/solution' })">
         hospital solution
         <h6 class="text-uniline" style="padding-left: 0;">Served global 4500+ hospitals and medical institutions</h6>
-        <div class="cursor flex-center transition-3 more-right-box" @click.stop="router.push({ path: '/solution' })">
+        <div class="flex-center transition-3 more-right-box">
           {{ $t('index.activityMoreText') }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
@@ -191,10 +191,10 @@
     </div>
     <!-- 品牌 -->
     <div class="product-box brand-gou-box" v-if="brandList && brandList?.length > 0">
-      <div class="index-title-box pc-identical" style="color: #000;">
+      <div class="cursor index-title-box pc-identical" style="color: #000;" @click.stop="router.push({ path: '/brand' })">
         Brand Zone
         <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY COOPERATION</h6>
-        <div class="cursor flex-center transition-3 more-right-box" @click.stop="router.push({ path: '/brand' })">
+        <div class="flex-center transition-3 more-right-box">
           {{ $t('index.activityMoreText') }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
@@ -231,16 +231,16 @@
     </div>
     <!-- 活动位 - pc、h5公用 -->
     <div class="activity-top-box" :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'" v-show="productList && productList.length > 0">
-      <div class="index-title-box pc-identical">
+      <div
+        class="cursor index-title-box pc-identical"
+        @click="router.push({ path: '/product', query: { flag: 'index', id: 1, titleName: productObj?.activityName, crumbsTit: productObj?.activityName } })"
+      >
         <div class="icon-img">
           <img src="@/assets/images/icon/Frame-green.png" />
         </div>
         {{ productObj?.activityName }}
         <h6 class="text-uniline" v-if="productObj?.description">{{ productObj?.description }}</h6>
-        <div
-          class="cursor flex-center transition-3 more-right-box"
-          @click="router.push({ path: '/product', query: { flag: 'index', id: 1, titleName: productObj?.activityName, crumbsTit: productObj?.activityName } })"
-        >
+        <div class="flex-center transition-3 more-right-box">
           {{ $t('index.activityMoreText') }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
@@ -343,16 +343,16 @@
       :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'"
       v-show="productListNew && productListNew.length > 0"
     >
-      <div class="index-title-box pc-identical">
+      <div
+        class="cursor index-title-box pc-identical"
+        @click="router.push({ path: '/product', query: { flag: 'index', id: 15, titleName: productObjNew?.activityName, crumbsTit: productObjNew?.activityName } })"
+      >
         <div class="icon-img">
           <img src="@/assets/images/icon/Frame-green.png" />
         </div>
         {{ productObjNew?.activityName }}
         <h6 class="text-uniline" v-if="productObjNew?.description">{{ productObjNew?.description }}</h6>
-        <div
-          class="cursor flex-center transition-3 more-right-box"
-          @click="router.push({ path: '/product', query: { flag: 'index', id: 15, titleName: productObjNew?.activityName, crumbsTit: productObjNew?.activityName } })"
-        >
+        <div class="flex-center transition-3 more-right-box">
           {{ $t('index.activityMoreText') }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
@@ -364,12 +364,12 @@
     <!-- 文章 - h5 -->
     <template v-if="appStore.winW <= proxy?.$winW" v-for="dict in [...shop_article_type].reverse()" :key="dict.value">
       <div class="news-box" v-if="dict.value == '2'">
-        <div class="index-title-box pc-identical">
+        <div
+          class="cursor index-title-box pc-identical"
+          @click.stop="router.push({ path: '/news', query: { id: dict.value, imgSrc: dict?.remark } })"
+        >
           {{ dict.label }}
-          <div
-            class="cursor flex-center transition-3 more-right-box"
-            @click.stop="router.push({ path: '/news', query: { id: dict.value, imgSrc: dict?.remark } })"
-          >
+          <div class=" flex-center transition-3 more-right-box">
             {{ $t('index.activityMoreText') }}
             <el-icon><ArrowRightBold /></el-icon>
           </div>
@@ -408,9 +408,9 @@
     </template>
     <!-- 产品 - pc、h5公用 -->
     <div class="product-box">
-      <div class="index-title-box wrap-no-more">
+      <div class="cursor index-title-box wrap-no-more" @click="router.push({ path: '/product'})">
         {{ $t('index.productTitleText') }}
-        <div class="cursor flex-center transition-3 more-right-box" @click="router.push({ path: '/product'})">
+        <div class=" flex-center transition-3 more-right-box">
           {{ $t('index.activityMoreText') }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
@@ -433,12 +433,12 @@
     <!-- 文章 -pc -->
     <template v-if="appStore.winW > proxy?.$winW" v-for="dict in [...shop_article_type].reverse()" :key="dict.value">
       <div class="news-box" v-if="newsShowList.indexOf(dict.value) !== -1">
-        <div class="index-title-box wrap-no-more">
+        <div
+          class="cursor index-title-box wrap-no-more"
+          @click.stop="router.push({ path: '/news', query: { id: dict.value, imgSrc: dict?.remark } })"
+        >
           {{ dict.label }}
-          <div
-            class="cursor flex-center transition-3 more-right-box"
-            @click.stop="router.push({ path: '/news', query: { id: dict.value, imgSrc: dict?.remark } })"
-          >
+          <div class="flex-center transition-3 more-right-box">
             {{ $t('index.activityMoreText') }}
             <el-icon><ArrowRightBold /></el-icon>
           </div>
