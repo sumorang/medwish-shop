@@ -2,6 +2,7 @@ import router from './router';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
 import { getToken } from '@/utils/auth';
+import { trackLeave } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -62,6 +63,7 @@ const pcNoList = [
 ];
 
 let count = 0; // 记录进入系统跳转次数
+const pageEnterTimeMap = new Map<string, number>(); // 页面停留时间
 router.beforeEach((to: any, from: any, next: any) => {
   // seo拦截开始
   if (to?.path == '/hospital-projects-register') {
@@ -76,6 +78,14 @@ router.beforeEach((to: any, from: any, next: any) => {
   // pc和h5多余页面全部返回首页
   if (useAppStore().winW > comWinW && pcNoList.indexOf(to.path) !== -1) {
     next({ path: '/index' });
+  }
+  // 页面停留时长埋点
+  if (from?.path && from.path !== '/' && pageEnterTimeMap.has(from.path)) {
+    const enterTime = pageEnterTimeMap.get(from.path) || Date.now();
+    const durationMs = Date.now() - enterTime;
+    if (durationMs > 0) {
+      trackLeave(from.path, durationMs, from?.query || {});
+    }
   }
   //
   NProgress.start();
@@ -149,6 +159,7 @@ router.beforeEach((to: any, from: any, next: any) => {
 });
 
 router.afterEach((to, from, next) => {
+  pageEnterTimeMap.set(to?.path, Date.now());
   if (to.path == '/product-detail') {
     document.title = to?.query?.titleStr ? to?.query?.titleStr + ' | Medwish.com' : 'Medwish.com';
   } else {

@@ -51,8 +51,8 @@ export function trackClick(elementId: string, extra: object = {}) {
   if (!elementId) return;
   const payload: TrackEventData = {
     eventType: 'click',
-    elementId,
     ...getBaseData(),
+    elementId,
     extraObj: extra || {}
   };
   trackEvent(payload).catch(() => {});
@@ -61,12 +61,12 @@ export function trackClick(elementId: string, extra: object = {}) {
 /**
  * 上报页面浏览事件
  */
-export function trackPage(page?: string, extra: Omit<Partial<TrackEventData>, 'eventType' | 'page'> = {}) {
+export function trackPage(page?: string, extra: object = {}) {
   const payload: TrackEventData = {
     eventType: 'page',
-    page: page || getBaseData().page || '',
     ...getBaseData(),
-    ...extra
+    page: page || getBaseData().page || '',
+    extraObj: extra || {}
   };
   trackEvent(payload).catch(() => {});
 }
@@ -74,13 +74,13 @@ export function trackPage(page?: string, extra: Omit<Partial<TrackEventData>, 'e
 /**
  * 上报离开页面事件
  */
-export function trackLeave(page: string, durationMs: number, extra: Omit<Partial<TrackEventData>, 'eventType' | 'page' | 'durationMs'> = {}) {
+export function trackLeave(page: string, durationMs: number, extra: object = {}) {
   const payload: TrackEventData = {
     eventType: 'leave',
+    ...getBaseData(),
     page,
     durationMs,
-    ...getBaseData(),
-    ...extra
+    extraObj: extra || {}
   };
   trackEvent(payload).catch(() => {});
 }
