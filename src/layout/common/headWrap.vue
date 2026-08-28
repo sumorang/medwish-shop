@@ -129,7 +129,6 @@
   <van-action-sheet v-model:show="translatejsShow" :cancel-text="$t('common.actionCancelBtnText')" @cancel="translatejsShow = false">
     <div class="notranslate content">
       <div v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActSelect(item)">
-        <!-- :href="`javascript:translate.changeLanguage('${ item?.lang }');`" -->
         <a class="ignore" href="#">
           <button type="button" class="van-action-sheet__item" :style="item?.color ? `color: ${ item?.color }` : ''">
             <span class="van-action-sheet__name">{{ item?.name || '' }}</span>
@@ -160,7 +159,7 @@
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
-import { trackWhatsAppClick, trackCategoryClick } from "@/utils/track";
+import { trackWhatsAppClick, trackCategoryClick, trackLanguageSwitch } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
 import { usePwaInstall } from '@/composables/usePwaInstall';
 const { canInstall, install } = usePwaInstall();
@@ -289,6 +288,7 @@ const fnTranslatejsActSelect = (item: any) => {
 const changeLang = (lang: any) => {
   const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
   if (!combo) return;
+  trackLanguageSwitch(lang);
 
   combo.value = lang;
   combo.dispatchEvent(new Event('change'));

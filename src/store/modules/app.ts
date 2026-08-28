@@ -1,10 +1,5 @@
-import { fnLocalCacheSet } from '@/store/index';
 import { getNavAllTree } from '@/api/shop/common';
-import { defaultLanguage } from '@/lang/index';
 import { removeEmptyValues } from '@/utils/index';
-import zhCN from 'element-plus/es/locale/lang/zh-cn';
-import enUS from 'element-plus/es/locale/lang/en';
-import spES from 'element-plus/es/locale/lang/es';
 
 export const useAppStore = defineStore(
   'app',
@@ -41,18 +36,6 @@ export const useAppStore = defineStore(
 
     // 货币 - 货币切换
     const currency = ref('' as any);
-
-    // 语言 - 语言切换
-    const language = ref(defaultLanguage as any);
-    fnLocalCacheSet('language', defaultLanguage);
-    const languageObj: any = {
-      en_US: enUS,
-      zh_CN: zhCN,
-      sp_ES: spES
-    };
-    const locale = computed(() => {
-      return languageObj[language.value];
-    });
 
     const toggleSideBar = (withoutAnimation: boolean) => {
       if (sidebar.hide) {
@@ -181,10 +164,6 @@ export const useAppStore = defineStore(
     const changeRegisterShow = (val: any): void => {
       registerShow.value = val || false;
     };
-    const changeLanguage = (val: string): void => {
-      language.value = val || defaultLanguage;
-      fnLocalCacheSet('language', val || defaultLanguage);
-    };
 
     return {
       device,
@@ -206,8 +185,6 @@ export const useAppStore = defineStore(
       firstUrlObj,
       requestFlag,
       registerShow,
-      language,
-      locale,
       size,
       changeWinW,
       getNavTreeList,
@@ -223,7 +200,6 @@ export const useAppStore = defineStore(
       changeFirstUrl,
       changeRequestFlag,
       changeRegisterShow,
-      changeLanguage,
       toggleSideBar,
       closeSideBar,
       toggleDevice,

@@ -122,20 +122,6 @@ const fnWinWChange = () => {
   appStore.changeWinW(document.body.getBoundingClientRect().width);
   if(appStore.winW > instance?.appContext.config.globalProperties.$winW && pcNoList.indexOf(route.path) !== -1) router.push('/index');
 };
-// 系统语言 - 暂时默认为英语
-const fnLanguageSelect = (item: any) => {
-  if(item && item.value) {
-    locale.value = item.value;
-    appStore.changeLanguage(item.value);
-  }
-}
-fnLanguageSelect(
-  {
-    name: 'English',
-    value: 'en_US',
-    color: locale.value == 'en_US' ? '#008016' : ''
-  },
-);
 // 判断是否是手机端
 const isPc = ref(false as boolean);
 const fnJudgmentIsMobile = () => {

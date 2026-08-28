@@ -7,7 +7,8 @@ export const TrackEventEnum = {
   CATEGORY_CLICK: 'category', // 大分类点击
   SEARCH_CLICK: 'search', // 搜索点击
   CART_ADD_CLICK: 'cart_add', // 加入购物车点击
-  SETTLEMENT_CLICK: 'settlement' // 结算点击
+  SETTLEMENT_CLICK: 'settlement', // 结算点击
+  LANGUAGE_SWITCH: 'language_switch' // 语言切换
 } as const;
 
 export type TrackEventCode = keyof typeof TrackEventEnum;
@@ -85,11 +86,8 @@ export function trackLeave(page: string, durationMs: number, extra: object = {})
   trackEvent(payload).catch(() => {});
 }
 
-/******点击事件开始
- * quotation 点击
- * WhatsApp 点击
- * 产品详情中的文件点击
- * 大分类点击
+/**
+ * 点击事件开始
  */
 
 // quotation 点击
@@ -158,5 +156,12 @@ export function trackSettlementClick(reduceCode?: any, pointAreaFlag?: string, p
     pointFlag,
     remark,
     orderItemList
+  });
+}
+
+// 语言切换
+export function trackLanguageSwitch(toLang?: string) {
+  trackClick(TrackEventEnum.LANGUAGE_SWITCH, {
+    toLang // 切换后语言
   });
 }

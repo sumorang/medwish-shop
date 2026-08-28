@@ -368,7 +368,6 @@
                 :key="index"
                 @click="fnTranslatejsActChange(item)"
               >
-                <!-- :href="`javascript:translate.changeLanguage('${ item?.lang }');`" -->
                 <a class="ignore com-dropdown-item" :class="{ 'active': item?.value == translatejsAct }" href="#">
                   {{ item?.label || '' }}
                 </a>
@@ -397,7 +396,7 @@
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { fnFileToBase } from "@/utils/index";
-import { trackWhatsAppClick, trackSearchClick, trackCartAddClick } from "@/utils/track";
+import { trackWhatsAppClick, trackSearchClick, trackCartAddClick, trackLanguageSwitch } from "@/utils/track";
 import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList, uploadFileList } from '@/api/shop/common';
 import { authBinding } from '@/api/system/social/auth';
 import { HttpStatus } from "@/enums/RespEnum";
@@ -523,6 +522,7 @@ const fnTranslatejsActChange = (item: any) => {
 const changeLang = (lang: any) => {
   const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
   if (!combo) return;
+  trackLanguageSwitch(lang);
 
   combo.value = lang;
   combo.dispatchEvent(new Event('change'));
