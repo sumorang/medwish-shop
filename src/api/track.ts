@@ -27,6 +27,10 @@ export function trackEvent(data: TrackEventData): AxiosPromise<any> {
   return request({
     url: '/system/monitor/track/report',
     method: 'post',
-    data
+    data: {
+      ...(data || {}),
+      bizType: data?.extraObj?.bizType || '',
+      bizId: data?.extraObj?.bizId || ''
+    }
   });
 }

@@ -75,13 +75,17 @@ export function trackPage(page?: string, extra: object = {}) {
 /**
  * 上报离开页面事件
  */
-export function trackLeave(page: string, durationMs: number, extra: object = {}) {
+export function trackLeave(page: string, durationMs: number, extra: any = {}) {
   const payload: TrackEventData = {
     eventType: 'leave',
     ...getBaseData(),
     page,
     durationMs,
-    extraObj: extra || {}
+    extraObj: {
+      ...(extra || {}),
+      bizType: page?.indexOf('product-detail') !== -1 ? 'productId' : '',
+      bizId: extra?.id || ''
+    }
   };
   trackEvent(payload).catch(() => {});
 }
@@ -93,7 +97,9 @@ export function trackLeave(page: string, durationMs: number, extra: object = {})
 // quotation 点击
 export function trackQuotationClick(productId?: string | number) {
   trackClick(TrackEventEnum.QUOTATION_CLICK, {
-    productId // 产品id
+    productId, // 产品id
+    bizType: productId ? 'productId' : '',
+    bizId: productId || ''
   });
 }
 
@@ -101,7 +107,9 @@ export function trackQuotationClick(productId?: string | number) {
 export function trackWhatsAppClick(orderId?: string | number, productId?: string | number) {
   trackClick(TrackEventEnum.WHATSAPP_CLICK, {
     orderId, // 订单id
-    productId // 产品id
+    productId, // 产品id
+    bizType: productId ? 'productId' : orderId ? 'orderId' : '',
+    bizId: productId || orderId || ''
   });
 }
 
@@ -110,7 +118,9 @@ export function trackProductUploadClick(productId?: string | number, fileType?: 
   trackClick(TrackEventEnum.PRODUCT_UPLOAD_CLICK, {
     productId,
     fileType, // 文件类型 - colorPages：产品彩页 brochure：产品资料 certificate：证书
-    fileUrl // 文件链接
+    fileUrl, // 文件链接
+    bizType: fileType || '',
+    bizId: productId || ''
   });
 }
 
@@ -118,7 +128,9 @@ export function trackProductUploadClick(productId?: string | number, fileType?: 
 export function trackCategoryClick(categoryId?: string | number, categoryIdAll?: string | number) {
   trackClick(TrackEventEnum.CATEGORY_CLICK, {
     categoryId, // 分类id
-    categoryIdAll // 所有分类id - 以逗号分割
+    categoryIdAll, // 所有分类id - 以逗号分割
+    bizType: categoryId ? 'categoryId' : '',
+    bizId: categoryId || ''
   });
 }
 
@@ -144,7 +156,9 @@ export function trackCartAddClick(
     count: count || 1, // 加购数量
     productSelectionIds, // 产品规格id - 以逗号分割
     shopCartItemId, // 购物车项id
-    shareObj // 分享购物车加购或者list匹配加购
+    shareObj, // 分享购物车加购或者list匹配加购
+    bizType: productId ? 'productId' : '',
+    bizId: productId || ''
   });
 }
 
