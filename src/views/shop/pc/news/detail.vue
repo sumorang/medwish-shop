@@ -5,13 +5,16 @@
     <div class="news-img" v-if="newsDetail?.mainImgUrl">
       <imageCom :src="newsDetail?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="cover" :lazy="true" />
     </div>
-    <div class="com-editor-detail news-html-detail" v-if="newsDetail?.content">
-      <div class="ql-container ql-snow com-detail-box">
-        <div class="ql-editor">
-          <div v-html="newsDetail?.content"></div>
+    <template v-if="newsDetail?.content">
+      <div v-if="newsDetail?.aiBody == '1'" v-html="newsDetail.content"></div>
+      <div v-else class="com-editor-detail news-html-detail">
+        <div class="ql-container ql-snow com-detail-box">
+          <div class="ql-editor">
+            <div v-html="newsDetail?.content"></div>
+          </div>
         </div>
       </div>
-    </div>
+    </template>
   </div>
 </template>
 
