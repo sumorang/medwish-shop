@@ -60,6 +60,22 @@ export function trackClick(elementId: string, extra: object = {}) {
 }
 
 /**
+ * 上报页面来源事件
+ */
+export function trackSource(page?: string, utmObj: any = {}, extra: object = {}) {
+  const payload: TrackEventData = {
+    eventType: 'source',
+    ...getBaseData(),
+    page: page || getBaseData().page || '',
+    utmSource: utmObj?.utmSource || '',
+    utmMedium: utmObj?.utmMedium || '',
+    utmCampaign: utmObj?.utmCampaign || '',
+    extraObj: extra || {}
+  };
+  trackEvent(payload).catch(() => {});
+}
+
+/**
  * 上报页面浏览事件
  */
 export function trackPage(page?: string, extra: object = {}) {

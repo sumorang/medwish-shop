@@ -90,6 +90,7 @@ import { useI18n } from 'vue-i18n';
 import useSettingsStore from '@/store/modules/settings';
 import { handleThemeStyle } from '@/utils/theme';
 import { getCurrentInstance } from 'vue';
+import { trackSource } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -146,13 +147,14 @@ const showLive = ref('' as any);
 // }
 // fnGetAddr();
 
-/**
- * 组件挂载后的初始化逻辑
- * - 设置注册弹窗显示状态
- * - 判断设备类型（PC/H5）并响应窗口变化
- * - 初始化主题样式
- */
+
 onMounted(() => {
+  trackSource(route?.path, {
+    utmSource: route?.query?.utmsource || '',
+    utmMedium: route?.query?.utmmedium || '',
+    utmCampaign: route?.query?.utmcampaign || '',
+  }, route?.query || {});
+  //
   appStore.changeRegisterShow(true)
   // 通过winW判断pc和h5
   fnWinWChange();

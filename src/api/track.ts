@@ -3,7 +3,7 @@ import { AxiosPromise } from 'axios';
 
 export interface TrackEventData {
   /** 事件类型：page 页面浏览 / leave 离开页面 / click 按钮点击 */
-  eventType: 'page' | 'leave' | 'click' | string;
+  eventType: 'page' | 'leave' | 'click' | 'source' | string;
   /** 元素标识（click 事件用，如按钮 ID/名称） */
   elementId?: string;
   /** 停留时长毫秒（leave 事件用） */
