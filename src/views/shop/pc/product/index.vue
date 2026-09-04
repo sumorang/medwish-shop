@@ -453,6 +453,7 @@ const fnNavSubsetClick = (item: any) => {
       navSubsetId.value = item?.id;
       navSubsetIds.value = fnArrDispose(item?.children, item?.id);
       navSubsetTit.value = item?.label;
+      trackCategoryClick(navSubsetId.value || '', navSubsetIds.value || ''); // 埋点 - 大分类点击
       fnRefresh();
     }
   }
