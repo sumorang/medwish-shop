@@ -1,36 +1,18 @@
 <template>
   <!-- 二级分类轮播 - h5 -->
-  <div class="swiper-box" v-if="bannerList && bannerList.length > 0">
-    <swiper
-      :modules="solutionModules"
-      :slides-per-view="'auto'"
-      :space-between="0"
-      :loop="false"
-      class="swiper-wrap solution"
-      :class="bannerList.length > 4 ? '' : 'swiper-center'"
-      ref="solution"
-      :key="solutionKey"
-      :lazy="{
-        loadPrevNext: true,
-        loadPrevNextAmount: 2,
-        loadOnTransitionStart: true
-      }"
-      :watchSlidesProgress="true"
-      :watchSlidesVisibility="true"
-    >
-      <swiper-slide
-        v-for="(item, index) in bannerList"
-        :key="item?.solutionId"
-        @click="$router.push({ path: '/product-solution', query: { id: item?.solutionId, titleName: item?.solutionTheme, solutionFlag: 1 } })"
-      >
-        <div class="cursor flex-center classify-item">
-          <div class="img">
-            <imageCom :src="item?.bgImgUrl" :resizeFlag="[ 150 ]" :srcList="[]" fit="cover" :lazy="true" :swiperFlag="true" />
+  <div class="solution">
+    <el-row :gutter="20">
+      <template v-for="(item, index) in bannerList" :key="item?.solutionId">
+        <el-col :span="6" v-show="parseFloat(index + '') < 8" style="margin-bottom: 20px;">
+          <div class="cursor flex-center classify-item">
+            <div class="img">
+              <imageCom :src="item?.bgImgUrl" :resizeFlag="[ 150 ]" :srcList="[]" fit="cover" :lazy="true" />
+            </div>
+            <div class="text-uniline-two text">{{ item?.solutionTheme }}</div>
           </div>
-          <div class="text-uniline-two text">{{ item?.solutionTheme }}</div>
-        </div>
-      </swiper-slide>
-    </swiper>
+        </el-col>
+      </template>
+    </el-row>
   </div>
 </template>
 

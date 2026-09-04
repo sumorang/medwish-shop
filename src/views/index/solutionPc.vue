@@ -1,70 +1,36 @@
 <template>
   <!-- solution - pc -->
-  <div class="swiper-box">
-    <swiper
-      :modules="solutionPcKeyModules"
-      :slides-per-view="4"
-      :space-between="0"
-      :loop="false"
-      :navigation="{ nextEl: '.swiper-btn.next',prevEl: '.swiper-btn.prev' }"
-      class="swiper-wrap solutionPc"
-      ref="solutionPc"
-      :key="solutionPcKey"
-      :lazy="{
-        loadPrevNext: true,
-        loadPrevNextAmount: 2,
-        loadOnTransitionStart: true
-      }"
-      :watchSlidesProgress="true"
-      :watchSlidesVisibility="true"
-    >
-      <swiper-slide v-for="(item, index) in bannerList" :key="item?.solutionId">
-        <div
-          class="solution-item"
-          @click="$router.push({ path: '/product', query: { id: item?.solutionId, titleName: item?.solutionTheme, solutionFlag: 1, crumbsTit: 'solution' } })"
-        >
-          <div class="img-box">
-            <div class="transition-3 img-box-bg">
-              <imageCom
-                :src="item?.bgImgUrl"
-                :resizeFlag="[ 350 ]"
-                :srcList="[]"
-                fit="cover"
-                :lazy="!([0, 1, 2, 3].indexOf(index) !== -1)"
-                :swiperFlag="true"
-              />
-            </div>
-            <div class="img-box-text">
-              <h3 class="text-uniline-two">{{ item?.solutionTheme }}</h3>
-              <p class="text-uniline" v-show="indexTwo < 3" v-for="(itemTwo, indexTwo) in item?.productTypeVoList || []" :key="itemTwo?.typeId">
-                {{ itemTwo?.typeName }}
-              </p>
-            </div>
-          </div>
-          <div class="bot-box">
-            <div class="bot-item" v-show="indexTwo < 3" v-for="(itemTwo, indexTwo) in item?.productVoList || []" :key="itemTwo?.id">
-              <div class="bot-img">
-                <imageCom
-                  :src="itemTwo?.mainImgUrl"
-                  :resizeFlag="[ 80 ]"
-                  :srcList="[]"
-                  fit="cover"
-                  :lazy="!([0, 1, 2, 3].indexOf(index) !== -1)"
-                  :swiperFlag="true"
-                />
+  <div class="solutionPc">
+    <el-row :gutter="20">
+      <template v-for="(item, index) in bannerList" :key="item?.solutionId">
+        <el-col :span="6" v-show="parseFloat(index + '') < 8" style="margin-bottom: 20px;">
+          <div
+            class="solution-item"
+            @click="$router.push({ path: '/product', query: { id: item?.solutionId, titleName: item?.solutionTheme, solutionFlag: 1, crumbsTit: 'solution' } })"
+          >
+            <div class="img-box">
+              <div class="transition-3 img-box-bg">
+                <imageCom :src="item?.bgImgUrl" :resizeFlag="[ 350 ]" :srcList="[]" fit="cover" :lazy="true" />
               </div>
-              <div class="text-uniline-two bot-text">{{ itemTwo?.productName }}</div>
+              <div class="img-box-text">
+                <h3 class="text-uniline-two">{{ item?.solutionTheme }}</h3>
+                <p class="text-uniline" v-show="indexTwo < 3" v-for="(itemTwo, indexTwo) in item?.productTypeVoList || []" :key="itemTwo?.typeId">
+                  {{ itemTwo?.typeName }}
+                </p>
+              </div>
+            </div>
+            <div class="bot-box">
+              <div class="bot-item" v-show="indexTwo < 3" v-for="(itemTwo, indexTwo) in item?.productVoList || []" :key="itemTwo?.id">
+                <div class="bot-img">
+                  <imageCom :src="itemTwo?.mainImgUrl" :resizeFlag="[ 80 ]" :srcList="[]" fit="cover" :lazy="true" />
+                </div>
+                <div class="text-uniline-two bot-text">{{ itemTwo?.productName }}</div>
+              </div>
             </div>
           </div>
-        </div>
-      </swiper-slide>
-    </swiper>
-    <div class="swiper-btn prev">
-      <el-icon><ArrowLeft /></el-icon>
-    </div>
-    <div class="swiper-btn next">
-      <el-icon><ArrowRight /></el-icon>
-    </div>
+        </el-col>
+      </template>
+    </el-row>
   </div>
 </template>
 
