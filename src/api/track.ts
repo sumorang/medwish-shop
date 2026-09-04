@@ -30,7 +30,7 @@ export function trackEvent(data: TrackEventData): AxiosPromise<any> {
     data: {
       ...(data || {}),
       bizType: data?.extraObj?.bizType || '',
-      bizId: data?.extraObj?.bizId?.split(',')[0] || '' // 接口问题，多id不行
+      bizId: data?.extraObj?.bizId ? (data?.extraObj?.bizId + '')?.split(',')[0] : ''
     }
   });
 }
