@@ -5,9 +5,21 @@
       <el-breadcrumb-item>
         <div class="link-box" @click="router.push('/index')">Home</div>
       </el-breadcrumb-item>
-      <el-breadcrumb-item>
-        <div class="link-box link-look">{{ route?.meta?.crumbsTit || route?.query?.crumbsTit }}</div>
-      </el-breadcrumb-item>
+      <template v-if="route?.query?.crumbsTit == 'solution'">
+        <el-breadcrumb-item>
+          <div class="link-box" @click="router.push('/hospital-solution')">Solution</div>
+        </el-breadcrumb-item>
+        <el-breadcrumb-item>
+          <div class="link-box link-look">Product</div>
+        </el-breadcrumb-item>
+      </template>
+      <template v-else>
+        <el-breadcrumb-item>
+          <div class="link-box link-look">
+            {{ route?.meta?.crumbsTit || route?.query?.crumbsTit }}
+          </div>
+        </el-breadcrumb-item>
+      </template>
     </el-breadcrumb>
   </div>
 </template>
