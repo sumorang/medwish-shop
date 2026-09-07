@@ -506,23 +506,23 @@ const fnGetTranslatejsActStart = () => {
   let langIndex = translatejsList.value.findIndex((item: any) => item.lang == lang);
   if(langIndex == -1) langIndex = 0;
   translatejsAct.value = langIndex;
-  fnTranslatejsActChange(translatejsList.value[translatejsAct.value || 0]);
+  fnTranslatejsActChange(translatejsList.value[translatejsAct.value || 0], 'start');
 }
-const fnTranslatejsActChange = (item: any) => {
+const fnTranslatejsActChange = (item: any, start: any = '') => {
   if(item?.value) {
     translatejsAct.value = item?.value;
     window.localStorage.setItem('translateLang', item?.lang);
-    changeLang(item?.gglang);
+    changeLang(item?.gglang, start);
   } else {
     translatejsAct.value = 0;
     window.localStorage.setItem('translateLang', translatejsList.value[0]?.lang);
-    changeLang(translatejsList.value[0]?.gglang);
+    changeLang(translatejsList.value[0]?.gglang, start);
   }
 };
-const changeLang = (lang: any) => {
+const changeLang = (lang: any, start: any = '') => {
   const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
   if (!combo) return;
-  trackLanguageSwitch(lang);
+  if(!start) trackLanguageSwitch(lang);
 
   combo.value = lang;
   combo.dispatchEvent(new Event('change'));

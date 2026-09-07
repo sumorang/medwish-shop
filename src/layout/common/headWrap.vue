@@ -271,24 +271,24 @@ const translatejsListStart = [
 ] as any;
 const translatejsList = ref(JSON.parse(JSON.stringify(translatejsListStart)) as any);
 const fnGetTranslatejsActStart = () => {
-  let lang = localStorage.getItem('translateLang') || 'english';
-  let langIndex = translatejsList.value.findIndex((item: any) => item.lang == lang);
-  if(langIndex == -1) langIndex = 0;
-  translatejsList.value[langIndex].color = '#008016';
-  fnTranslatejsActSelect(translatejsList.value[langIndex || 0]);
+  let lang = localStorage.getItem('translateLang') || 'english'; // 从本地存储获取当前语言，默认英语
+  let langIndex = translatejsList.value.findIndex((item: any) => item.lang == lang); // 查找语言索引
+  if(langIndex == -1) langIndex = 0; // 未找到则默认使用第一个
+  translatejsList.value[langIndex].color = '#008016'; // 设置选中项颜色
+  fnTranslatejsActSelect(translatejsList.value[langIndex || 0]); // 执行选中逻辑
 }
-const fnTranslatejsActSelect = (item: any) => {
+const fnTranslatejsActSelect = (item: any, start: any = '') => {
   let langIndex = item?.value || 0;
   window.localStorage.setItem('translateLang', item?.lang || translatejsList.value[0]?.lang);
   translatejsList.value = JSON.parse(JSON.stringify(translatejsListStart));
   translatejsList.value[langIndex].color = '#008016';
   translatejsShow.value = false;
-  changeLang(translatejsList.value[langIndex || 0]?.gglang);
+  changeLang(translatejsList.value[langIndex || 0]?.gglang, start);
 }
-const changeLang = (lang: any) => {
+const changeLang = (lang: any, start: any = '') => {
   const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
   if (!combo) return;
-  trackLanguageSwitch(lang);
+  if(!start) trackLanguageSwitch(lang);
 
   combo.value = lang;
   combo.dispatchEvent(new Event('change'));
