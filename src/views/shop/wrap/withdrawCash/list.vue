@@ -20,7 +20,7 @@
               <div class="border-b border-gray-100 py-3 last:border-0">
                 <div class="flex justify-between items-start">
                   <div>
-                    <div class="font-medium">
+                    <div class="font-medium notranslate">
                       {{ proxy?.fnComCurrency(item?.money || 0).divide(100).format() }}
                     </div>
                     <div class="text-sm text-gray-500">{{ item.createTime || '-' }}</div>

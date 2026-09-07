@@ -57,7 +57,7 @@
                   <div class="info info-box">
                     <div class="text-uniline-two main-title">{{ element.productName }}</div>
                     <div class="text-uniline sub-title">{{ element?.productModel }}<span class="split"></span> QTY:{{ element.count || '' }}</div>
-                    <div class="text-uniline selection-detail" style="margin-top: 5px;">
+                    <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                       <span v-for="itemThree in element?.productSelectionVoList || []" :key="itemThree?.id">
                         {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue}}
                         <!-- 积分 - 钱 -->
@@ -80,7 +80,7 @@
                     <div class="money-box">
                       <!-- 积分 - 钱 -->
                       <template v-if="route?.query?.pointexchangeFlag">
-                        <div class="text-uniline price" v-if="element?.productPriceFee">
+                        <div class="text-uniline price notranslate" v-if="element?.productPriceFee">
                           {{ 
                             proxy?.fnComCurrency(element?.productPriceFee).divide(5).format({ 
                               symbol: '', // 不显示单位
@@ -93,11 +93,11 @@
                         </div>
                       </template>
                       <template v-else>
-                        <div class="text-uniline price">
+                        <div class="text-uniline price notranslate">
                           {{ element?.productPriceFee ? proxy?.fnComCurrency(element?.productPriceFee).divide(100).format() : '0' }}
                         </div>
                       </template>
-                      <!-- <div class="text-uniline save">
+                      <!-- <div class="text-uniline save notranslate">
                         {{ itemTwo?.savePriceFee ? fnComCurrency(itemTwo?.savePriceFee).divide(100).format() : '0' }}
                       </div> -->
                     </div>

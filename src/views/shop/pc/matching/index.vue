@@ -137,7 +137,7 @@
                           </div>
                         </div>
                         <div class="right-cont">
-                          <p class="text-uniline-two">
+                          <p class="text-uniline-two notranslate">
                             {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
                           </p>
                           <van-checkbox
@@ -194,7 +194,7 @@
                               </div>
                             </div>
                             <div class="right-cont">
-                              <p class="text-uniline-two">
+                              <p class="text-uniline-two notranslate">
                                 {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
                               </p>
                               <van-checkbox

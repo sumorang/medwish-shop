@@ -27,7 +27,7 @@
                 <span class="text-4xl font-bold text-gray-900">{{ proxy?.fnComThousandbitDivision(userStore?.pointsCount || 0) }}</span>
                 <span class="ml-2 text-gray-600 text-lg">Points</span>
               </div>
-              <p class="text-gray-600 mb-4">
+              <p class="text-gray-600 mb-4 notranslate">
                 {{ proxy?.fnComCurrency((userStore?.pointsCount || 0)).divide(20).format() }}
                 USD
               </p>
@@ -242,7 +242,7 @@
               <tbody class="bg-white divide-y divide-gray-200">
                 <tr v-for="item in tableList" :key="item?.id">
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ item.createTime || '-' }}</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 notranslate">
                     {{ proxy?.fnComCurrency(item?.money || 0).divide(100).format() }}
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ item.usePoint || '0' }}</td>

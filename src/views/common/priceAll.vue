@@ -20,7 +20,7 @@
           <span v-if="item?.specialFlag == 'shipping' && moneyObj?.deliveryWayObj?.shipping" class="money">
             {{ moneyObj?.deliveryWayObj?.shipping }}
           </span>
-          <span v-else class="money" :class="item?.extraMoneyClass">
+          <span v-else class="money notranslate" :class="item?.extraMoneyClass">
             <!-- 积分 - 钱 -->
             <template v-if="item?.pointsFlag">
               {{ item?.sign }}

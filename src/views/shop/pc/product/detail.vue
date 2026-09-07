@@ -92,29 +92,33 @@
           </div>
           <!-- 积分 - 钱 -->
           <template v-if="route?.query?.pointexchangeFlag">
-            <div class="article-price" v-if="productDetailObj?.activityPrice">
+            <div class="article-price notranslate" v-if="productDetailObj?.activityPrice">
               POINTS
               {{ 
-              proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(5).format({ 
-                symbol: '', // 不显示单位
-                precision: 0, // 保留两位小数
-                formatWithSymbol: false, // 不显示货币符号
-                decimal: '.', // 小数点
-                thousand: ',' // 千位分隔符
-              })
+                proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(5).format({ 
+                  symbol: '', // 不显示单位
+                  precision: 0, // 保留两位小数
+                  formatWithSymbol: false, // 不显示货币符号
+                  decimal: '.', // 小数点
+                  thousand: ',' // 千位分隔符
+                })
               }}
             </div>
           </template>
           <template v-else>
             <!-- 注意409价格 -->
             <!-- 价格横线 -->
-            <div class="orign-price" v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)" v-if="moneyAll">
+            <div
+              class="orign-price notranslate"
+              v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
+              v-if="moneyAll"
+            >
               {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(Number(productDetailObj?.productPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
             <!-- 注意409价格 -->
             <!-- 价格横线 -->
             <div
-              class="orign-price"
+              class="orign-price notranslate"
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
               v-else-if="productDetailObj?.productPrice"
             >
@@ -125,19 +129,19 @@
               Price: click <span style="color: #1890FF;">login</span> to view
             </div> -->
             <!-- 注意409价格 -->
-            <div class="article-price" v-if="moneyAll">
+            <div class="article-price notranslate" v-if="moneyAll">
               USD
               {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(Number(productDetailObj?.activityPrice) + Number(moneyAll)).divide(100).format() : '0' }}
             </div>
             <!-- 注意409价格 -->
-            <div class="article-price" v-else-if="productDetailObj?.activityPrice">
+            <div class="article-price notranslate" v-else-if="productDetailObj?.activityPrice">
               USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
             </div>
             <!-- 注意409价格 -->
             <div class="article-save" v-if="productDetailObj?.savePrice">
               {{ $t('product.saveStr') }}:
               <span
-                class="save-price"
+                class="save-price notranslate"
                 >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
               >
             </div>
@@ -167,7 +171,7 @@
                 </div>
                 <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                   <div class="left-text">{{ item?.quantity }}+</div>
-                  <div class="right-text" v-if="item?.discountUnitPrice">
+                  <div class="right-text notranslate" v-if="item?.discountUnitPrice">
                     {{ 
                     proxy?.fnComCurrency(item?.discountUnitPrice).divide(5).format({ 
                       symbol: '', // 不显示单位
@@ -204,7 +208,7 @@
                 </div>
                 <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                   <div class="left-text">{{ item?.quantity }}+</div>
-                  <div class="right-text">
+                  <div class="right-text notranslate">
                     {{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}
                   </div>
                 </div>

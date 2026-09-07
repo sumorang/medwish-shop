@@ -123,7 +123,7 @@
                       >
                         {{ element?.productModel }}<span class="split"></span>QTY:{{ element.count || '' }}
                       </div>
-                      <div class="text-uniline selection-detail" style="margin-top: 5px;">
+                      <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                         <span v-for="itemThree in element?.productSelectionVoList || []" :key="itemThree?.id">
                           {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue}}
                           <!-- 积分 - 钱 -->
@@ -156,7 +156,7 @@
                         }}
                       </template>
                       <template v-else>
-                        <div class="text-uniline price">
+                        <div class="text-uniline price notranslate">
                           {{ element?.productPriceFee ? proxy?.fnComCurrency(element?.productPriceFee).divide(100).format() : '0' }}
                         </div>
                       </template>
@@ -188,7 +188,7 @@
       <div class="price-box">
         <div class="text-uniline">
           <span>{{ $t('common.totalFooterStr') }}:</span>
-          <span class="price" v-if="moneyObj?.points">
+          <span class="price notranslate" v-if="moneyObj?.points">
             {{ 
               proxy?.fnComCurrency(moneyObj?.points).divide(5).format({ 
                 symbol: '', // 不显示单位
@@ -207,10 +207,11 @@
       <div class="price-box">
         <div class="text-uniline">
           <span>{{ $t('common.totalFooterStr') }}:</span>
-          <span class="price">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
+          <span class="price notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
         </div>
         <div class="text-uniline save">
-          {{ $t('common.saveFooterStr') }}: {{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}
+          {{ $t('common.saveFooterStr') }}:
+          <span class="notranslate">{{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}</span>
         </div>
       </div>
     </template>

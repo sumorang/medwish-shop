@@ -29,24 +29,24 @@
               <img src="@/assets/huodong/xian.png" />
               <div class="price-one">
                 <h6>Sale Price</h6>
-                <p>
+                <p class="notranslate">
                   <!-- <span>$</span> -->
                   {{ proxy?.fnComCurrency(item?.detailObj?.productPrice || 0).divide(100).format() }}
                 </p>
               </div>
               <div class="price-two">
                 <h6>Package Price</h6>
-                <p>{{ item?.discountNum || 0 }}%<span>off</span></p>
+                <p class="notranslate">{{ item?.discountNum || 0 }}%<span>off</span></p>
               </div>
               <div class="price-three">
                 <h6>Daily Price</h6>
-                <p>
+                <p class="notranslate">
                   <!-- <span>$</span> -->
                   {{ proxy?.fnComCurrency(((parseFloat(item?.detailObj?.activityPrice) || 0) * 100 / (100 - item?.discountNum)).toFixed()).divide(100).format() }}
                 </p>
               </div>
             </div>
-            <div class="price-bot-box" @click.stop="fnShopping(item)">
+            <div class="price-bot-box notranslate" @click.stop="fnShopping(item)">
               <!-- <span>$</span> -->
               {{ proxy?.fnComCurrency(item?.detailObj?.activityPrice || 0).divide(100).format() }}
             </div>

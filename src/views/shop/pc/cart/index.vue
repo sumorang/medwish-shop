@@ -78,12 +78,14 @@
                           <div class="info">
                             <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
                             <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
-                            <div class="text-uniline price">
+                            <div class="text-uniline price notranslate">
                               {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
                             </div>
                             <div class="text-uniline save">
                               {{ $t("common.saveFooterStr") }}:
-                              {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
+                              <span class="notranslate">
+                                {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -135,7 +137,7 @@
     <div class="cart-btn-box">
       <div class="price-all-item-all">
         <span>{{ $t('orderCom.grandTotalStr') }}:</span>
-        <span class="money">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
+        <span class="money notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
       </div>
       <div class="clearfix btn-box">
         <div class="transition-3 com-btn-item plain" @click="router.push('/cart'); emit('fnDropdownCartShow')">
@@ -273,10 +275,10 @@
                           :before-change="(val) => fnStepChangeBefore(itemTwo, val)"
                         />
                       </div>
-                      <div class="text-uniline price">
+                      <div class="text-uniline price notranslate">
                         {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
                       </div>
-                      <div class="text-uniline save">
+                      <div class="text-uniline save notranslate">
                         {{ $t("common.saveFooterStr") }}:
                         {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
                       </div>
@@ -297,10 +299,11 @@
               <div class="price-box">
                 <div class="text-uniline">
                   <span>{{ $t('common.totalFooterStr') }}:</span>
-                  <span class="price">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
+                  <span class="price notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
                 </div>
                 <div class="text-uniline save">
-                  {{ $t('common.saveFooterStr') }}: {{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}
+                  {{ $t('common.saveFooterStr') }}:
+                  <span class="notranslate">{{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}</span>
                 </div>
               </div>
             </div>

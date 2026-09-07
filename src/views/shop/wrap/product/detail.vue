@@ -43,16 +43,16 @@
         <template v-else>
           <!-- 积分 - 钱 -->
           <template v-if="route?.query?.pointexchangeFlag">
-            <div class="article-price" v-if="productDetailObj?.activityPrice">
+            <div class="article-price notranslate" v-if="productDetailObj?.activityPrice">
               POINTS
               {{ 
-            proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(5).format({ 
-              symbol: '', // 不显示单位
-              precision: 0, // 保留两位小数
-              formatWithSymbol: false, // 不显示货币符号
-              decimal: '.', // 小数点
-              thousand: ',' // 千位分隔符
-            })
+                proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(5).format({ 
+                  symbol: '', // 不显示单位
+                  precision: 0, // 保留两位小数
+                  formatWithSymbol: false, // 不显示货币符号
+                  decimal: '.', // 小数点
+                  thousand: ',' // 千位分隔符
+                })
               }}
             </div>
           </template>
@@ -60,20 +60,20 @@
             <!-- 注意409价格 -->
             <!-- 价格横线 -->
             <div
-              class="orign-price"
+              class="orign-price notranslate"
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
               v-if="productDetailObj?.productPrice"
             >
               {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
             </div>
             <!-- 注意409价格 -->
-            <div class="article-price" v-if="productDetailObj?.activityPrice">
+            <div class="article-price notranslate" v-if="productDetailObj?.activityPrice">
               USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
               <span class="unit">/{{ $t('product.setStr') }}</span>
               <div class="article-save">
                 {{ $t('product.saveStr') }}:
                 <span
-                  class="save-price"
+                  class="save-price notranslate"
                   >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
                 >
               </div>
@@ -104,15 +104,15 @@
                 </div>
                 <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                   <div class="left-text">{{ item?.quantity }}+</div>
-                  <div class="right-text" v-if="item?.discountUnitPrice">
+                  <div class="right-text notranslate" v-if="item?.discountUnitPrice">
                     {{ 
-                    proxy?.fnComCurrency(item?.discountUnitPrice).divide(5).format({ 
-                      symbol: '', // 不显示单位
-                      precision: 0, // 保留两位小数
-                      formatWithSymbol: false, // 不显示货币符号
-                      decimal: '.', // 小数点
-                      thousand: ',' // 千位分隔符
-                    })
+                      proxy?.fnComCurrency(item?.discountUnitPrice).divide(5).format({ 
+                        symbol: '', // 不显示单位
+                        precision: 0, // 保留两位小数
+                        formatWithSymbol: false, // 不显示货币符号
+                        decimal: '.', // 小数点
+                        thousand: ',' // 千位分隔符
+                      })
                     }}
                   </div>
                 </div>
@@ -141,7 +141,7 @@
                 </div>
                 <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                   <div class="left-text">{{ item?.quantity }}+</div>
-                  <div class="right-text">
+                  <div class="right-text notranslate">
                     {{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}
                   </div>
                 </div>
@@ -519,10 +519,11 @@
         <div class="price-box">
           <div class="text-uniline">
             <span>{{ $t('common.totalFooterStr') }}:</span>
-            <span class="price">{{ activityPriceTotal ? proxy?.fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
+            <span class="price notranslate">{{ activityPriceTotal ? proxy?.fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
           </div>
           <div class="text-uniline save">
-            {{ $t('common.saveFooterStr') }}: {{ savePriceTotal ? proxy?.fnComCurrency(savePriceTotal).divide(100).format() : '0' }}
+            {{ $t('common.saveFooterStr') }}:
+            <span class="notranslate">{{ savePriceTotal ? proxy?.fnComCurrency(savePriceTotal).divide(100).format() : '0' }}</span>
           </div>
         </div>
         <!-- 积分 - 钱 -->

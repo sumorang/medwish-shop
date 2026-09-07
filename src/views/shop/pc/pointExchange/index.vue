@@ -37,7 +37,7 @@
               <!-- 积分 - 钱 -->
               <div class="money-cont" v-if="userStore?.token && item?.productPrice">
                 <div class="money-text" style="padding-right: 0;">
-                  <div class="text-uniline money-iem" v-if="item?.activityPrice">
+                  <div class="text-uniline money-iem notranslate" v-if="item?.activityPrice">
                     {{ 
                       proxy?.fnComCurrency(item?.activityPrice).divide(5).format({ 
                         symbol: '', // 不显示单位
@@ -51,10 +51,10 @@
                   </div>
                 </div>
                 <!-- <div class="money-text">
-                  <div class="text-uniline money-iem">
+                  <div class="text-uniline money-iem notranslate">
                     {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                   </div>
-                  <div class="text-uniline money-iem gray">
+                  <div class="text-uniline money-iem gray notranslate">
                     {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
                   </div>
                 </div> -->

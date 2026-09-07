@@ -22,7 +22,7 @@
                 <!-- 注意409价格 -->
                 <div class="money-cont" v-if="item?.productPrice">
                   <div class="money-text">
-                    <div class="text-uniline money-iem">
+                    <div class="text-uniline money-iem notranslate">
                       <!-- <span>$</span> -->
                       {{ (item.activityPrice || item.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                     </div>

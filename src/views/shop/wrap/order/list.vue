@@ -18,7 +18,9 @@
           <div class="info info-box">
             <div class="main-title">{{ item.orderCode + ' ' + selectDictLabel(statusList, item.status) }}</div>
             <div class="text-uniline sub-title">{{ item?.createTime }}</div>
-            <div class="text-uniline price">{{ item?.realTotalPrice ? fnComCurrency(item?.realTotalPrice).divide(100).format() : '0' }}</div>
+            <div class="text-uniline price notranslate">
+              {{ item?.realTotalPrice ? fnComCurrency(item?.realTotalPrice).divide(100).format() : '0' }}
+            </div>
           </div>
           <div class="cursor pay-btn" v-if="item.status == 1 && (item?.payType == 4 || item?.payType == 7)" @click.stop="fnPay(item)">
             {{ $t('orderList.payBtn') }}

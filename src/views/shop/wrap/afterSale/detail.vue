@@ -45,7 +45,7 @@
                     <p class="text-uniline">
                       {{ item?.productModel || '' }} <span>QTY: {{ item?.count || '' }}</span>
                     </p>
-                    <div class="text-uniline selection-detail" style="margin-top: 5px;">
+                    <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                       <span v-for="itemTwo in item?.productSelectionVoList || []" :key="itemTwo?.id">
                         {{ itemTwo?.selectionKey }}: {{ itemTwo?.selectionValue }}
                         {{ itemTwo?.selectionPrice ? `(${ proxy?.fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
@@ -91,10 +91,16 @@
         <el-collapse-item title="Bill details" name="2">
           <div>
             <div class="after-sale-box">
-              <div class="com-basic-item"><span>Accessory Fee</span>{{ proxy?.fnComCurrency(detailObj?.pgPrice || 0).divide(100).format() }}</div>
-              <div class="com-basic-item"><span>Freight</span>{{ proxy?.fnComCurrency(detailObj?.ysPrice || 0).divide(100).format() }}</div>
-              <div class="com-basic-item"><span>Service Fee</span>{{ proxy?.fnComCurrency(detailObj?.fwPrice || 0).divide(100).format() }}</div>
-              <div class="com-basic-item">
+              <div class="com-basic-item notranslate">
+                <span>Accessory Fee</span>{{ proxy?.fnComCurrency(detailObj?.pgPrice || 0).divide(100).format() }}
+              </div>
+              <div class="com-basic-item notranslate">
+                <span>Freight</span>{{ proxy?.fnComCurrency(detailObj?.ysPrice || 0).divide(100).format() }}
+              </div>
+              <div class="com-basic-item notranslate">
+                <span>Service Fee</span>{{ proxy?.fnComCurrency(detailObj?.fwPrice || 0).divide(100).format() }}
+              </div>
+              <div class="com-basic-item notranslate">
                 <span>Total</span>
                 {{ proxy?.fnComCurrency((((parseFloat(detailObj?.pgPrice) || 0) + (parseFloat(detailObj?.ysPrice) || 0) + (parseFloat(detailObj?.fwPrice) || 0)).toFixed() || 0)).divide(100).format() }}
               </div>

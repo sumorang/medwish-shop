@@ -19,7 +19,7 @@
         </div>
 
         <div class="mt-4 flex items-center">
-          <div class="bg-green-100 text-green-800 px-3 py-1.5 rounded-lg text-sm font-medium">
+          <div class="bg-green-100 text-green-800 px-3 py-1.5 rounded-lg text-sm font-medium notranslate">
             {{ proxy?.fnComCurrency((userStore?.pointsCount || 0)).divide(20).format() }}
           </div>
           <div class="text-gray-500 text-sm ml-3">Available for withdrawal</div>
@@ -202,7 +202,7 @@
           <div v-if="parseFloat(index + '') < 3" class="border-b border-gray-100 py-3 last:border-0">
             <div class="flex justify-between items-start">
               <div>
-                <div class="font-medium">
+                <div class="font-medium notranslate">
                   {{ proxy?.fnComCurrency(item?.money || 0).divide(100).format() }}
                 </div>
                 <div class="text-sm text-gray-500">{{ item?.createTime || '-' }}</div>

@@ -31,7 +31,9 @@
                 <el-col :span="10">{{ $t("orderCom.orderIdStr") }}: {{ item?.orderCode || '' }}</el-col>
                 <el-col :span="8">
                   {{ $t("orderCom.grandTotalStr") }}:
-                  {{ proxy?.fnComCurrency(item?.detailObj?.realTotalPrice || item?.realTotalPrice || 0).divide(100).format() }}
+                  <span class="notranslate">
+                    {{ proxy?.fnComCurrency(item?.detailObj?.realTotalPrice || item?.realTotalPrice || 0).divide(100).format() }}
+                  </span>
                 </el-col>
                 <el-col :span="6">{{ $t("orderCom.orderTotalStr") }}: {{ item?.allCount || '' }}</el-col>
               </el-row>
@@ -84,7 +86,7 @@
                 <div class="info">
                   <div class="text-uniline-two main-title">{{ itemTwo?.productName || '' }}</div>
                   <div class="text-uniline sub-title">{{ itemTwo?.productModel || '' }}</div>
-                  <div class="text-uniline selection-detail" style="margin-top: 5px;">
+                  <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                     <span v-for="itemThree in itemTwo?.productSelectionVoList || []" :key="itemThree?.id">
                       {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue }}
                       {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
@@ -93,7 +95,7 @@
                 </div>
               </div>
               <div class="shopping-money-box">
-                <div class="text-uniline price">
+                <div class="text-uniline price notranslate">
                   {{ itemTwo?.price ? proxy?.fnComCurrency((Number(itemTwo?.price) + Number(itemTwo?.selectionPrice || 0)).toFixed(0)).divide(100).format() : '0' }}
                 </div>
                 <div class="text-uniline save">QTY: {{ itemTwo?.count || '' }}</div>
@@ -122,7 +124,7 @@
               <el-col :span="7">
                 <div class="order-detail-info-item">
                   <!-- <h3>{{ $t("orderCom.partsPriceStr") }}</h3>
-                  <p>{{ fnComCurrency(item?.detailObj?.totalSelectionPrice || 0).divide(100).format() }}</p> -->
+                  <p class="notranslate">{{ fnComCurrency(item?.detailObj?.totalSelectionPrice || 0).divide(100).format() }}</p> -->
                   <h3>{{ $t("orderCom.shippingTitStr") }}</h3>
                   <p>{{ item?.detailObj?.dvyTypeLabel || '' }}</p>
                   <h3>{{ $t("orderCom.paymentTitStr") }}</h3>
@@ -160,6 +162,7 @@
                     </el-col>
                     <el-col :span="14">
                       <p
+                        class="notranslate"
                         @click.stop="copyText(((parseFloat(item?.detailObj?.realTotalPrice) || 0) / 100).toFixed(2))"
                         style="text-align: right;font-size: 16px;color: #f86339;font-weight: 600;cursor: pointer;"
                       >
@@ -174,19 +177,25 @@
                     </el-col>
                     <el-col :span="14">
                       <p style="text-align: right;" v-if="item?.detailObj?.status == 7">{{ item?.detailObj?.deliveryWayObj?.shipping || '-' }}</p>
-                      <p style="text-align: right;" v-else>{{ proxy?.fnComCurrency(item?.detailObj?.shipping || 0).divide(100).format() }}</p>
+                      <p class="notranslate" style="text-align: right;" v-else>
+                        {{ proxy?.fnComCurrency(item?.detailObj?.shipping || 0).divide(100).format() }}
+                      </p>
                     </el-col>
                     <el-col :span="10">
                       <p style="color: #000;">{{ $t("orderCom.partsPriceStr") }}</p>
                     </el-col>
                     <el-col :span="14">
-                      <p style="text-align: right;">{{ proxy?.fnComCurrency(item?.detailObj?.totalSelectionPrice || 0).divide(100).format() }}</p>
+                      <p class="notranslate" style="text-align: right;">
+                        {{ proxy?.fnComCurrency(item?.detailObj?.totalSelectionPrice || 0).divide(100).format() }}
+                      </p>
                     </el-col>
                     <el-col :span="10">
                       <p style="color: #000;">{{ $t('orderCom.subtotalStr') }}</p>
                     </el-col>
                     <el-col :span="14">
-                      <p style="text-align: right;">{{ proxy?.fnComCurrency(item?.detailObj?.subtotal || 0).divide(100).format() }}</p>
+                      <p class="notranslate" style="text-align: right;">
+                        {{ proxy?.fnComCurrency(item?.detailObj?.subtotal || 0).divide(100).format() }}
+                      </p>
                     </el-col>
                     <el-col :span="10" v-if="item?.discount && item?.discount != 1">
                       <p style="color: #000;">Discount</p>
@@ -200,7 +209,7 @@
                         <p style="color: #000;">Points</p>
                       </el-col>
                       <el-col :span="14" v-if="item?.detailObj?.usePoint">
-                        <p style="text-align: right;">
+                        <p class="notranslate" style="text-align: right;">
                           -
                           {{
                             proxy?.fnComCurrency(item?.detailObj?.usePoint || 0).format({ 
@@ -219,7 +228,7 @@
                         <p style="color: #000;">Points</p>
                       </el-col>
                       <el-col :span="14" v-if="item?.detailObj?.usePoint">
-                        <p style="text-align: right;">
+                        <p class="notranslate" style="text-align: right;">
                           -
                           {{
                             proxy?.fnComCurrency(item?.detailObj?.usePoint || 0).format({ 
