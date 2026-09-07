@@ -147,12 +147,29 @@ const showLive = ref('' as any);
 // }
 // fnGetAddr();
 
+// 路由问题处理
+function getQueryParam(paramName) {
+  let search = window.location.search.slice(1);
+  if (!search) return null;
+  const params = {};
+  search.split('&').forEach(item => {
+    const arr = item.split('=');
+    const key = decodeURIComponent(arr[0]);
+    const val = decodeURIComponent(arr.slice(1).join('='));
+    params[key] = val;
+  });
+  return params[paramName] ?? null;
+}
+
 
 onMounted(() => {
+  const utmsource = getQueryParam('utmsource');
+  const utmmedium = getQueryParam('utmmedium');
+  const utmcampaign = getQueryParam('utmcampaign');
   trackSource(route?.path, {
-    utmSource: route?.query?.utmsource || '',
-    utmMedium: route?.query?.utmmedium || '',
-    utmCampaign: route?.query?.utmcampaign || '',
+    utmSource: route?.query?.utmsource || utmsource || '',
+    utmMedium: route?.query?.utmmedium || utmmedium || '',
+    utmCampaign: route?.query?.utmcampaign || utmcampaign || '',
   }, route?.query || {});
   //
   appStore.changeRegisterShow(true)
