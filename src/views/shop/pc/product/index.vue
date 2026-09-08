@@ -724,15 +724,15 @@ const fnGetSeoData = async () => {
   document.head.appendChild(schemaScript);
 }
 //
-onMounted(async () => {
-  await fnGetSeoData();
-  //
-  fnInit();
-  if(route?.query?.brandFlag) {
-    fnGetBrandObj();
-    fnGetBrandTagList();
-  }
-});
+// onMounted(async () => {
+//   await fnGetSeoData();
+//   //
+//   fnInit();
+//   if(route?.query?.brandFlag) {
+//     fnGetBrandObj();
+//     fnGetBrandTagList();
+//   }
+// });
 onUnmounted(() => {
   if (schemaScript) schemaScript.remove();
 });
@@ -789,6 +789,16 @@ watch(() => userStore.token, (val) => {
     getList();
   }
 }, { deep: true });
+// id - 刷新
+watch(() => routeQueryId.value, async (val) => {
+  await fnGetSeoData();
+  //
+  fnInit();
+  if(route?.query?.brandFlag) {
+    fnGetBrandObj();
+    fnGetBrandTagList();
+  }
+}, { deep: true, immediate: true });
 </script>
 
 <style lang="scss" scoped>
