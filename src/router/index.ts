@@ -172,6 +172,43 @@ export const constantRoutes: RouteOption[] = [
               bubbleFlag: true
             }
           },
+          // 2026.9 - 采购节活动
+          {
+            path: '/purchase',
+            component: () => import('@/views/shop/adapt/purchase/index.vue'),
+            name: 'purchase',
+            meta: {
+              title: 'Purchase | Medwish.com',
+              icon: 'dashboard'
+            }
+          },
+          {
+            path: '/purchase-freeshipping',
+            component: () => import('@/views/shop/adapt/purchase/freeshipping.vue'),
+            name: 'purchaseFreeshipping',
+            meta: {
+              title: 'Purchase Free Shipping | Medwish.com',
+              icon: 'dashboard'
+            }
+          },
+          {
+            path: '/purchase-bundledeals',
+            component: () => import('@/views/shop/adapt/purchase/bundledeals.vue'),
+            name: 'purchaseBundledeals',
+            meta: {
+              title: 'Purchase Bundle Deals | Medwish.com',
+              icon: 'dashboard'
+            }
+          },
+          {
+            path: '/purchase-discount',
+            component: () => import('@/views/shop/adapt/purchase/discount.vue'),
+            name: 'purchaseDiscount',
+            meta: {
+              title: 'Purchase Discount | Medwish.com',
+              icon: 'dashboard'
+            }
+          },
           {
             path: '/search',
             component: () => import('@/views/shop/wrap/searchView.vue'),

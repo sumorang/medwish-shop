@@ -527,18 +527,44 @@
           </div>
         </div>
         <!-- 积分 - 钱 -->
-        <div class="btn-right">
-          <template v-if="route?.query?.pointexchangeFlag">
-            <!-- 到订单结算页 -->
-            <span class="pay-btn" @click="fnSettlement('pointexchangeFlag')">{{ $t('product.checkFooterStr') }}</span>
+        <!-- 秒杀判断 -->
+        <template v-if="productDetailObj?.activityVo?.activityAttr == 4">
+          <template v-if="userStore?.token">
+            <div class="btn-right" v-if="status === 'plan'">
+              <span class="pay-btn">Wait a moment</span>
+            </div>
+            <div class="btn-right" v-else-if="status === 'pre'">
+              <span class="pay-btn">
+                <span>Countdown: </span>
+                <span>{{ timeObj.h }}</span>
+                <span>:</span>
+                <span>{{ timeObj.m }}</span>
+                <span>:</span>
+                <span>{{ timeObj.s }}</span>
+              </span>
+            </div>
+            <div class="btn-right" v-else-if="status === 'on'">
+              <span class="pay-btn" @click="fnSettlement">{{ $t('product.checkFooterStr') }}</span>
+            </div>
+            <div class="btn-right" v-else>
+              <span class="pay-btn" style="opacity: 0.6;">Sold out</span>
+            </div>
           </template>
-          <template v-else>
-            <!-- 在购物车加，但不跳转至购物车 -->
-            <span class="add-btn" @click="fnAddShopCart">{{ $t('product.cartFooterStr') }}</span>
-            <!-- 到订单结算页 -->
-            <span class="pay-btn" @click="fnSettlement">{{ $t('product.checkFooterStr') }}</span>
-          </template>
-        </div>
+        </template>
+        <template v-else>
+          <div class="btn-right">
+            <template v-if="route?.query?.pointexchangeFlag">
+              <!-- 到订单结算页 -->
+              <span class="pay-btn" @click="fnSettlement('pointexchangeFlag')">{{ $t('product.checkFooterStr') }}</span>
+            </template>
+            <template v-else>
+              <!-- 在购物车加，但不跳转至购物车 -->
+              <span class="add-btn" @click="fnAddShopCart">{{ $t('product.cartFooterStr') }}</span>
+              <!-- 到订单结算页 -->
+              <span class="pay-btn" @click="fnSettlement">{{ $t('product.checkFooterStr') }}</span>
+            </template>
+          </div>
+        </template>
       </div>
     </div>
     <div class="btn-box footer quotation-box" v-else-if="userStore?.token">
@@ -1012,8 +1038,56 @@ const fnGetSeoData = async (id) => {
     document.head.appendChild(schemaScript);
   })
 }
+// 秒杀活动
+const timeObj = reactive({
+  h: '00',
+  m: '00',
+  s: '00'
+})
+const status = ref('pre') // pre预热 / on抢购中 / sold售罄
+let timer = null as any;
+function calcTime() {
+  const now = moment()
+  // 每天 09:00倒计时、10:00开始、10:10结束
+  const today9 = moment().hour(9).minute(0).second(0).valueOf()
+  const today10 = moment().hour(10).minute(0).second(0).valueOf()
+  const today10_10 = moment().hour(10).minute(10).second(0).valueOf()
+
+  const nowTs = now.valueOf()
+
+  if (nowTs >= today10_10) {
+    // 10:10之后售罄
+    status.value = 'sold'
+    clearInterval(timer)
+    return
+  } else if (nowTs >= today10) {
+    // 10:00 ~10:10 抢购中
+    status.value = 'on'
+    return
+  } else if (nowTs >= today9) {
+    // 09:00 ~10:00 预热倒计时
+    status.value = 'pre'
+    const diff = today10 - nowTs
+    const dur = moment.duration(diff)
+    timeObj.h = String(dur.hours()).padStart(2, '0')
+    timeObj.m = String(dur.minutes()).padStart(2, '0')
+    timeObj.s = String(dur.seconds()).padStart(2, '0')
+  } else {
+    // 09:00之前
+    status.value = 'plan'
+    const diff = today10 - nowTs
+    const dur = moment.duration(diff)
+    timeObj.h = String(dur.hours()).padStart(2, '0')
+    timeObj.m = String(dur.minutes()).padStart(2, '0')
+    timeObj.s = String(dur.seconds()).padStart(2, '0')
+  }
+}
 //
 onMounted(async () => {
+  // 秒杀
+  calcTime();
+  timer = setInterval(calcTime, 1000);
+  //
   await fnGetSeoData(routeQueryId.value);
   //
   if(route?.query?.pointexchangeFlag) userStore?.fnPointsCount();
@@ -1025,6 +1099,7 @@ onMounted(async () => {
   }
 });
 onUnmounted(() => {
+  clearInterval(timer);
   if (schemaScript) schemaScript.remove();
 });
 </script>

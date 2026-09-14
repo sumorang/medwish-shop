@@ -45,7 +45,11 @@ const whiteList = [
   '/tribute-announcement',
   '/401',
   '/404',
-  '/start'
+  '/start',
+  '/purchase',
+  '/purchase-freeshipping',
+  '/purchase-bundledeals',
+  '/purchase-discount'
 ];
 const whiteListName = ['news', 'newsDetail', 'hospitalProjectsRegister', 'product', 'solution', 'productSolution', 'productDetail'];
 const pcNoList = [

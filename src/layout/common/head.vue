@@ -1220,7 +1220,7 @@ onMounted(() => {
     }
   }
   .com-head-perch {
-    height: 149px;
+    height: 154px;
   }
 }
 @media (max-width: 1100px) {

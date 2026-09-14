@@ -286,26 +286,62 @@
           </div>
           <!-- 按钮 -->
           <!-- 积分 - 钱 -->
-          <div class="btn-box" v-if="userStore?.token && productDetailObj?.productPrice">
-            <template v-if="route?.query?.pointexchangeFlag">
-              <div class="btn-item plain" @click="fnSettlement('pointexchangeFlag')">
-                <van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}
+          <!-- 秒杀判断 -->
+          <template v-if="productDetailObj?.activityVo?.activityAttr == 4">
+            <template v-if="userStore?.token">
+              <div class="btn-box" v-if="status === 'plan'">
+                <div class="btn-item plain" style="cursor: no-drop;">Wait a moment</div>
+              </div>
+              <div class="btn-box" v-else-if="status === 'pre'">
+                <div class="btn-item plain" style="cursor: no-drop;">
+                  <span>Countdown: </span>
+                  <span>{{ timeObj.h }}</span>
+                  <span>:</span>
+                  <span>{{ timeObj.m }}</span>
+                  <span>:</span>
+                  <span>{{ timeObj.s }}</span>
+                </div>
+              </div>
+              <div class="btn-box" v-else-if="status === 'on'">
+                <div class="btn-item plain" @click="fnSettlement"><van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}</div>
+              </div>
+              <div class="btn-box" v-else>
+                <div class="btn-item plain" style="opacity: 0.6;cursor: no-drop;">Sold out</div>
               </div>
             </template>
             <template v-else>
-              <div class="btn-item red" @click="fnAddShopCart"><van-icon name="debit-pay" />{{ $t('product.cartFooterStr') }}</div>
-              <div class="btn-item plain" @click="fnSettlement"><van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}</div>
+              <div class="btn-box">
+                <div class="btn-item red" @click="dialogStore.fnDialogLogin">
+                  <van-icon name="debit-pay" />{{ $t("common.loginToViewThePriceStr") }}
+                </div>
+                <div class="btn-item plain" @click.stop="fnQuotation(productDetailObj)"><van-icon name="debit-pay" />Get Quotation</div>
+              </div>
             </template>
-          </div>
-          <div class="btn-box" v-else-if="userStore?.token">
-            <div style="width: 100%;" class="btn-item plain" @click.stop="fnQuotation(productDetailObj)">
-              <van-icon name="debit-pay" />Get Quotation
+          </template>
+          <template v-else>
+            <div class="btn-box" v-if="userStore?.token && productDetailObj?.productPrice">
+              <template v-if="route?.query?.pointexchangeFlag">
+                <div class="btn-item plain" @click="fnSettlement('pointexchangeFlag')">
+                  <van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}
+                </div>
+              </template>
+              <template v-else>
+                <div class="btn-item red" @click="fnAddShopCart"><van-icon name="debit-pay" />{{ $t('product.cartFooterStr') }}</div>
+                <div class="btn-item plain" @click="fnSettlement"><van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}</div>
+              </template>
             </div>
-          </div>
-          <div class="btn-box" v-else>
-            <div class="btn-item red" @click="dialogStore.fnDialogLogin"><van-icon name="debit-pay" />{{ $t("common.loginToViewThePriceStr") }}</div>
-            <div class="btn-item plain" @click.stop="fnQuotation(productDetailObj)"><van-icon name="debit-pay" />Get Quotation</div>
-          </div>
+            <div class="btn-box" v-else-if="userStore?.token">
+              <div style="width: 100%;" class="btn-item plain" @click.stop="fnQuotation(productDetailObj)">
+                <van-icon name="debit-pay" />Get Quotation
+              </div>
+            </div>
+            <div class="btn-box" v-else>
+              <div class="btn-item red" @click="dialogStore.fnDialogLogin">
+                <van-icon name="debit-pay" />{{ $t("common.loginToViewThePriceStr") }}
+              </div>
+              <div class="btn-item plain" @click.stop="fnQuotation(productDetailObj)"><van-icon name="debit-pay" />Get Quotation</div>
+            </div>
+          </template>
           <!-- 港口 -->
           <div class="other-info-box" style="margin-top: 20px;">
             <div class="other-info-item" style="color: #000;" v-if="productDetailObj?.port">
@@ -1061,8 +1097,56 @@ const fnGetSeoData = async (id) => {
     document.head.appendChild(schemaScript);
   })
 }
+// 秒杀活动
+const timeObj = reactive({
+  h: '00',
+  m: '00',
+  s: '00'
+})
+const status = ref('pre') // pre预热 / on抢购中 / sold售罄
+let timer = null as any;
+function calcTime() {
+  const now = moment()
+  // 每天 09:00倒计时、10:00开始、10:10结束
+  const today9 = moment().hour(9).minute(0).second(0).valueOf()
+  const today10 = moment().hour(10).minute(0).second(0).valueOf()
+  const today10_10 = moment().hour(10).minute(10).second(0).valueOf()
+
+  const nowTs = now.valueOf()
+
+  if (nowTs >= today10_10) {
+    // 10:10之后售罄
+    status.value = 'sold'
+    clearInterval(timer)
+    return
+  } else if (nowTs >= today10) {
+    // 10:00 ~10:10 抢购中
+    status.value = 'on'
+    return
+  } else if (nowTs >= today9) {
+    // 09:00 ~10:00 预热倒计时
+    status.value = 'pre'
+    const diff = today10 - nowTs
+    const dur = moment.duration(diff)
+    timeObj.h = String(dur.hours()).padStart(2, '0')
+    timeObj.m = String(dur.minutes()).padStart(2, '0')
+    timeObj.s = String(dur.seconds()).padStart(2, '0')
+  } else {
+    // 09:00之前
+    status.value = 'plan'
+    const diff = today10 - nowTs
+    const dur = moment.duration(diff)
+    timeObj.h = String(dur.hours()).padStart(2, '0')
+    timeObj.m = String(dur.minutes()).padStart(2, '0')
+    timeObj.s = String(dur.seconds()).padStart(2, '0')
+  }
+}
 //
 onMounted(async () => {
+  // 秒杀
+  calcTime();
+  timer = setInterval(calcTime, 1000);
+  //
   await fnGetSeoData(routeQueryId.value);
   //
   if(route?.query?.pointexchangeFlag) userStore?.fnPointsCount();
@@ -1074,6 +1158,7 @@ onMounted(async () => {
   }
 });
 onUnmounted(() => {
+  clearInterval(timer);
   if (schemaScript) schemaScript.remove();
 });
 // token - 刷新
