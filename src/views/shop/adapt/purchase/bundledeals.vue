@@ -21,7 +21,7 @@
             :key="item?.id"
           >
             <div class="b-img">
-              <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
+              <div style="width: 100%;height: 250px;overflow: hidden;background-color: #fff;">
                 <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <span class="b-badge">View Package Contents</span>
@@ -555,12 +555,20 @@ footer a:hover{color:#fff}
   .price-was {
     display: inline-block;
     vertical-align: top;
-    max-width: 50%;
+    max-width: calc(50% - 25px);
     padding-right: 3px;
     box-sizing: border-box;
   }
   .price-was {
     margin-top: 7px;
+  }
+}
+#zone-ship {
+  .price-row {
+    .price-now,
+    .price-was {
+      max-width: 50%;
+    }
   }
 }
 .b-price {
@@ -592,5 +600,8 @@ footer a:hover{color:#fff}
   padding: 10px;
   border-radius: 9px;
   transition: 0.15s;
+}
+.pcard .thumb {
+  background: #fff;
 }
 </style>

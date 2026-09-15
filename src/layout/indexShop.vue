@@ -85,6 +85,13 @@
       v-show="scrollY > 0"
       @click="fnScrollTop"
     ></div>
+    <!-- 采购节 -->
+    <template v-if="route?.name != 'purchase' && appStore.winW > proxy?.$winW">
+      <div class="top-fixed-cont-left" v-if="cgjFlag">
+        <el-icon @click.stop="cgjFlag = false" class="transition-3 close-btn"><CloseBold /></el-icon>
+        <img @click.stop="router.push('/purchase')" src="@/assets/images/cgj.png" />
+      </div>
+    </template>
   </div>
 </template>
 
@@ -221,6 +228,8 @@ const fnDialogSubscribe = () => {
     width: "624px",
   })
 }
+// 采购节
+const cgjFlag = ref(true as boolean);
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll);
@@ -355,6 +364,32 @@ onUnmounted(() => {
           color: var(--theme-green);
         }
       }
+    }
+  }
+}
+.top-fixed-cont-left {
+  cursor: pointer;
+  position: fixed;
+  z-index: 999;
+  bottom: 10%;
+  left: 5px;
+  width: 120px;
+  height: auto;
+  img {
+    width: 100%;
+  }
+  .close-btn {
+    position: absolute;
+    z-index: 99;
+    top: 0;
+    right: 0;
+    font-size: 16px;
+    color: #000;
+    opacity: 0;
+  }
+  &:hover {
+    .close-btn {
+      opacity: 0.6;
     }
   }
 }

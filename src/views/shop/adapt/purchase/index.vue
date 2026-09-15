@@ -66,12 +66,16 @@
     <el-affix target=".content-box" :offset="appStore?.winW > 750 ? (appStore?.winW > 1000 ? 117 : 154) : 'none'">
       <nav class="anchor-nav" id="anchorNav">
         <div class="wrap">
-          <a class="anchor-pill hot" href="#daily-flash">⚡ Daily Flash</a>
-          <a class="anchor-pill" href="#zone-ship">🚚 Free Shipping Hot Items</a>
-          <a class="anchor-pill" href="#zone-bundle">📦 Bundle Zone</a>
+          <a :class="(tableListSeckill && tableListSeckill?.length > 0) ? '' : 'idnone'" class="anchor-pill hot" href="#daily-flash">
+            ⚡ Daily Flash
+          </a>
+          <a :class="(tableListFree && tableListFree?.length > 0) ? '' : 'idnone'" class="anchor-pill" href="#zone-ship">
+            🚚 Free Shipping Hot Items
+          </a>
+          <a :class="(tableListBundle && tableListBundle?.length > 0) ? '' : 'idnone'" class="anchor-pill" href="#zone-bundle">📦 Bundle Zone</a>
           <a class="anchor-pill" href="#zone-discount">32% OFF</a>
           <a class="anchor-pill" href="#zone-discount">27% OFF</a>
-          <a class="anchor-pill" href="#zone-discount">22% OFF</a>
+          <a class="anchor-pill" href="#zone-discount">20% OFF</a>
           <a class="anchor-pill" href="#zone-how">How to Order</a>
           <a class="anchor-pill" href="#zone-faq">FAQ</a>
         </div>
@@ -80,7 +84,11 @@
   </template>
 
   <!-- ======= ZONE 1: FREE SHIPPING ======= -->
-  <section class="zone zone-ship" id="zone-ship">
+  <section
+    :class="(tableListFree && tableListFree?.length > 0) || (tableListSeckill && tableListSeckill?.length > 0) ? '' : 'idnone'"
+    class="zone zone-ship"
+    id="zone-ship"
+  >
     <div class="wrap">
       <template v-if="tableListFree && tableListFree?.length > 0">
         <div class="zone-head">
@@ -98,12 +106,12 @@
             proxy?.fnOpenRoute(routeData);
           }"
           >
-            View all 20 free-shipping items →
+            View all →
           </a>
         </div>
         <div class="ship-note">📍 Free shipping to 5 designated countries</div>
       </template>
-      <div class="flash-strip" id="daily-flash">
+      <div class="flash-strip" id="daily-flash" :class="(tableListSeckill && tableListSeckill?.length > 0) ? '' : 'idnone'">
         <template v-if="tableListSeckill && tableListSeckill?.length > 0">
           <div class="flash-head">
             <h3>⚡ Daily Flash Deals</h3>
@@ -118,7 +126,7 @@
               :key="item?.id"
             >
               <div class="ph">
-                <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
+                <div style="width: 100%;height: 165px;overflow: hidden;background-color: #fff;">
                   <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                 </div>
                 <span class="flash-badge">FLASH</span>
@@ -172,7 +180,7 @@
             :key="item?.id"
           >
             <div class="thumb">
-              <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
+              <div style="width: 100%;height: 210px;overflow: hidden;background-color: #fff;">
                 <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="badge-row">
@@ -210,7 +218,7 @@
   </section>
 
   <!-- ======= ZONE 2: BUNDLES ======= -->
-  <section class="zone zone-bundle" id="zone-bundle">
+  <section :class="(tableListBundle && tableListBundle?.length > 0) ? '' : 'idnone'" class="zone zone-bundle" id="zone-bundle">
     <div class="wrap" v-if="tableListBundle && tableListBundle?.length > 0">
       <div class="zone-head">
         <div>
@@ -241,7 +249,7 @@
           :key="item?.id"
         >
           <div class="b-img">
-            <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
+            <div style="width: 100%;height: 250px;overflow: hidden;background-color: #fff;">
               <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
             </div>
             <span class="b-badge">View Package Contents</span>
@@ -282,13 +290,13 @@
 
   <!-- ======= ZONE 3: DISCOUNT TIERS ======= -->
   <section class="zone zone-discount" id="zone-discount">
-    <div class="wrap" v-if="tableListDiscount && tableListDiscount?.length > 0">
+    <div class="wrap">
       <div class="zone-head">
         <div>
           <span class="zone-kicker">Zone 03 · Tiered Discounts</span>
           <h2 class="zone-title">Single-Item Deals by Discount Tier</h2>
           <p class="zone-desc">
-            Clear 32% / 27% / 22% tiers with unified badge components — original price, deal price and discount all visible on the card.
+            Clear 32% / 27% / 20% tiers with unified badge components — original price, deal price and discount all visible on the card.
           </p>
         </div>
         <a
@@ -309,7 +317,7 @@
           v-for="item in discountTabsList"
           :key="item?.value"
         >
-          {{ item?.label || '' }}<small>{{ item?.disc }}</small>
+          {{ item?.label || '' }}
         </button>
       </div>
 
@@ -321,7 +329,7 @@
           :key="item?.id"
         >
           <div class="thumb">
-            <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
+            <div style="width: 100%;height: 210px;overflow: hidden;background-color: #fff;">
               <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
             </div>
             <div class="badge-row" v-if="tableObjDiscount?.discount">
@@ -495,10 +503,10 @@
           </div>
         </div>
         <div class="faq-item" @click="faqObj[1] = !faqObj[1]" :class="faqObj[1] ? 'open' : ''">
-          <button class="faq-q">How do the 32% / 27% / 22% discounts work?<span class="chev">▾</span></button>
+          <button class="faq-q">How do the 32% / 27% / 20% discounts work?<span class="chev">▾</span></button>
           <div class="faq-a">
             <div>
-              Each item in the festival belongs to one discount tier — 32%, 27% or 22% — shown as a red badge on the card. The deal price is final —
+              Each item in the festival belongs to one discount tier — 32%, 27% or 20% — shown as a red badge on the card. The deal price is final —
               no coupon needed, and the same price carries through the product page, cart and checkout automatically. Daily flash items are extra
               limited-time picks that ship together with your order.
             </div>
@@ -713,7 +721,7 @@ const discountTabsList = ref([
     value: '21',
   },
   {
-    label: '22% OFF',
+    label: '20% OFF',
     disc: '160+ items',
     value: '20'
   }
@@ -1245,12 +1253,20 @@ footer a:hover{color:#fff}
   .price-was {
     display: inline-block;
     vertical-align: top;
-    max-width: 50%;
+    max-width: calc(50% - 25px);
     padding-right: 3px;
     box-sizing: border-box;
   }
   .price-was {
     margin-top: 7px;
+  }
+}
+#zone-ship {
+  .price-row {
+    .price-now,
+    .price-was {
+      max-width: 50%;
+    }
   }
 }
 .b-price {
@@ -1282,5 +1298,11 @@ footer a:hover{color:#fff}
   padding: 10px;
   border-radius: 9px;
   transition: 0.15s;
+}
+.idnone {
+  display: none !important;
+}
+.pcard .thumb {
+  background: #fff;
 }
 </style>

@@ -140,9 +140,19 @@
 
   <!--  -->
   <div class="scroll-top-box">
-    <div class="cursor scroll-top" style="margin-bottom: 8px;" v-if="canInstall" @click="install">
+    <template v-if="route?.name != 'purchase'">
+      <div
+        class="cursor scroll-top"
+        style="margin-bottom: 8px;width: 60px;height: auto;background-color: transparent;margin-left: -10px;position: relative;"
+        v-if="cgjFlag"
+      >
+        <el-icon @click.stop="cgjFlag = false" class="transition-3 close-btn"><CloseBold /></el-icon>
+        <img @click.stop="router.push('/purchase')" style="width: 100%;" src="@/assets/images/cgj.png" />
+      </div>
+    </template>
+    <!-- <div class="cursor scroll-top" style="margin-bottom: 8px;" v-if="canInstall" @click="install">
       <el-icon><Menu /></el-icon>
-    </div>
+    </div> -->
     <div
       class="cursor scroll-top"
       @click="() => {
@@ -165,6 +175,7 @@ import { usePwaInstall } from '@/composables/usePwaInstall';
 const { canInstall, install } = usePwaInstall();
 const { locale } = useI18n();
 const appStore = useAppStore();
+const route = useRoute();
 const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
@@ -293,6 +304,8 @@ const changeLang = (lang: any, start: any = '') => {
   combo.value = lang;
   combo.dispatchEvent(new Event('change'));
 };
+// 采购节
+const cgjFlag = ref(true as boolean);
 
 onMounted(() => {
   // 语言
@@ -584,5 +597,14 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+.close-btn {
+  position: absolute;
+  z-index: 99;
+  top: 0;
+  right: 0;
+  font-size: 16px;
+  color: #000;
+  opacity: 0.6;
 }
 </style>
