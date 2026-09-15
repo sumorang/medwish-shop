@@ -82,128 +82,136 @@
   <!-- ======= ZONE 1: FREE SHIPPING ======= -->
   <section class="zone zone-ship" id="zone-ship">
     <div class="wrap">
-      <div class="zone-head">
-        <div>
-          <span class="zone-kicker">Zone 01 · Free Shipping</span>
-          <h2 class="zone-title">Best Sellers, Shipped Free</h2>
-          <p class="zone-desc">Self-checkout friendly SKUs with the Free Shipping promise right on the card — no surprises after the product page.</p>
-        </div>
-        <a
-          class="zone-link"
-          @click="() => {
+      <template v-if="tableListFree && tableListFree?.length > 0">
+        <div class="zone-head">
+          <div>
+            <span class="zone-kicker">Zone 01 · Free Shipping</span>
+            <h2 class="zone-title">Best Sellers, Shipped Free</h2>
+            <p class="zone-desc">
+              Self-checkout friendly SKUs with the Free Shipping promise right on the card — no surprises after the product page.
+            </p>
+          </div>
+          <a
+            class="zone-link"
+            @click="() => {
             let routeData = router.resolve({ path: '/purchase-freeshipping' });
             proxy?.fnOpenRoute(routeData);
           }"
-        >
-          View all 20 free-shipping items →
-        </a>
-      </div>
-      <div class="ship-note">📍 Free shipping to 5 designated countries</div>
-      <div class="flash-strip" href="daily-flash">
-        <div class="flash-head">
-          <h3>⚡ Daily Flash Deals</h3>
-          <span class="flash-tag">Limited-Time · Ships With Your Order</span>
-          <span class="flash-sub"> 4 rotating SKUs daily · while stock lasts </span>
+          >
+            View all 20 free-shipping items →
+          </a>
         </div>
-        <div class="flash-grid" v-loading="loadingSeckill">
+        <div class="ship-note">📍 Free shipping to 5 designated countries</div>
+      </template>
+      <div class="flash-strip" id="daily-flash">
+        <template v-if="tableListSeckill && tableListSeckill?.length > 0">
+          <div class="flash-head">
+            <h3>⚡ Daily Flash Deals</h3>
+            <span class="flash-tag">Limited-Time · Ships With Your Order</span>
+            <span class="flash-sub"> 4 rotating SKUs daily · while stock lasts </span>
+          </div>
+          <div class="flash-grid" v-loading="loadingSeckill">
+            <article
+              class="fcard"
+              @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
+              v-for="item in tableListSeckill || []"
+              :key="item?.id"
+            >
+              <div class="ph">
+                <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
+                  <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+                </div>
+                <span class="flash-badge">FLASH</span>
+              </div>
+              <h3 class="text-uniline-two name">{{ item?.productName || '' }}</h3>
+              <span class="ship-note2">📦 Ships with your order</span>
+              <div class="text-uniline price-line">
+                <span class="text-uniline now">
+                  {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                </span>
+                <span class="text-uniline was">
+                  {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                </span>
+              </div>
+              <template v-if="userStore?.userInfo?.userId">
+                <template v-if="status === 'plan'">
+                  <button class="flash-add">Wait a moment</button>
+                </template>
+                <template v-else-if="status === 'pre'">
+                  <button class="flash-add">
+                    <span>Countdown: </span>
+                    <span>{{ timeObj.h }}</span>
+                    <span>:</span>
+                    <span>{{ timeObj.m }}</span>
+                    <span>:</span>
+                    <span>{{ timeObj.s }}</span>
+                  </button>
+                </template>
+                <template v-else-if="status === 'on'">
+                  <button @click.stop="fnSettlement(item)" class="flash-add">Grab Today's Deal</button>
+                </template>
+                <template v-else>
+                  <button class="flash-add">Sold out</button>
+                </template>
+              </template>
+              <template v-else>
+                <button v-if="appStore.winW > proxy?.$winW" class="login-add" @click.stop="dialogStore.fnDialogLogin">Login</button>
+                <button v-else class="login-add" @click.stop="router.push('/login')">Login</button>
+              </template>
+            </article>
+          </div>
+        </template>
+      </div>
+      <template v-if="tableListFree && tableListFree?.length > 0">
+        <div class="product-grid" v-loading="loadingFree">
+          <!-- card -->
           <article
-            class="fcard"
+            class="pcard"
             @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-            v-for="item in tableListSeckill || []"
+            v-for="item in tableListFree || []"
             :key="item?.id"
           >
-            <div class="ph">
+            <div class="thumb">
               <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
                 <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
-              <span class="flash-badge">FLASH</span>
+              <div class="badge-row">
+                <span class="badge ship">Free Shipping</span>
+                <span class="badge hot">Best Seller</span>
+              </div>
             </div>
-            <h3 class="text-uniline-two name">{{ item?.productName || '' }}</h3>
-            <span class="ship-note2">📦 Ships with your order</span>
-            <div class="text-uniline price-line">
-              <span class="text-uniline now">
-                {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
-              </span>
-              <span class="text-uniline was">
-                {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
-              </span>
-            </div>
-            <template v-if="userStore?.userInfo?.userId">
-              <template v-if="status === 'plan'">
-                <button class="flash-add">Wait a moment</button>
-              </template>
-              <template v-else-if="status === 'pre'">
-                <button class="flash-add">
-                  <span>Countdown: </span>
-                  <span>{{ timeObj.h }}</span>
-                  <span>:</span>
-                  <span>{{ timeObj.m }}</span>
-                  <span>:</span>
-                  <span>{{ timeObj.s }}</span>
-                </button>
-              </template>
-              <template v-else-if="status === 'on'">
-                <button @click.stop="fnSettlement(item)" class="flash-add">Grab Today's Deal</button>
+            <div class="body">
+              <h3 class="text-uniline-two name">{{ item?.productName || '' }}</h3>
+              <div class="meta">★★★★★ 5.0 · {{ item?.productModel || '' }}</div>
+              <div class="text-uniline price-row">
+                <span class="text-uniline price-now">
+                  {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                </span>
+                <span class="text-uniline price-was">
+                  {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                </span>
+              </div>
+              <template v-if="userStore?.userInfo?.userId">
+                <div class="card-actions">
+                  <button class="btn-cart" @click.stop="fnShopping(item)"><van-icon name="shopping-cart-o" />Add to Cart</button>
+                  <button class="btn-buy" @click.stop="fnSettlement(item)">Buy Now</button>
+                </div>
               </template>
               <template v-else>
-                <button class="flash-add">Sold out</button>
+                <button v-if="appStore.winW > proxy?.$winW" class="login-add" @click.stop="dialogStore.fnDialogLogin">Login</button>
+                <button v-else class="login-add" @click.stop="router.push('/login')">Login</button>
               </template>
-            </template>
-            <template v-else>
-              <button v-if="appStore.winW > proxy?.$winW" class="login-add" @click.stop="dialogStore.fnDialogLogin">Login</button>
-              <button v-else class="login-add" @click.stop="router.push('/login')">Login</button>
-            </template>
+              <a class="quote-link" @click.stop="fnQuotation(item)">Request a Quote (bulk orders)</a>
+            </div>
           </article>
         </div>
-      </div>
-      <div class="product-grid" v-loading="loadingFree">
-        <!-- card -->
-        <article
-          class="pcard"
-          @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-          v-for="item in tableListFree || []"
-          :key="item?.id"
-        >
-          <div class="thumb">
-            <div style="width: 100%;height: 100%;overflow: hidden;background-color: #fff;">
-              <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
-            </div>
-            <div class="badge-row">
-              <span class="badge ship">Free Shipping</span>
-              <span class="badge hot">Best Seller</span>
-            </div>
-          </div>
-          <div class="body">
-            <h3 class="text-uniline-two name">{{ item?.productName || '' }}</h3>
-            <div class="meta">★★★★★ 5.0 · {{ item?.productModel || '' }}</div>
-            <div class="text-uniline price-row">
-              <span class="text-uniline price-now">
-                {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
-              </span>
-              <span class="text-uniline price-was">
-                {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
-              </span>
-            </div>
-            <template v-if="userStore?.userInfo?.userId">
-              <div class="card-actions">
-                <button class="btn-cart" @click.stop="fnShopping(item)"><van-icon name="shopping-cart-o" />Add to Cart</button>
-                <button class="btn-buy" @click.stop="fnSettlement(item)">Buy Now</button>
-              </div>
-            </template>
-            <template v-else>
-              <button v-if="appStore.winW > proxy?.$winW" class="login-add" @click.stop="dialogStore.fnDialogLogin">Login</button>
-              <button v-else class="login-add" @click.stop="router.push('/login')">Login</button>
-            </template>
-            <a class="quote-link" @click.stop="fnQuotation(item)">Request a Quote (bulk orders)</a>
-          </div>
-        </article>
-      </div>
+      </template>
     </div>
   </section>
 
   <!-- ======= ZONE 2: BUNDLES ======= -->
   <section class="zone zone-bundle" id="zone-bundle">
-    <div class="wrap">
+    <div class="wrap" v-if="tableListBundle && tableListBundle?.length > 0">
       <div class="zone-head">
         <div>
           <span class="zone-kicker">Zone 02 · Bundle Deals</span>
@@ -212,7 +220,7 @@
             Each bundle is a single SKU — see exactly what's inside, add the whole package to cart, and share the same checkout as regular items.
           </p>
         </div>
-        <a
+        <!-- <a
           class="zone-link"
           @click="() => {
             let routeData = router.resolve({ path: '/purchase-bundledeals' });
@@ -220,9 +228,12 @@
           }"
         >
           View all 6 packages →
-        </a>
+        </a> -->
       </div>
-      <div class="bundle-grid" v-loading="loadingBundle">
+      <div class="bundle-content" v-loading="loadingBundle">
+        <TaocanView v-if="tableListBundle && tableListBundle?.length > 0" :bannerList="tableListBundle"></TaocanView>
+      </div>
+      <!-- <div class="bundle-grid" v-loading="loadingBundle">
         <article
           class="bcard"
           @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
@@ -265,13 +276,13 @@
             </template>
           </div>
         </article>
-      </div>
+      </div> -->
     </div>
   </section>
 
   <!-- ======= ZONE 3: DISCOUNT TIERS ======= -->
   <section class="zone zone-discount" id="zone-discount">
-    <div class="wrap">
+    <div class="wrap" v-if="tableListDiscount && tableListDiscount?.length > 0">
       <div class="zone-head">
         <div>
           <span class="zone-kicker">Zone 03 · Tiered Discounts</span>
@@ -545,6 +556,7 @@ import moment from 'moment';
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
 import NavBarView from "@/views/common/wrap/navBar.vue";
+import TaocanView from "./taocan.vue";
 import { useTransition } from '@vueuse/core';
 import { trackCartAddClick } from "@/utils/track";
 import { getProductListIndex, changeShoppingCart } from '@/api/shop/common';
@@ -676,7 +688,7 @@ const fnBundleDeals = () => {
   loadingBundle.value = true;
   getProductListIndex({
     pageNum: 1,
-    pageSize: 3,
+    pageSize: 50,
     id: 23,
     userId :userStore?.userInfo?.userId || '',
    }).then(res => {
