@@ -2,7 +2,7 @@ import router from './router';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
 import { getToken } from '@/utils/auth';
-import { trackLeave } from '@/utils/track';
+import { trackLeave, trackPage } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -83,6 +83,8 @@ router.beforeEach((to: any, from: any, next: any) => {
   if (useAppStore().winW > comWinW && pcNoList.indexOf(to.path) !== -1) {
     next({ path: '/index' });
   }
+  // 页面进入埋点
+  trackPage(from.path, from?.query || {});
   // 页面停留时长埋点
   if (from?.path && from.path !== '/' && pageEnterTimeMap.has(from.path)) {
     const enterTime = pageEnterTimeMap.get(from.path) || Date.now();

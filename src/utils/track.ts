@@ -78,12 +78,16 @@ export function trackSource(page?: string, utmObj: any = {}, extra: object = {})
 /**
  * 上报页面浏览事件
  */
-export function trackPage(page?: string, extra: object = {}) {
+export function trackPage(page?: string, extra: any = {}) {
   const payload: TrackEventData = {
     eventType: 'page',
     ...getBaseData(),
     page: page || getBaseData().page || '',
-    extraObj: extra || {}
+    extraObj: {
+      ...(extra || {}),
+      bizType: page?.indexOf('product-detail') !== -1 ? 'productId' : '',
+      bizId: extra?.id || ''
+    }
   };
   trackEvent(payload).catch(() => {});
 }
