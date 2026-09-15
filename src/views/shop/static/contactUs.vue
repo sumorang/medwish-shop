@@ -70,6 +70,13 @@
             <MessageFormWrap v-else :key="refreshMessageFormIndex" @refreshMessageForm="refreshMessageForm"></MessageFormWrap>
           </div>
         </div>
+        <p
+          :style="appStore.winW > proxy?.$winW ? 'width: 70%;' : 'width: 96%;'"
+          style="margin: 0 auto;font-size: 12px;color: #999999;line-height: 20px;text-align: center;padding: 0;"
+        >
+          The website is jointly operated by Medwish (Aoyang International Building, Yangshe Town, Zhangjiagang, Jiangsu Province) and BLUE STAR
+          TRADING LIMITED (RM C, 6/F, World Trust Tower, 50 Stanley Street, Central, HK).
+        </p>
       </div>
     </div>
   </div>

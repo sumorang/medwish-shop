@@ -164,6 +164,13 @@
           </div>
         </div>
       </div>
+      <p
+        :style="appStore.winW > proxy?.$winW ? 'width: 70%;' : 'width: 96%;'"
+        style="margin: 0 auto;font-size: 12px;color: #999999;line-height: 20px;text-align: center;padding: 0;"
+      >
+        The website is jointly operated by Medwish (Aoyang International Building, Yangshe Town, Zhangjiagang, Jiangsu Province) and BLUE STAR TRADING
+        LIMITED (RM C, 6/F, World Trust Tower, 50 Stanley Street, Central, HK).
+      </p>
     </div>
   </div>
 </template>
@@ -171,6 +178,8 @@
 <script setup lang="ts">
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { useMeta } from 'vue-meta';
+import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
 const route = useRoute();
 const router = useRouter();
 //
@@ -273,6 +282,7 @@ onUnmounted(() => {
 <style lang="scss" scoped>
 :deep.pages-about-content {
   background: rgba(250, 250, 250, 0.5);
+  padding-bottom: 80px;
   .top-image-cont {
     width: 100%;
     img {
@@ -387,7 +397,7 @@ onUnmounted(() => {
     }
   }
   .bottom-cont {
-    padding: 28px 0 132px 0;
+    padding: 28px 0 52px 0;
     &>h3 {
       margin-bottom: 4px;
       font-weight: 900;
@@ -452,6 +462,7 @@ onUnmounted(() => {
 }
 @media (max-width: 1200px) {
   :deep.pages-about-content {
+    padding-bottom: 50px;
     .pages-about-cont {
       width: 100%;
     }

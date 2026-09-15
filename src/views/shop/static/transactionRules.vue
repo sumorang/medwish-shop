@@ -126,6 +126,12 @@
           15.2. Any user who does not agree to an updated version of this Rule or Rule shall immediately terminate the use of the Order Transaction
           Rule. By ordering and executing online orders or using order trading rules, users will be deemed to have accepted and agreed to these rules.
         </p>
+        <br />
+        <p>
+          This Terms of Service shall be governed by and construed in accordance with the **law of Hong Kong Special Administrative Region**, without
+          regard to conflict of law principles. Any dispute arising out of or relating to this Agreement shall be subject to the exclusive
+          jurisdiction of the courts of Hong Kong.
+        </p>
       </div>
     </div>
   </div>
@@ -134,6 +140,8 @@
 <script setup lang="ts">
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { useMeta } from 'vue-meta';
+import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
 const route = useRoute();
 const router = useRouter();
 // seo
