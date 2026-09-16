@@ -294,7 +294,7 @@
       <div class="zone-head">
         <div>
           <span class="zone-kicker">Zone 03 · Tiered Discounts</span>
-          <h2 class="zone-title">Single-Item Deals by Discount Tier</h2>
+          <h2 class="zone-title">Super Discount Deal</h2>
           <p class="zone-desc">
             Clear 32% / 27% / 20% tiers with unified badge components — original price, deal price and discount all visible on the card.
           </p>
@@ -496,9 +496,9 @@
           <button class="faq-q">Which countries qualify for free shipping during the festival?<span class="chev">▾</span></button>
           <div class="faq-a">
             <div>
-              Free shipping applies to selected hot items shipped to 5–6 designated countries (final list to be announced at launch). Look for the
-              green <b>Free Shipping</b> badge on the product card — eligibility is confirmed again in your cart before payment. Weight and item-range
-              limits may apply.
+              We offer free shipping on select popular items for designated countries. Please look for the green "Free Shipping" badge on the product
+              card; the system will reconfirm eligibility on the shopping cart page before checkout. This offer may be subject to restrictions based
+              on weight and product type.
             </div>
           </div>
         </div>

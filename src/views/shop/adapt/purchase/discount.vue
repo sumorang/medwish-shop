@@ -7,7 +7,7 @@
         <div class="zone-head">
           <div>
             <span class="zone-kicker">Zone 03 · Tiered Discounts</span>
-            <h2 class="zone-title">Single-Item Deals by Discount Tier</h2>
+            <h2 class="zone-title">Super Discount Deal</h2>
             <p class="zone-desc">
               Clear 32% / 27% / 20% tiers with unified badge components — original price, deal price and discount all visible on the card.
             </p>

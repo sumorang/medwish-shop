@@ -166,7 +166,7 @@ onMounted(() => {
   const utmsource = getQueryParam('utmsource');
   const utmmedium = getQueryParam('utmmedium');
   const utmcampaign = getQueryParam('utmcampaign');
-  trackSource(route?.path, {
+  trackSource(window?.location?.pathname || route?.path || '', {
     utmSource: route?.query?.utmsource || utmsource || '',
     utmMedium: route?.query?.utmmedium || utmmedium || '',
     utmCampaign: route?.query?.utmcampaign || utmcampaign || '',
