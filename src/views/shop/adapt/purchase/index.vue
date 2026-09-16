@@ -238,7 +238,7 @@
           View all 6 packages →
         </a> -->
       </div>
-      <div class="bundle-content" v-loading="loadingBundle">
+      <div class="bundle-content" :key="tableListBundleKey" v-loading="loadingBundle">
         <TaocanView v-if="tableListBundle && tableListBundle?.length > 0" :bannerList="tableListBundle"></TaocanView>
       </div>
       <!-- <div class="bundle-grid" v-loading="loadingBundle">
@@ -616,41 +616,41 @@ const timeObj = reactive({
 })
 const status = ref('pre') // pre预热 / on抢购中 / sold售罄 / plan - 预热没反应
 let timer = null as any;
+/**
+ * 计算并设置抢购活动的当前状态和倒计时
+ *
+ * 根据当前时间判断抢购活动的不同阶段，并设置对应的状态：
+ * - plan: 计划中（09:00之前），显示到抢购开始的倒计时
+ * - pre: 预热倒计时（09:00-10:00），显示到抢购开始的倒计时
+ * - on: 抢购中（10:00-10:10 或跨天时段 15:00-03:00）
+ * - sold: 售罄（10:10之后），并清除定时器
+ *
+ * @returns {void} 无返回值，直接修改 status.value 和 timeObj 对象
+ */
 function calcTime() {
-  const now = moment()
-  // 每天 09:00倒计时、10:00开始、10:10结束
-  const today9 = moment().hour(14).minute(0).second(0).valueOf()
-  const today10 = moment().hour(15).minute(0).second(0).valueOf()
-  const today10_10 = moment().hour(15).minute(10).second(0).valueOf()
+  // 统一使用中国时间（UTC+8），避免用户本地时区影响
+  const now = moment().utcOffset(8)
+  const hour = now.hour()
 
-  const nowTs = now.valueOf()
+  // 抢购时段：00:00 - 03:00  或  15:00 - 24:00
+  const isOnSale = hour < 3 || hour >= 15
 
-  if (nowTs >= today10_10) {
-    // 10:10之后售罄
-    status.value = 'sold'
-    clearInterval(timer)
-    return
-  } else if (nowTs >= today10) {
-    // 10:00 ~10:10 抢购中
+  if (isOnSale) {
     status.value = 'on'
+    timeObj.h = '00'
+    timeObj.m = '00'
+    timeObj.s = '00'
     return
-  } else if (nowTs >= today9) {
-    // 09:00 ~10:00 预热倒计时
-    status.value = 'pre'
-    const diff = today10 - nowTs
-    const dur = moment.duration(diff)
-    timeObj.h = String(dur.hours()).padStart(2, '0')
-    timeObj.m = String(dur.minutes()).padStart(2, '0')
-    timeObj.s = String(dur.seconds()).padStart(2, '0')
-  } else {
-    // 09:00之前
-    status.value = 'plan'
-    const diff = today10 - nowTs
-    const dur = moment.duration(diff)
-    timeObj.h = String(dur.hours()).padStart(2, '0')
-    timeObj.m = String(dur.minutes()).padStart(2, '0')
-    timeObj.s = String(dur.seconds()).padStart(2, '0')
   }
+
+  // 其余时间（03:00 - 15:00）为预热倒计时，倒计时到当天 15:00
+  status.value = 'pre'
+  const today15 = now.clone().hour(15).minute(0).second(0).millisecond(0)
+  const dur = moment.duration(today15.diff(now))
+
+  timeObj.h = String(Math.floor(dur.asHours())).padStart(2, '0')
+  timeObj.m = String(dur.minutes()).padStart(2, '0')
+  timeObj.s = String(dur.seconds()).padStart(2, '0')
 }
 const loadingSeckill = ref(false as boolean);
 const tableListSeckill = ref([] as any);
@@ -692,6 +692,7 @@ fnFreeShipping();
 // 套餐活动
 const loadingBundle = ref(false as boolean);
 const tableListBundle = ref([] as any);
+const tableListBundleKey = ref(0 as number);
 const fnBundleDeals = () => {
   loadingBundle.value = true;
   getProductListIndex({
@@ -701,6 +702,7 @@ const fnBundleDeals = () => {
     userId :userStore?.userInfo?.userId || '',
    }).then(res => {
     loadingBundle.value = false;
+    tableListBundleKey.value++;
     tableListBundle.value = res?.data?.productVoList || [];
   }).catch(() => {
     loadingBundle.value = false;

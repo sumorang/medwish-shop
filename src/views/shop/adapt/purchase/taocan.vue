@@ -22,27 +22,35 @@
         <article class="bcard" @click="$router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })">
           <div class="b-img">
             <div style="width: 100%;height: 250px;overflow: hidden;background-color: #fff;">
-              <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+              <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="false" :watermarkFlag="true" />
             </div>
             <span class="b-badge">View Package Contents</span>
           </div>
           <div class="b-body">
             <h3 class="text-uniline">{{ item?.productModel || '' }}</h3>
             <p class="text-uniline-two b-scene">{{ item?.productName || '' }}</p>
-            <div class="b-items" v-for="(itemTwo, indexTwo) in item?.tcDec?.split('&')" :key="indexTwo">
-              <div class="text-uniline b-item" v-if="parseFloat(itemTwo + '') < 4"><span class="sq">×1</span>{{ item || '' }}</div>
+            <div class="b-items-box">
+              <div class="b-items" v-for="(itemTwo, indexTwo) in (item?.tcDec ? (item?.tcDec + '') : '')?.split('&')" :key="indexTwo">
+                <div class="text-uniline b-item">
+                  <span class="sq">×1</span>
+                  {{ itemTwo || '' }}
+                </div>
+              </div>
             </div>
             <div class="text-uniline b-price">
-              <span class="text-uniline now">
-                {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
-              </span>
-              <span class="text-uniline was">
-                {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+              <div class="text-uniline now">
+                {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+              </div>
+              <!-- <span class="text-uniline now">
+                {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+              </span> -->
+              <!-- <span class="text-uniline was">
+                {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
               </span>
               <span class="text-uniline save" v-if="item?.savePrice">
                 SAVE
-                {{ item?.savePrice ? proxy?.fnComCurrency(item.savePrice).divide(100).format() : '0' }}
-              </span>
+                {{ item?.savePrice ? fnComCurrency(item.savePrice).divide(100).format() : '0' }}
+              </span> -->
             </div>
             <template v-if="userStore?.userInfo?.userId">
               <div class="b-actions">
@@ -51,7 +59,7 @@
               </div>
             </template>
             <template v-else>
-              <button v-if="appStore.winW > proxy?.$winW" class="login-add" @click.stop="dialogStore.fnDialogLogin">Login</button>
+              <button v-if="appStore.winW > $winW" class="login-add" @click.stop="dialogStore.fnDialogLogin">Login</button>
               <button v-else class="login-add" @click.stop="router.push('/login')">Login</button>
             </template>
           </div>
@@ -62,6 +70,8 @@
 </template>
 
 <script>
+import { getProductList, getCollectFlagProductList, getProductDetailList, changeShoppingCart, getProductListIndex } from '@/api/shop/common';
+import { trackCartAddClick } from '@/utils/track';
 import { Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y, Grid } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/css';
@@ -114,13 +124,39 @@ export default {
     }
   },
   methods: {
+    fnShopping(item) {
+      if (!item?.id) return;
+      trackCartAddClick(item?.id, '1', item?.leastNum || 1); // 埋点 - 加入购物车
+      const loadingToast = this.$toast.loading({
+        className: 'hierarchy',
+        duration: 0,
+        forbidClick: true,
+        // message: "loading...",
+      });
+      changeShoppingCart({
+        productId: item?.id,
+        count: item?.leastNum || 1,
+        flag: '1'
+      }).then(() => {
+        loadingToast.clear();
+        this.$toast({
+          className: 'hierarchy',
+          type: 'success',
+          message: this.$t('common.successOperation')
+        });
+        if(item?.isCartItem == 'N') item.isCartItem = 'Y';
+        this.userStore.fnCartCount(); // 记录购物车数量
+      }).catch(() => {
+        loadingToast.clear();
+      })
+    },
     fnQuotation(item) {
       this.dialogStore.openDialog({
-        title: this.t("quotation.titleStr"),
-        class: "com-dialog-box com-dialog-title com-dialog-pull",
-        router: "quotationView",
-        width: "500px",
-        pares: item || {}
+        title: this.t("quotation.titleStr"), // 对话框标题
+        class: "com-dialog-box com-dialog-title com-dialog-pull", // 对话框样式类
+        router: "quotationView", // 路由名称
+        width: "500px", // 对话框宽度
+        pares: item || {} // 传递给对话框的参数
       });
     }
   }
@@ -303,7 +339,7 @@ section.zone{padding:64px 0 72px;scroll-margin-top:130px}
 .bcard .b-badge{background:#6c3df4;color:#fff;font-size:11px;font-weight:800;padding:5px 12px;border-radius:8px;letter-spacing:.06em;text-transform:uppercase}
 .bcard h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:21px;line-height:1.25;margin:2px 0 6px;letter-spacing:-.01em}
 .bcard .b-scene{font-size:13.5px;color:rgba(255,255,255,.7);min-height:44px}
-.b-items{margin:16px 0;display:flex;flex-direction:column;gap:7px}
+.b-items{margin:7px 0;display:flex;flex-direction:column;gap:7px}
 .b-item{display:flex;align-items:center;gap:9px;font-size:13px;color:rgba(255,255,255,.85)}
 .b-item .sq{width:26px;height:26px;flex:none;border-radius:7px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:12px}
 .b-price{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed rgba(255,255,255,.2)}
@@ -545,6 +581,9 @@ footer a:hover{color:#fff}
   padding: 10px;
   border-radius: 9px;
   transition: 0.15s;
+}
+.b-items-box {
+  min-height: 160px;
 }
 </style>
 

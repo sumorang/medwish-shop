@@ -1047,40 +1047,29 @@ const timeObj = reactive({
 const status = ref('pre') // pre预热 / on抢购中 / sold售罄
 let timer = null as any;
 function calcTime() {
-  const now = moment()
-  // 每天 09:00倒计时、10:00开始、10:10结束
-  const today9 = moment().hour(9).minute(0).second(0).valueOf()
-  const today10 = moment().hour(10).minute(0).second(0).valueOf()
-  const today10_10 = moment().hour(10).minute(10).second(0).valueOf()
+  // 统一使用中国时间（UTC+8），避免用户本地时区影响
+  const now = moment().utcOffset(8)
+  const hour = now.hour()
 
-  const nowTs = now.valueOf()
+  // 抢购时段：00:00 - 03:00  或  15:00 - 24:00
+  const isOnSale = hour < 3 || hour >= 15
 
-  if (nowTs >= today10_10) {
-    // 10:10之后售罄
-    status.value = 'sold'
-    clearInterval(timer)
-    return
-  } else if (nowTs >= today10) {
-    // 10:00 ~10:10 抢购中
+  if (isOnSale) {
     status.value = 'on'
+    timeObj.h = '00'
+    timeObj.m = '00'
+    timeObj.s = '00'
     return
-  } else if (nowTs >= today9) {
-    // 09:00 ~10:00 预热倒计时
-    status.value = 'pre'
-    const diff = today10 - nowTs
-    const dur = moment.duration(diff)
-    timeObj.h = String(dur.hours()).padStart(2, '0')
-    timeObj.m = String(dur.minutes()).padStart(2, '0')
-    timeObj.s = String(dur.seconds()).padStart(2, '0')
-  } else {
-    // 09:00之前
-    status.value = 'plan'
-    const diff = today10 - nowTs
-    const dur = moment.duration(diff)
-    timeObj.h = String(dur.hours()).padStart(2, '0')
-    timeObj.m = String(dur.minutes()).padStart(2, '0')
-    timeObj.s = String(dur.seconds()).padStart(2, '0')
   }
+
+  // 其余时间（03:00 - 15:00）为预热倒计时，倒计时到当天 15:00
+  status.value = 'pre'
+  const today15 = now.clone().hour(15).minute(0).second(0).millisecond(0)
+  const dur = moment.duration(today15.diff(now))
+
+  timeObj.h = String(Math.floor(dur.asHours())).padStart(2, '0')
+  timeObj.m = String(dur.minutes()).padStart(2, '0')
+  timeObj.s = String(dur.seconds()).padStart(2, '0')
 }
 //
 onMounted(async () => {
