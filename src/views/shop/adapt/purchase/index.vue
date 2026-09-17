@@ -73,9 +73,7 @@
             🚚 Free Shipping Hot Items
           </a>
           <a :class="(tableListBundle && tableListBundle?.length > 0) ? '' : 'idnone'" class="anchor-pill" href="#zone-bundle">📦 Bundle Zone</a>
-          <a class="anchor-pill" href="#zone-discount">32% OFF</a>
-          <a class="anchor-pill" href="#zone-discount">27% OFF</a>
-          <a class="anchor-pill" href="#zone-discount">20% OFF</a>
+          <a class="anchor-pill" href="#zone-discount">Discount Deal</a>
           <a class="anchor-pill" href="#zone-how">How to Order</a>
           <a class="anchor-pill" href="#zone-faq">FAQ</a>
         </div>
@@ -296,7 +294,7 @@
           <span class="zone-kicker">Zone 03 · Tiered Discounts</span>
           <h2 class="zone-title">Super Discount Deal</h2>
           <p class="zone-desc">
-            Clear 32% / 27% / 20% tiers with unified badge components — original price, deal price and discount all visible on the card.
+            Clear 32% / 27% / 22% / 20% tiers with unified badge components — original price, deal price and discount all visible on the card.
           </p>
         </div>
         <a
@@ -503,12 +501,12 @@
           </div>
         </div>
         <div class="faq-item" @click="faqObj[1] = !faqObj[1]" :class="faqObj[1] ? 'open' : ''">
-          <button class="faq-q">How do the 32% / 27% / 20% discounts work?<span class="chev">▾</span></button>
+          <button class="faq-q">How do the 32% / 27% / 22% / 20% discounts work?<span class="chev">▾</span></button>
           <div class="faq-a">
             <div>
-              Each item in the festival belongs to one discount tier — 32%, 27% or 20% — shown as a red badge on the card. The deal price is final —
-              no coupon needed, and the same price carries through the product page, cart and checkout automatically. Daily flash items are extra
-              limited-time picks that ship together with your order.
+              Each item in the festival belongs to one discount tier — 32%, 27%, 22% or 20% — shown as a red badge on the card. The deal price is
+              final — no coupon needed, and the same price carries through the product page, cart and checkout automatically. Daily flash items are
+              extra limited-time picks that ship together with your order.
             </div>
           </div>
         </div>
@@ -721,6 +719,11 @@ const discountTabsList = ref([
     label: '27% OFF',
     disc: '118 items',
     value: '21',
+  },
+  {
+    label: '22% OFF',
+    disc: '160+ items',
+    value: '26'
   },
   {
     label: '20% OFF',

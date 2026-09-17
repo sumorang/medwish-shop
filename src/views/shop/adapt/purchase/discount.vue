@@ -9,7 +9,7 @@
             <span class="zone-kicker">Zone 03 · Tiered Discounts</span>
             <h2 class="zone-title">Super Discount Deal</h2>
             <p class="zone-desc">
-              Clear 32% / 27% / 20% tiers with unified badge components — original price, deal price and discount all visible on the card.
+              Clear 32% / 27% / 22% / 20% tiers with unified badge components — original price, deal price and discount all visible on the card.
             </p>
           </div>
         </div>
@@ -145,6 +145,11 @@ const discountTabsList = ref([
     label: '27% OFF',
     disc: '118 items',
     value: '21',
+  },
+  {
+    label: '22% OFF',
+    disc: '160+ items',
+    value: '26'
   },
   {
     label: '20% OFF',
