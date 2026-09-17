@@ -7,7 +7,7 @@
         <div class="zone-head">
           <div>
             <span class="zone-kicker">Zone 01 · Free Shipping</span>
-            <h2 class="zone-title">Best Sellers, Shipped Free</h2>
+            <h2 class="zone-title">Free Shipping</h2>
             <p class="zone-desc">
               Self-checkout friendly SKUs with the Free Shipping promise right on the card — no surprises after the product page.
             </p>

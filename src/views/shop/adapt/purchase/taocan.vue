@@ -22,7 +22,7 @@
         <article class="bcard" @click="$router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })">
           <div class="b-img">
             <div style="width: 100%;height: 250px;overflow: hidden;background-color: #fff;">
-              <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="false" :watermarkFlag="true" />
+              <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="cover" :lazy="false" :watermarkFlag="true" />
             </div>
             <span class="b-badge">View Package Contents</span>
           </div>

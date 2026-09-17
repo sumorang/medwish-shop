@@ -90,27 +90,6 @@
     id="zone-ship"
   >
     <div class="wrap">
-      <template v-if="tableListFree && tableListFree?.length > 0">
-        <div class="zone-head">
-          <div>
-            <span class="zone-kicker">Zone 01 · Free Shipping</span>
-            <h2 class="zone-title">Best Sellers, Shipped Free</h2>
-            <p class="zone-desc">
-              Self-checkout friendly SKUs with the Free Shipping promise right on the card — no surprises after the product page.
-            </p>
-          </div>
-          <a
-            class="zone-link"
-            @click="() => {
-            let routeData = router.resolve({ path: '/purchase-freeshipping' });
-            proxy?.fnOpenRoute(routeData);
-          }"
-          >
-            View all →
-          </a>
-        </div>
-        <div class="ship-note">📍 Free shipping to 5 designated countries</div>
-      </template>
       <div class="flash-strip" id="daily-flash" :class="(tableListSeckill && tableListSeckill?.length > 0) ? '' : 'idnone'">
         <template v-if="tableListSeckill && tableListSeckill?.length > 0">
           <div class="flash-head">
@@ -170,6 +149,27 @@
           </div>
         </template>
       </div>
+      <template v-if="tableListFree && tableListFree?.length > 0">
+        <div class="zone-head">
+          <div>
+            <span class="zone-kicker">Zone 01 · Free Shipping</span>
+            <h2 class="zone-title">Free Shipping</h2>
+            <p class="zone-desc">
+              Self-checkout friendly SKUs with the Free Shipping promise right on the card — no surprises after the product page.
+            </p>
+          </div>
+          <a
+            class="zone-link"
+            @click="() => {
+            let routeData = router.resolve({ path: '/purchase-freeshipping' });
+            proxy?.fnOpenRoute(routeData);
+          }"
+          >
+            View all →
+          </a>
+        </div>
+        <div class="ship-note">📍 Free shipping to 5 designated countries</div>
+      </template>
       <template v-if="tableListFree && tableListFree?.length > 0">
         <div class="product-grid" v-loading="loadingFree">
           <!-- card -->
@@ -973,7 +973,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 
 /* ============ DAILY FLASH (内嵌于单品折扣区) ============ */
 .flash-strip{background:linear-gradient(135deg,#d1540a 0%,#F45A0A 55%,#ff8c1a 130%);border-radius:20px;
-  padding:22px 22px 24px;margin-bottom:30px;color:#fff;box-shadow:0 14px 34px rgba(209,84,10,.22)}
+  padding:22px 22px 24px;margin-bottom:50px;color:#fff;box-shadow:0 14px 34px rgba(209,84,10,.22)}
 .flash-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .flash-head h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.01em}
 .flash-tag{background:#FFD200;color:#7a2c00;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:7px;letter-spacing:.05em;text-transform:uppercase;transform:rotate(-1.5deg)}
