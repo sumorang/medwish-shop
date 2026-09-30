@@ -193,9 +193,9 @@
                 <span class="text-uniline price-now">
                   {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                 </span>
-                <span class="text-uniline price-was">
+                <!-- <span class="text-uniline price-was">
                   {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
-                </span>
+                </span> -->
               </div>
               <template v-if="userStore?.userInfo?.userId">
                 <div class="card-actions">
