@@ -96,12 +96,12 @@ import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 import useDialogComStore from '@/store/modules/dialogCom';
 const { locale } = useI18n();
+const route = useRoute() as any;
 import router from './router';
-const appStore = useAppStore();
-const userStore = useUserStore();
-const dialogStore = useDialogStore();
-const dialogComStore = useDialogComStore();
-const route = useRoute();
+const appStore = useAppStore() as any;
+const userStore = useUserStore() as any;
+const dialogStore = useDialogStore() as any;
+const dialogComStore = useDialogComStore() as any;
 const size = computed(() => appStore.size as any);
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
@@ -160,7 +160,15 @@ function getQueryParam(paramName) {
   });
   return params[paramName] ?? null;
 }
-
+// 注册关闭/离开事件
+const handleBeforeUnload = (e) => {
+  const data = {
+    page: appStore?.timeObj?.page || '',
+    durationMs: Date.now() - (appStore?.timeObj?.num || 0)
+  };
+  const blob = new Blob([JSON.stringify(data)], { type: 'text/plain' })
+  navigator.sendBeacon('/system/monitor/track/leave', blob);
+}
 
 onMounted(() => {
   const utmsource = getQueryParam('utmsource');
@@ -176,6 +184,7 @@ onMounted(() => {
   // 通过winW判断pc和h5
   fnWinWChange();
   window.addEventListener('resize', fnWinWChange);
+  window.addEventListener('beforeunload', handleBeforeUnload);
 
   nextTick(() => {
     // 初始化主题样式
@@ -183,7 +192,8 @@ onMounted(() => {
   })
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', fnWinWChange)
+  window.removeEventListener('resize', fnWinWChange);
+  window.removeEventListener('beforeunload', handleBeforeUnload);
 })
 </script>
 

@@ -12,6 +12,7 @@ export const useAppStore = defineStore(
     });
     const device = ref<string>('desktop');
     const size = ref('default' as any);
+    const timeObj = ref({} as any);
 
     // 视宽
     const winW = ref(1920 as number);
@@ -61,6 +62,12 @@ export const useAppStore = defineStore(
     };
     const setSize = (s: string): void => {
       size.value = s;
+    };
+    const setTimeObj = (num: any, page: any) => {
+      timeObj.value = {
+        num: num || 0,
+        page: page || ''
+      };
     };
     const toggleSideBarHide = (status: boolean): void => {
       sidebar.hide = status;
@@ -186,6 +193,7 @@ export const useAppStore = defineStore(
       requestFlag,
       registerShow,
       size,
+      timeObj,
       changeWinW,
       getNavTreeList,
       changeNavAloneId,
@@ -204,6 +212,7 @@ export const useAppStore = defineStore(
       closeSideBar,
       toggleDevice,
       setSize,
+      setTimeObj,
       toggleSideBarHide
     };
   },

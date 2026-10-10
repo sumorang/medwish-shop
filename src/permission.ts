@@ -83,6 +83,8 @@ router.beforeEach((to: any, from: any, next: any) => {
   if (useAppStore().winW > comWinW && pcNoList.indexOf(to.path) !== -1) {
     next({ path: '/index' });
   }
+  // 页面计入存进入时间
+  useAppStore()?.setTimeObj(Date.now() || 0, to.path);
   // 页面进入埋点
   trackPage(from.path, from?.query || {});
   // 页面停留时长埋点
