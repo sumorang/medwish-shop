@@ -4,6 +4,35 @@
       <div class="solution-box" v-for="item in solutionList" :key="item?.solutionId">
         <div
           class="solution-item"
+          @click="$router.push({ path: '/product', query: { id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1, crumbsTit: 'solution' } })"
+        >
+          <div class="img-box">
+            <div class="transition-3 img-box-bg">
+              <imageCom :src="item?.imgUrl" :resizeFlag="[ 300 ]" :srcList="[]" fit="cover" :lazy="true" />
+            </div>
+            <div class="img-box-text">
+              <h3 class="text-uniline-two">{{ item?.solutionName }}</h3>
+              <p
+                class="text-uniline"
+                v-show="parseFloat(indexTwo + '') < 3"
+                v-for="(itemTwo, indexTwo) in item?.categoryVoList || []"
+                :key="itemTwo?.categoryId"
+              >
+                {{ itemTwo?.categoryName }}
+              </p>
+            </div>
+          </div>
+          <div class="bot-box">
+            <div class="bot-item" v-show="parseFloat(indexTwo + '') < 3" v-for="(itemTwo, indexTwo) in item?.productVoList || []" :key="itemTwo?.id">
+              <div class="bot-img">
+                <imageCom :src="itemTwo?.mainImgUrl" :resizeFlag="[ 80 ]" :srcList="[]" fit="cover" :lazy="true" />
+              </div>
+              <div class="text-uniline-two bot-text">{{ itemTwo?.productName }}</div>
+            </div>
+          </div>
+        </div>
+        <!-- <div
+          class="solution-item"
           @click="$router.push({ path: '/product', query: { id: item?.solutionId, titleName: item?.solutionTheme, solutionFlag: 1, crumbsTit: 'solution' } })"
         >
           <div class="img-box">
@@ -30,7 +59,7 @@
               <div class="text-uniline-two bot-text">{{ itemTwo?.productName }}</div>
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>

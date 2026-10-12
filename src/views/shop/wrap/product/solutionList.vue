@@ -150,7 +150,7 @@ export default {
       // });
       await getProductListSolution({
         ...this.page,
-        productTypes: this.productID || ''
+        categoryId: this.productID || ''
       })
         .then((res) => {
           // that.$toast.clear();

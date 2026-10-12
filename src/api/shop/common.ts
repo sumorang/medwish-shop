@@ -221,6 +221,16 @@ export function getProductListIndex(data) {
 // 获取solution列表
 export function getSolutionListIndex(data) {
   return request({
+    url: '/shop/pm/hospitalSolution/list',
+    headers: {
+      isToken: false
+    },
+    method: 'post',
+    data
+  });
+}
+export function getSolutionListIndex1(data) {
+  return request({
     url: '/shop/pm/solution/list',
     headers: {
       isToken: false
@@ -232,6 +242,15 @@ export function getSolutionListIndex(data) {
 
 // 获取solution详情
 export function getSolutionDetail(solutionId) {
+  return request({
+    url: `/shop/pm/hospitalSolution/${solutionId}`,
+    headers: {
+      isToken: false
+    },
+    method: 'get'
+  });
+}
+export function getSolutionDetail1(solutionId) {
   return request({
     url: `/shop/pm/solution/${solutionId}`,
     headers: {
@@ -288,6 +307,21 @@ export function getProductListPicSearch(file) {
 
 // 商品列表 - solution - 多语言1
 export function getProductListSolution(data) {
+  return request({
+    url: '/shop/pm/hospitalSolution/category/products',
+    headers: {
+      isToken: false,
+      haveToken: true,
+      isLanguage: true
+    },
+    method: 'post',
+    data: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
+  });
+}
+export function getProductListSolution1(data) {
   return request({
     url: '/shop/pm/product/listByTypeId',
     headers: {

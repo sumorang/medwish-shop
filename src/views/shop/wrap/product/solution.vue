@@ -5,12 +5,12 @@
         <div class="solution-nav-cont">
           <div
             class="solution-nav-item"
-            :class="{ 'active': item?.typeId == solutionId }"
+            :class="{ 'active': item?.categoryId == solutionId }"
             v-for="item in solutionNavList"
-            :key="item?.typeId"
+            :key="item?.categoryId"
             @click="fnSolutionNavClick(item)"
           >
-            {{ item?.typeName }}
+            {{ item?.categoryName }}
           </div>
         </div>
       </el-scrollbar>
@@ -36,16 +36,20 @@ const solutionNavList = ref([] as any);
 const solutionId = ref(null as any);
 const fnGetSolutionNavList = async () => {
   await getSolutionDetail(route?.query?.id).then((res) => {
-    if(res?.data?.productTypeVoList && res?.data?.productTypeVoList.length > 0) {
-      solutionNavList.value = res?.data?.productTypeVoList;
-      solutionId.value = res?.data?.productTypeVoList[0].typeId;
+    // if(res?.data?.productTypeVoList && res?.data?.productTypeVoList.length > 0) {
+    //   solutionNavList.value = res?.data?.productTypeVoList;
+    //   solutionId.value = res?.data?.productTypeVoList[0].typeId;
+    // }
+    if(res?.data?.categoryVoList && res?.data?.categoryVoList.length > 0) {
+      solutionNavList.value = res?.data?.categoryVoList;
+      solutionId.value = res?.data?.categoryVoList[0].categoryId;
     }
   });
 };
 fnGetSolutionNavList();
 const fnSolutionNavClick = (item: any) => {
-  if(item?.typeId) {
-    solutionId.value = item?.typeId;
+  if(item?.categoryId) {
+    solutionId.value = item?.categoryId;
   }
 }
 </script>

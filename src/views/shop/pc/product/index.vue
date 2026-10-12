@@ -44,12 +44,12 @@
           <div class="com-left-nav">
             <div
               class="transition-3 left-nav-item"
-              :class="{ 'active': item?.typeId == solutionId }"
+              :class="{ 'active': item?.categoryId == solutionId }"
               v-for="item in solutionNavList"
-              :key="item?.typeId"
+              :key="item?.categoryId"
               @click="fnSolutionNavClick(item)"
             >
-              {{ item?.typeName }}<el-icon><ArrowRight /></el-icon>
+              {{ item?.categoryName }}<el-icon><ArrowRight /></el-icon>
             </div>
           </div>
         </el-affix>
@@ -223,6 +223,7 @@ import crumbsView from "@/views/common/crumbs.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
+import { isFocusable } from "element-plus/es/utils";
 const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
@@ -413,16 +414,21 @@ const solutionNavList = ref([] as any);
 const solutionId = ref(null as any);
 const fnGetSolutionNavList = async () => {
   let res = await getSolutionDetail(routeQueryId.value) as any;
-  if(res?.data?.productTypeVoList && res?.data?.productTypeVoList.length > 0) {
-    solutionNavList.value = res?.data?.productTypeVoList;
-    solutionId.value = res?.data?.productTypeVoList[0].typeId;
+  // if(res?.data?.productTypeVoList && res?.data?.productTypeVoList.length > 0) {
+  //   solutionNavList.value = res?.data?.productTypeVoList;
+  //   solutionId.value = res?.data?.productTypeVoList[0].typeId;
+  //   getList();
+  // }
+  if(res?.data?.categoryVoList && res?.data?.categoryVoList.length > 0) {
+    solutionNavList.value = res?.data?.categoryVoList;
+    solutionId.value = res?.data?.categoryVoList[0].categoryId;
     getList();
   }
   return res;
 };
 const fnSolutionNavClick = (item: any) => {
-  if(item?.typeId) {
-    solutionId.value = item?.typeId;
+  if(item?.categoryId) {
+    solutionId.value = item?.categoryId;
     fnRefresh();
   }
 }
@@ -518,7 +524,7 @@ const getList = async () => {
     await getProductListSolution({
       ...queryParams.value,
       userId: userStore?.userInfo?.userId || '',
-      productTypes: solutionId.value,
+      categoryId: solutionId.value,
       orderByColumn: sortObj.value?.orderByColumn || '',
       isAsc: sortObj.value?.isAsc || ''
     })
@@ -648,9 +654,9 @@ const fnGetSeoData = async () => {
     seoObj.value = {
       ...res?.data,
       pageTittle: '',
-      metaName: res?.data?.solutionTheme || '',
+      metaName: res?.data?.solutionName || '',
       metaDescription: res?.data?.description || '',
-      keyWords: res?.data?.solutionTheme || '',
+      keyWords: res?.data?.solutionName || '',
     };
   }else if (routeQuerySearchVal.value == 'picSearch' && route?.query?.picSearchVal == 'picSearch') {
     // 以图搜图

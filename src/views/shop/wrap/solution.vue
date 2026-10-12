@@ -2,12 +2,21 @@
   <div class="solution-h5">
     <div class="solution-cont">
       <div class="solution-box" v-for="item in solutionList" :key="item?.solutionId">
-        <div class="cursor flex-center classify-item">
+        <div
+          class="cursor flex-center classify-item"
+          @click="$router.push({ path: '/product-solution', query: { id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1, crumbsTit: 'solution' } })"
+        >
+          <div class="img">
+            <imageCom :src="item?.imgUrl" :resizeFlag="[ 140 ]" :srcList="[]" fit="cover" :lazy="true" />
+          </div>
+          <div class="text-uniline-two text">{{ item?.solutionName }}</div>
+        </div>
+        <!-- <div class="cursor flex-center classify-item">
           <div class="img">
             <imageCom :src="item?.bgImgUrl" :resizeFlag="[ 140 ]" :srcList="[]" fit="cover" :lazy="true" />
           </div>
           <div class="text-uniline-two text">{{ item?.solutionTheme }}</div>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>

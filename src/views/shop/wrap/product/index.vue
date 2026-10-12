@@ -318,9 +318,9 @@ const fnGetSeoData = async () => {
     seoObj.value = {
       ...res?.data,
       pageTittle: '',
-      metaName: res?.data?.solutionTheme || '',
+      metaName: res?.data?.solutionName || '',
       metaDescription: res?.data?.description || '',
-      keyWords: res?.data?.solutionTheme || '',
+      keyWords: res?.data?.solutionName || '',
     };
   }else if (routeQuerySearchVal.value == 'picSearch' && route?.query?.picSearchVal == 'picSearch') {
     // 以图搜图
