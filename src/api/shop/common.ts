@@ -525,6 +525,14 @@ export function getOrderInfoPay(data) {
   });
 }
 
+export function getOrderInfoPayCreditCard(merchantTransactionId, data: any = {}) {
+  return request({
+    url: `/shop/pay/lianlian/query/${merchantTransactionId}`,
+    method: 'get',
+    params: data
+  });
+}
+
 // 查询物流信息 - 新 - 海运
 export function getTrackOceanInfo(data) {
   return request({
@@ -568,6 +576,14 @@ export function getOrderList(data) {
 export function orderPay(data) {
   return request({
     url: `/shop/pay/order`,
+    method: 'post',
+    data
+  });
+}
+
+export function orderPayCreditCard(data) {
+  return request({
+    url: `/shop/pay/lianlian/order`,
     method: 'post',
     data
   });

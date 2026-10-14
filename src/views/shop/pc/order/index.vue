@@ -251,6 +251,18 @@
                       </el-col>
                     </template>
                   </el-row>
+                  <template v-if="item?.payType == 10">
+                    <h3>
+                      Payment Status
+                      <van-icon
+                        @click.stop="fnGetPayStatus(item, true)"
+                        v-if="item?.isPayed != 1"
+                        style="cursor: pointer;margin-left: 3px;color: #008016;"
+                        name="replay"
+                      />
+                    </h3>
+                    <p>{{ item?.detailObj?.isPayed == 1 ? 'Paid' : 'Unpaid' }}</p>
+                  </template>
                 </div>
               </el-col>
             </el-row>
@@ -355,11 +367,18 @@
             >
               apply<br />after-sale
             </div>
-            <!-- 只要未支付状态并且支付方式为paypal的4、7都可以在线支付 -->
+            <!-- 只要未支付状态并且支付方式为paypal的4、7、10都可以在线支付 -->
             <div
               class="btn-div transition-3 btn-item"
               @click.stop="fnPay(item)"
               v-if="(item?.detailObj?.status ? item?.detailObj?.status == 1 : item?.status == 1) && (item?.payType == 4 || item?.payType == 7)"
+            >
+              Pay now
+            </div>
+            <div
+              class="btn-div transition-3 btn-item"
+              @click.stop="fnPay(item)"
+              v-if="(item?.detailObj?.status ? item?.detailObj?.status == 1 : item?.status == 1) && ((item?.detailObj?.isPayed || item?.isPayed) != 1) && item?.payType == 10"
             >
               Pay now
             </div>
@@ -452,7 +471,7 @@ import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { copyText } from "@/utils/index";
 import { trackWhatsAppClick } from "@/utils/track";
-import { getOrderList, getOrderInfoPay, listsalesorderMaterialFlow, orderPay, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
+import { getOrderList, getOrderInfoPay, getOrderInfoPayCreditCard, listsalesorderMaterialFlow, orderPay, orderPayCreditCard, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
 import { blobValidate } from '@/utils/ruoyi';
 import { fnGetDeliveryWay } from '@/api/dict';
 import FileSaver from 'file-saver';
@@ -536,6 +555,7 @@ const fnGetOrderInfoPay = (item: any) => {
       materialFlowObj: {},
     };
     fnGetOrderInfoMaterialFlow(item);
+    fnGetPayStatus(item);
   }).catch(() => {
     Toast.clear();
   });
@@ -566,6 +586,26 @@ const fnGetOrderInfoMaterialFlow = (item: any) => {
   }).catch(() => {
     Toast.clear();
   });
+}
+// 详情信息 - 信用卡支付 - 获取状态
+const fnGetPayStatus = async (item: any = {}, flag: any = false) => {
+  if(item?.payType == 10 && item?.isPayed != 1 && (item?.payInfoList && item?.payInfoList?.length > 0 && item?.payInfoList[0]?.payId)) {
+    const res = await getOrderInfoPayCreditCard(item?.payInfoList[0]?.payId) as any;
+    if(res?.data?.paid) {
+      item.isPayed = 1;
+      return 1;
+    } else {
+      return 0;
+    }
+  } else {
+    if(flag) {
+      Toast({
+        className: 'hierarchy',
+        message: 'Confirm if payment is completed?'
+      });
+    }
+    return 0;
+  }
 }
 // 下载报价单
 const fnDownload = (item: any) => {
@@ -598,7 +638,7 @@ const fnDownload = (item: any) => {
 // 支付
 const fnPay = (item: any) => {
   if(!item?.orderId) return;
-  if(!(item?.payType && (item?.payType == 4 || item?.payType == 7))) {
+  if(!(item?.payType && (item?.payType == 4 || item?.payType == 7 || item?.payType == 10))) {
     Toast({
       className: 'hierarchy',
       message: t('orderConfirm.payTypeHint')
@@ -618,14 +658,52 @@ const fnPay = (item: any) => {
       forbidClick: true,
       // message: "loading...",
     });
-    await orderPay({ orderIds: [item?.orderId], payType: item?.payType }).then(res => {
-      Toast.clear();
-      if(res?.msg) window.location.href = res?.msg;
-      // router.push({ path: '/pay', query: { id: route?.query?.id, status: '1' } });
-    }).catch(() => {
-      Toast.clear();
-      router.push({ path: '/pay', query: { id: item?.orderId, status: '0' } });
-    });
+    if(item?.payType == 10) { // 信用卡支付
+      if(item?.isPayed == 1) {
+        Toast.clear();
+        Toast({
+          className: 'hierarchy',
+          message: 'Order already paid. Do not retry!',
+        });
+        return;
+      }
+      const payStatus = await fnGetPayStatus(item) as any;
+      if(payStatus == 1) {
+        Toast.clear();
+        Toast({
+          className: 'hierarchy',
+          message: 'Order already paid. Do not retry!',
+        });
+        return;
+      }
+      // 以上是判断是否支付
+      await orderPayCreditCard({ orderIds: [item?.orderId], payType: item?.payType }).then(res => {
+        Toast.clear();
+        if(res?.data) {
+          window.location.href = res?.data;
+        } else if(res?.msg) {
+          window.location.href = res?.msg;
+        } else {
+          router.push({ path: '/pay', query: { id: item?.orderId, status: '0' } });
+        }
+      }).catch(() => {
+        Toast.clear();
+        router.push({ path: '/pay', query: { id: item?.orderId, status: '0' } });
+      });
+    } else {
+      await orderPay({ orderIds: [item?.orderId], payType: item?.payType }).then(res => {
+        Toast.clear();
+        if(res?.msg) {
+          window.location.href = res?.msg;
+          // router.push({ path: '/pay', query: { id: route?.query?.id, status: '1' } });
+        } else {
+          router.push({ path: '/pay', query: { id: item?.orderId, status: '0' } });
+        }
+      }).catch(() => {
+        Toast.clear();
+        router.push({ path: '/pay', query: { id: item?.orderId, status: '0' } });
+      });
+    }
   })
 }
 const fnPayLocalCurrency = (item: any) => {

@@ -256,6 +256,18 @@ export const fnGetPayObj = () => {
         bigClass: false
       },
       {
+        lable: 'Credit card',
+        subTit: '',
+        info: '',
+        infoList: [],
+        imgSrc: paycardImg,
+        value: 9,
+        showFlag: 0,
+        bigClass: false,
+        infoHtml:
+          'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
+      },
+      {
         lable: i18n.global.t('settlement.payPalTitleStr'),
         subTit: '',
         info: '',
@@ -305,18 +317,18 @@ export const fnGetPayObj = () => {
         showFlag: 0,
         bigClass: false
       },
-      {
-        lable: 'Credit card',
-        subTit: '',
-        info: '',
-        infoList: [],
-        imgSrc: paycardImg,
-        value: 8,
-        showFlag: 0,
-        bigClass: false,
-        infoHtml:
-          'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
-      },
+      // {
+      //   lable: 'Credit card',
+      //   subTit: '',
+      //   info: '',
+      //   infoList: [],
+      //   imgSrc: paycardImg,
+      //   value: 8,
+      //   showFlag: 0,
+      //   bigClass: false,
+      //   infoHtml:
+      //     'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
+      // },
       {
         lable: i18n.global.t('settlement.serviceTitleStr'),
         subTit: i18n.global.t('settlement.serviceInfoStr'),

@@ -25,6 +25,9 @@
           <div class="cursor pay-btn" v-if="item.status == 1 && (item?.payType == 4 || item?.payType == 7)" @click.stop="fnPay(item)">
             {{ $t('orderList.payBtn') }}
           </div>
+          <div class="cursor pay-btn" v-if="item.status == 1 && item?.isPayed != 1 && item?.payType == 10" @click.stop="fnPay(item)">
+            {{ $t('orderList.payBtn') }}
+          </div>
         </div>
         <div style="clear: both;"></div>
       </van-list>
@@ -39,7 +42,7 @@
 </template>
 
 <script>
-import { getOrderList, orderPay } from '@/api/shop/common';
+import { getOrderList, orderPay, orderPayCreditCard, getOrderInfoPayCreditCard } from '@/api/shop/common';
 export default {
   props: {
     tabActive: {
@@ -133,7 +136,7 @@ export default {
     // 支付
     fnPay(item) {
       if(!item.orderId) return;
-      if(!(item?.payType && (item?.payType == 4 || item?.payType == 7))) {
+      if(!(item?.payType && (item?.payType == 4 || item?.payType == 7 || item?.payType == 10))) {
         this.$toast({
           className: 'hierarchy',
           message: t('orderConfirm.payTypeHint')
@@ -154,16 +157,68 @@ export default {
           forbidClick: true,
           // message: "loading...",
         });
-        await orderPay({ orderIds: [item.orderId], payType: item.payType }).then(res => {
-          that.$toast.clear();
-          if(res?.msg) window.location.href = res?.msg;
-          // that.$router.push({ path: '/pay', query: { id: item.orderId, status: '1' } });
-        }).catch(() => {
-          that.$toast.clear();
-          that.$router.push({ path: '/pay', query: { id: item.orderId, status: '0' } });
-        });
+        if(item?.payType == 10) { // 信用卡支付
+          if(item?.isPayed == 1) {
+            that.$toast.clear();
+            that.$toast({
+              className: 'hierarchy',
+              message: 'Order already paid. Do not retry!',
+            });
+            return;
+          }
+          const payStatus = await fnGetPayStatus(item);
+          if(payStatus == 1) {
+            that.$toast.clear();
+            that.$toast({
+              className: 'hierarchy',
+              message: 'Order already paid. Do not retry!',
+            });
+            return;
+          }
+          // 以上是判断是否支付
+          await orderPayCreditCard({ orderIds: [item?.orderId], payType: item?.payType }).then(res => {
+            that.$toast.clear();
+            if(res?.data) {
+              window.location.href = res?.data;
+            } else if(res?.msg) {
+              window.location.href = res?.msg;
+            } else {
+              that.$router.push({ path: '/pay', query: { id: item.orderId, status: '0' } });
+            }
+          }).catch(() => {
+            that.$toast.clear();
+            that.$router.push({ path: '/pay', query: { id: item.orderId, status: '0' } });
+          });
+        } else {
+          await orderPay({ orderIds: [item.orderId], payType: item.payType }).then(res => {
+            that.$toast.clear();
+            if(res?.msg) {
+              window.location.href = res?.msg;
+              // that.$router.push({ path: '/pay', query: { id: item.orderId, status: '1' } });
+            } else {
+              that.$router.push({ path: '/pay', query: { id: item.orderId, status: '0' } });
+            }
+          }).catch(() => {
+            that.$toast.clear();
+            that.$router.push({ path: '/pay', query: { id: item.orderId, status: '0' } });
+          });
+        }
       })
     },
+    // 详情信息 - 信用卡支付 - 获取状态
+    async fnGetPayStatus(item) {
+      if(item?.payType == 10 && item?.isPayed != 1 && (item?.payInfoList && item?.payInfoList?.length > 0 && item?.payInfoList[0]?.payId)) {
+        const res = await getOrderInfoPayCreditCard(item?.payInfoList[0]?.payId);
+        if(res?.data?.paid) {
+          item.isPayed = 1;
+          return 1;
+        } else {
+          return 0;
+        }
+      } else {
+        return 0;
+      }
+    }
   },
 };
 </script>
