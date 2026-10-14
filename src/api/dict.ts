@@ -265,7 +265,7 @@ export const fnGetPayObj = () => {
         showFlag: 0,
         bigClass: false,
         infoHtml:
-          'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
+          'Supports credit card payment. Transaction fees and credit limits are determined by your card‑issuing bank. Please check your available limit before paying.'
       },
       {
         lable: i18n.global.t('settlement.payPalTitleStr'),
