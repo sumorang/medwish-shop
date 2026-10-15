@@ -173,6 +173,7 @@
       </div>
       <!-- 价格 -->
       <PriceAllView
+        flag="settlement"
         :offsetFlag="false"
         :couponFlag="'pc'"
         :priceAllObj="priceAllObj"

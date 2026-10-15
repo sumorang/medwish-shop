@@ -318,7 +318,7 @@
         </div>
       </div>
       <!-- 价格 -->
-      <PriceAllView :priceAllObj="priceAllObj" :moneyObj="moneyObj" @btnSubmit="fnSubmit"></PriceAllView>
+      <PriceAllView flag="cart" :priceAllObj="priceAllObj" :moneyObj="moneyObj" @btnSubmit="fnSubmit"></PriceAllView>
     </div>
 
     <!-- 分享购物车 - 弹框 -->

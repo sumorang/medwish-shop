@@ -168,6 +168,7 @@
           </div>
           <!-- 价格 -->
           <PriceAllView
+            flag="settlement"
             :offsetFlag="false"
             :couponFlag="'wrap'"
             :priceAllObj="priceAllObj"

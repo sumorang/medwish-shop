@@ -80,7 +80,7 @@
         </div>
       </div>
     </div>
-    <div class="price-all-box sp-box">
+    <div class="price-all-box sp-box" v-if="flag == 'settlement'">
       <el-form ref="remarkFromRef" :model="remarkFrom" label-position="top" style="position: relative;">
         <el-form-item prop="abcd1" label="Voltage">
           <el-radio-group v-model="remarkFrom.abcd1">
@@ -121,6 +121,7 @@ const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
 const props = defineProps({
+  flag: null, // 页面标识
   offsetFlag: {
     type: Boolean,
     default: () => true
