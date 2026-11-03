@@ -222,13 +222,14 @@ export const constantRoutes: RouteOption[] = [
           {
             path: '/:pathMatch(.*)*',
             component: () => import('@/views/pageResolver.vue'),
+            name: 'product-pageResolver',
             hidden: true,
             meta: {
               title: 'Medwish.com',
               icon: 'dashboard',
               headWrap: true,
               headWrapObj: {
-                headWrapPerch: false,
+                headWrapPerch: true,
                 backBtnShow: true,
                 navStairShow: true,
                 wathsappBtnShow: false,
@@ -236,6 +237,7 @@ export const constantRoutes: RouteOption[] = [
               }
             }
           },
+          // 产品列表公共页面
           {
             path: '/product',
             component: () => import('@/views/shop/adapt/product/index.vue'),
@@ -288,26 +290,26 @@ export const constantRoutes: RouteOption[] = [
               }
             }
           },
-          {
-            path: '/product-detail-alias',
-            alias: ['/:path(.*)'],
-            component: () => import('@/views/shop/adapt/product/detail.vue'),
-            name: 'productDetail-alias',
-            meta: {
-              title: 'Product Detail | Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: false,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              },
-              scrollTop: true, // 回到顶部按钮样式
-              bubbleFlag: true
-            }
-          },
+          // {
+          //   path: '/product-detail-alias',
+          //   alias: ['/:path(.*)'],
+          //   component: () => import('@/views/shop/adapt/product/detail.vue'),
+          //   name: 'productDetail-alias',
+          //   meta: {
+          //     title: 'Product Detail | Medwish.com',
+          //     icon: 'dashboard',
+          //     headWrap: true,
+          //     headWrapObj: {
+          //       headWrapPerch: false,
+          //       backBtnShow: true,
+          //       navStairShow: true,
+          //       wathsappBtnShow: false,
+          //       navBtnShow: false
+          //     },
+          //     scrollTop: true, // 回到顶部按钮样式
+          //     bubbleFlag: true
+          //   }
+          // },
           {
             path: '/product-detail',
             redirect: (to) => {

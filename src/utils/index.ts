@@ -324,6 +324,23 @@ export const removeEmptyValues = (arr: any) => {
   });
 };
 
+// url slug
+export const fnGetSlug = (str: any) => {
+  let resStr = '';
+  if (str) {
+    str = str.split(' ');
+    str = removeEmptyValues(str);
+    str = str.join('-');
+    str = str.split('&');
+    str = str.join('and');
+    str = str.split('/');
+    str = removeEmptyValues(str);
+    str = str.join('-');
+    resStr = str.toLowerCase();
+  }
+  return resStr;
+};
+
 /**
  * 图片加水印
  */

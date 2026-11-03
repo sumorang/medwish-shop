@@ -178,7 +178,7 @@
                 </div>
                 <div class="btn-box quotation-btn-box" v-else>
                   <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click.stop="fnQuotation(item)">
-                    {{ $t("common.quotationStr") }}
+                    Get Quotation
                   </van-button>
                 </div>
               </div>
@@ -216,43 +216,31 @@ import { useMeta } from 'vue-meta';
 import { trackCategoryClick, trackCartAddClick } from "@/utils/track";
 import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
-import productListObj from "@/api/productList.json";
-import productListOneObj from "@/api/productListOne.json";
 import { getProductList, getProductListIndex, changeShoppingCart, getSolutionDetail, getNavSubsetList, getNavAllTree, getProductListSolution, getNavParentId, getProductListPicSearch, listcooperativebrandDetail, listbrandTag } from '@/api/shop/common';
 import crumbsView from "@/views/common/crumbs.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-import { isFocusable } from "element-plus/es/utils";
 const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
-const productListData = JSON.parse(JSON.stringify(productListObj));
-const productListOneData = JSON.parse(JSON.stringify(productListOneObj));
+const props = defineProps({
+  listObj: {
+    type: Object,
+    default: () => {}
+  },
+})
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
+
 // 备用路由
 const navItemObj = ref({} as any);
 const routeQueryId = computed(() => {
-  let idJson = productListOneData[route?.path || ''] || '';
-  let routeItem = appStore.navTreeObjId[idJson || ''] || {};
-  // let routeStrArr = route?.path?.split('/') as any;
-  // routeStrArr = removeEmptyValues(routeStrArr);
-  // let routeStr = routeStrArr.pop();
-  // if(routeStr && routeStr.indexOf('page') !== -1) {
-  //   routeStr = routeStrArr.pop();
-  // }
-  // let routeItem = appStore.navTreeObj[routeStr] || {};
-  // // json 对应数据
-  // if(!routeItem?.id) {
-  //   // let idJson = productListOneData
-  //   let idJson = productListData[routeStr] || '';
-  //   if(idJson) routeItem = appStore.navTreeObjId[idJson] || {};
-  // }
+  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
   //
   let ids = '';
   if(routeItem?.id) ids = fnArrDispose(routeItem?.children, routeItem?.id);
@@ -274,20 +262,7 @@ const routeQueryId = computed(() => {
   return route?.query?.id || ids + '' || specialId || '' as any;
 });
 const routeQueryTitleName = computed(() => {
-  let idJson = productListOneData[route?.path || ''] || '';
-  let routeItem = appStore.navTreeObjId[idJson || ''] || {};
-  // let routeStrArr = route?.path?.split('/') as any;
-  // routeStrArr = removeEmptyValues(routeStrArr);
-  // let routeStr = routeStrArr.pop();
-  // if(routeStr && routeStr.indexOf('page') !== -1) {
-  //   routeStr = routeStrArr.pop();
-  // }
-  // let routeItem = appStore.navTreeObj[routeStr] || {};
-  // // json 对应数据
-  // if(!routeItem?.id) {
-  //   let idJson = productListData[routeStr] || '';
-  //   if(idJson) routeItem = appStore.navTreeObjId[idJson] || {};
-  // }
+  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
   //
   let specialStr = '';
   if(route?.path === '/fda-product') {
@@ -299,20 +274,7 @@ const routeQueryTitleName = computed(() => {
   return route?.query?.titleName || routeItem?.label || specialStr || '';
 });
 const routeQueryCrumbs = computed(() => {
-  let idJson = productListOneData[route?.path || ''] || '';
-  let routeItem = appStore.navTreeObjId[idJson || ''] || {};
-  // let routeStrArr = route?.path?.split('/') as any;
-  // routeStrArr = removeEmptyValues(routeStrArr);
-  // let routeStr = routeStrArr.pop();
-  // if(routeStr && routeStr.indexOf('page') !== -1) {
-  //   routeStr = routeStrArr.pop();
-  // }
-  // let routeItem = appStore.navTreeObj[routeStr] || {};
-  // // json 对应数据
-  // if(!routeItem?.id) {
-  //   let idJson = productListData[routeStr] || '';
-  //   if(idJson) routeItem = appStore.navTreeObjId[idJson] || {};
-  // }
+  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
   //
   return route?.query?.crumbs || routeItem?.crumbsArr?.join(',') || '';
 });

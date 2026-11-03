@@ -25,6 +25,19 @@ export function getNavAllTree(data: any = {}) {
   });
 }
 
+// 分类 - url
+export function getNavUrl(data: any = {}) {
+  return request({
+    url: '/shop/pm/productType/getInfoByLangCode',
+    headers: {
+      isToken: false,
+      isLanguage: true
+    },
+    method: 'post',
+    data
+  });
+}
+
 // 根据产品分类编号获取详细信息 - 多语言1
 export function getNavParentId(typeId) {
   return request({

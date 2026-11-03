@@ -51,7 +51,16 @@ const whiteList = [
   '/purchase-bundledeals',
   '/purchase-discount'
 ];
-const whiteListName = ['news', 'newsDetail', 'hospitalProjectsRegister', 'product', 'solution', 'productSolution', 'productDetail'];
+const whiteListName = [
+  'news',
+  'newsDetail',
+  'hospitalProjectsRegister',
+  'product-pageResolver',
+  'product',
+  'productDetail',
+  'solution',
+  'productSolution'
+];
 const pcNoList = [
   '/search',
   '/Search',

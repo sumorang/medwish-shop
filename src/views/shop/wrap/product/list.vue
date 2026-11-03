@@ -75,8 +75,6 @@
 <script>
 import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
-import productListObj from "@/api/productList.json";
-import productListOneObj from "@/api/productListOne.json";
 import { getProductList, getProductListIndex, changeShoppingCart, getProductListPicSearch } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import { useI18n } from 'vue-i18n';
@@ -92,7 +90,11 @@ export default {
     sortObj: {
       default: () => {}
     },
-    navBrandId: null
+    navBrandId: null,
+    listObj: {
+      type: Object,
+      default: () => {}
+    },
   },
   data() {
     return {
@@ -105,9 +107,6 @@ export default {
         pageSize: 20, // 以图搜图没有分页 - 后端说最高20条
       },
       total: 0,
-      // list
-      productListData: JSON.parse(JSON.stringify(productListObj)),
-      productListOneData: JSON.parse(JSON.stringify(productListOneObj)),
     };
   },
   setup() {
@@ -127,20 +126,7 @@ export default {
   },
   computed: {
     routeQueryId() {
-      let idJson = this.productListOneData[this.$route?.path || ''] || '';
-      let routeItem = this.appStore.navTreeObjId[idJson || ''] || {};
-      // let routeStrArr = this.$route?.path?.split('/');
-      // routeStrArr = removeEmptyValues(routeStrArr);
-      // let routeStr = routeStrArr.pop();
-      // if(routeStr && routeStr.indexOf('page') !== -1) {
-      //   routeStr = routeStrArr.pop();
-      // }
-      // let routeItem = this.appStore.navTreeObj[routeStr] || {};
-      // // json 对应数据
-      // if(!routeItem?.id) {
-      //   let idJson = this.productListData[routeStr] || '';
-      //   if(idJson) routeItem = this.appStore.navTreeObjId[idJson] || {};
-      // }
+      let routeItem = this.appStore.navTreeObjId[this?.listObj?.typeId || ''] || {};
       //
       let ids = '';
       if(routeItem?.id) ids = this.fnArrDispose(routeItem?.children, routeItem?.id);
@@ -155,20 +141,7 @@ export default {
       return this.$route.query?.id || ids + '' || specialId || '';
     },
     routeQueryCrumbs() {
-      let idJson = this.productListOneData[this.$route?.path || ''] || '';
-      let routeItem = this.appStore.navTreeObjId[idJson || ''] || {};
-      // let routeStrArr = this.$route?.path?.split('/');
-      // routeStrArr = removeEmptyValues(routeStrArr);
-      // let routeStr = routeStrArr.pop();
-      // if(routeStr && routeStr.indexOf('page') !== -1) {
-      //   routeStr = routeStrArr.pop();
-      // }
-      // let routeItem = this.appStore.navTreeObj[routeStr] || {};
-      // // json 对应数据
-      // if(!routeItem?.id) {
-      //   let idJson = this.productListData[routeStr] || '';
-      //   if(idJson) routeItem = this.appStore.navTreeObjId[idJson] || {};
-      // }
+      let routeItem = this.appStore.navTreeObjId[this?.listObj?.typeId || ''] || {};
       return this.$route.query?.crumbs || routeItem?.crumbsArr?.join(',') || '';
     },
     routeQuerySearchVal() {

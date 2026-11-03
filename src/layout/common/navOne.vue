@@ -29,11 +29,7 @@
         <!-- @click="fnNavAloneIdChange(item)" -->
         <!-- :class="{ 'active': item.id == appStore.navAloneId }" -->
         <!-- @mouseover="fnNavLiMouseover(item)" @mouseout="fnNavLiMouseout" -->
-        <div
-          class="cursor nav-stair-li"
-          :class="{ 'active': item?.id == navAct && item?.label == navActStr }"
-          @click="fnNavItemClick(item, `${item?.id}`)"
-        >
+        <div class="cursor nav-stair-li" :class="{ 'active': item?.id == navAct }" @click="fnNavItemClick(item, `${item?.id}`)">
           {{ item.label || '' }}
         </div>
       </swiper-slide>
@@ -73,19 +69,23 @@ export default {
     return {
       // bannerList: [],
       navStairKey: 0,
-      navActStr: '',
+      listObj: {},
     };
   },
   computed: {
     navAct() {
       let id = '';
-      this.navActStr = '';
       if(this.$route.name === 'product') {
         if(this.$route?.query?.id) {
           id = this.$route?.query?.id?.split(',')[0];
-          this.navActStr = this.$route?.query?.titleName || '';
         }else {
           id = 'all';
+        }
+      } else if(this.$route.name === 'product-pageResolver') {
+        if(this.listObj?.typeId) {
+          id = this.listObj?.typeId + '';
+        } else {
+          id = '';
         }
       }
       return id || '';
@@ -93,9 +93,12 @@ export default {
   },
   setup() {
     const appStore = useAppStore();
+    const instance = getCurrentInstance();
+    const proxy = instance.proxy;
     return {
       navStairKeyModules: [Navigation, Pagination, Scrollbar, A11y, Grid],
       appStore,
+      proxy,
     };
   },
   watch: {
@@ -107,7 +110,11 @@ export default {
     }
   },
   mounted() {
-    this.navStairKey++
+    this.navStairKey++;
+    // 从动态路由判断页面接值
+    this.proxy?.mittBus.on('fnNavOneAct', (data = {}) => {
+      this.listObj = data || {};
+    });
   },
   methods: {
     fnNavAloneIdChange(item) {
