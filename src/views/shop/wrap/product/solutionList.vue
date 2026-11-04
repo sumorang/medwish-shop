@@ -200,7 +200,7 @@ export default {
     },
     // 跳转商品详情
     fnDetail(item) {
-      this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: this.$route?.query?.crumbs || '' } })
+      this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })
     },
     fnQuotation(item) {
       this.dialogStore.openDialog({

@@ -140,10 +140,6 @@ export default {
       //
       return this.$route.query?.id || ids + '' || specialId || '';
     },
-    routeQueryCrumbs() {
-      let routeItem = this.appStore.navTreeObjId[this?.listObj?.typeId || ''] || {};
-      return this.$route.query?.crumbs || routeItem?.crumbsArr?.join(',') || '';
-    },
     routeQuerySearchVal() {
       let routeStrArr = this.$route?.path?.split('/');
       routeStrArr = removeEmptyValues(routeStrArr);
@@ -378,10 +374,10 @@ export default {
     // 跳转商品详情
     fnDetail(item, flag = '') {
       if(flag == 'open') {
-        let routeData = this.$router.resolve({path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: this.routeQueryCrumbs || '' }});
+        let routeData = this.$router.resolve({path: '/product-detail', query: { id: item.id, titleStr: item.productName }});
         this.proxy?.fnOpenRoute(routeData);
       } else {
-        this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: this.routeQueryCrumbs || '' } })
+        this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })
       }
     },
 // 打开报价弹窗

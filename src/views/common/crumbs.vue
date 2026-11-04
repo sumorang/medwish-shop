@@ -66,7 +66,7 @@ const fnRouterPush = (item: any, index: any) => {
     const langCodeArr = (crumbsList.value || []).slice(0, index + 1).map((i: any) => i?.langCode);
     fnCategoryClick(langCodeArr, item);
   } else {
-    fnNavItemClick(item, props?.crumbsStr ? (crumbsStr + item?.id) : '');
+    fnNavItemClick(item);
   }
 }
 </script>

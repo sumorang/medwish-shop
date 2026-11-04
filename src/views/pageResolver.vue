@@ -39,7 +39,7 @@ const fnResolve = async () => {
     initedFlag.value = true;
     return;
   }
-  // 判断是否为分类页面
+  // 判断是否为列表页面
   const listRes = await getNavUrl({ langCode: segments[segments.length - 1] });
   if(listRes?.data?.typeId) {
     listObj.value = listRes?.data || {};

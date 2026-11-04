@@ -1,11 +1,6 @@
 <template>
-  <div class="crumbs-cont">
-    <crumbsView
-      v-if="route?.query?.crumbs || crumbsAncestors"
-      :crumbsStr="route?.query?.crumbs || crumbsAncestors || ''"
-      :detailTitStr="productDetailObj?.productModel || productDetailObj?.productName || route?.query?.titleStr"
-    ></crumbsView>
-  </div>
+  <!-- 面包屑内容 - 都是默认情况 -->
+  <BreadcrumbView pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
   <!-- 产品详情 -->
   <div class="article product-detail">
     <template v-if="productShowFlag == 'true'">
@@ -647,7 +642,7 @@ import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
 import { scoreTypeObj } from '@/api/types';
 import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId } from '@/api/shop/common';
-import crumbsView from "@/views/common/crumbs.vue";
+import BreadcrumbView from "./common/breadcrumb.vue";
 import SwiperDetail from "./swiperDetail.vue";
 import ProductListView from "../../../index/listPc.vue";
 import useAppStore from '@/store/modules/app';

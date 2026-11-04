@@ -45,7 +45,7 @@
           if(item?.langCode) {
             fnCategoryClick([item?.langCode], item);
           } else {
-            fnNavItemClick(item, `${item?.id}`)
+            fnNavItemClick(item)
           }
         }"
       >
@@ -91,7 +91,7 @@
                 if(item?.langCode) {
                   fnCategoryClick([navTwoObj?.langCode, item?.langCode], item);
                 } else {
-                  fnNavItemClick(item, `${navTwoObj?.id},${item?.id}`)
+                  fnNavItemClick(item)
                 }
               }"
             >
@@ -110,7 +110,7 @@
                 if(item?.langCode) {
                   fnCategoryClick([navTwoObj?.langCode, item?.langCode, itemTwo?.langCode], itemTwo);
                 } else {
-                  fnNavItemClick(itemTwo, `${navTwoObj?.id},${item?.id},${itemTwo?.id}`)
+                  fnNavItemClick(itemTwo)
                 }
               }"
             >

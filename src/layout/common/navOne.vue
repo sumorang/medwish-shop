@@ -27,7 +27,7 @@
             if(item?.langCode) {
               fnCategoryClick([item?.langCode], item);
             } else {
-              fnNavItemClick(item, `${item?.id}`)
+              fnNavItemClick(item)
             }
           }"
         >

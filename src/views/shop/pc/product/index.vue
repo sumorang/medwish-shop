@@ -1,9 +1,6 @@
 <template>
   <!-- 面包屑内容 -->
-  <BreadcrumbView :pageFlag="route?.query?.pageFlag"></BreadcrumbView>
-  <div class="crumbs-cont">
-    <crumbsView v-if="routeQueryCrumbs" :crumbsStr="routeQueryCrumbs || ''"></crumbsView>
-  </div>
+  <BreadcrumbView :pageFlag="route?.query?.pageFlag" :categoryId="idCategory"></BreadcrumbView>
   <!-- 商品列表 -->
   <div class="product-pc-view">
     <div class="clearfix product-cont">
@@ -121,13 +118,13 @@
               class="product-item"
               v-for="item in listArr"
               :key="item.id"
-              @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName, crumbs: routeQueryCrumbs || ''  } })"
+              @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
             >
               <div class="transition-3 img">
                 <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
                   <i
                     @click.stop="() => {
-                      let routeData = router.resolve({path: '/product-detail', query: { id: item?.id, titleStr: item?.productName, crumbs: routeQueryCrumbs || ''  }});
+                      let routeData = router.resolve({path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  }});
                       proxy?.fnOpenRoute(routeData);
                     }"
                     class="icon-shop icon-shop-tiaozhuan"
@@ -204,11 +201,13 @@ import { trackCategoryClick, trackCartAddClick } from "@/utils/track";
 import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
 import { getProductList, getProductListIndex, changeShoppingCart, getSolutionDetail, getNavSubsetList, getNavAllTree, getProductListSolution, getNavParentId, getProductListPicSearch, listcooperativebrandDetail, listbrandTag } from '@/api/shop/common';
-import crumbsView from "@/views/common/crumbs.vue";
-import BreadcrumbView from "./common/breadcrumb.vue"
+import BreadcrumbView from "./common/breadcrumb.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
+import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+const { fnCategoryClick } = useCategoryClick();
+const { fnNavItemClick } = useNavItemClick();
 const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
@@ -225,14 +224,16 @@ const props = defineProps({
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 
-// 页面标识
-const pageFlag = computed(() => {
-  if(route?.query?.pageFlag == 'brand') {
-    return 'brand'
+// 对应分类id - 单个
+const idCategory = computed(() => {
+  let id = '';
+  if(props?.listObj?.typeId) { // langCode跳转
+    id = props?.listObj?.typeId;
+  } else if(route?.query?.id) { // id跳转
+    id = (route?.query?.id + '')?.split(',')[0];
   }
-  return '';
+  return id || '';
 });
-
 
 // 备用路由
 const navItemObj = ref({} as any);
@@ -406,14 +407,15 @@ const fnGetNavSubsetList = (id) => {
   })
 };
 const fnNavSubsetClick = (item: any) => {
+  debugger
   if(item?.id) {
     if(item?.children) {
-      let id = item.id + '';
-      id = fnArrDispose(item?.children, id);
-      let crumbs = routeQueryCrumbs.value as any;
-      crumbs = crumbs ? (crumbs + ',' + item?.id) : '';
-      trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
-      router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
+      if(item?.langCode) {
+        // 注意有问题
+        fnCategoryClick([item?.langCode], item);
+      } else {
+        fnNavItemClick(item);
+      }
     }else {
       navSubsetId.value = item?.id;
       navSubsetIds.value = fnArrDispose(item?.children, item?.id);

@@ -6,13 +6,13 @@
       class="product-item"
       v-for="item in listArr"
       :key="item.id"
-      @click="$router.push({ path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '' } })"
+      @click="$router.push({ path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName } })"
     >
       <div class="transition-3 img" style="position: relative;">
         <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
           <i
             @click.stop="() => {
-              let routeData = $router.resolve({path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '' }});
+              let routeData = $router.resolve({path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName }});
               proxy?.fnOpenRoute(routeData);
             }"
             class="icon-shop icon-shop-tiaozhuan"

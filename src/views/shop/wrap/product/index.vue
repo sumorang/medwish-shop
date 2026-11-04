@@ -147,10 +147,6 @@ const routeQueryTitleName = computed(() => {
   //
   return route?.query?.titleName || routeItem?.label || specialStr || '';
 });
-const routeQueryCrumbs = computed(() => {
-  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
-  return route?.query?.crumbs || routeItem?.crumbsArr?.join(',') || '';
-});
 const routeQuerySearchVal = computed(() => {
   let routeStrArr = route?.path?.split('/') as any;
   routeStrArr = removeEmptyValues(routeStrArr);

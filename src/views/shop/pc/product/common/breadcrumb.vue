@@ -56,11 +56,42 @@
         </el-breadcrumb>
       </div>
     </template>
-    <template v-else> 111 </template>
+    <template v-else>
+      <div class="crumbs-box" v-if="categoryId">
+        <el-breadcrumb separator="/">
+          <el-breadcrumb-item>
+            <div class="link-box" @click="router.push('/index')">Home</div>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item v-for="(item, index) in categoryIdArr || []" :key="index">
+            <div class="link-box link-look" v-if="index == categoryIdArr.length - 1">
+              {{ appStore.navTreeObjId[item]?.label || '' }}
+            </div>
+            <div
+              class="link-box"
+              v-else
+              @click="() => {
+                if(appStore.navTreeObjId[item]?.langCode) {
+                  fnCategoryClick([item?.langCode], item);
+                } else {
+                  fnNavItemClick(item);
+                }
+              }"
+            >
+              {{ appStore.navTreeObjId[item]?.label || '' }}
+            </div>
+          </el-breadcrumb-item>
+        </el-breadcrumb>
+      </div>
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
+import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+const { fnCategoryClick } = useCategoryClick();
+const { fnNavItemClick } = useNavItemClick();
 const route = useRoute();
 const router = useRouter();
 const props = defineProps({
@@ -74,7 +105,21 @@ const props = defineProps({
    * 6. brand -  品牌 - 部分固定值(Brand/...)
    */
   pageFlag: null,
-})
+  categoryId: null,
+});
+
+// 获取关联的分类 - 多个
+const categoryIdArr = ref([] as any);
+const fnGetCategoryArr = () => {
+  if(!(props?.pageFlag == 'allproduct' || props?.pageFlag == 'index' || props?.pageFlag == 'search' || props?.pageFlag == 'solution' || props?.pageFlag == 'brand')) {
+    if(props?.categoryId) {
+      categoryIdArr.value = appStore.navTreeObjId[props?.categoryId || '']?.crumbsArr || [];
+    }
+  }
+}
+watch(() => props?.categoryId, () => {
+  fnGetCategoryArr();
+}, { deep: true, immediate: true });
 </script>
 
 <style lang="scss" scoped>

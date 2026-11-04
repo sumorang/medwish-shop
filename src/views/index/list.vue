@@ -21,13 +21,13 @@
             <div
               class="product-item"
               :style="boxShadow ? 'box-shadow: 0 0 10px rgba(0, 0, 0, 0.1)' : ''"
-              @click="$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '', pointexchangeFlag: pointexchangeFlag ? '1' : '' } })"
+              @click="$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, pointexchangeFlag: pointexchangeFlag ? '1' : '' } })"
             >
               <div class="img" style="position: relative;">
                 <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
                   <i
                     @click.stop="() => {
-                      let routeData = this.$router.resolve({path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName, crumbs: $route?.query?.crumbs || '' }});
+                      let routeData = this.$router.resolve({path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName }});
                       this.proxy?.fnOpenRoute(routeData);
                     }"
                     class="icon-shop icon-shop-tiaozhuan"
