@@ -171,21 +171,6 @@ export default {
     rulesHint: 'Please check the following Term of use and Pricacy Policy',
     registeSuccessrHint: 'You have now successfully registered account to log in'
   },
-  // 首页
-  index: {
-    // 三大方式
-    typeLeftText: 'AR Showroom',
-    typeCentreText: 'Financial Service',
-    typeRightText: 'Live',
-    typeCityText: 'City Partner',
-    // 活动
-    activityMoreText: 'More',
-    // 产品
-    productTitleText: 'Products Recommendation',
-    // 注册提醒
-    registerShowText: 'REGISTER AND GET 5% OFF',
-    registerText: 'REGISTER'
-  },
   // 搜索
   search: {
     searchStr: 'Search...',

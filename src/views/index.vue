@@ -36,13 +36,16 @@
                 <div class="nav-right-li" v-for="item in navIdArr" :key="item.id">
                   <div class="nav-right-li-title">{{ item.label || '' }}</div>
                   <div class="clearfix nav-right-li-box">
-                    <div class="cursor nav-right-li-item" @click="() => {
+                    <div
+                      class="cursor nav-right-li-item"
+                      @click="() => {
                       if(item?.langCode) {
                         fnCategoryClick([navIdObj?.langCode, item?.langCode], item);
                       } else {
                         fnNavItemClick(item, `${navId},${item?.id}`)
                       }
-                    }">
+                    }"
+                    >
                       <div class="img">
                         <imageCom :src="item?.imgUrl" :resizeFlag="[ 100 ]" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
                         <!-- <img style="object-fit: contain;" src="@/assets/images/navAll.webp" /> -->
@@ -83,27 +86,27 @@
           <div class="clearfix type-box">
             <div class="cursor flex-center type-item" @click="router.push('/financing-services')">
               <div class="img">
-                <img src="@/assets/images/index/pc_icon_finacial.png" :alt="$t('index.typeCentreText')" />
+                <img src="@/assets/images/index/pc_icon_finacial.png" alt="Financial Service" />
               </div>
-              <div class="text-uniline text">{{ $t('index.typeCentreText') }}</div>
+              <div class="text-uniline text">Financial Service</div>
             </div>
             <div class="cursor flex-center type-item" @click="router.push('/city-partner')">
               <div class="img">
-                <img src="@/assets/images/index/pc_icon_city.png" :alt="$t('index.typeCityText')" />
+                <img src="@/assets/images/index/pc_icon_city.png" alt="City Partner" />
               </div>
-              <div class="text-uniline text">{{ $t('index.typeCityText') }}</div>
+              <div class="text-uniline text">City Partner</div>
             </div>
             <div class="cursor flex-center type-item" @click="router.push('/ar')">
               <div class="img">
-                <img src="@/assets/images/index/pc_icon_AR.png" :alt="$t('index.typeLeftText')" />
+                <img src="@/assets/images/index/pc_icon_AR.png" alt="AR Showroom" />
               </div>
-              <div class="text-uniline text">{{ $t('index.typeLeftText') }}</div>
+              <div class="text-uniline text">AR Showroom</div>
             </div>
             <div class="cursor flex-center type-item" @click="fnGoUrl(proxy?.comLinkOutObj[6]?.dictValue)">
               <div class="img">
-                <img src="@/assets/images/index/pc_icon_live.png" :alt="$t('index.typeRightText')" />
+                <img src="@/assets/images/index/pc_icon_live.png" alt="Live" />
               </div>
-              <div class="text-uniline text">{{ $t('index.typeRightText') }}</div>
+              <div class="text-uniline text">Live</div>
             </div>
           </div>
         </div>
@@ -142,27 +145,27 @@
     <div class="clearfix type-box" v-if="appStore.winW <= proxy?.$winW">
       <div class="cursor flex-center type-item" @click="router.push('/financing-services')">
         <div class="img">
-          <img src="@/assets/images/index/pc_icon_finacial.png" :alt="$t('index.typeCentreText')" />
+          <img src="@/assets/images/index/pc_icon_finacial.png" alt="Financial Service" />
         </div>
-        <div class="text-uniline text">{{ $t('index.typeCentreText') }}</div>
+        <div class="text-uniline text">Financial Service</div>
       </div>
       <div class="cursor flex-center type-item" @click="router.push('/city-partner')">
         <div class="img">
-          <img src="@/assets/images/index/pc_icon_city.png" :alt="$t('index.typeCityText')" />
+          <img src="@/assets/images/index/pc_icon_city.png" alt="City Partner" />
         </div>
-        <div class="text-uniline text">{{ $t('index.typeCityText') }}</div>
+        <div class="text-uniline text">City Partner</div>
       </div>
       <div class="cursor flex-center type-item" @click="router.push('/ar')">
         <div class="img">
-          <img src="@/assets/images/index/pc_icon_AR.png" :alt="$t('index.typeLeftText')" />
+          <img src="@/assets/images/index/pc_icon_AR.png" alt="AR Showroom" />
         </div>
-        <div class="text-uniline text">{{ $t('index.typeLeftText') }}</div>
+        <div class="text-uniline text">AR Showroom</div>
       </div>
       <div class="cursor flex-center type-item" @click="fnGoUrl(proxy?.comLinkOutObj[6]?.dictValue)">
         <div class="img">
-          <img src="@/assets/images/index/pc_icon_live.png" :alt="$t('index.typeRightText')" />
+          <img src="@/assets/images/index/pc_icon_live.png" alt="Live" />
         </div>
-        <div class="text-uniline text">{{ $t('index.typeRightText') }}</div>
+        <div class="text-uniline text">Live</div>
       </div>
     </div>
     <!-- 小轮播 - pc、h5公用 -->
@@ -195,7 +198,7 @@
         hospital solution
         <h6 class="text-uniline" style="padding-left: 0;">Served global 4500+ hospitals and medical institutions</h6>
         <div class="flex-center transition-3 more-right-box">
-          {{ $t('index.activityMoreText') }}
+          {{ proxy?.$commonTitObj?.indexMoreText }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
       </div>
@@ -213,7 +216,7 @@
         Brand Zone
         <h6 class="text-uniline" style="padding-left: 0;color: #008016;">HIGH-QUALITY COOPERATION</h6>
         <div class="flex-center transition-3 more-right-box">
-          {{ $t('index.activityMoreText') }}
+          {{ proxy?.$commonTitObj?.indexMoreText }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
       </div>
@@ -259,7 +262,7 @@
         {{ productObj?.activityName }}
         <h6 class="text-uniline" v-if="productObj?.description">{{ productObj?.description }}</h6>
         <div class="flex-center transition-3 more-right-box">
-          {{ $t('index.activityMoreText') }}
+          {{ proxy?.$commonTitObj?.indexMoreText }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
       </div>
@@ -273,7 +276,7 @@
         <h3 class="text-uniline">{{ productLeftObj?.activityName }}</h3>
         <h6 class="text-uniline">{{ productLeftObj?.description }}</h6>
         <div class="cursor flex-center transition-3 more-right-box">
-          {{ appStore.winW > proxy?.$winW ? $t('index.activityMoreText') : '' }}
+          {{ appStore.winW > proxy?.$winW ? proxy?.$commonTitObj?.indexMoreText : '' }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
       </div>
@@ -305,7 +308,7 @@
               :size="appStore.winW > proxy?.$winW ? 'small' : 'mini'"
               @click.stop="fnQuotation(item)"
             >
-              {{ $t('common.quotationStr') }}
+              {{ proxy?.$commonTitObj?.quotationStr }}
             </van-button>
           </div>
         </div>
@@ -317,7 +320,7 @@
         <h3 class="text-uniline">{{ productRightObj?.activityName }}</h3>
         <h6 class="text-uniline">{{ productRightObj?.description }}</h6>
         <div class="cursor flex-center transition-3 more-right-box">
-          {{ appStore.winW > proxy?.$winW ? $t('index.activityMoreText') : '' }}
+          {{ appStore.winW > proxy?.$winW ? proxy?.$commonTitObj?.indexMoreText : '' }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
       </div>
@@ -349,7 +352,7 @@
               :size="appStore.winW > proxy?.$winW ? 'small' : 'mini'"
               @click.stop="fnQuotation(item)"
             >
-              {{ $t('common.quotationStr') }}
+              {{ proxy?.$commonTitObj?.quotationStr }}
             </van-button>
           </div>
         </div>
@@ -371,7 +374,7 @@
         {{ productObjNew?.activityName }}
         <h6 class="text-uniline" v-if="productObjNew?.description">{{ productObjNew?.description }}</h6>
         <div class="flex-center transition-3 more-right-box">
-          {{ $t('index.activityMoreText') }}
+          {{ proxy?.$commonTitObj?.indexMoreText }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
       </div>
@@ -388,7 +391,7 @@
         >
           {{ dict.label }}
           <div class=" flex-center transition-3 more-right-box">
-            {{ $t('index.activityMoreText') }}
+            {{ proxy?.$commonTitObj?.indexMoreText }}
             <el-icon><ArrowRightBold /></el-icon>
           </div>
         </div>
@@ -427,9 +430,9 @@
     <!-- 产品 - pc、h5公用 -->
     <div class="product-box">
       <div class="cursor index-title-box wrap-no-more" @click="router.push({ path: '/product'})">
-        {{ $t('index.productTitleText') }}
+        Products Recommendation
         <div class=" flex-center transition-3 more-right-box">
-          {{ $t('index.activityMoreText') }}
+          {{ proxy?.$commonTitObj?.indexMoreText }}
           <el-icon><ArrowRightBold /></el-icon>
         </div>
       </div>
@@ -457,7 +460,7 @@
         >
           {{ dict.label }}
           <div class="flex-center transition-3 more-right-box">
-            {{ $t('index.activityMoreText') }}
+            {{ proxy?.$commonTitObj?.indexMoreText }}
             <el-icon><ArrowRightBold /></el-icon>
           </div>
         </div>
@@ -493,8 +496,8 @@
     </template>
     <!-- 注册提醒 - h5独有 -->
     <div class="register-box" v-if="appStore.registerShow && !userStore.token && appStore.winW <= proxy?.$winW">
-      <van-icon name="cross" @click="appStore.changeRegisterShow(false)" />{{ $t('index.registerShowText') }}
-      <div class="btn-item" @click="router.push('/profiles-add')">{{ $t('index.registerText') }}</div>
+      <van-icon name="cross" @click="appStore.changeRegisterShow(false)" />REGISTER AND GET 5% OFF
+      <div class="btn-item" @click="router.push('/profiles-add')">REGISTER</div>
     </div>
   </div>
 </template>

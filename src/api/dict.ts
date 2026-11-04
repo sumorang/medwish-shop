@@ -449,5 +449,10 @@ export const fnGetEvaluateList = () => {
 
 // 公共字段
 export const commonTitObj = {
-  actionCancelBtnText: 'Close'
+  // 插件公共
+  actionCancelBtnText: 'Close',
+  // 首页
+  indexMoreText: 'More',
+  //
+  quotationStr: 'Get Quotation'
 };
