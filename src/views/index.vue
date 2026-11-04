@@ -16,7 +16,13 @@
                   v-for="item in appStore.navTreeList"
                   :key="item.id"
                   @mouseover="fnNavIdChange(item)"
-                  @click="fnNavItemClick(item, `${item?.id}`)"
+                  @click="() => {
+                    if(item?.langCode) {
+                      fnCategoryClick([item?.langCode], item);
+                    } else {
+                      fnNavItemClick(item, `${item?.id}`)
+                    }
+                  }"
                 >
                   {{ item.label || '' }}<el-icon class="icon-right"><ArrowRight /></el-icon>
                 </div>
@@ -30,7 +36,13 @@
                 <div class="nav-right-li" v-for="item in navIdArr" :key="item.id">
                   <div class="nav-right-li-title">{{ item.label || '' }}</div>
                   <div class="clearfix nav-right-li-box">
-                    <div class="cursor nav-right-li-item" @click="fnNavItemClick(item, `${navId},${item?.id}`)">
+                    <div class="cursor nav-right-li-item" @click="() => {
+                      if(item?.langCode) {
+                        fnCategoryClick([navIdObj?.langCode, item?.langCode], item);
+                      } else {
+                        fnNavItemClick(item, `${navId},${item?.id}`)
+                      }
+                    }">
                       <div class="img">
                         <imageCom :src="item?.imgUrl" :resizeFlag="[ 100 ]" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
                         <!-- <img style="object-fit: contain;" src="@/assets/images/navAll.webp" /> -->
@@ -41,7 +53,13 @@
                       class="cursor nav-right-li-item"
                       v-for="itemTwo in (item.children || [])"
                       :key="itemTwo.id"
-                      @click="fnNavItemClick(itemTwo, `${navId},${item?.id},${itemTwo?.id}`)"
+                      @click="() => {
+                        if(itemTwo?.langCode) {
+                          fnCategoryClick([navIdObj?.langCode, item?.langCode, itemTwo?.langCode], itemTwo);
+                        } else {
+                          fnNavItemClick(itemTwo, `${navId},${item?.id},${itemTwo?.id}`)
+                        }
+                      }"
                     >
                       <div class="img">
                         <imageCom :src="itemTwo?.imgUrl" :resizeFlag="[ 100 ]" :srcList="[]" fit="cover" :lazy="true" />
@@ -485,7 +503,7 @@
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
-import { trackCategoryClick } from "@/utils/track";
+import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
@@ -505,6 +523,8 @@ import NewsListPc from "./index/newsListPc.vue";
 import JoinPc from "./index/joinPc.vue";
 import JoinWrap from "./index/joinWrap.vue";
 const { t } = useI18n();
+const { fnCategoryClick } = useCategoryClick();
+const { fnNavItemClick } = useNavItemClick();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
@@ -567,6 +587,7 @@ const navTwoScrollbar = ref(null as any);
 const navId = ref(null as any);
 const navIdArr = ref([] as any);
 const navIdArrKey = ref(0 as any);
+const navIdObj = computed(() => (appStore.navTreeList || []).find((item: any) => item?.id == navId.value) || {});
 const fnNavIdChange = (item: any) => {
   if(item && item.id) {
     if (navTwoScrollbar.value && navTwoScrollbar.value?.scrollTo) navTwoScrollbar.value.scrollTo(0, 0); // 滚动到顶部
@@ -575,22 +596,6 @@ const fnNavIdChange = (item: any) => {
     navIdArr.value = item.children || [];
   }
 }
-const fnNavItemClick = (item, crumbs) => {
-  let id = item.id + '';
-  id = fnArrDispose(item?.children, id);
-  trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
-  router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
-}
-const fnArrDispose = (arr: any, ids: string) => {
-  if(arr && arr.length > 0) {
-    arr.forEach(item => {
-      if(item?.id) ids += ',' + item?.id;
-      if(item?.children && Array.isArray(item?.children)) ids = fnArrDispose(item?.children, ids);
-    });
-    return ids;
-  }
-  return ids;
-};
 // solution
 const solutionList = ref([] as any);
 const fnGetSolutionList = () => {

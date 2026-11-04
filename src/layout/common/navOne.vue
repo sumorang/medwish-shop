@@ -29,7 +29,17 @@
         <!-- @click="fnNavAloneIdChange(item)" -->
         <!-- :class="{ 'active': item.id == appStore.navAloneId }" -->
         <!-- @mouseover="fnNavLiMouseover(item)" @mouseout="fnNavLiMouseout" -->
-        <div class="cursor nav-stair-li" :class="{ 'active': item?.id == navAct }" @click="fnNavItemClick(item, `${item?.id}`)">
+        <div
+          class="cursor nav-stair-li"
+          :class="{ 'active': item?.id == navAct }"
+          @click="() => {
+            if(item?.langCode) {
+              fnCategoryClick([item?.langCode], item);
+            } else {
+              fnNavItemClick(item, `${item?.id}`)
+            }
+          }"
+        >
           {{ item.label || '' }}
         </div>
       </swiper-slide>
@@ -53,6 +63,7 @@ import 'swiper/css/scrollbar';
 // import 'swiper/css/Direction';
 import useAppStore from '@/store/modules/app';
 import { trackCategoryClick } from '@/utils/track';
+import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
 
 export default {
   components: {
@@ -95,10 +106,14 @@ export default {
     const appStore = useAppStore();
     const instance = getCurrentInstance();
     const proxy = instance.proxy;
+    const { fnCategoryClick } = useCategoryClick();
+    const { fnNavItemClick } = useNavItemClick();
     return {
       navStairKeyModules: [Navigation, Pagination, Scrollbar, A11y, Grid],
       appStore,
       proxy,
+      fnCategoryClick,
+      fnNavItemClick,
     };
   },
   watch: {
@@ -135,22 +150,6 @@ export default {
         this.appStore.changeNavLiItemHover();
       }
     },
-    fnNavItemClick(item, crumbs) {
-      let id = item.id + '';
-      id = this.fnArrDispose(item?.children, id);
-      trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
-      this.$router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
-    },
-    fnArrDispose(arr, ids) {
-      if(arr && arr.length > 0) {
-        arr.forEach(item => {
-          if(item?.id) ids += ',' + item?.id;
-          if(item?.children && Array.isArray(item?.children)) ids = this.fnArrDispose(item?.children, ids);
-        });
-        return ids;
-      }
-      return ids;
-    }
   }
 };
 </script>
