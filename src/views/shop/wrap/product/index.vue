@@ -21,9 +21,6 @@
       </el-scrollbar>
     </div>
     <div class="product-list">
-      <div class="product-list-title" style="margin-bottom: 0;" v-if="!route?.query?.brandFlag">
-        <crumbsView v-if="routeQueryCrumbs" :crumbsStr="routeQueryCrumbs || ''"></crumbsView>
-      </div>
       <template v-if="route?.query?.brandFlag">
         <div style="overflow: hidden;margin-bottom: 5px;">
           <div style="width: 100px;height: auto;margin-right: 12px;float: left;" v-if="brandObj?.logoUrl">
@@ -88,7 +85,6 @@ import { useMeta } from 'vue-meta';
 import { listcooperativebrandDetail, listbrandTag, getNavParentId, getSolutionDetail } from '@/api/shop/common';
 import { removeEmptyValues } from '@/utils/index';
 import SwiperList from "./swiperList.vue";
-import crumbsView from "@/views/common/crumbs.vue";
 import ProductList from "./list.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';

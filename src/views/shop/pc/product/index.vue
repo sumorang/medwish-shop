@@ -1,4 +1,6 @@
 <template>
+  <!-- 面包屑内容 -->
+  <BreadcrumbView :pageFlag="pageFlag"></BreadcrumbView>
   <div class="crumbs-cont" v-if="route?.query?.brandFlag">
     <div class="crumbs-box">
       <el-breadcrumb separator="/">
@@ -218,6 +220,7 @@ import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
 import { getProductList, getProductListIndex, changeShoppingCart, getSolutionDetail, getNavSubsetList, getNavAllTree, getProductListSolution, getNavParentId, getProductListPicSearch, listcooperativebrandDetail, listbrandTag } from '@/api/shop/common';
 import crumbsView from "@/views/common/crumbs.vue";
+import BreadcrumbView from "./common/breadcrumb.vue"
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
@@ -236,6 +239,15 @@ const props = defineProps({
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
+
+// 页面标识
+const pageFlag = computed(() => {
+  if(route?.query?.brandFlag) {
+    return 'brand'
+  }
+  return '';
+});
+
 
 // 备用路由
 const navItemObj = ref({} as any);

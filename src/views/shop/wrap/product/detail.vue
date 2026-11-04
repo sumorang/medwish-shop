@@ -2,11 +2,6 @@
   <div class="article product-detail" :class="{ 'haveToken': userStore?.token }">
     <template v-if="productShowFlag == 'true'">
       <div style="padding: 0 0.42rem;">
-        <crumbsView
-          v-if="route?.query?.crumbs || crumbsAncestors"
-          :crumbsStr="route?.query?.crumbs || crumbsAncestors || ''"
-          :detailTitStr="productDetailObj?.productModel || productDetailObj?.productName || route?.query?.titleStr"
-        ></crumbsView>
         <SwiperImg :bannerList="productDetailObj?.productMediumInfoList"></SwiperImg>
         <div class="article-desc">
           {{ productDetailObj?.productName }}
@@ -607,7 +602,6 @@ import productObj from "@/api/product.json";
 import { getCurrentInstance } from 'vue';
 import { scoreTypeObj } from '@/api/types';
 import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId } from '@/api/shop/common';
-import crumbsView from "@/views/common/crumbs.vue";
 import SwiperImg from "./swiperImg.vue";
 import ProductListView from "../../../index/list.vue"
 import useAppStore from '@/store/modules/app';
