@@ -228,7 +228,7 @@ export default {
       //   forbidClick: true,
       //   message: "loading...",
       // });
-      if(this.$route?.query?.brandFlag) { // 品牌
+      if(this.$route?.query?.pageFlag == 'brand') { // 品牌
         await getProductList({
           ...this.page,
           newBrandId: this.$route?.query?.brandId || '',

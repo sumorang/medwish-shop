@@ -1,6 +1,6 @@
 <template>
   <div class="product-view">
-    <template v-if="!route?.query?.brandFlag">
+    <template v-if="!route?.query?.pageFlag == 'brand'">
       <div class="product-top" v-if="appStore.navTreeList && appStore.navTreeList.length > 0">
         <SwiperList :bannerList="appStore.navTreeList"></SwiperList>
       </div>
@@ -21,7 +21,7 @@
       </el-scrollbar>
     </div>
     <div class="product-list">
-      <template v-if="route?.query?.brandFlag">
+      <template v-if="route?.query?.pageFlag == 'brand'">
         <div style="overflow: hidden;margin-bottom: 5px;">
           <div style="width: 100px;height: auto;margin-right: 12px;float: left;" v-if="brandObj?.logoUrl">
             <imageCom :src="brandObj?.logoUrl" :resizeFlag="[ 100 ]" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
@@ -240,7 +240,7 @@ const fnGetBrandObj = () => {
   })
 }
 onMounted(() => {
-  if(route?.query?.brandFlag) {
+  if(route?.query?.pageFlag == 'brand') {
     fnGetBrandObj();
   }
 });
@@ -271,7 +271,7 @@ let schemaScript: HTMLScriptElement | null = null;
 const fnGetSeoData = async () => {
   let id, res: any = {};
   // 判断情况
-  if(route?.query?.brandFlag) { // 品牌
+  if(route?.query?.pageFlag == 'brand') { // 品牌
     return;
   }else if (routeQueryFlag.value == 'index') { // 首页活动商品
     return;

@@ -1,7 +1,7 @@
 <template>
   <!-- 面包屑内容 -->
   <BreadcrumbView :pageFlag="pageFlag"></BreadcrumbView>
-  <div class="crumbs-cont" v-if="route?.query?.brandFlag">
+  <div class="crumbs-cont" v-if="route?.query?.pageFlag == 'brand'">
     <div class="crumbs-box">
       <el-breadcrumb separator="/">
         <el-breadcrumb-item>
@@ -28,7 +28,7 @@
           target=".product-pc-view"
           :offset="appStore?.winW > 1000 ? 130 : 165"
           class="com-left-affix"
-          v-if="route?.query?.brandFlag && brandTagList && brandTagList.length > 0"
+          v-if="route?.query?.pageFlag == 'brand' && brandTagList && brandTagList.length > 0"
         >
           <div class="com-left-nav">
             <div
@@ -76,9 +76,9 @@
 
         <div
           class="clearfix com-list-all-box"
-          :class="{ 'solution-box' : (route?.query?.brandFlag && brandTagList && brandTagList.length > 0) || route?.query?.solutionFlag || (routeQueryId && routeQueryFlag !== 'index' && navSubsetList && navSubsetList.length > 0) }"
+          :class="{ 'solution-box' : (route?.query?.pageFlag == 'brand' && brandTagList && brandTagList.length > 0) || route?.query?.solutionFlag || (routeQueryId && routeQueryFlag !== 'index' && navSubsetList && navSubsetList.length > 0) }"
         >
-          <div v-if="route?.query?.brandFlag">
+          <div v-if="route?.query?.pageFlag == 'brand'">
             <div class="tit-top-box" style="overflow: hidden;">
               <div style="width: 100px;height: auto;margin-right: 12px;float: left;" v-if="brandObj?.logoUrl">
                 <imageCom :src="brandObj?.logoUrl" :resizeFlag="[ 100 ]" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
@@ -242,7 +242,7 @@ const proxy = instance.proxy as any;
 
 // 页面标识
 const pageFlag = computed(() => {
-  if(route?.query?.brandFlag) {
+  if(route?.query?.pageFlag == 'brand') {
     return 'brand'
   }
   return '';
@@ -456,7 +456,7 @@ const getList = async () => {
   //   forbidClick: true,
   //   message: "loading...",
   // });
-  if(route?.query?.brandFlag) { // 品牌
+  if(route?.query?.pageFlag == 'brand') { // 品牌
     await getProductList({
       ...queryParams.value,
       newBrandId: route?.query?.brandId || '',
@@ -619,7 +619,7 @@ let schemaScript: HTMLScriptElement | null = null;
 const fnGetSeoData = async () => {
   let id, res: any = {};
   // 判断情况
-  if(route?.query?.brandFlag) { // 品牌
+  if(route?.query?.pageFlag == 'brand') { // 品牌
     return;
   }else if (routeQueryFlag.value == 'index') { // 首页活动商品
     return;
@@ -708,7 +708,7 @@ const fnGetSeoData = async () => {
 //   await fnGetSeoData();
 //   //
 //   fnInit();
-//   if(route?.query?.brandFlag) {
+//   if(route?.query?.pageFlag == 'brand') {
 //     fnGetBrandObj();
 //     fnGetBrandTagList();
 //   }
@@ -774,7 +774,7 @@ watch(() => routeQueryId.value, async (val) => {
   await fnGetSeoData();
   //
   fnInit();
-  if(route?.query?.brandFlag) {
+  if(route?.query?.pageFlag == 'brand') {
     fnGetBrandObj();
     fnGetBrandTagList();
   }

@@ -25,7 +25,7 @@
               <div
                 class="brand-img-box"
                 style="cursor: pointer;"
-                @click="router.push({ path: '/product', query: { brandId: item?.id, brandname: item?.name, brandFlag: '1' } })"
+                @click="router.push({ path: '/product', query: { pageFlag: 'brand', brandId: item?.id, brandname: item?.name } })"
               >
                 <imageCom :src="item?.logoUrl" :resizeFlag="[]" errorFlag="0" :srcList="[]" fit="contain" :lazy="true" />
               </div>

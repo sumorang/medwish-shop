@@ -7,16 +7,18 @@
       </el-breadcrumb-item>
       <el-breadcrumb-item v-for="(item, index) in crumbsList || []" :key="item?.id">
         <div class="link-box link-look" v-if="index == crumbsList.length - 1">{{ item?.label || '' }}</div>
-        <div class="link-box" v-else @click="fnRouterPush(item)">{{ item?.label || '' }}</div>
+        <div class="link-box" v-else @click="fnRouterPush(item, index)">{{ item?.label || '' }}</div>
       </el-breadcrumb-item>
     </el-breadcrumb>
   </div>
 </template>
 
 <script setup lang="ts">
-import { trackCategoryClick } from '@/utils/track';
+import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
+const { fnCategoryClick } = useCategoryClick();
+const { fnNavItemClick } = useNavItemClick();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const route = useRoute();
@@ -54,33 +56,19 @@ const fnGetCrumbsList = () => {
 }
 fnGetCrumbsList();
 //
-const fnRouterPush = (item: any) => {
-  let ids = item?.id + '';
-  ids = fnArrDispose(item?.children, ids);
+const fnRouterPush = (item: any, index: any) => {
   let crumbsStr = '';
   if(props?.crumbsStr) {
     crumbsStr = props?.crumbsStr.split(item?.id)[0];
   }
-  trackCategoryClick(item?.id || '', ids || ''); // 埋点 - 大分类点击
-  router.push({
-    path: '/product',
-    query: {
-      id: ids,
-      titleName: item?.label || '',
-      crumbs: props?.crumbsStr ? (crumbsStr + item?.id) : ''
-    }
-  })
-}
-const fnArrDispose = (arr: any, ids: string) => {
-  if(arr && arr.length > 0) {
-    arr.forEach(item => {
-      if(item?.id) ids += ',' + item?.id;
-      if(item?.children && Array.isArray(item?.children)) ids = fnArrDispose(item?.children, ids);
-    });
-    return ids;
+  // 有 langCode 按 langCode 路径跳转，没有走旧的 id 跳转
+  if(item?.langCode) {
+    const langCodeArr = (crumbsList.value || []).slice(0, index + 1).map((i: any) => i?.langCode);
+    fnCategoryClick(langCodeArr, item);
+  } else {
+    fnNavItemClick(item, props?.crumbsStr ? (crumbsStr + item?.id) : '');
   }
-  return ids;
-};
+}
 </script>
 
 <style lang="scss" scoped>
