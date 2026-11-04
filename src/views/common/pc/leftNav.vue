@@ -10,7 +10,9 @@
           :class="itemTwo?.value == navActive ? 'active' : ''"
           v-for="itemTwo in item?.children || []"
           :key="itemTwo?.index"
-          @click="fnNavItemClick(itemTwo)"
+          @click="() => {
+            if(itemTwo?.routerStr) router.push(itemTwo?.routerStr);
+          }"
         >
           {{ itemTwo?.name || '' }}
         </div>
@@ -149,9 +151,6 @@ const navHierarchyList = ref([
     ]
   }
 ] as any);
-const fnNavItemClick = (item: any) => {
-  if(item?.routerStr) router.push(item?.routerStr);
-}
 // 订单
 const orderAllCount = computed(() => {
   let count = '';

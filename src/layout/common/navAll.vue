@@ -247,9 +247,6 @@ const fnNavIdChange = (item: any) => {
         padding: 20px 45px;
       }
     }
-    .nav-right-li-box {
-      // overflow: hidden;
-    }
     .nav-right-li {
       width: 100%;
       padding-bottom: 10px;
