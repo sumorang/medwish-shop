@@ -274,7 +274,7 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
-            path: '/product-solution',
+            path: '/product-solution', // h5端
             component: () => import('@/views/shop/wrap/product/solution.vue'),
             name: 'productSolution',
             meta: {

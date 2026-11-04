@@ -6,19 +6,13 @@
         <el-col :span="6" v-show="parseFloat(index + '') < 8" style="margin-bottom: 20px;">
           <div
             class="cursor flex-center classify-item"
-            @click="$router.push({ path: '/product-solution', query: { id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1, crumbsTit: 'solution' } })"
+            @click="$router.push({ path: '/product-solution', query: { id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1 } })"
           >
             <div class="img">
               <imageCom :src="item?.imgUrl" :resizeFlag="[ 140 ]" :srcList="[]" fit="cover" :lazy="true" />
             </div>
             <div class="text-uniline-two text">{{ item?.solutionName }}</div>
           </div>
-          <!-- <div class="cursor flex-center classify-item">
-            <div class="img">
-              <imageCom :src="item?.bgImgUrl" :resizeFlag="[ 150 ]" :srcList="[]" fit="cover" :lazy="true" />
-            </div>
-            <div class="text-uniline-two text">{{ item?.solutionTheme }}</div>
-          </div> -->
         </el-col>
       </template>
     </el-row>
