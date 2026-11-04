@@ -34,15 +34,7 @@
     <div class="nav-box" v-show="headWrapObj?.navBtnShow">
       <!-- :class="{ 'active': 0 == appStore.navAloneId }" -->
       <!-- @click="fnNavAloneIdChange({ id: 0, label: 'All' })" -->
-      <div
-        class="cursor transition-3 nav-item"
-        @click="() => {
-          trackCategoryClick(); // 埋点 - 大分类点击
-          router.push({ path: '/product' });
-        }"
-      >
-        All
-      </div>
+      <div class="cursor transition-3 nav-item" @click="fnProductAllClick()">All</div>
       <!-- :class="{ 'active': item.id == appStore.navAloneId }" -->
       <!-- @click="fnNavAloneIdChange(item)" -->
       <div
@@ -194,9 +186,10 @@ import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
 import { trackWhatsAppClick, trackCategoryClick, trackLanguageSwitch } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
-import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
 const { fnCategoryClick } = useCategoryClick();
 const { fnNavItemClick } = useNavItemClick();
+const { fnProductAllClick } = useProductAllClick();
 const { locale } = useI18n();
 const appStore = useAppStore();
 const route = useRoute();

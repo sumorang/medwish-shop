@@ -184,11 +184,6 @@
     >
       <imageCom :src="advertisementObj?.imgUrl" :resizeFlag="[ 750 ]" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
     </div>
-    <!-- 二级分类轮播 - pc、h5公用 -->
-    <!-- <div class="margin-bot nav-two-box">
-      <SwiperNavTwoPc v-if="appStore.winW > $winW" :bannerList="appStore.navAloneTwoList"></SwiperNavTwoPc>
-      <SwiperNavTwo v-else :bannerList="appStore.navAloneTwoList"></SwiperNavTwo>
-    </div> -->
     <!-- 占位 -->
     <div style="padding-top: 24px;" v-if="appStore.winW > proxy?.$winW"></div>
     <div style="padding-top: 0.21rem;" v-else></div>
@@ -429,7 +424,7 @@
     </template>
     <!-- 产品 - pc、h5公用 -->
     <div class="product-box">
-      <div class="cursor index-title-box wrap-no-more" @click="router.push({ path: '/product'})">
+      <div class="cursor index-title-box wrap-no-more" @click="fnProductAllClick()">
         Products Recommendation
         <div class=" flex-center transition-3 more-right-box">
           {{ proxy?.$commonTitObj?.indexMoreText }}
@@ -506,7 +501,7 @@
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
-import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
@@ -514,7 +509,6 @@ import useDialogStore from '@/store/modules/dialog';
 import ZanshiView from "./index/zanshi.vue";
 import SwiperTop from "./index/carouselTop.vue";
 import SwiperType from "./index/carouselType.vue";
-import SwiperNavTwo from "./index/swiperNavTwo.vue";
 import SwiperNavTwoPc from "./index/swiperNavTwoPc.vue"
 import SwiperActivityTop from "./index/swiperActivityTop.vue";
 import ProductListView from "./index/list.vue";
@@ -528,6 +522,7 @@ import JoinWrap from "./index/joinWrap.vue";
 const { t } = useI18n();
 const { fnCategoryClick } = useCategoryClick();
 const { fnNavItemClick } = useNavItemClick();
+const { fnProductAllClick } = useProductAllClick();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();

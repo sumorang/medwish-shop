@@ -1,3 +1,11 @@
+/*
+ * /product 产品列表页
+ * 1. 分类点击 - 大部分行为 - url/id - url跳转的是product-pageResolver这个页面
+ * 2. 所有产品 - 展示所有产品
+ * 3. 搜索触达
+ * 4. solution解决方案
+ * 5. branch品牌
+ */
 import { removeEmptyValues } from '@/utils/index';
 import { trackCategoryClick } from '@/utils/track';
 
@@ -42,5 +50,19 @@ export function useNavItemClick() {
 
   return {
     fnNavItemClick
+  };
+}
+
+// 展示所有产品
+export function useProductAllClick() {
+  const router = useRouter();
+
+  const fnProductAllClick = () => {
+    trackCategoryClick(); // 埋点 - 大分类点击
+    router.push({ path: '/product' });
+  };
+
+  return {
+    fnProductAllClick
   };
 }

@@ -4,7 +4,7 @@
       <div class="solution-box" v-for="item in solutionList" :key="item?.solutionId">
         <div
           class="solution-item"
-          @click="$router.push({ path: '/product', query: { id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1, crumbsTit: 'solution' } })"
+          @click="router.push({ path: '/product', query: { id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1, crumbsTit: 'solution' } })"
         >
           <div class="img-box">
             <div class="transition-3 img-box-bg">
@@ -68,6 +68,7 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { getSolutionListIndex } from '@/api/shop/common';
+const router = useRouter();
 // solution
 const solutionList = ref([] as any);
 const fnGetSolutionList = () => {

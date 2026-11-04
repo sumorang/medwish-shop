@@ -14,16 +14,7 @@
       <swiper-slide>
         <!-- @click="fnNavAloneIdChange({ id: 0, label: 'All' })" -->
         <!-- :class="{ 'active': 0 == appStore.navAloneId }" navAct -->
-        <div
-          class="cursor nav-stair-li"
-          :class="{ 'active': 'all' == navAct }"
-          @click="() => {
-            trackCategoryClick(); // 埋点 - 大分类点击
-            $router.push({ path: '/product' })
-          }"
-        >
-          All
-        </div>
+        <div class="cursor nav-stair-li" :class="{ 'active': 'all' == navAct }" @click="fnProductAllClick()">All</div>
       </swiper-slide>
       <swiper-slide v-for="item in bannerList" :key="item.id">
         <!-- @click="fnNavAloneIdChange(item)" -->
@@ -63,7 +54,7 @@ import 'swiper/css/scrollbar';
 // import 'swiper/css/Direction';
 import useAppStore from '@/store/modules/app';
 import { trackCategoryClick } from '@/utils/track';
-import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
 
 export default {
   components: {
@@ -108,12 +99,14 @@ export default {
     const proxy = instance.proxy;
     const { fnCategoryClick } = useCategoryClick();
     const { fnNavItemClick } = useNavItemClick();
+    const { fnProductAllClick } = useProductAllClick();
     return {
       navStairKeyModules: [Navigation, Pagination, Scrollbar, A11y, Grid],
       appStore,
       proxy,
       fnCategoryClick,
       fnNavItemClick,
+      fnProductAllClick,
     };
   },
   watch: {
