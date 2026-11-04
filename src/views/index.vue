@@ -509,7 +509,6 @@ import useDialogStore from '@/store/modules/dialog';
 import ZanshiView from "./index/zanshi.vue";
 import SwiperTop from "./index/carouselTop.vue";
 import SwiperType from "./index/carouselType.vue";
-import SwiperNavTwoPc from "./index/swiperNavTwoPc.vue"
 import SwiperActivityTop from "./index/swiperActivityTop.vue";
 import ProductListView from "./index/list.vue";
 import ProductListPcView from "./index/listPc.vue";

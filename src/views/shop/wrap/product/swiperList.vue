@@ -18,7 +18,17 @@
       :watchSlidesVisibility="true"
     >
       <swiper-slide v-for="(item, index) in bannerList" :key="item.id">
-        <div class="product-top-item" :class="{ 'active': item.id == navActiveId }" @click="fnNavClick(item)">
+        <div
+          class="product-top-item"
+          :class="{ 'active': item.id == navActiveId }"
+          @click="() => {
+            if(item?.langCode) {
+              fnCategoryClick([item?.langCode], item);
+            } else {
+              fnNavItemClick(item)
+            }
+          }"
+        >
           <div class="flex-center img">
             <imageCom
               :src="item?.imgUrl"
@@ -45,7 +55,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import 'swiper/css/lazy';
 // import 'swiper/css/Direction';
-import { trackCategoryClick } from "@/utils/track";
+import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
 export default {
   components: {
     Swiper,
@@ -61,6 +71,7 @@ export default {
     return {
       // bannerList: [],
       // navActiveId: 0,
+      // 轮播组件 key，变化时强制重新渲染 swiper
       swiperProductTopKey: 0,
     };
   },
@@ -74,8 +85,12 @@ export default {
     }
   },
   setup() {
+    const { fnCategoryClick } = useCategoryClick();
+    const { fnNavItemClick } = useNavItemClick();
     return {
       swiperProductTopModules: [Lazy, Navigation, Pagination, Scrollbar, A11y, Grid],
+      fnCategoryClick,
+      fnNavItemClick,
     };
   },
   watch: {
@@ -88,30 +103,7 @@ export default {
   },
   created() {
   },
-  methods: {
-    fnNavClick(item) {
-      let ids = item?.id + '';
-      ids = this.fnArrDispose(item?.children, ids);
-      trackCategoryClick(item?.id || '', ids || ''); // 埋点 - 大分类点击
-      this.$router.push({
-        path: '/product',
-        query: {
-          id: ids,
-          titleName: item?.label || ''
-        }
-      })
-    },
-    fnArrDispose(arr, ids) {
-      if(arr && arr.length > 0) {
-        arr.forEach(item => {
-          if(item?.id) ids += ',' + item?.id;
-          if(item?.children && Array.isArray(item?.children)) ids = this.fnArrDispose(item?.children, ids);
-        });
-        return ids;
-      }
-      return ids;
-    }
-  }
+  methods: {}
 };
 </script>
 

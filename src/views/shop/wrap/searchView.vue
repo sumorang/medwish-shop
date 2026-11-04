@@ -132,7 +132,6 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   return true;
 }
 const fnFileAfterRead1 = async (file: any) => { // 文件读取完成之后
-  debugger;
   Toast.loading({
     className: 'hierarchy',
     duration: 0,
