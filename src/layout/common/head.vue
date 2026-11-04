@@ -564,7 +564,7 @@ const onSearch = (val: any) => {
     appStore.changeSearchHistory(val)
   }
   trackSearchClick(val); // 埋点 - 搜索点击
-  router.push({ path: '/product', query: { searchVal: val, crumbsTit: 'Search results' } });
+  router.push({ path: '/product', query: { pageFlag: 'search', searchVal: val } });
   searchVal.value = '';
   searchKey.value++;
   fnSearchInpBlur();
@@ -800,9 +800,9 @@ const handleUploadSuccess = async (res: any, file: any) => {
     router.push({
       path: '/product',
       query: {
+        pageFlag: 'search',
         searchVal: 'picSearch',
         picSearchVal: 'picSearch',
-        crumbsTit: 'Search results'
       }
     });
   } else {
@@ -859,9 +859,9 @@ const handleUploadPush = async (file: any) => {
     router.push({
       path: '/product',
       query: {
+        pageFlag: 'search',
         searchVal: 'picSearch',
         picSearchVal: 'picSearch',
-        crumbsTit: 'Search results'
       }
     });
   } else {

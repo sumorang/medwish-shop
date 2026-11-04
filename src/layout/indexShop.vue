@@ -16,9 +16,9 @@
           <imageCom :src="appStore?.navImgObj?.imgSrc" :resizeFlag="[ 750 ]" :srcList="[]" fit="cover" :lazy="true" />
         </template>
       </div>
-      <!-- 面包屑 - route?.query?.crumbsTit基本用在/product产品列表页 -->
+      <!-- 面包屑 -->
       <div class="crumbs-cont" v-if="appStore.winW > proxy?.$winW">
-        <crumbsCom v-if="route?.meta?.crumbsTit || route?.query?.crumbsTit"></crumbsCom>
+        <crumbsCom v-if="route?.meta?.crumbsTit"></crumbsCom>
       </div>
       <router-view />
     </div>

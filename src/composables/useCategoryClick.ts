@@ -59,7 +59,7 @@ export function useProductAllClick() {
 
   const fnProductAllClick = () => {
     trackCategoryClick(); // 埋点 - 大分类点击
-    router.push({ path: '/product' });
+    router.push({ path: '/product', query: { pageFlag: 'allproduct' } });
   };
 
   return {

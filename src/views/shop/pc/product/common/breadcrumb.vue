@@ -1,26 +1,62 @@
 <!-- 产品页面 - 面包屑 -->
 <template>
   <div class="crumbs-cont">
-    <!-- 1. 分类 -->
-    <!-- 2. 所有产品 - 无面包屑 -->
-    <!-- 3. 搜索 - 固定值 -->
-    <!-- 4. solution - 固定值 -->
-    <!-- 5. 品牌 - 部分固定值 -->
-    <template v-if="pageFlag == 'brand'">
+    <template v-if="pageFlag == 'allproduct'"></template>
+    <template v-else-if="pageFlag == 'index'">
       <div class="crumbs-box">
         <el-breadcrumb separator="/">
           <el-breadcrumb-item>
             <div class="link-box" @click="router.push('/index')">Home</div>
           </el-breadcrumb-item>
           <el-breadcrumb-item>
-            <div class="link-box" @click="router.push('/brand')">brand</div>
-          </el-breadcrumb-item>
-          <el-breadcrumb-item>
-            <div class="link-box link-look">{{ route?.query?.brandname || brandObj?.name || '' }}</div>
+            <div class="link-box link-look">{{ route?.query?.breadcrumbStr }}</div>
           </el-breadcrumb-item>
         </el-breadcrumb>
       </div>
     </template>
+    <template v-else-if="pageFlag == 'search'">
+      <div class="crumbs-box">
+        <el-breadcrumb separator="/">
+          <el-breadcrumb-item>
+            <div class="link-box" @click="router.push('/index')">Home</div>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item>
+            <div class="link-box link-look" v-if="pageFlag == 'search'">Search results</div>
+          </el-breadcrumb-item>
+        </el-breadcrumb>
+      </div>
+    </template>
+    <template v-else-if="pageFlag == 'solution'">
+      <div class="crumbs-box">
+        <el-breadcrumb separator="/">
+          <el-breadcrumb-item>
+            <div class="link-box" @click="router.push('/index')">Home</div>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item>
+            <div class="link-box" @click="router.push('/hospital-solution')">Solution</div>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item>
+            <div class="link-box link-look">Product</div>
+          </el-breadcrumb-item>
+        </el-breadcrumb>
+      </div>
+    </template>
+    <template v-else-if="pageFlag == 'brand'">
+      <div class="crumbs-box">
+        <el-breadcrumb separator="/">
+          <el-breadcrumb-item>
+            <div class="link-box" @click="router.push('/index')">Home</div>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item>
+            <div class="link-box" @click="router.push('/brand')">Brand</div>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item>
+            <div class="link-box link-look">{{ route?.query?.brandname || '' }}</div>
+          </el-breadcrumb-item>
+        </el-breadcrumb>
+      </div>
+    </template>
+    <template v-else> 111 </template>
   </div>
 </template>
 
@@ -30,16 +66,14 @@ const router = useRouter();
 const props = defineProps({
   /*
    * pageFlag: 页面标识，用于区分不同页面类型
-   * 1. 分类 - 默认
-   * 2. 所有产品 - 无面包屑
-   * 3. 搜索 - 固定值
-   * 4. solution - 固定值
-   * 5. brand -  品牌 - 部分固定值
+   * 1. 分类 - 默认 - 不固定 - 层级
+   * 2. 所有产品(allproduct) - 无面包屑
+   * 3. 首页(index) - 不固定(路由带值breadcrumbStr)
+   * 4. 搜索(search) - 固定值(Search results)
+   * 5. solution - 固定值(Solution)
+   * 6. brand -  品牌 - 部分固定值(Brand/...)
    */
-  pageFlag: {
-    type: String,
-    default: () => ''
-  },
+  pageFlag: null,
 })
 </script>
 

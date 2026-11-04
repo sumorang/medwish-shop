@@ -75,7 +75,7 @@ const onSearch = (val: any) => {
     appStore.changeSearchHistory(val)
   }
   trackSearchClick(val); // 埋点 - 搜索点击
-  router.push({ path: '/product', query: { searchVal: val } })
+  router.push({ path: '/product', query: { pageFlag: 'search', searchVal: val } })
 }
 
 const searchList = computed(() => {
@@ -164,6 +164,7 @@ const fnFileAfterRead1 = async (file: any) => { // 文件读取完成之后
     router.push({
       path: '/product',
       query: {
+        pageFlag: 'search',
         searchVal: 'picSearch',
         picSearchVal: 'picSearch'
       }
@@ -192,6 +193,7 @@ const fnFileAfterRead = async (file: any) => { // 文件读取完成之后
   router.push({
     path: '/product',
     query: {
+      pageFlag: 'search',
       searchVal: 'picSearch',
       picSearchVal: 'picSearch'
     }

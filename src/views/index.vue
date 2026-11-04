@@ -249,7 +249,7 @@
     <div class="activity-top-box" :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'" v-show="productList && productList.length > 0">
       <div
         class="cursor index-title-box pc-identical"
-        @click="router.push({ path: '/product', query: { flag: 'index', id: 1, titleName: productObj?.activityName, crumbsTit: productObj?.activityName } })"
+        @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 1, titleName: productObj?.activityName, breadcrumbStr: productObj?.activityName } })"
       >
         <div class="icon-img">
           <img src="@/assets/images/icon/Frame-green.png" />
@@ -266,7 +266,7 @@
       </div>
     </div>
     <div class="activity-bot-box activity-left-box" v-show="productLeftList && productLeftList.length > 0">
-      <!-- @click="router.push({ path: '/product', query: { flag: 'index', id: 2, titleName: productLeftObj?.activityName, crumbsTit: productLeftObj?.activityName } })" -->
+      <!-- @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 2, titleName: productLeftObj?.activityName, breadcrumbStr: productLeftObj?.activityName } })" -->
       <div class="cursor index-title-box pc-identical special" @click="router.push('/ce-product')">
         <h3 class="text-uniline">{{ productLeftObj?.activityName }}</h3>
         <h6 class="text-uniline">{{ productLeftObj?.description }}</h6>
@@ -310,7 +310,7 @@
       </div>
     </div>
     <div class="activity-bot-box activity-right-box" v-show="productRightList && productRightList.length > 0">
-      <!-- @click="router.push({ path: '/product', query: { flag: 'index', id: 3, titleName: productRightObj?.activityName, crumbsTit: productRightObj?.activityName } })" -->
+      <!-- @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 3, titleName: productRightObj?.activityName, breadcrumbStr: productRightObj?.activityName } })" -->
       <div class="cursor index-title-box pc-identical special" @click="router.push('/fda-product')">
         <h3 class="text-uniline">{{ productRightObj?.activityName }}</h3>
         <h6 class="text-uniline">{{ productRightObj?.description }}</h6>
@@ -361,7 +361,7 @@
     >
       <div
         class="cursor index-title-box pc-identical"
-        @click="router.push({ path: '/product', query: { flag: 'index', id: 15, titleName: productObjNew?.activityName, crumbsTit: productObjNew?.activityName } })"
+        @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 15, titleName: productObjNew?.activityName, breadcrumbStr: productObjNew?.activityName } })"
       >
         <div class="icon-img">
           <img src="@/assets/images/icon/Frame-green.png" />

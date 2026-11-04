@@ -1,22 +1,7 @@
 <template>
   <!-- 面包屑内容 -->
-  <BreadcrumbView :pageFlag="pageFlag"></BreadcrumbView>
-  <div class="crumbs-cont" v-if="route?.query?.pageFlag == 'brand'">
-    <div class="crumbs-box">
-      <el-breadcrumb separator="/">
-        <el-breadcrumb-item>
-          <div class="link-box" @click="router.push('/index')">Home</div>
-        </el-breadcrumb-item>
-        <el-breadcrumb-item>
-          <div class="link-box" @click="router.push('/brand')">brand</div>
-        </el-breadcrumb-item>
-        <el-breadcrumb-item>
-          <div class="link-box link-look">{{ route?.query?.brandname || brandObj?.name || '' }}</div>
-        </el-breadcrumb-item>
-      </el-breadcrumb>
-    </div>
-  </div>
-  <div class="crumbs-cont" v-else>
+  <BreadcrumbView :pageFlag="route?.query?.pageFlag"></BreadcrumbView>
+  <div class="crumbs-cont">
     <crumbsView v-if="routeQueryCrumbs" :crumbsStr="routeQueryCrumbs || ''"></crumbsView>
   </div>
   <!-- 商品列表 -->

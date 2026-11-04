@@ -6,7 +6,7 @@
         <el-col :span="6" v-show="parseFloat(index + '') < 8" style="margin-bottom: 20px;">
           <div
             class="solution-item"
-            @click="$router.push({ path: '/product', query: { id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1, crumbsTit: 'solution' } })"
+            @click="$router.push({ path: '/product', query: { pageFlag: 'solution', id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1 } })"
           >
             <div class="img-box">
               <div class="transition-3 img-box-bg">
