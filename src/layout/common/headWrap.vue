@@ -49,7 +49,13 @@
         class="cursor transition-3 nav-item"
         v-for="item in appStore.navTreeList"
         :key="item.id"
-        @click="fnNavItemClick(item, `${item?.id}`, true)"
+        @click="() => {
+          if(item?.langCode) {
+            fnCategoryClick([item?.langCode], item);
+          } else {
+            fnNavItemClick(item, `${item?.id}`)
+          }
+        }"
       >
         {{ item.label }}
       </div>
@@ -86,7 +92,17 @@
         <div class="nav-all-item-two" v-for="item in navTwoObj.children || []" :key="item.id">
           <div class="cursor title-box">{{ item.label }}</div>
           <div class="nav-all-item-two-box">
-            <div class="cursor nav-all-item-two-item" @click="fnNavItemClick(item, `${navTwoObj?.id},${item?.id}`, false)">
+            <div
+              class="cursor nav-all-item-two-item"
+              @click="() => {
+                fnNavAllShow();
+                if(item?.langCode) {
+                  fnCategoryClick([navTwoObj?.langCode, item?.langCode], item);
+                } else {
+                  fnNavItemClick(item, `${navTwoObj?.id},${item?.id}`)
+                }
+              }"
+            >
               <div class="img">
                 <imageCom :src="item?.imgUrl" :resizeFlag="[ 140 ]" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
                 <!-- <img style="object-fit: contain;" src="@/assets/images/navAll.webp" /> -->
@@ -97,7 +113,14 @@
               class="cursor nav-all-item-two-item"
               v-for="itemTwo in item.children || []"
               :key="itemTwo.id"
-              @click="fnNavItemClick(itemTwo, `${navTwoObj?.id},${item?.id},${itemTwo?.id}`, false)"
+              @click="() => {
+                fnNavAllShow();
+                if(item?.langCode) {
+                  fnCategoryClick([navTwoObj?.langCode, item?.langCode, itemTwo?.langCode], itemTwo);
+                } else {
+                  fnNavItemClick(itemTwo, `${navTwoObj?.id},${item?.id},${itemTwo?.id}`)
+                }
+              }"
             >
               <div class="img">
                 <imageCom :src="itemTwo?.imgUrl" :resizeFlag="[ 140 ]" :srcList="[]" fit="cover" :lazy="true" />
@@ -113,7 +136,7 @@
   <van-action-sheet
     v-model:show="currencyShow"
     :actions="currencyList"
-    :cancel-text="$t('common.actionCancelBtnText')"
+    :cancel-text="proxy?.$commonTitObj?.actionCancelBtnText"
     close-on-click-action
     @cancel="currencyShow = false"
   />
@@ -121,12 +144,12 @@
   <!-- <van-action-sheet
     v-model:show="translatejsShow"
     :actions="translatejsList"
-    :cancel-text="$t('common.actionCancelBtnText')"
+    :cancel-text="proxy?.$commonTitObj?.actionCancelBtnText"
     close-on-click-action
     @cancel="translatejsShow = false"
     @select="fnTranslatejsActSelect"
   /> -->
-  <van-action-sheet v-model:show="translatejsShow" :cancel-text="$t('common.actionCancelBtnText')" @cancel="translatejsShow = false">
+  <van-action-sheet v-model:show="translatejsShow" :cancel-text="proxy?.$commonTitObj?.actionCancelBtnText" @cancel="translatejsShow = false">
     <div class="notranslate content">
       <div v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActSelect(item)">
         <a class="ignore" href="#">
@@ -171,8 +194,9 @@ import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
 import { trackWhatsAppClick, trackCategoryClick, trackLanguageSwitch } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
-import { usePwaInstall } from '@/composables/usePwaInstall';
-const { canInstall, install } = usePwaInstall();
+import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+const { fnCategoryClick } = useCategoryClick();
+const { fnNavItemClick } = useNavItemClick();
 const { locale } = useI18n();
 const appStore = useAppStore();
 const route = useRoute();
@@ -220,23 +244,6 @@ const fnNavShowTwoChange = (obj: object) => {
   navShowTwo.value = !navShowTwo.value;
   if (obj) navTwoObj.value = obj || {}
 }
-const fnNavItemClick = (item, crumbs, show: boolean) => {
-  let id = item.id + '';
-  id = fnArrDispose(item?.children, id);
-  if(!show) fnNavAllShow();
-  trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
-  router.push({ path: "/product", query: { id: id, titleName: item?.label, crumbs: crumbs } });
-}
-const fnArrDispose = (arr: any, ids: string) => {
-  if(arr && arr.length > 0) {
-    arr.forEach(item => {
-      if(item?.id) ids += ',' + item?.id;
-      if(item?.children && Array.isArray(item?.children)) ids = fnArrDispose(item?.children, ids);
-    });
-    return ids;
-  }
-  return ids;
-};
 // 跳转
 const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')

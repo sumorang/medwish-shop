@@ -61,6 +61,8 @@ import currency from 'currency.js';
 // vue-meta
 import { createMetaManager } from 'vue-meta';
 
+import { commonTitObj } from '@/api/dict';
+
 const app = createApp(App);
 // 全局方法挂载
 app.config.globalProperties.useDict = useDict;
@@ -77,6 +79,7 @@ app.config.globalProperties.selectDictLabels = selectDictLabels;
 app.config.globalProperties.animate = animate;
 app.config.globalProperties.mittBus = mitt();
 app.config.globalProperties.fnComCurrency = currency;
+app.config.globalProperties.$commonTitObj = commonTitObj;
 app.config.globalProperties.fnComThousandbitDivision = (val?: any) => {
   return new Intl.NumberFormat().format(val || 0);
 };

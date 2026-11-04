@@ -446,3 +446,8 @@ export const fnGetEvaluateList = () => {
     'Overall, a great medical device—accurate, easy to use, and delivered quickly. Highly recommend!'
   ];
 };
+
+// 公共字段
+export const commonTitObj = {
+  actionCancelBtnText: 'Close'
+};
