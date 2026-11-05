@@ -61,6 +61,7 @@ export function useCategoryClick() {
   };
 
   return {
+    fnArrDispose,
     fnCategoryClick
   };
 }

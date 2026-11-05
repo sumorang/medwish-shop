@@ -88,6 +88,8 @@ import SwiperList from "./swiperList.vue";
 import ProductList from "./list.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
+import { useCategoryClick } from '@/composables/useProductPageturns';
+const { fnArrDispose } = useCategoryClick();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const route = useRoute();
@@ -103,16 +105,6 @@ const proxy = instance.proxy as any;
 
 // 备用路由
 const navItemObj = ref({} as any);
-const fnArrDispose = (arr: any, ids: string) => {
-  if(arr && arr.length > 0) {
-    arr.forEach(item => {
-      if(item?.id) ids += ',' + item?.id;
-      if(item?.children && Array.isArray(item?.children)) ids = fnArrDispose(item?.children, ids);
-    });
-    return ids;
-  }
-  return ids;
-};
 const routeQueryId = computed(() => {
   let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
   //

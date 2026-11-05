@@ -81,6 +81,7 @@ import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
+import { useCategoryClick } from '@/composables/useProductPageturns';
 export default {
   props: {
     token: {
@@ -116,12 +117,14 @@ export default {
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
+    const { fnArrDispose } = useCategoryClick();
     return {
       t,
       appStore,
       userStore,
       dialogStore,
       proxy,
+      fnArrDispose,
     };
   },
   computed: {
@@ -389,16 +392,6 @@ export default {
         width: "500px", // 弹窗宽度
         pares: item || {} // 传递给弹窗的商品数据
       });
-    },
-    fnArrDispose(arr, ids) {
-      if(arr && arr.length > 0) {
-        arr.forEach(item => {
-          if(item?.id) ids += ',' + item?.id;
-          if(item?.children && Array.isArray(item?.children)) ids = this.fnArrDispose(item?.children, ids);
-        });
-        return ids;
-      }
-      return ids;
     },
   },
 };

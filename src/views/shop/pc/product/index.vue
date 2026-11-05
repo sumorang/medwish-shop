@@ -206,7 +206,7 @@ import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
 import { useCategoryClick } from '@/composables/useProductPageturns';
-const { fnCategoryClick } = useCategoryClick();
+const { fnArrDispose, fnCategoryClick } = useCategoryClick();
 const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
@@ -412,16 +412,6 @@ const fnNavSubsetClick = (item: any) => {
       fnRefresh();
     }
   }
-};
-const fnArrDispose = (arr: any, ids: string) => {
-  if(arr && arr.length > 0) {
-    arr.forEach(item => {
-      if(item?.id) ids += ',' + item?.id;
-      if(item?.children && Array.isArray(item?.children)) ids = fnArrDispose(item?.children, ids);
-    });
-    return ids;
-  }
-  return ids;
 };
 //
 const getList = async () => {
