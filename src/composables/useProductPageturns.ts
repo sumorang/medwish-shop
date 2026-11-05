@@ -1,11 +1,11 @@
 /*
  * 产品列表页面跳转 - /product或者product-pageResolver
- * 1. 分类点击 - 大部分行为 - url/id - url跳转的是product-pageResolver这个页面
- * 2. 所有产品 - 展示所有产品
- * 3. 首页
- * 4. 搜索触达
- * 5. solution解决方案
- * 6. branch品牌
+ * 1. 分类点击(默认) - url/id - url跳转的是product-pageResolver这个页面
+ * 2. 所有产品(allproduct) - 展示所有产品
+ * 3. 首页(index)
+ * 4. 搜索触达(search)
+ * 5. solution解决方案(solution)
+ * 6. brand品牌(brand)
  */
 import { removeEmptyValues } from '@/utils/index';
 import { trackCategoryClick } from '@/utils/track';

@@ -369,11 +369,6 @@ export default {
             that.finished = true;
           });
       } else {
-        // let ids = '';
-        // if(this.navActiveId && this.navActiveId != 0) {
-        //   ids = this.navActiveId + '';
-        //   ids = this.fnArrDispose(this.navAloneTwoList, ids);
-        // }
         await getProductList({
           ...this.page,
           userId: this.userStore?.userInfo?.userId || '',
@@ -425,16 +420,6 @@ export default {
       }).catch(() => {
         loadingToast.clear();
       })
-    },
-    fnArrDispose(arr, ids) {
-      if(arr && arr.length > 0) {
-        arr.forEach(item => {
-          if(item?.id) ids += ',' + item?.id;
-          if(item?.children && Array.isArray(item?.children)) ids = this.fnArrDispose(item?.children, ids);
-        });
-        return ids;
-      }
-      return ids;
     },
     fnQuotation(item) {
       this.dialogStore.openDialog({

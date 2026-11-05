@@ -120,16 +120,6 @@ const queryParams = ref({
   pageNum: 1,
   pageSize: 10,
 });
-const fnArrDispose = (arr: any, ids: string) => {
-  if(arr && arr.length > 0) {
-    arr.forEach(item => {
-      if(item?.id) ids += ',' + item?.id;
-      if(item?.children && Array.isArray(item?.children)) ids = fnArrDispose(item?.children, ids);
-    });
-    return ids;
-  }
-  return ids;
-};
 const getList = async () => {
   // Toast.loading({
   //   className: 'hierarchy',
@@ -169,15 +159,9 @@ const getList = async () => {
       // Toast.clear();
     });
   }else {
-    // let ids = '';
-    // if(props.navActiveId && props.navActiveId != 0) {
-    //   ids = props.navActiveId + '';
-    //   ids = fnArrDispose(props.navAloneTwoList, ids);
-    // }
     await getProductList({
       ...queryParams.value,
       userId: userStore?.userInfo?.userId || '',
-      // productTypes: ids || ""
     })
       .then((res) => {
         // Toast.clear();
