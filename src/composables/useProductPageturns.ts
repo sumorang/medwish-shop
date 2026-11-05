@@ -1,5 +1,5 @@
 /*
- * /product 产品列表页
+ * 产品列表页面跳转 - /product或者product-pageResolver
  * 1. 分类点击 - 大部分行为 - url/id - url跳转的是product-pageResolver这个页面
  * 2. 所有产品 - 展示所有产品
  * 3. 首页

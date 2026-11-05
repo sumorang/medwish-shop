@@ -45,7 +45,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import 'swiper/css/lazy';
 // import 'swiper/css/Direction';
-import { useCategoryClick } from '@/composables/useCategoryClick';
+import { useCategoryClick } from '@/composables/useProductPageturns';
 export default {
   components: {
     Swiper,

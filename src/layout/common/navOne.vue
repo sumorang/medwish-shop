@@ -43,7 +43,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 // import 'swiper/css/Direction';
 import useAppStore from '@/store/modules/app';
-import { useCategoryClick, useProductAllClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useProductAllClick } from '@/composables/useProductPageturns';
 
 export default {
   components: {

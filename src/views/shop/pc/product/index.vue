@@ -205,7 +205,7 @@ import BreadcrumbView from "./common/breadcrumb.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-import { useCategoryClick } from '@/composables/useCategoryClick';
+import { useCategoryClick } from '@/composables/useProductPageturns';
 const { fnCategoryClick } = useCategoryClick();
 const { t } = useI18n();
 const appStore = useAppStore();

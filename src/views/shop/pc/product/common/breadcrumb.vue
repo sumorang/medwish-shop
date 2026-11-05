@@ -79,7 +79,7 @@
 <script setup lang="ts">
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
-import { useCategoryClick } from '@/composables/useCategoryClick';
+import { useCategoryClick } from '@/composables/useProductPageturns';
 const { fnCategoryClick } = useCategoryClick();
 const route = useRoute();
 const router = useRouter();

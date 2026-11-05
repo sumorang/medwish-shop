@@ -167,7 +167,7 @@ import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
 import { trackWhatsAppClick, trackLanguageSwitch } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
-import { useCategoryClick, useProductAllClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useProductAllClick } from '@/composables/useProductPageturns';
 const { fnCategoryClick } = useCategoryClick();
 const { fnProductAllClick } = useProductAllClick();
 const { locale } = useI18n();

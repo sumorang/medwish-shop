@@ -480,7 +480,7 @@
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
-import { useCategoryClick, useProductAllClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useProductAllClick } from '@/composables/useProductPageturns';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
