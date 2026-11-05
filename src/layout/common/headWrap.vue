@@ -37,18 +37,7 @@
       <div class="cursor transition-3 nav-item" @click="fnProductAllClick()">All</div>
       <!-- :class="{ 'active': item.id == appStore.navAloneId }" -->
       <!-- @click="fnNavAloneIdChange(item)" -->
-      <div
-        class="cursor transition-3 nav-item"
-        v-for="item in appStore.navTreeList"
-        :key="item.id"
-        @click="() => {
-          if(item?.langCode) {
-            fnCategoryClick([item?.langCode], item);
-          } else {
-            fnNavItemClick(item)
-          }
-        }"
-      >
+      <div class="cursor transition-3 nav-item" v-for="item in appStore.navTreeList" :key="item.id" @click="fnCategoryClick(item)">
         {{ item.label }}
       </div>
     </div>
@@ -88,11 +77,7 @@
               class="cursor nav-all-item-two-item"
               @click="() => {
                 fnNavAllShow();
-                if(item?.langCode) {
-                  fnCategoryClick([navTwoObj?.langCode, item?.langCode], item);
-                } else {
-                  fnNavItemClick(item)
-                }
+                fnCategoryClick(item);
               }"
             >
               <div class="img">
@@ -107,11 +92,7 @@
               :key="itemTwo.id"
               @click="() => {
                 fnNavAllShow();
-                if(item?.langCode) {
-                  fnCategoryClick([navTwoObj?.langCode, item?.langCode, itemTwo?.langCode], itemTwo);
-                } else {
-                  fnNavItemClick(itemTwo)
-                }
+                fnCategoryClick(itemTwo);
               }"
             >
               <div class="img">
@@ -186,9 +167,8 @@ import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
 import { trackWhatsAppClick, trackLanguageSwitch } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
-import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useProductAllClick } from '@/composables/useCategoryClick';
 const { fnCategoryClick } = useCategoryClick();
-const { fnNavItemClick } = useNavItemClick();
 const { fnProductAllClick } = useProductAllClick();
 const { locale } = useI18n();
 const appStore = useAppStore();

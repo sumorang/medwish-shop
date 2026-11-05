@@ -10,30 +10,28 @@
 import { removeEmptyValues } from '@/utils/index';
 import { trackCategoryClick } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
-const appStore = useAppStore();
 
 // 分类点击通用逻辑 - 按 langCode 拼接路径跳转
 export function useCategoryClick() {
   const router = useRouter();
+  const appStore = useAppStore();
 
-  const fnCategoryClick = (arr: any = [], item: any) => {
-    trackCategoryClick(item?.id || ''); // 埋点 - 大分类点击
+  // 按 langCode 拼接路径跳转 - name:product-pageResolver
+  const fnLangCodeUrl = (item: any) => {
+    let strArr = [] as any; // url拼接数组
     let idArr = appStore?.navTreeObjId[item?.id || ''] || [];
-    let strArr = idArr.map((item: any) => appStore?.navTreeObjId[item?.id || '']?.langCode || '');
-    strArr = removeEmptyValues(strArr);
-    let url = (strArr || []).join('/');
-    if (url) router.push({ path: '/' + url });
+    if (Array.isArray(idArr)) {
+      strArr = idArr.map((child: any) => appStore?.navTreeObjId[child?.id || '']?.langCode || '');
+      strArr = removeEmptyValues(strArr);
+    }
+    if (Array.isArray(strArr) && strArr.length > 0) {
+      let url = (strArr || []).join('/');
+      if (url) router.push({ path: '/' + url });
+    } else {
+      router.push({ path: '/' + item?.langCode });
+    }
   };
-
-  return {
-    fnCategoryClick
-  };
-}
-
-// 分类点击通用逻辑 - 按 id
-export function useNavItemClick() {
-  const router = useRouter();
-
+  // 按 id 拼接路径跳转 - 第一个为主id - name:product
   const fnArrDispose = (arr: any, ids: string) => {
     if (arr && arr.length > 0) {
       arr.forEach((item) => {
@@ -44,16 +42,26 @@ export function useNavItemClick() {
     }
     return ids;
   };
-
-  const fnNavItemClick = (item: any) => {
-    trackCategoryClick(item?.id || ''); // 埋点 - 大分类点击
+  const fnIdUrl = (item: any) => {
     let id = item.id + '';
     id = fnArrDispose(item?.children, id);
     router.push({ path: '/product', query: { id: id, titleName: item?.label } });
   };
 
+  const fnCategoryClick = (item: any) => {
+    if (item?.id) {
+      trackCategoryClick(item?.id || ''); // 埋点 - 大分类点击
+      // 判断langCode或id
+      if (item?.langCode) {
+        fnLangCodeUrl(item);
+      } else {
+        fnIdUrl(item);
+      }
+    }
+  };
+
   return {
-    fnNavItemClick
+    fnCategoryClick
   };
 }
 

@@ -66,20 +66,7 @@
             <div class="link-box link-look" v-if="index == categoryIdArr.length - 1">
               {{ appStore.navTreeObjId[item]?.label || '' }}
             </div>
-            <div
-              class="link-box"
-              v-else
-              @click="() => {
-                // debugger;
-                // 注意有问题，层级langCode
-                let itemObj = appStore.navTreeObjId[item];
-                if(itemObj?.langCode) {
-                  fnCategoryClick([itemObj?.langCode], itemObj);
-                } else {
-                  fnNavItemClick(itemObj);
-                }
-              }"
-            >
+            <div class="link-box" v-else @click="fnCategoryClick(appStore.navTreeObjId[item] || { id: item })">
               {{ appStore.navTreeObjId[item]?.label || '' }}
             </div>
           </el-breadcrumb-item>
@@ -92,9 +79,8 @@
 <script setup lang="ts">
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
-import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+import { useCategoryClick } from '@/composables/useCategoryClick';
 const { fnCategoryClick } = useCategoryClick();
-const { fnNavItemClick } = useNavItemClick();
 const route = useRoute();
 const router = useRouter();
 const props = defineProps({

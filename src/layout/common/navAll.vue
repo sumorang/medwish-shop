@@ -19,11 +19,7 @@
                 @mouseover="fnNavIdChange(item)"
                 @click="() => {
                   fnNavShowChange();
-                  if(item?.langCode) {
-                    fnCategoryClick([item?.langCode], item);
-                  } else {
-                    fnNavItemClick(item)
-                  }
+                  fnCategoryClick(item);
                 }"
               >
                 {{ item.label || '' }}<el-icon class="icon-right"><ArrowRight /></el-icon>
@@ -42,11 +38,7 @@
                     class="cursor nav-right-li-item"
                     @click="() => {
                       fnNavShowChange();
-                      if(item?.langCode) {
-                        fnCategoryClick([navIdObj?.langCode, item?.langCode], item);
-                      } else {
-                        fnNavItemClick(item)
-                      }
+                      fnCategoryClick(item);
                     }"
                   >
                     <div class="img">
@@ -61,11 +53,7 @@
                     :key="itemTwo.id"
                     @click="() => {
                       fnNavShowChange();
-                      if(itemTwo?.langCode) {
-                        fnCategoryClick([navIdObj?.langCode, item?.langCode, itemTwo?.langCode], itemTwo);
-                      } else {
-                        fnNavItemClick(itemTwo)
-                      }
+                      fnCategoryClick(itemTwo);
                     }"
                   >
                     <div class="img">
@@ -85,9 +73,8 @@
 
 <script setup lang="ts">
 import useAppStore from '@/store/modules/app';
-import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+import { useCategoryClick } from '@/composables/useCategoryClick';
 const { fnCategoryClick } = useCategoryClick();
-const { fnNavItemClick } = useNavItemClick();
 const appStore = useAppStore();
 const router = useRouter();
 const props = defineProps({

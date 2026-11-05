@@ -20,17 +20,7 @@
         <!-- @click="fnNavAloneIdChange(item)" -->
         <!-- :class="{ 'active': item.id == appStore.navAloneId }" -->
         <!-- @mouseover="fnNavLiMouseover(item)" @mouseout="fnNavLiMouseout" -->
-        <div
-          class="cursor nav-stair-li"
-          :class="{ 'active': item?.id == navAct }"
-          @click="() => {
-            if(item?.langCode) {
-              fnCategoryClick([item?.langCode], item);
-            } else {
-              fnNavItemClick(item)
-            }
-          }"
-        >
+        <div class="cursor nav-stair-li" :class="{ 'active': item?.id == navAct }" @click="fnCategoryClick(item)">
           {{ item.label || '' }}
         </div>
       </swiper-slide>
@@ -53,7 +43,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 // import 'swiper/css/Direction';
 import useAppStore from '@/store/modules/app';
-import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useProductAllClick } from '@/composables/useCategoryClick';
 
 export default {
   components: {
@@ -97,14 +87,12 @@ export default {
     const instance = getCurrentInstance();
     const proxy = instance.proxy;
     const { fnCategoryClick } = useCategoryClick();
-    const { fnNavItemClick } = useNavItemClick();
     const { fnProductAllClick } = useProductAllClick();
     return {
       navStairKeyModules: [Navigation, Pagination, Scrollbar, A11y, Grid],
       appStore,
       proxy,
       fnCategoryClick,
-      fnNavItemClick,
       fnProductAllClick,
     };
   },

@@ -18,17 +18,7 @@
       :watchSlidesVisibility="true"
     >
       <swiper-slide v-for="(item, index) in bannerList" :key="item.id">
-        <div
-          class="product-top-item"
-          :class="{ 'active': item.id == navActiveId }"
-          @click="() => {
-            if(item?.langCode) {
-              fnCategoryClick([item?.langCode], item);
-            } else {
-              fnNavItemClick(item)
-            }
-          }"
-        >
+        <div class="product-top-item" :class="{ 'active': item.id == navActiveId }" @click="fnCategoryClick(item)">
           <div class="flex-center img">
             <imageCom
               :src="item?.imgUrl"
@@ -55,7 +45,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import 'swiper/css/lazy';
 // import 'swiper/css/Direction';
-import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+import { useCategoryClick } from '@/composables/useCategoryClick';
 export default {
   components: {
     Swiper,
@@ -86,11 +76,9 @@ export default {
   },
   setup() {
     const { fnCategoryClick } = useCategoryClick();
-    const { fnNavItemClick } = useNavItemClick();
     return {
       swiperProductTopModules: [Lazy, Navigation, Pagination, Scrollbar, A11y, Grid],
       fnCategoryClick,
-      fnNavItemClick,
     };
   },
   watch: {

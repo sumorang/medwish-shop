@@ -205,9 +205,8 @@ import BreadcrumbView from "./common/breadcrumb.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-import { useCategoryClick, useNavItemClick } from '@/composables/useCategoryClick';
+import { useCategoryClick } from '@/composables/useCategoryClick';
 const { fnCategoryClick } = useCategoryClick();
-const { fnNavItemClick } = useNavItemClick();
 const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
@@ -404,14 +403,7 @@ const fnGetNavSubsetList = (id) => {
 const fnNavSubsetClick = (item: any) => {
   if(item?.id) {
     if(item?.children) {
-      if(item?.langCode) {
-        // 保证是二级
-        if((item?.parentId || item?.parentId != '0') && item?.parentType?.parentId == '0') {
-          fnCategoryClick([item?.parentType?.langCode, item?.langCode], item);
-        }
-      } else {
-        fnNavItemClick(item);
-      }
+      fnCategoryClick(item);
     }else {
       navSubsetId.value = item?.id;
       navSubsetIds.value = fnArrDispose(item?.children, item?.id);

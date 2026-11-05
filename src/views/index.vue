@@ -16,13 +16,7 @@
                   v-for="item in appStore.navTreeList"
                   :key="item.id"
                   @mouseover="fnNavIdChange(item)"
-                  @click="() => {
-                    if(item?.langCode) {
-                      fnCategoryClick([item?.langCode], item);
-                    } else {
-                      fnNavItemClick(item)
-                    }
-                  }"
+                  @click="fnCategoryClick(item)"
                 >
                   {{ item.label || '' }}<el-icon class="icon-right"><ArrowRight /></el-icon>
                 </div>
@@ -36,16 +30,7 @@
                 <div class="nav-right-li" v-for="item in navIdArr" :key="item.id">
                   <div class="nav-right-li-title">{{ item.label || '' }}</div>
                   <div class="clearfix nav-right-li-box">
-                    <div
-                      class="cursor nav-right-li-item"
-                      @click="() => {
-                      if(item?.langCode) {
-                        fnCategoryClick([navIdObj?.langCode, item?.langCode], item);
-                      } else {
-                        fnNavItemClick(item)
-                      }
-                    }"
-                    >
+                    <div class="cursor nav-right-li-item" @click="fnCategoryClick(item)">
                       <div class="img">
                         <imageCom :src="item?.imgUrl" :resizeFlag="[ 100 ]" errorFlag="5" :srcList="[]" fit="cover" :lazy="true" />
                         <!-- <img style="object-fit: contain;" src="@/assets/images/navAll.webp" /> -->
@@ -56,13 +41,7 @@
                       class="cursor nav-right-li-item"
                       v-for="itemTwo in (item.children || [])"
                       :key="itemTwo.id"
-                      @click="() => {
-                        if(itemTwo?.langCode) {
-                          fnCategoryClick([navIdObj?.langCode, item?.langCode, itemTwo?.langCode], itemTwo);
-                        } else {
-                          fnNavItemClick(itemTwo)
-                        }
-                      }"
+                      @click="fnCategoryClick(itemTwo)"
                     >
                       <div class="img">
                         <imageCom :src="itemTwo?.imgUrl" :resizeFlag="[ 100 ]" :srcList="[]" fit="cover" :lazy="true" />
@@ -501,7 +480,7 @@
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
-import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
+import { useCategoryClick, useProductAllClick } from '@/composables/useCategoryClick';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
@@ -520,7 +499,6 @@ import JoinPc from "./index/joinPc.vue";
 import JoinWrap from "./index/joinWrap.vue";
 const { t } = useI18n();
 const { fnCategoryClick } = useCategoryClick();
-const { fnNavItemClick } = useNavItemClick();
 const { fnProductAllClick } = useProductAllClick();
 const appStore = useAppStore();
 const userStore = useUserStore();
