@@ -14,7 +14,6 @@ import { trackCategoryClick } from '@/utils/track';
 export function useCategoryClick() {
   const router = useRouter();
 
-  // 分类点击(与 headWrap 中原 fnNavItemClickNew 行为一致)
   const fnCategoryClick = (arr: any = [], item: any) => {
     arr = removeEmptyValues(arr);
     let url = (arr || []).join('/');
@@ -27,7 +26,7 @@ export function useCategoryClick() {
   };
 }
 
-// 分类点击通用逻辑 - 旧 - 按id
+// 分类点击通用逻辑 - 按 id
 export function useNavItemClick() {
   const router = useRouter();
 

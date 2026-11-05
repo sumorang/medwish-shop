@@ -1,8 +1,8 @@
 <template>
   <!-- 动态路由判断页面：根据 url 判断渲染产品列表页还是产品详情页，url 保持不变 -->
   <div v-if="!initedFlag"></div>
-  <ProductList v-else-if="pageType === 'list'" :listObj="listObj" :key="'list-' + route.path"></ProductList>
-  <ProductDetail v-else-if="pageType === 'detail'" :key="'detail-' + route.path"></ProductDetail>
+  <ProductList v-else-if="pageType === 'list'" :listObj="listObj" :key="'list-' + route?.path + listObj?.typeId"></ProductList>
+  <ProductDetail v-else-if="pageType === 'detail'" :key="'detail-' + route?.path"></ProductDetail>
   <ErrorPage v-else></ErrorPage>
 </template>
 
@@ -43,9 +43,8 @@ const fnResolve = async () => {
   const listRes = await getNavUrl({ langCode: segments[segments.length - 1] });
   if(listRes?.data?.typeId) {
     listObj.value = listRes?.data || {};
+    proxy.mittBus.emit('fnNavOneAct', listObj.value); // 传值给导航高亮
     pageType.value = 'list';
-    // 传值给导航高亮
-    proxy.mittBus.emit('fnNavOneAct', listObj.value);
     initedFlag.value = true;
     return;
   }

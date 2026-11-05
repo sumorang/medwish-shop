@@ -70,10 +70,13 @@
               class="link-box"
               v-else
               @click="() => {
-                if(appStore.navTreeObjId[item]?.langCode) {
-                  fnCategoryClick([item?.langCode], item);
+                // debugger;
+                // 注意有问题，层级langCode
+                let itemObj = appStore.navTreeObjId[item];
+                if(itemObj?.langCode) {
+                  fnCategoryClick([itemObj?.langCode], itemObj);
                 } else {
-                  fnNavItemClick(item);
+                  fnNavItemClick(itemObj);
                 }
               }"
             >

@@ -407,12 +407,13 @@ const fnGetNavSubsetList = (id) => {
   })
 };
 const fnNavSubsetClick = (item: any) => {
-  debugger
   if(item?.id) {
     if(item?.children) {
       if(item?.langCode) {
-        // 注意有问题
-        fnCategoryClick([item?.langCode], item);
+        // 保证是二级
+        if((item?.parentId || item?.parentId != '0') && item?.parentType?.parentId == '0') {
+          fnCategoryClick([item?.parentType?.langCode, item?.langCode], item);
+        }
       } else {
         fnNavItemClick(item);
       }
