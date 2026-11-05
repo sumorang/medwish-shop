@@ -861,36 +861,3 @@ watch(() => routeQueryId.value, async (val) => {
   }
 }
 </style>
-
-<style lang="scss" scoped>
-.crumbs-box {
-  width: 1200px;
-  margin: 0 auto;
-  max-width: 96%;
-  padding-top: 23px;
-}
-.link-box {
-  cursor: pointer;
-  text-transform: capitalize;
-  &:hover {
-    color: var(--theme-green);
-  }
-  &.link-look {
-    color: var(--theme-green);
-  }
-}
-.el-breadcrumb__item {
-  margin-bottom: 3px;
-}
-@media (max-width: $winW) {
-  .crumbs-box {
-    padding-bottom: 17px;
-    padding-top: 0;
-    width: 100%;
-    max-width: 100%;
-  }
-  .el-breadcrumb {
-    font-size: 12px;
-  }
-}
-</style>
