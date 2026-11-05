@@ -9,15 +9,19 @@
  */
 import { removeEmptyValues } from '@/utils/index';
 import { trackCategoryClick } from '@/utils/track';
+import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
 
 // 分类点击通用逻辑 - 按 langCode 拼接路径跳转
 export function useCategoryClick() {
   const router = useRouter();
 
   const fnCategoryClick = (arr: any = [], item: any) => {
-    arr = removeEmptyValues(arr);
-    let url = (arr || []).join('/');
     trackCategoryClick(item?.id || ''); // 埋点 - 大分类点击
+    let idArr = appStore?.navTreeObjId[item?.id || ''] || [];
+    let strArr = idArr.map((item: any) => appStore?.navTreeObjId[item?.id || '']?.langCode || '');
+    strArr = removeEmptyValues(strArr);
+    let url = (strArr || []).join('/');
     if (url) router.push({ path: '/' + url });
   };
 
@@ -42,9 +46,9 @@ export function useNavItemClick() {
   };
 
   const fnNavItemClick = (item: any) => {
+    trackCategoryClick(item?.id || ''); // 埋点 - 大分类点击
     let id = item.id + '';
     id = fnArrDispose(item?.children, id);
-    trackCategoryClick(item?.id || '', id || ''); // 埋点 - 大分类点击
     router.push({ path: '/product', query: { id: id, titleName: item?.label } });
   };
 

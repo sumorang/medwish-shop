@@ -271,11 +271,6 @@ const routeQueryTitleName = computed(() => {
   //
   return route?.query?.titleName || routeItem?.label || specialStr || '';
 });
-const routeQueryCrumbs = computed(() => {
-  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
-  //
-  return route?.query?.crumbs || routeItem?.crumbsArr?.join(',') || '';
-});
 const routeQuerySearchVal = computed(() => {
   let routeStrArr = route?.path?.split('/') as any;
   routeStrArr = removeEmptyValues(routeStrArr);
@@ -421,7 +416,7 @@ const fnNavSubsetClick = (item: any) => {
       navSubsetId.value = item?.id;
       navSubsetIds.value = fnArrDispose(item?.children, item?.id);
       navSubsetTit.value = item?.label;
-      trackCategoryClick(navSubsetId.value || '', navSubsetIds.value || ''); // 埋点 - 大分类点击
+      trackCategoryClick(navSubsetId.value || ''); // 埋点 - 大分类点击
       fnRefresh();
     }
   }

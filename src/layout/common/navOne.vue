@@ -53,7 +53,6 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 // import 'swiper/css/Direction';
 import useAppStore from '@/store/modules/app';
-import { trackCategoryClick } from '@/utils/track';
 import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
 
 export default {

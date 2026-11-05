@@ -184,7 +184,7 @@
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
 import { onMounted, onUnmounted } from 'vue';
-import { trackWhatsAppClick, trackCategoryClick, trackLanguageSwitch } from "@/utils/track";
+import { trackWhatsAppClick, trackLanguageSwitch } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
 import { useCategoryClick, useNavItemClick, useProductAllClick } from '@/composables/useCategoryClick';
 const { fnCategoryClick } = useCategoryClick();
