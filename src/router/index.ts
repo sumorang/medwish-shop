@@ -3,10 +3,6 @@ import useAppStore from '@/store/modules/app';
 import { comWinW } from '@/utils/rem';
 import blogToObj from '@/api/blogTo.json';
 const blogToData = JSON.parse(JSON.stringify(blogToObj));
-import productListToObj from '@/api/productListTo.json';
-const productListToData = JSON.parse(JSON.stringify(productListToObj));
-import productToObj from '@/api/productTo.json';
-const productToData = JSON.parse(JSON.stringify(productToObj));
 /* Layout */
 import Layout from '@/layout/index.vue';
 import LayoutAll from '@/layout/indexAll.vue';
@@ -289,42 +285,8 @@ export const constantRoutes: RouteOption[] = [
               }
             }
           },
-          // {
-          //   path: '/product-detail-alias',
-          //   alias: ['/:path(.*)'],
-          //   component: () => import('@/views/shop/adapt/product/detail.vue'),
-          //   name: 'productDetail-alias',
-          //   meta: {
-          //     title: 'Product Detail | Medwish.com',
-          //     icon: 'dashboard',
-          //     headWrap: true,
-          //     headWrapObj: {
-          //       headWrapPerch: false,
-          //       backBtnShow: true,
-          //       navStairShow: true,
-          //       wathsappBtnShow: false,
-          //       navBtnShow: false
-          //     },
-          //     scrollTop: true, // 回到顶部按钮样式
-          //     bubbleFlag: true
-          //   }
-          // },
           {
             path: '/product-detail',
-            redirect: (to) => {
-              let timestamp = new Date().getTime();
-              // 如果json数据里面有则重定向，没有就不
-              if (productToData && productToData[to?.query?.id]) {
-                let queryObj = {} as any;
-                if (to?.query?.pointexchangeFlag) queryObj.pointexchangeFlag = '1'; // 积分兑换
-                return {
-                  path: productToData[to?.query?.id],
-                  query: { ...(queryObj || {}) }
-                };
-              } else {
-                return { path: '/product-detail-alias', query: { ...to?.query, v: timestamp } };
-              }
-            },
             component: () => import('@/views/shop/adapt/product/detail.vue'),
             name: 'productDetail',
             meta: {
