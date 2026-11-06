@@ -86,7 +86,6 @@
 
 <script setup lang="ts">
 import { getAddr } from "@/api/shop/common";
-import { useI18n } from 'vue-i18n';
 import useSettingsStore from '@/store/modules/settings';
 import { handleThemeStyle } from '@/utils/theme';
 import { getCurrentInstance } from 'vue';
@@ -95,7 +94,6 @@ import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 import useDialogComStore from '@/store/modules/dialogCom';
-const { locale } = useI18n();
 const route = useRoute() as any;
 import router from './router';
 const appStore = useAppStore() as any;
