@@ -143,6 +143,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 const myInfoForm = ref({
   firstName: "",
   lastName: "",
@@ -161,13 +164,13 @@ const myInfoForm = ref({
   creditPeriod: "90 Days",
 });
 const myInfoRules = {
-  firstName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  lastName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  country: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  telephone: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  companyName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  companyAddress: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  firstName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  lastName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  country: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  telephone: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  companyName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  companyAddress: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   areYou: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
   whatKindOfProductAreYouInterestedIn: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
   whatAboutYourCompanyRevenue: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],

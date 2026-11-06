@@ -47,6 +47,9 @@ const { t } = useI18n();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const forgotForm = ref({
   email: "",
@@ -64,16 +67,16 @@ const equalToPassword = (rule: any, value: string, callback: any) => {
   }
 };
 const forgotRules = {
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   password: [
-    { required: true, trigger: 'blur', message: t('common.inputHint') },
+    { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' },
     { pattern: /^.{5,20}$/, message: t('common.passwordLengthHint') }
   ],
   confirmPassword: [
-    { required: true, trigger: 'blur', message: t('common.inputHint') },
+    { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' },
     { required: true, validator: equalToPassword, trigger: "blur" }
   ],
-  code: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  code: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 // 发送验证码
 const codeLoading = ref(false);

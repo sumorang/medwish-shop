@@ -130,7 +130,7 @@
               label="Product Problem Description:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.inputHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
@@ -154,7 +154,7 @@
               label="Regional/City:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.inputHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
@@ -165,7 +165,7 @@
               label="Consignee Address:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.inputHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
@@ -176,7 +176,7 @@
               label="Contact Name:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.inputHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
@@ -187,7 +187,7 @@
               label="Contact Number:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.inputHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             />
@@ -236,6 +236,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 // 获取字典数据
 const dictObj = ref({} as any)
 const fnGetDictsList = (tag: string) => {
@@ -310,17 +313,13 @@ const myInfoRules = {
   orderItemIds: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
   underWarrantyStatus: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
   descriptionUrls: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
-  descriptionContent: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  descriptionContent: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   contactNation: [{ required: true, trigger: 'change', message: t('common.selectHint') }],
-  contactCity: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  contactAddress: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  contactPhone: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  contactName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  contactCity: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  contactAddress: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  contactPhone: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  contactName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
-// 下拉框
-const instance = getCurrentInstance() as ComponentInternalInstance;
-const proxy = instance.proxy as any;
-const { shop_after_sale_type } = toRefs<any>(proxy?.useDict('shop_after_sale_type'));
 // 保存
 const afterSaleRef = ref();
 const fnSave = () => {

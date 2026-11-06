@@ -11,7 +11,7 @@
           :label="$t('myEdit.firstNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.lastName"
@@ -20,7 +20,7 @@
           :label="$t('myEdit.lastNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.companyName"
@@ -29,7 +29,7 @@
           :label="$t('myEdit.companyNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field v-model="myInfoForm.companyPosition" type="text" name="Job title" :label="$t('myEdit.jobTitleForm')" placeholder=" " />
         <van-field
@@ -72,7 +72,7 @@
             @cancel="showBirthdayPicker = false"
           />
         </van-popup>
-        <!-- required :rules="[{ required: true, message: $t('common.inputHint') }]" -->
+        <!-- required :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]" -->
         <van-field v-model="myInfoForm.email" readonly type="text" name="Email" :label="$t('myEdit.emailForm')" placeholder=" " />
         <!-- phone组合框 -->
         <van-field
@@ -97,7 +97,7 @@
             label=" "
             placeholder=" "
             class="bot-wide"
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
         </div>
         <!-- phone组合框结束 -->
@@ -108,7 +108,7 @@
           name="recommender"
           :label="$t('register.referrerForm')"
           placeholder=" "
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         /> -->
       </van-form>
       <div class="btn-box com-vanform-btn-box">
@@ -151,6 +151,9 @@ const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const myInfoForm = ref({
   firstName: "",

@@ -69,6 +69,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 const myInfoFormStart = {
   name: userStore?.userInfo?.firstName && userStore?.userInfo?.lastName ? (userStore?.userInfo?.lastName + ' ' + userStore?.userInfo?.firstName ) : '',
   email: userStore?.userInfo?.email || '',
@@ -77,10 +80,10 @@ const myInfoFormStart = {
 } as any;
 const myInfoForm = ref(JSON.parse(JSON.stringify(myInfoFormStart || {})) as any);
 const myInfoRules = {
-  name: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  suggestionTopic: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  suggestionDetails: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  name: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  suggestionTopic: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  suggestionDetails: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 
 // 提交

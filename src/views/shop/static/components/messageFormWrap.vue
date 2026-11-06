@@ -10,7 +10,7 @@
           :label="$t('contactUs.firstNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.lastName"
@@ -19,7 +19,7 @@
           :label="$t('contactUs.lastNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field v-model="myInfoForm.jobTitle" type="text" name="Job Title" :label="$t('contactUs.jobTitleForm')" placeholder=" " />
         <van-field
@@ -29,7 +29,7 @@
           :label="$t('contactUs.emailForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.nationStr"
@@ -63,7 +63,7 @@
             label=" "
             placeholder=" "
             class="bot-wide"
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
         </div>
         <!-- phone组合框结束 -->
@@ -74,7 +74,7 @@
           :label="$t('contactUs.companyNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.message"
@@ -83,7 +83,7 @@
           :label="$t('contactUs.messageForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <p style="font-size: 12px;color: #999999;line-height: 20px;text-align: left;padding: 10px 20px 12px 20px;">Reply within 12 hours</p>
       </van-form>
@@ -143,6 +143,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
 const emit = defineEmits(['refreshMessageForm']);
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const myInfoForm = ref({
   firstName: "",

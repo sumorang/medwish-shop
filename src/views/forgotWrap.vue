@@ -14,7 +14,7 @@
             :readonly="userStore?.userInfo?.userName"
             :disabled="codeLoading"
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <div class="cursor send-box" :class="{ 'disabled': codeLoading }" @click="fnGetCode">
             {{ (codeLoadingTime && codeLoadingTime >= 0) ? (codeLoadingTime + 's') : $t('forgot.codeStr') }}
@@ -28,7 +28,7 @@
           placeholder=" "
           required
           :rules="[
-            { required: true, message: $t('common.inputHint') },
+            { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
             { pattern: /^.{5,20}$/, message: $t('common.passwordLengthHint') }
           ]"
         />
@@ -40,7 +40,7 @@
           placeholder=" "
           required
           :rules="[
-            { required: true, message: $t('common.inputHint') },
+            { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
             { validator: (value) => { return forgotForm.password === value }, message: $t('common.passwordHint') }
           ]"
         />
@@ -51,7 +51,7 @@
           :label="$t('forgot.codeForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
       </van-form>
       <div class="btn-box com-vanform-btn-box">
@@ -72,6 +72,9 @@ import useUserStore from '@/store/modules/user';
 const { t } = useI18n();
 const userStore = useUserStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const forgotForm = ref({
   email: "",

@@ -449,6 +449,14 @@ export const fnGetEvaluateList = () => {
 
 // 公共字段
 export const commonTitObj = {
+  common: {
+    // 表单验证
+    inputHint: 'please enter',
+    selectHint: 'please choose',
+    passwordHint: 'Two different passwords',
+    passwordLengthHint: 'The value contains 5 to 20 characters',
+    formSuccessHint: 'successfully submitted'
+  },
   // 插件公共
   actionCancelBtnText: 'Close',
   // 首页

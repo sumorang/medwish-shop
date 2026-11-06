@@ -112,6 +112,10 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+const { shop_after_sale_type } = toRefs<any>(proxy?.useDict('shop_after_sale_type'));
 //
 const myInfoForm = ref({
   types: [],
@@ -133,16 +137,13 @@ const myInfoRules = {
   underWarrantyStatus: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
   descriptionUrls: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
   contactNation: [{ required: true, trigger: 'change', message: t('common.selectHint') }],
-  descriptionContent: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  contactCity: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  contactAddress: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  contactPhone: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  contactName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  descriptionContent: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  contactCity: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  contactAddress: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  contactPhone: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  contactName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 // 下拉框
-const instance = getCurrentInstance() as ComponentInternalInstance;
-const proxy = instance.proxy as any;
-const { shop_after_sale_type } = toRefs<any>(proxy?.useDict('shop_after_sale_type'));
 // 所有国家list
 const flagIconList = ref<FlagIconInfo[]>([]);
   const fnGetFlagIconData = async () => {

@@ -21,7 +21,7 @@
             label="Full Name"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field
             v-model.trim="registerForm.email"
@@ -30,7 +30,7 @@
             :label="$t('register.emailForm')"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field
             v-model="registerForm.nationStr"
@@ -51,7 +51,7 @@
             placeholder=" "
             required
             :rules="[
-              { required: true, message: $t('common.inputHint') },
+              { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
               { pattern: /^.{5,20}$/, message: $t('common.passwordLengthHint') }
             ]"
           />

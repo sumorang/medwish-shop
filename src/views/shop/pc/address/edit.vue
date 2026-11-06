@@ -84,6 +84,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const adressForm = ref({
   recipientFirstName: userStore?.userInfo?.firstName || "",
@@ -101,15 +104,15 @@ const adressForm = ref({
   postCode: "",
 } as any);
 const adressRules = {
-  recipientFirstName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  recipientLastName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  recipientFirstName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  recipientLastName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   nation: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  recipientPhonenumber: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  address1: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  address2: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  stateProvince: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  city: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  postCode: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  recipientPhonenumber: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  address1: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  address2: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  stateProvince: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  city: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  postCode: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 
 // 所有国家list

@@ -124,6 +124,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 // 修改头像
 const fileList = ref([]);
 const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
@@ -215,12 +218,12 @@ const myInfoForm = ref({
   recommender: "",
 });
 const myInfoRules = {
-  firstName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  lastName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  companyName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  // companyPosition: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  phonenumber: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  firstName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  lastName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  companyName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  // companyPosition: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  phonenumber: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 
 // 性别下拉框

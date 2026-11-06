@@ -121,19 +121,19 @@ const equalToPassword = (rule: any, value: string, callback: any) => {
   }
 };
 const registerRules = {
-  firstName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  lastName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  companyName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  // companyPosition: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  phonenumber: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  nation: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  firstName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  lastName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  companyName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  // companyPosition: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  phonenumber: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  nation: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   password: [
-    { required: true, trigger: 'blur', message: t('common.inputHint') },
+    { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' },
     { pattern: /^.{5,20}$/, message: t('common.passwordLengthHint') }
   ],
   confirmPassword: [
-    { required: true, trigger: 'blur', message: t('common.inputHint'), },
+    { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '', },
     { required: true, validator: equalToPassword, trigger: "blur" }
   ],
   identityType: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],

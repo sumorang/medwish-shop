@@ -18,6 +18,7 @@ export default {
     personalCenter: 'Personal Center',
     logout: 'Logout'
   },
+  // 以上没用
   // 公共
   common: {
     pcStr: 'coming soon',

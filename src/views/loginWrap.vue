@@ -17,7 +17,7 @@
             :label="$t('login.usernameForm')"
             :placeholder="$t('login.usernameStr')"
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field
             v-model.trim="loginForm.password"
@@ -26,7 +26,7 @@
             :label="$t('login.passwordForm')"
             :placeholder="$t('login.passwordStr')"
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field name="checkbox" label=" " class="remember-box">
             <template #input>
@@ -79,6 +79,9 @@ const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const loginForm = ref<LoginData>({
   tenantId: '000000',

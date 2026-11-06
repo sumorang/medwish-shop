@@ -102,6 +102,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 const myInfoForm = ref({
   firstName: "",
   lastName: "",
@@ -114,11 +117,11 @@ const myInfoForm = ref({
   hospitalBedsHave: "",
 });
 const myInfoRules = {
-  firstName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  lastName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  phonenumber: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  countryRegion: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  firstName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  lastName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  phonenumber: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  countryRegion: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   purchaseForHospitalQuestion: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
   hospitaiOpenWhen: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
   hospitalBedsHave: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],

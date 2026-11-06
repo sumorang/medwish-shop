@@ -43,6 +43,9 @@ import { quotationSubmit } from '@/api/shop/common';
 import useDialogStore from '@/store/modules/dialog';
 const { t } = useI18n();
 const dialogStore = useDialogStore();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const quotationForm = ref({
   productId: dialogStore?.dialogPares?.id || '',
@@ -56,12 +59,12 @@ const quotationForm = ref({
   message: ''
 });
 const quotationFormRules = {
-  name: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  nation: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  phonenumber: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  organization: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  message: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  name: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  nation: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  phonenumber: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  organization: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  message: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 // ip
 const ipStr = ref('' as any);

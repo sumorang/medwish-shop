@@ -11,7 +11,7 @@
           label="Name"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.email"
@@ -20,7 +20,7 @@
           label="Email"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.suggestionTopic"
@@ -29,7 +29,7 @@
           label="Suggestion Topic"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.suggestionDetails"
@@ -40,7 +40,7 @@
           label="Suggestion Details"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
       </van-form>
       <div class="btn-box com-vanform-btn-box">
@@ -63,6 +63,9 @@ const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const myInfoFormStart = {
   name: userStore?.userInfo?.firstName && userStore?.userInfo?.lastName ? (userStore?.userInfo?.lastName + ' ' + userStore?.userInfo?.firstName ) : '',

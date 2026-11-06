@@ -11,7 +11,7 @@
           :label="$t('financingService.firstNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.lastName"
@@ -20,7 +20,7 @@
           :label="$t('financingService.lastNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.email"
@@ -29,7 +29,7 @@
           :label="$t('financingService.emailForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.country"
@@ -38,7 +38,7 @@
           :label="$t('financingService.nationStr')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.telephone"
@@ -47,7 +47,7 @@
           :label="$t('financingService.phoneForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field v-model="myInfoForm.whatsapp" type="text" name="Whatsapp" :label="$t('financingService.whatsappForm')" placeholder=" " />
         <van-field
@@ -57,7 +57,7 @@
           :label="$t('financingService.companyNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.companyAddress"
@@ -66,7 +66,7 @@
           :label="$t('financingService.addressForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <div class="van-hairline--bottom"></div>
         <van-field
@@ -224,6 +224,9 @@ const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const myInfoForm = ref({
   firstName: "",

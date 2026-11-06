@@ -21,7 +21,7 @@
             :label="$t('register.firstNameForm')"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field
             v-model="registerForm.lastName"
@@ -30,7 +30,7 @@
             :label="$t('register.lastNameForm')"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field
             v-model="registerForm.companyName"
@@ -39,7 +39,7 @@
             label="Company Name"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field v-model="registerForm.companyPosition" type="text" name="companyPosition" label="Job title" placeholder=" " />
           <van-field
@@ -74,7 +74,7 @@
               label=" "
               placeholder=" "
               class="bot-wide"
-              :rules="[{ required: true, message: $t('common.inputHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
             />
           </div>
           <!-- phone组合框结束 -->
@@ -85,7 +85,7 @@
             :label="$t('register.emailForm')"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field
             v-model.trim="registerForm.password"
@@ -95,7 +95,7 @@
             placeholder=" "
             required
             :rules="[
-              { required: true, message: $t('common.inputHint') },
+              { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
               { pattern: /^.{5,20}$/, message: $t('common.passwordLengthHint') }
             ]"
           />
@@ -107,7 +107,7 @@
             placeholder=" "
             required
             :rules="[
-              { required: true, message: $t('common.inputHint') },
+              { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
               { validator: (value) => { return registerForm.password === value }, message: $t('common.passwordHint') }
             ]"
           />

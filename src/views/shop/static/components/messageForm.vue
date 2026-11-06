@@ -95,6 +95,9 @@ const userStore = useUserStore();
 const router = useRouter();
 const emit = defineEmits(['refreshMessageForm']);
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 const myInfoForm = ref({
   firstName: "",
   lastName: "",
@@ -109,12 +112,12 @@ const myInfoForm = ref({
   message: "",
 });
 const myInfoRules = {
-  firstName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  lastName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  email: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  phonenumber: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  organizationName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  message: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  firstName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  lastName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  phonenumber: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  organizationName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  message: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 
 // 所有国家list

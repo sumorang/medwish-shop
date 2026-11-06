@@ -17,7 +17,7 @@
           label="First Name"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.lastName"
@@ -26,7 +26,7 @@
           label="Last Name"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.phonenumber"
@@ -35,7 +35,7 @@
           label="Phone Number"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.email"
@@ -44,7 +44,7 @@
           label="Email"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.countryRegion"
@@ -53,7 +53,7 @@
           label="Country/Region"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <div class="hospital-form-tit">Hospital information</div>
         <van-field
@@ -147,6 +147,9 @@ const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const myInfoForm = ref({
   firstName: "",

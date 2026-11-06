@@ -58,6 +58,9 @@ const props = defineProps({
 })
 const emit = defineEmits(['refreshList']);
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 const myInfoForm = ref({
   id: '',
   bankName: "",
@@ -66,9 +69,9 @@ const myInfoForm = ref({
   bankAccount: '',
 });
 const myInfoRules = {
-  bankName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  accountUserName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  bankAccount: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  bankName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  accountUserName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  bankAccount: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 
 // 详情

@@ -11,7 +11,7 @@
           :label="$t('quotation.nameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -22,7 +22,7 @@
           :label="$t('quotation.emailForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -33,7 +33,7 @@
           :label="$t('quotation.nationForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -44,7 +44,7 @@
           :label="$t('quotation.phoneForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -55,7 +55,7 @@
           :label="$t('quotation.companyNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -76,7 +76,7 @@
           :label="$t('quotation.messageForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -98,6 +98,9 @@ import { quotationSubmit } from '@/api/shop/common';
 import useDialogStore from '@/store/modules/dialog';
 const { t } = useI18n();
 const dialogStore = useDialogStore();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const quotationForm = ref({
   productId: dialogStore?.dialogPares?.id || '',

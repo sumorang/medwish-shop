@@ -110,6 +110,8 @@ const props = defineProps({
   wrapFlag: null
 });
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const myInfoForm = ref({
   productName: props?.startObj?.productName || '',
@@ -124,12 +126,12 @@ const myInfoForm = ref({
   currentHandlerName: '',
 });
 const myInfoRules = {
-  productName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  targetPrice: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  quantity: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  imgOssIds: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  parameters: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  countryName: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
+  productName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  targetPrice: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  quantity: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  imgOssIds: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  parameters: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  countryName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
 };
 
 // 所有国家list

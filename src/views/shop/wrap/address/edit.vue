@@ -11,7 +11,7 @@
           :label="$t('addressEdit.firstNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -22,7 +22,7 @@
           :label="$t('addressEdit.lastNameForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -64,7 +64,7 @@
             label=" "
             placeholder=" "
             class="bot-wide"
-            :rules="[{ required: true, message: $t('common.inputHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
             @focus="dialogStore?.fnIsKeyboardOpen(true)"
             @blur="dialogStore?.fnIsKeyboardOpen(false)"
           />
@@ -77,7 +77,7 @@
           :label="$t('addressEdit.addressForm1')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -88,7 +88,7 @@
           :label="$t('addressEdit.addressForm2')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -99,7 +99,7 @@
           :label="$t('addressEdit.provinceForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -110,7 +110,7 @@
           :label="$t('addressEdit.cityForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -121,7 +121,7 @@
           :label="$t('addressEdit.portForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -132,7 +132,7 @@
           :label="$t('addressEdit.postalcodeForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
         />
@@ -195,6 +195,9 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const adressForm = ref({
   recipientFirstName: userStore?.userInfo?.firstName || "",

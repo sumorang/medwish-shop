@@ -10,7 +10,7 @@
           label="Bank Name"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field v-model="myInfoForm.swiftBic" type="text" name="SWIFT/BIC Code" label="SWIFT/BIC Code" placeholder=" " />
         <van-field
@@ -20,7 +20,7 @@
           label="Account Holder's Name"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
         <van-field
           v-model="myInfoForm.bankAccount"
@@ -29,7 +29,7 @@
           label="Account Number"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.inputHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
       </van-form>
       <div class="btn-box com-vanform-btn-box">
@@ -53,6 +53,9 @@ const props = defineProps({
   mainId: null
 })
 const emit = defineEmits(['refreshList']);
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const myInfoForm = ref({
   id: '',

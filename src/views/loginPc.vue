@@ -75,6 +75,9 @@ const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 const loginForm = ref<LoginData>({
   tenantId: '000000',
   username: '',
@@ -84,8 +87,8 @@ const loginForm = ref<LoginData>({
   uuid: ''
 } as LoginData);
 const loginRules: ElFormRules = {
-  username: [{ required: true, trigger: 'blur', message: t('common.inputHint') }],
-  password: [{ required: true, trigger: 'blur', message: t('common.inputHint') }]
+  username: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
+  password: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }]
 };
 
 const codeUrl = ref('');
