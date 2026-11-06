@@ -1,7 +1,6 @@
 import { createWebHistory, createRouter, RouteOption } from 'vue-router';
 import useAppStore from '@/store/modules/app';
 import { comWinW } from '@/utils/rem';
-import i18n from '@/lang/index';
 import blogToObj from '@/api/blogTo.json';
 const blogToData = JSON.parse(JSON.stringify(blogToObj));
 import productListToObj from '@/api/productListTo.json';
