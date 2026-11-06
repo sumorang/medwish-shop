@@ -147,7 +147,7 @@ export default {
       this.$dialog.confirm({
         title: ' ',
         message: this.$t('orderConfirm.payHint'),
-        confirmButtonText: this.$t('common.dialogConfirmBtnText'),
+        confirmButtonText: this.proxy?.$commonTitObj?.common?.confirmBtnText || '',
         cancelButtonText: this.$t('common.dialogCancelBtnText'),
       }).then(async () => {
         // 支付接口

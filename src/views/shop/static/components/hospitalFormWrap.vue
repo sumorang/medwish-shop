@@ -76,7 +76,7 @@
         />
         <van-popup v-model:show="showPurchaseForHospitalQuestionPicker" position="bottom">
           <van-picker
-            :confirm-button-text="$t('common.pickerConfirmBtnText')"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="purchaseForHospitalQuestionList"
             :columns-field-names="{ text: 'name' }"
@@ -97,7 +97,7 @@
         />
         <van-popup v-model:show="showHospitaiOpenWhenPicker" position="bottom">
           <van-picker
-            :confirm-button-text="$t('common.pickerConfirmBtnText')"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="yearList"
             :columns-field-names="{ text: 'name' }"
@@ -118,7 +118,7 @@
         />
         <van-popup v-model:show="showHospitalBedsHavePicker" position="bottom">
           <van-picker
-            :confirm-button-text="$t('common.pickerConfirmBtnText')"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="hospitalBedsHaveList"
             :columns-field-names="{ text: 'name' }"

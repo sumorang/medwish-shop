@@ -187,7 +187,7 @@
             <van-popup v-model:show="showSelectionPicker" :key="showSelectionKey" position="bottom">
               <!-- :columns-field-names="{ text: 'selectionValue'  }" -->
               <van-picker
-                :confirm-button-text="$t('common.pickerConfirmBtnText')"
+                :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
                 :cancel-button-text="$t('common.pickerCancelBtnText')"
                 :columns="[ { selectionValue: 'Without' }, ...(showSelectionObj?.productSelectionVoList || []) ]"
                 @confirm="onSelectionConfirm"

@@ -152,7 +152,7 @@
         <div class="search-btn" @click="onNationSearch(nationSearchVal)">{{ $t('search.searchBtnStr') }}</div>
       </div>
       <van-picker
-        :confirm-button-text="$t('common.pickerConfirmBtnText')"
+        :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
         :cancel-button-text="$t('common.pickerCancelBtnText')"
         :columns="nationShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
@@ -169,7 +169,7 @@
         <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">{{ $t('search.searchBtnStr') }}</div>
       </div>
       <van-picker
-        :confirm-button-text="$t('common.pickerConfirmBtnText')"
+        :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
         :cancel-button-text="$t('common.pickerCancelBtnText')"
         :columns="nationPhoneShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"

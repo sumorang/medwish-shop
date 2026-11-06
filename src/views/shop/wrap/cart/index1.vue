@@ -105,7 +105,7 @@
   <van-popup v-model:show="showSelectionPicker" :key="showSelectionKey" position="bottom">
     <!-- :columns-field-names="{ text: 'selectionValue'  }" -->
     <van-picker
-      :confirm-button-text="$t('common.pickerConfirmBtnText')"
+      :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
       :cancel-button-text="$t('common.pickerCancelBtnText')"
       :columns="[ { selectionValue: 'Without' }, ...(showSelectionObj?.columnsList || []) ]"
       @confirm="onSelectionConfirm"
@@ -340,7 +340,7 @@ const fnCartDel = async (id: any) => {
       className: 'com-logout-dialog',
       title: t('cart.titleNavStr'),
       message: t('cart.delPopupStr'),
-      confirmButtonText: t('common.dialogConfirmBtnText'),
+      confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
       cancelButtonText: t('common.dialogCancelBtnText'),
     }).then(async () => {
       await deleteShoppingCart(id);

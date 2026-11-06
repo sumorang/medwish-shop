@@ -455,7 +455,7 @@ export const commonTitObj = {
     selectHint: 'please choose',
     passwordHint: 'Two different passwords',
     formSuccessHint: 'successfully submitted',
-    // vant
+    //
     confirmBtnText: 'Confirm',
     cancelBtnText: 'Cancel',
     closeBtnText: 'Close'

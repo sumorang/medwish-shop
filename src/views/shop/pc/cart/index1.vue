@@ -475,7 +475,7 @@ const fnCartDel = async () => {
       className: 'com-logout-dialog',
       title: t('cart.titleNavStr'),
       message: t('cart.delPopupStr'),
-      confirmButtonText: t('common.dialogConfirmBtnText'),
+      confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
       cancelButtonText: t('common.dialogCancelBtnText'),
     }).then(async () => {
       await deleteShoppingCart(ids);

@@ -41,7 +41,7 @@
                   {{ $t('common.pickerCancelBtnText') }}
                 </button>
                 <button type="button" class="van-picker__confirm van-haptics-feedback" @click.stop="onTypeConfirm(typeSel)">
-                  {{ $t('common.pickerConfirmBtnText') }}
+                  {{ proxy?.$commonTitObj?.common?.confirmBtnText || '' }}
                 </button>
               </div>
               <div style="height: 264px; overflow-y: auto; padding: 10px 0;">
@@ -71,7 +71,7 @@
                   {{ $t('common.pickerCancelBtnText') }}
                 </button>
                 <button type="button" class="van-picker__confirm van-haptics-feedback" @click.stop="onOrderItemIdsConfirm(orderItemIdsSel)">
-                  {{ $t('common.pickerConfirmBtnText') }}
+                  {{ proxy?.$commonTitObj?.common?.confirmBtnText || '' }}
                 </button>
               </div>
               <div style="height: 264px; overflow-y: auto; padding: 10px 0;">
@@ -209,7 +209,7 @@
         <div class="search-btn" @click="onNationSearch(nationSearchVal)">{{ $t('search.searchBtnStr') }}</div>
       </div>
       <van-picker
-        :confirm-button-text="$t('common.pickerConfirmBtnText')"
+        :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
         :cancel-button-text="$t('common.pickerCancelBtnText')"
         :columns="nationShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
