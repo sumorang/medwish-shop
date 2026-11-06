@@ -70,7 +70,7 @@
 </template>
 
 <script>
-import { getProductList, getCollectFlagProductList, getProductDetailList, changeShoppingCart, getProductListIndex } from '@/api/shop/common';
+import { changeShoppingCart } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import { Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y, Grid } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/vue';
