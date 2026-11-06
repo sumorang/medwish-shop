@@ -30,7 +30,7 @@
               label="Type:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.selectHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
               @click="showTypePicker = true"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
@@ -60,7 +60,7 @@
               label="Products:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.selectHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
               @click="showOrderItemIdsPicker = true"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
@@ -101,7 +101,7 @@
               name="underWarrantyStatus"
               label="During Warranty Period:"
               required
-              :rules="[{ required: true, message: $t('common.selectHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             >
@@ -113,7 +113,7 @@
               name="descriptionUrls"
               label="Upload pic:"
               required
-              :rules="[{ required: true, message: $t('common.selectHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
             >
@@ -142,7 +142,7 @@
               label="Nation:"
               placeholder=" "
               required
-              :rules="[{ required: true, message: $t('common.selectHint') }]"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
               @click="showCompanyPicker = true"
               @focus="dialogStore?.fnIsKeyboardOpen(true)"
               @blur="dialogStore?.fnIsKeyboardOpen(false)"
@@ -309,12 +309,12 @@ const myInfoForm = ref({
   contactName: "",
 });
 const myInfoRules = {
-  types: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
-  orderItemIds: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  underWarrantyStatus: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
-  descriptionUrls: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
+  types: [{ required: true, trigger: ['blur', 'change'], message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  orderItemIds: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  underWarrantyStatus: [{ required: true, trigger: ['blur', 'change'], message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  descriptionUrls: [{ required: true, trigger: ['blur', 'change'], message: proxy?.$commonTitObj?.common?.selectHint || '' }],
   descriptionContent: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
-  contactNation: [{ required: true, trigger: 'change', message: t('common.selectHint') }],
+  contactNation: [{ required: true, trigger: 'change', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
   contactCity: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   contactAddress: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   contactPhone: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],

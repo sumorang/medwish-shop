@@ -115,7 +115,7 @@ const registerForm = ref<RegisterForm>({
 
 const equalToPassword = (rule: any, value: string, callback: any) => {
   if (registerForm.value.password !== value) {
-    callback(new Error(t('common.passwordHint')));
+    callback(new Error(proxy?.$commonTitObj?.common?.passwordHint || ''));
   } else {
     callback();
   }
@@ -130,14 +130,14 @@ const registerRules = {
   email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   password: [
     { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' },
-    { pattern: /^.{5,20}$/, message: t('common.passwordLengthHint') }
+    { pattern: /^.{5,20}$/, message: 'The value contains 5 to 20 characters' }
   ],
   confirmPassword: [
     { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '', },
     { required: true, validator: equalToPassword, trigger: "blur" }
   ],
-  identityType: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  ruleFlag: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
+  identityType: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  ruleFlag: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
 };
 
 // 租户开关 - 暂没用

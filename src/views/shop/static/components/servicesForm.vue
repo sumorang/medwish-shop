@@ -171,12 +171,12 @@ const myInfoRules = {
   telephone: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   companyName: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   companyAddress: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
-  areYou: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  whatKindOfProductAreYouInterestedIn: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  whatAboutYourCompanyRevenue: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  doYouImportFromChinaBefore: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  whichServiceDoYouApply: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  creditPeriod: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
+  areYou: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  whatKindOfProductAreYouInterestedIn: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  whatAboutYourCompanyRevenue: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  doYouImportFromChinaBefore: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  whichServiceDoYouApply: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  creditPeriod: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
 };
 // 下拉框
 const rolesList = ref([{
@@ -239,7 +239,7 @@ const fnSave = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: t('common.formSuccessHint'),
+          message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
           onClose: () => {
             router.go(-1);
           }

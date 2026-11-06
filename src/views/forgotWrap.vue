@@ -27,10 +27,7 @@
           :label="$t('forgot.passwordForm')"
           placeholder=" "
           required
-          :rules="[
-            { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
-            { pattern: /^.{5,20}$/, message: $t('common.passwordLengthHint') }
-          ]"
+          :rules="[ { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }, { pattern: /^.{5,20}$/, message: 'The value contains 5 to 20 characters' } ]"
         />
         <van-field
           v-model="forgotForm.confirmPassword"
@@ -41,7 +38,7 @@
           required
           :rules="[
             { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
-            { validator: (value) => { return forgotForm.password === value }, message: $t('common.passwordHint') }
+            { validator: (value) => { return forgotForm.password === value }, message: proxy?.$commonTitObj?.common?.passwordHint || '' }
           ]"
         />
         <van-field

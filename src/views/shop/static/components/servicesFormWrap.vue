@@ -77,7 +77,7 @@
           :label="$t('financingService.areYouForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showRolesPicker = true"
         />
         <van-popup v-model:show="showRolesPicker" position="bottom">
@@ -98,7 +98,7 @@
           :label="$t('financingService.whatKindOfProductAreYouInterestedInForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showProductPicker = true"
         />
         <van-popup v-model:show="showProductPicker" position="bottom">
@@ -119,7 +119,7 @@
           :label="$t('financingService.whatAboutYourCompanyRevenueForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showIncomePicker = true"
         />
         <van-popup v-model:show="showIncomePicker" position="bottom">
@@ -140,7 +140,7 @@
           :label="$t('financingService.doYouImportFromChinaBeforeForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showEntrancePicker = true"
         />
         <van-popup v-model:show="showEntrancePicker" position="bottom">
@@ -161,7 +161,7 @@
           :label="$t('financingService.whichServiceDoYouApplyForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showServePicker = true"
         />
         <van-popup v-model:show="showServePicker" position="bottom">
@@ -190,7 +190,7 @@
           :label="$t('financingService.creditPeriodForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showPromptPicker = true"
         />
         <van-popup v-model:show="showPromptPicker" position="bottom">
@@ -335,7 +335,7 @@ const fnSave = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.formSuccessHint'),
+        message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
         onClose: () => {
           router.go(-1);
         }

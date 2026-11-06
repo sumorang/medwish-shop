@@ -93,7 +93,7 @@ const fnSave = () => {
         Toast({
           type: 'success',
           className: 'hierarchy',
-          message: t('common.formSuccessHint'),
+          message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
           onClose: () => {
             emit("refreshList"); // 刷新数据
           }
@@ -109,7 +109,7 @@ const fnSave = () => {
         Toast({
           type: 'success',
           className: 'hierarchy',
-          message: t('common.formSuccessHint'),
+          message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
           onClose: () => {
             emit("refreshList"); // 刷新数据
           }

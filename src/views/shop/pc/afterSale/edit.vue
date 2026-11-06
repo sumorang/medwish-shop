@@ -132,11 +132,11 @@ const myInfoForm = ref({
   contactName: "",
 });
 const myInfoRules = {
-  types: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
-  orderItemIds: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  underWarrantyStatus: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
-  descriptionUrls: [{ required: true, trigger: ['blur', 'change'], message: t('common.selectHint') }],
-  contactNation: [{ required: true, trigger: 'change', message: t('common.selectHint') }],
+  types: [{ required: true, trigger: ['blur', 'change'], message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  orderItemIds: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  underWarrantyStatus: [{ required: true, trigger: ['blur', 'change'], message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  descriptionUrls: [{ required: true, trigger: ['blur', 'change'], message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  contactNation: [{ required: true, trigger: 'change', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
   descriptionContent: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   contactCity: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   contactAddress: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],

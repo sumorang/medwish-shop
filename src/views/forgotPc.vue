@@ -61,7 +61,7 @@ if(userStore?.userInfo?.userName) forgotForm.value.email = userStore?.userInfo?.
 
 const equalToPassword = (rule: any, value: string, callback: any) => {
   if (forgotForm.value.password !== value) {
-    callback(new Error(t('common.passwordHint')));
+    callback(new Error(proxy?.$commonTitObj?.common?.passwordHint || ''));
   } else {
     callback();
   }
@@ -70,7 +70,7 @@ const forgotRules = {
   email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   password: [
     { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' },
-    { pattern: /^.{5,20}$/, message: t('common.passwordLengthHint') }
+    { pattern: /^.{5,20}$/, message: 'The value contains 5 to 20 characters' }
   ],
   confirmPassword: [
     { required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' },

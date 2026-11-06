@@ -49,7 +49,7 @@
           :label="$t('contactUs.phoneForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           class="top-wide"
           @click="showCountryPhonenumberPicker = true"
         />
@@ -230,7 +230,7 @@ const fnSave = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.formSuccessHint'),
+        message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
         onClose: () => {
           emit("refreshMessageForm"); // 清除数据
         }

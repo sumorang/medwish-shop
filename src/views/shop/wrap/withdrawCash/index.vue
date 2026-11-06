@@ -432,7 +432,7 @@ const fnInitiateWithdrawal = () => {
       Toast({
         type: 'success',
         className: 'hierarchy',
-        message: t('common.formSuccessHint'),
+        message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
         onClose: () => {
           fnRefresh();
         }

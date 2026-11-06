@@ -40,7 +40,7 @@
             :label="$t('register.nationForm')"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.selectHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
             @click="showCompanyPicker = true"
           />
           <van-field
@@ -50,10 +50,7 @@
             :label="$t('register.passwordForm')"
             placeholder=" "
             required
-            :rules="[
-              { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' },
-              { pattern: /^.{5,20}$/, message: $t('common.passwordLengthHint') }
-            ]"
+            :rules="[ { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }, { pattern: /^.{5,20}$/, message: 'The value contains 5 to 20 characters' } ]"
           />
           <van-field
             v-model="registerForm.identityTypeStr"
@@ -63,7 +60,7 @@
             :label="$t('register.identityTypeForm')"
             placeholder=" "
             required
-            :rules="[{ required: true, message: $t('common.selectHint') }]"
+            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
             @click="showIdentityTypePicker = true"
           />
           <van-popup v-model:show="showIdentityTypePicker" position="bottom">
@@ -92,7 +89,12 @@
                 <span class="green" @click="dialogComStore.fnDialogComPrivacyPolicy">{{ $t('register.rulesTwoForm') }}</span>
               </van-checkbox>
             </van-checkbox-group>
-            <van-field class="noneInput" v-model="ruleFlagStr" type="text" :rules="[{ required: true, message: $t('common.selectHint') }]" />
+            <van-field
+              class="noneInput"
+              v-model="ruleFlagStr"
+              type="text"
+              :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
+            />
           </van-form>
         </div>
       </div>

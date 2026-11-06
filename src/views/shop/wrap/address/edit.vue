@@ -34,7 +34,7 @@
           :label="$t('addressEdit.nationForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showCompanyPicker = true"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
@@ -48,7 +48,7 @@
           :label="$t('addressEdit.phoneForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           class="top-wide"
           @click="showCountryPhonenumberPicker = true"
           @focus="dialogStore?.fnIsKeyboardOpen(true)"

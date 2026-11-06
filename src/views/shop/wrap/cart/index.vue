@@ -113,7 +113,7 @@
                             name="id"
                             :label="itemThree?.selectionKey"
                             placeholder=" "
-                            :rules="[{ required: true, message: $t('common.selectHint') }]"
+                            :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
                             @click="showSelectionObj = { ...itemTwo, indexesTwo: indexTwo, indexesThree: indexThree, columnsList: itemThree?.productSelectionVoList || [] }; showSelectionKey++; showSelectionPicker = true"
                           />
                         </div>

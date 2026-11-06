@@ -180,7 +180,7 @@
                 name="id"
                 :label="item?.selectionKey"
                 placeholder=" "
-                :rules="[{ required: true, message: $t('common.selectHint') }]"
+                :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
                 @click="showSelectionObj = { ...item, indexes: index }; showSelectionKey++; showSelectionPicker = true"
               />
             </div>

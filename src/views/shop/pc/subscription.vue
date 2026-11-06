@@ -71,6 +71,9 @@ import useDialogComStore from '@/store/modules/dialogCom';
 const { t } = useI18n();
 const dialogStore = useDialogStore();
 const dialogComStore = useDialogComStore();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const flagIconList = ref<FlagIconInfo[]>([]);
 const fnGetFlagIconData = async () => {
@@ -113,7 +116,7 @@ const fnSubscription = (flag: any) => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.formSuccessHint'),
+        message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
         onClose: () => {
           emailVal.value = '';
           dialogStore.closeDialog();
@@ -145,7 +148,7 @@ const fnSubscription = (flag: any) => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.formSuccessHint'),
+        message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
         onClose: () => {
           phoneVal.value = '';
           countryPhoneVal.value = '';

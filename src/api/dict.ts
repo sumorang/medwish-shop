@@ -454,8 +454,11 @@ export const commonTitObj = {
     inputHint: 'please enter',
     selectHint: 'please choose',
     passwordHint: 'Two different passwords',
-    passwordLengthHint: 'The value contains 5 to 20 characters',
-    formSuccessHint: 'successfully submitted'
+    formSuccessHint: 'successfully submitted',
+    // vant
+    confirmBtnText: 'Confirm',
+    cancelBtnText: 'Cancel',
+    closeBtnText: 'Close'
   },
   // 插件公共
   actionCancelBtnText: 'Close',

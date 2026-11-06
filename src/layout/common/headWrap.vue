@@ -109,7 +109,7 @@
   <van-action-sheet
     v-model:show="currencyShow"
     :actions="currencyList"
-    :cancel-text="proxy?.$commonTitObj?.actionCancelBtnText"
+    :cancel-text="proxy?.$commonTitObj?.common?.closeBtnText"
     close-on-click-action
     @cancel="currencyShow = false"
   />
@@ -117,12 +117,12 @@
   <!-- <van-action-sheet
     v-model:show="translatejsShow"
     :actions="translatejsList"
-    :cancel-text="proxy?.$commonTitObj?.actionCancelBtnText"
+    :cancel-text="proxy?.$commonTitObj?.common?.closeBtnText"
     close-on-click-action
     @cancel="translatejsShow = false"
     @select="fnTranslatejsActSelect"
   /> -->
-  <van-action-sheet v-model:show="translatejsShow" :cancel-text="proxy?.$commonTitObj?.actionCancelBtnText" @cancel="translatejsShow = false">
+  <van-action-sheet v-model:show="translatejsShow" :cancel-text="proxy?.$commonTitObj?.common?.closeBtnText" @cancel="translatejsShow = false">
     <div class="notranslate content">
       <div v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActSelect(item)">
         <a class="ignore" href="#">

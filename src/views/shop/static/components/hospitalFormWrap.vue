@@ -71,7 +71,7 @@
           label="Do you purchase for the new construction of the hospital or the expansion of the hospital?"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showPurchaseForHospitalQuestionPicker = true"
         />
         <van-popup v-model:show="showPurchaseForHospitalQuestionPicker" position="bottom">
@@ -92,7 +92,7 @@
           label="When your hospitai open?"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showHospitaiOpenWhenPicker = true"
         />
         <van-popup v-model:show="showHospitaiOpenWhenPicker" position="bottom">
@@ -113,7 +113,7 @@
           label="How many beds dose your hospital have?"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           @click="showHospitalBedsHavePicker = true"
         />
         <van-popup v-model:show="showHospitalBedsHavePicker" position="bottom">
@@ -220,7 +220,7 @@ const fnSave = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.formSuccessHint'),
+        message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
         onClose: () => {
           router.go(-1);
         }

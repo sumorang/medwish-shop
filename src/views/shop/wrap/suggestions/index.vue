@@ -92,7 +92,7 @@ const fnSave = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.formSuccessHint'),
+        message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
         onClose: () => {
           myInfoForm.value = JSON.parse(JSON.stringify(myInfoFormStart || {}));
         }

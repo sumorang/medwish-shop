@@ -83,7 +83,7 @@
           :label="$t('myEdit.phoneForm')"
           placeholder=" "
           required
-          :rules="[{ required: true, message: $t('common.selectHint') }]"
+          :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
           class="top-wide"
           @click="showCountryPhonenumberPicker = true"
         />

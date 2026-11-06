@@ -122,9 +122,9 @@ const myInfoRules = {
   phonenumber: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   email: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
   countryRegion: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.inputHint || '' }],
-  purchaseForHospitalQuestion: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  hospitaiOpenWhen: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
-  hospitalBedsHave: [{ required: true, trigger: 'blur', message: t('common.selectHint') }],
+  purchaseForHospitalQuestion: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  hospitaiOpenWhen: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
+  hospitalBedsHave: [{ required: true, trigger: 'blur', message: proxy?.$commonTitObj?.common?.selectHint || '' }],
 };
 // 下拉框
 const purchaseForHospitalQuestionList = ref([{
@@ -170,7 +170,7 @@ const fnSave = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: t('common.formSuccessHint'),
+          message: proxy?.$commonTitObj?.common?.formSuccessHint || '',
           onClose: () => {
             router.go(-1);
           }
