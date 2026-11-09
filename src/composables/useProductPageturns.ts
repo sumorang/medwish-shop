@@ -7,7 +7,7 @@
  * 5. solution解决方案(solution)
  * 6. brand品牌(brand)
  */
-import { removeEmptyValues } from '@/utils/index';
+import { removeEmptyValues, fnGetSlug } from '@/utils/index';
 import { trackCategoryClick } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
 
@@ -18,18 +18,23 @@ export function useCategoryClick() {
 
   // 按 langCode 拼接路径跳转 - name:product-pageResolver
   const fnLangCodeUrl = (item: any) => {
-    let strArr = [] as any; // url拼接数组
-    let idArr = appStore?.navTreeObjId[item?.id || ''] || [];
-    if (Array.isArray(idArr)) {
-      strArr = idArr.map((child: any) => appStore?.navTreeObjId[child?.id || '']?.langCode || '');
-      strArr = removeEmptyValues(strArr);
+    let strArr = [] as any; // url拼接数组 - 分类
+    if (item?.id) {
+      let idArr = appStore?.navTreeObjId[item?.id] || [];
+      if (Array.isArray(idArr)) {
+        strArr = idArr.map((child: any) => fnGetSlug(appStore?.navTreeObjId[child?.id || '']?.langCode || ''));
+        strArr = removeEmptyValues(strArr);
+      }
     }
+    // 获取url
+    let url = '' as any;
     if (Array.isArray(strArr) && strArr.length > 0) {
-      let url = (strArr || []).join('/');
-      if (url) router.push({ path: '/' + url });
-    } else {
-      router.push({ path: '/' + item?.langCode });
+      url = (strArr || []).join('/');
+    } else if (item?.langCode) {
+      url = '/' + fnGetSlug(item?.langCode);
     }
+    // 跳转
+    if (url) router.push({ path: url });
   };
   // 按 id 拼接路径跳转 - 第一个为主id - name:product
   const fnArrDispose = (arr: any, ids: string) => {
