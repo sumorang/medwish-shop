@@ -8,7 +8,7 @@
     </div>
     <div class="btn-box com-price-popup-btn">
       <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click="emit('fnCloseDialog')">
-        {{ $t('common.confirmStr') }}
+        {{ proxy?.$commonTitObj?.common?.confirmBtnText || '' }}
       </van-button>
     </div>
   </div>
@@ -23,7 +23,10 @@ const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
-const emit = defineEmits(['fnCloseDialog'])
+const emit = defineEmits(['fnCloseDialog']);
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const props = defineProps({
   popupTitle: {

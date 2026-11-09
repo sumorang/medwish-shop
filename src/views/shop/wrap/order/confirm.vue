@@ -409,7 +409,7 @@
       </div>
       <div class="btn-box com-price-popup-btn">
         <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click="pricePopupShow = false">
-          {{ $t('common.confirmStr') }}
+          {{ proxy?.$commonTitObj?.common?.confirmBtnText || '' }}
         </van-button>
       </div>
     </div>
