@@ -177,11 +177,7 @@ router.beforeEach((to: any, from: any, next: any) => {
 
 router.afterEach((to, from, next) => {
   pageEnterTimeMap.set(to?.path, Date.now());
-  if (to.path == '/product-detail') {
-    document.title = to?.query?.titleStr ? to?.query?.titleStr + ' | Medwish.com' : 'Medwish.com';
-  } else {
-    document.title = to?.meta?.title ? to?.meta?.title + '' : 'Medwish.com';
-  }
+  document.title = to?.meta?.title ? to?.meta?.title + '' : 'Medwish.com';
   NProgress.done();
 });
 

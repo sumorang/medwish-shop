@@ -967,7 +967,7 @@ const faqList = ref([
 //
 // seo
 const { meta } = useMeta({
-  title: route?.query?.titleStr ? route?.query?.titleStr + ' | Medwish.com' : 'Medwish.com',
+  title: 'Medwish.com',
   meta: [
     { name: 'keywords', content: '' },
     { name: 'description', content: '' }
