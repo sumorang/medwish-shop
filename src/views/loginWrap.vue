@@ -5,8 +5,8 @@
     <div class="logo-box-bot">—— Make medical care easier</div>
     <div class="form-box">
       <div class="form-tit-cont">
-        <h3>{{ $t('login.titleStr') }}</h3>
-        <h6 v-html="$t('login.introduceStr')"></h6>
+        <h3>Login</h3>
+        <h6>Welcome to MedWish.com. Login/sign in now.</h6>
       </div>
       <div class="com-vanform-box form-cont">
         <van-form ref="loginRef">
@@ -14,8 +14,8 @@
             v-model.trim="loginForm.username"
             type="text"
             name="Your e-mail"
-            :label="$t('login.usernameForm')"
-            :placeholder="$t('login.usernameStr')"
+            label="Your e-mail"
+            placeholder="email"
             required
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
@@ -23,15 +23,15 @@
             v-model.trim="loginForm.password"
             type="password"
             name="password"
-            :label="$t('login.passwordForm')"
-            :placeholder="$t('login.passwordStr')"
+            label="Enter your password"
+            placeholder="password"
             required
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <van-field name="checkbox" label=" " class="remember-box">
             <template #input>
-              <van-checkbox v-model="loginForm.rememberMe" shape="square">{{ $t('login.rememberForm') }}</van-checkbox>
-              <div class="cursor forgot-box" @click="router.push('/forgot')">{{ $t('login.forgotStr') }}</div>
+              <van-checkbox v-model="loginForm.rememberMe" shape="square">Remember me</van-checkbox>
+              <div class="cursor forgot-box" @click="router.push('/forgot')">Forgot Password?</div>
             </template>
           </van-field>
         </van-form>
@@ -41,9 +41,7 @@
           </van-button>
         </div>
       </div>
-      <van-divider :style="{ color: '#999999', borderColor: '#DDDDDD', padding: '0 0.51rem' }">
-        {{ $t('login.dividerStr') }}
-      </van-divider>
+      <van-divider :style="{ color: '#999999', borderColor: '#DDDDDD', padding: '0 0.51rem' }"> Or Login with </van-divider>
       <!-- 注意老功能：第三方登录没写完 -->
       <div class="other-login-cont">
         <div style="width: 100%;margin-right: 0;" class="cursor flex-center other-login-item" @click="doSocialLogin('google')">
@@ -57,9 +55,7 @@
         </div> -->
       </div>
       <div style="text-align: center">
-        <router-link style="float: none;" class="cursor link-type forgot-box" :to="'/profiles-add'">
-          {{ $t('login.registerStr') }}
-        </router-link>
+        <router-link style="float: none;" class="cursor link-type forgot-box" :to="'/profiles-add'"> register </router-link>
       </div>
     </div>
   </div>
@@ -133,7 +129,7 @@ const handleLogin = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('login.loginSuccessHint'),
+        message: 'Login successful',
         onClose: async () => {
           const firstUrl = appStore.firstUrl || '/index';
           const firstUrlObj = appStore.firstUrlObj || {};

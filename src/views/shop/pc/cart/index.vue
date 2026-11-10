@@ -3,7 +3,7 @@
   <div class="cart-pop-cont cart-float-cont" v-if="pcFlag">
     <div class="cart-del-btn">
       <span @click="fnAddPocket()" style="margin-right: 15px;">New pocket</span>
-      <span @click="fnCartDel()">{{ $t("cart.delStr") }}</span>
+      <span @click="fnCartDel()">Delete</span>
     </div>
     <div class="cart-content-box" v-loading="loading">
       <el-scrollbar style="height: 100%" wrap-class="scrollbar-wrapper">
@@ -46,7 +46,7 @@
                       </span>
                       <span @click.stop="fnPocketDel(item)" style="height: 24px;display: inline-flex;vertical-align: top;align-items: center;">
                         <el-icon><Delete /></el-icon>
-                        <!-- {{ $t("cart.delStr") }} -->
+                        <!-- Delete -->
                       </span>
                     </div>
                   </div>
@@ -151,7 +151,7 @@
         <div class="cart-del-btn">
           <span @click="fnAddPocket()" style="margin-right: 15px;">New pocket</span>
           <span @click="fnCartShare()" style="margin-right: 15px;">Share</span>
-          <span @click="fnCartDel()">{{ $t("cart.delStr") }}</span>
+          <span @click="fnCartDel()">Delete</span>
         </div>
         <div class="shopping" v-if="cartAllObj?.cartAllList && cartAllObj?.cartAllList.length > 0">
           <el-collapse v-model="pocketCollapse" class="pocket-collapse">
@@ -189,7 +189,7 @@
                     </span>
                     <span @click.stop="fnPocketDel(item)" style="height: 24px;display: inline-flex;vertical-align: top;align-items: center;">
                       <el-icon><Delete /></el-icon>
-                      <!-- {{ $t("cart.delStr") }} -->
+                      <!-- Delete -->
                     </span>
                   </div>
                 </div>
@@ -283,7 +283,7 @@
           </el-collapse>
           <div class="clearfix footer">
             <div class="footer-left">
-              <van-checkbox v-model="checkedAll" @click="handleAllClick">{{ $t('cart.allFooterStr') }}</van-checkbox>
+              <van-checkbox v-model="checkedAll" @click="handleAllClick">All</van-checkbox>
             </div>
             <div class="footer-right">
               <div class="price-box">
@@ -657,8 +657,8 @@ const fnCartDel = async () => {
     let ids = checkboxList.value?.join(',') as any;
     await Dialog.confirm({
       className: 'com-logout-dialog',
-      title: t('cart.titleNavStr'),
-      message: t('cart.delPopupStr'),
+      title: 'Shopping Cart',
+      message: 'Are you sure you want to delete?',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {
@@ -668,7 +668,7 @@ const fnCartDel = async () => {
       userStore.fnCartCount(); // 记录购物车数量
     });
   } else {
-    proxy?.$modal.msgWarning(t("cart.delWarnStr"));
+    proxy?.$modal.msgWarning('Please select the product you want to delete');
   }
 }
 // 购物车分享
@@ -686,8 +686,8 @@ const fnPocketDel = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
       className: 'com-logout-dialog z-index-9999',
-      title: t('cart.titleNavStr'),
-      message: t('cart.delPopupStr'),
+      title: 'Shopping Cart',
+      message: 'Are you sure you want to delete?',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {
@@ -705,7 +705,7 @@ const fnPocketDefault = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
       className: 'com-logout-dialog z-index-9999',
-      title: t('cart.titleNavStr'),
+      title: 'Shopping Cart',
       message: 'Set as Active Pocket ',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',

@@ -1,14 +1,14 @@
 <template>
   <!-- 地址编辑页面 - h5 -->
   <div class="adress-edit">
-    <NavBarView v-if="!dialogStore?.dialogPares?.dialogFlag" :title="$t('addressEdit.titleNavStr')"></NavBarView>
+    <NavBarView v-if="!dialogStore?.dialogPares?.dialogFlag" title="Shipping Address"></NavBarView>
     <div class="com-vanform-box  adress-cont">
       <van-form ref="adressRef">
         <van-field
           v-model="adressForm.recipientFirstName"
           type="text"
           name="First Name"
-          :label="$t('addressEdit.firstNameForm')"
+          label="First Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -19,7 +19,7 @@
           v-model="adressForm.recipientLastName"
           type="text"
           name="Last Name"
-          :label="$t('addressEdit.lastNameForm')"
+          label="Last Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -31,7 +31,7 @@
           right-icon="arrow"
           readonly
           name="Nation"
-          :label="$t('addressEdit.nationForm')"
+          label="Nation"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -45,7 +45,7 @@
           right-icon="arrow"
           readonly
           name="Phone"
-          :label="$t('addressEdit.phoneForm')"
+          label="Phone"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -74,7 +74,7 @@
           v-model="adressForm.address1"
           type="text"
           name="Address Line 1"
-          :label="$t('addressEdit.addressForm1')"
+          label="Address Line 1"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -85,7 +85,7 @@
           v-model="adressForm.address2"
           type="text"
           name="Address Line 2"
-          :label="$t('addressEdit.addressForm2')"
+          label="Address Line 2"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -96,7 +96,7 @@
           v-model="adressForm.stateProvince"
           type="text"
           name="State/Province"
-          :label="$t('addressEdit.provinceForm')"
+          label="State/Province"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -107,7 +107,7 @@
           v-model="adressForm.city"
           type="text"
           name="City"
-          :label="$t('addressEdit.cityForm')"
+          label="City"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -118,7 +118,7 @@
           v-model="adressForm.port"
           type="text"
           name="Port"
-          :label="$t('addressEdit.portForm')"
+          label="Port"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -129,7 +129,7 @@
           v-model="adressForm.postCode"
           type="text"
           name="Post/Zip Code"
-          :label="$t('addressEdit.postalcodeForm')"
+          label="Post/Zip Code"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -149,7 +149,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationSearchVal" @search="onNationSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationSearch(nationSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationSearch(nationSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
@@ -166,7 +166,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationPhoneSearchVal" @search="onNationPhoneSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
@@ -278,7 +278,7 @@ const fnSave = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: adressForm.value?.id ? t('addressEdit.editSuccessrHint') : t('addressEdit.editSuccessrHint'),
+        message: adressForm.value?.id ? 'Address modification successful' : 'Address added successfully',
         onClose: () => {
           // 弹框情况点击判断
           if(dialogStore?.dialogPares?.dialogFlag) {

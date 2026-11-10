@@ -45,24 +45,24 @@
         </div>
         <div class="com-form-box my-info-edit-form">
           <el-form ref="myinfoRef" :model="myInfoForm" :rules="myInfoRules" label-position="top">
-            <el-form-item prop="firstName" :label="$t('myEdit.firstNameForm')">
+            <el-form-item prop="firstName" label="First Name">
               <el-input v-model="myInfoForm.firstName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="lastName" :label="$t('myEdit.lastNameForm')">
+            <el-form-item prop="lastName" label="Last Name">
               <el-input v-model="myInfoForm.lastName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="companyName" :label="$t('myEdit.companyNameForm')">
+            <el-form-item prop="companyName" label="Company Name">
               <el-input v-model="myInfoForm.companyName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="companyPosition" :label="$t('myEdit.jobTitleForm')">
+            <el-form-item prop="companyPosition" label="Job Title">
               <el-input v-model="myInfoForm.companyPosition" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="sex" :label="$t('myEdit.genderForm')">
+            <el-form-item prop="sex" label="That's how you like to be called">
               <el-select v-model="myInfoForm.sex" size="large" filterable clearable placeholder=" " style="width: 100%">
                 <el-option v-for="item in sexList" :key="item.value" :label="item.name" :value="item.value"></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item prop="birthday" :label="$t('myEdit.birthdayForm')">
+            <el-form-item prop="birthday" label="Birthday">
               <el-date-picker
                 v-model="myInfoForm.birthday"
                 type="date"
@@ -74,10 +74,10 @@
                 :disabled-date="disabledDate"
               />
             </el-form-item>
-            <!-- <el-form-item prop="email" :label="$t('myEdit.emailForm')">
+            <!-- <el-form-item prop="email" label="Email">
               <el-input v-model="myInfoForm.email" readonly type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item> -->
-            <el-form-item prop="phonenumber" :label="$t('myEdit.phoneForm')">
+            <el-form-item prop="phonenumber" label="Phone">
               <el-input v-model="myInfoForm.phonenumber" size="large" auto-complete="off">
                 <template #prepend>
                   <el-select v-model="myInfoForm.countryPhonenumber" size="large" filterable placeholder=" " style="width: 93px">
@@ -94,7 +94,7 @@
                 </template>
               </el-input>
             </el-form-item>
-            <!-- <el-form-item prop="recommender" :label="$t('register.referrerForm')">
+            <!-- <el-form-item prop="recommender" label="Recommender">
               <el-input v-model="myInfoForm.recommender" readonly type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item> -->
             <div class="btn-box">
@@ -228,13 +228,13 @@ const myInfoRules = {
 
 // 性别下拉框
 const sexList = ref([{
-  name: t('myEdit.manStr'),
+  name: 'gentleman',
   value: '0'
 }, {
-  name: t('myEdit.womanStr'),
+  name: 'lady',
   value: '1'
 }, {
-  name: t('myEdit.unknownStr'),
+  name: 'unknown',
   value: '2'
 }])
 
@@ -280,7 +280,7 @@ const fnSave = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: t('myEdit.editSuccessrHint'),
+          message: 'Edited successfully',
           onClose: () => {
             // router.push("/my-info");
             fnGetUserInfo();

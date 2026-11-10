@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView :title="$t('static.shippingPolicyStr')"></NavBarView>
+    <NavBarView title="Shipping Policy"></NavBarView>
     <div class="com-pages-about">
       <div>
         <p>

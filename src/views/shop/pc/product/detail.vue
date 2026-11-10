@@ -298,7 +298,7 @@
                 </div>
               </div>
               <div class="btn-box" v-else-if="status === 'on'">
-                <div class="btn-item plain" @click="fnSettlement"><van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}</div>
+                <div class="btn-item plain" @click="fnSettlement"><van-icon name="debit-pay" />check out</div>
               </div>
               <div class="btn-box" v-else>
                 <div class="btn-item plain" style="opacity: 0.6;cursor: no-drop;">Sold out</div>
@@ -314,13 +314,11 @@
           <template v-else>
             <div class="btn-box" v-if="userStore?.token && productDetailObj?.productPrice">
               <template v-if="route?.query?.pointexchangeFlag">
-                <div class="btn-item plain" @click="fnSettlement('pointexchangeFlag')">
-                  <van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}
-                </div>
+                <div class="btn-item plain" @click="fnSettlement('pointexchangeFlag')"><van-icon name="debit-pay" />check out</div>
               </template>
               <template v-else>
-                <div class="btn-item red" @click="fnAddShopCart"><van-icon name="debit-pay" />{{ $t('product.cartFooterStr') }}</div>
-                <div class="btn-item plain" @click="fnSettlement"><van-icon name="debit-pay" />{{ $t('product.checkFooterStr') }}</div>
+                <div class="btn-item red" @click="fnAddShopCart"><van-icon name="debit-pay" />Add To Cart</div>
+                <div class="btn-item plain" @click="fnSettlement"><van-icon name="debit-pay" />check out</div>
               </template>
             </div>
             <div class="btn-box" v-else-if="userStore?.token">
@@ -410,7 +408,7 @@
           <template v-if="productDetailObj?.isForeignBrand == 1">
             <!-- 描述 -->
             <div class="article-info">
-              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <!-- <div class="main-title">DESCRIPTION</div> -->
               <div class="com-editor-detail">
                 <div class="ql-container ql-snow com-detail-box">
                   <div class="ql-editor">
@@ -447,7 +445,7 @@
             </div>
             <!-- 描述 -->
             <div class="article-info">
-              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <!-- <div class="main-title">DESCRIPTION</div> -->
               <div class="com-editor-detail">
                 <div class="ql-container ql-snow com-detail-box">
                   <div class="ql-editor">
@@ -617,7 +615,7 @@
     <!-- 推荐产品 -->
     <div class="detail-item-box detail-info-box">
       <div class="tab-box" style="border: 0;">
-        <div class="tab-item active">{{ $t('product.recommendText') }}</div>
+        <div class="tab-item active">Related Products</div>
         <!-- <div class="tab-item">Review</div> -->
       </div>
       <div class="clearfix product-cont">

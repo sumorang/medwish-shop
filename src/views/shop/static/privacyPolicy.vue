@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView v-if="!dialogComStore?.dialogPares?.dialogFlag" :title="$t('static.privacyPolicyStr')"></NavBarView>
+    <NavBarView v-if="!dialogComStore?.dialogPares?.dialogFlag" title="Privacy Policy"></NavBarView>
     <div class="com-pages-about">
       <div>
         <h1><span style="font-size: x-large;">Privacy Policy</span></h1>

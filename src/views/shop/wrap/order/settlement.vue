@@ -1,9 +1,9 @@
 <template>
   <div class="settlement">
-    <NavBarView :title="$t('settlement.titleNavStr')"></NavBarView>
+    <NavBarView title="Checkout"></NavBarView>
     <div class="article-box">
       <div class="article">
-        <div class="common-title">{{ $t('settlement.titleStr') }}</div>
+        <div class="common-title">Order Confirmation</div>
         <!-- 地址 router.push('/address-edit') -->
         <div class="address" @click="fnDialogAddress">
           <div class="address-left">
@@ -216,7 +216,7 @@
         </div>
       </div>
     </template>
-    <div class="pay-btn" @click="fnSubmit">{{ deliveryWayObj?.shipping ? 'submit' : $t('settlement.checkFooterStr') }}</div>
+    <div class="pay-btn" @click="fnSubmit">{{ deliveryWayObj?.shipping ? 'submit' : 'check out' }}</div>
   </div>
 </template>
 
@@ -247,7 +247,7 @@ const proxy = instance.proxy as any;
 const addressItem = ref({} as any);
 const fnDialogAddress = () => {
   dialogStore.openDialog({
-    title: t('addressEdit.titleNavStr'),
+    title: 'Shipping Address',
     class: "com-dialog-box com-dialog-title com-dialog-pull",
     router: "addressEditView",
     width: "500px",
@@ -276,7 +276,7 @@ const fnGetOrderInfo = (watchFlag: any) => {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('settlement.addressHint')
+      message: 'Please enter the address'
     });
     return;
   }
@@ -327,7 +327,7 @@ const fnGetOrderInfo = (watchFlag: any) => {
       Toast({
         className: 'hierarchy',
         type: 'fail',
-        message: t('settlement.orderNoHint'),
+        message: 'This order does not exist',
         onClose: () => {
           router.push({ path: "/index" });
         }
@@ -358,7 +358,7 @@ const fnSubmit = () => {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('settlement.addressHint')
+      message: 'Please enter the address'
     });
     return;
   }

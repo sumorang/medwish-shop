@@ -8,35 +8,31 @@
       <div class="logo-box-bot">—— Make medical care easier</div>
       <div class="logo-box-content">
         <div class="form-tit-cont">
-          <!-- <h3>{{ $t('login.titleStr') }}</h3> -->
-          <h6 v-html="$t('login.introduceStr')"></h6>
+          <!-- <h3>Login</h3> -->
+          <h6>Welcome to MedWish.com. Login/sign in now.</h6>
         </div>
-        <el-form-item prop="username" :label="$t('login.usernameForm')">
-          <el-input v-model="loginForm.username" type="text" size="large" auto-complete="off" :placeholder="$t('login.usernameForm')"></el-input>
+        <el-form-item prop="username" label="Your e-mail">
+          <el-input v-model="loginForm.username" type="text" size="large" auto-complete="off" placeholder="Your e-mail"></el-input>
         </el-form-item>
-        <el-form-item prop="password" :label="$t('login.passwordForm')">
+        <el-form-item prop="password" label="Enter your password">
           <el-input
             v-model="loginForm.password"
             type="password"
             show-password
             size="large"
             auto-complete="off"
-            :placeholder="$t('login.passwordForm')"
+            placeholder="Enter your password"
             @keyup.enter="handleLogin"
           ></el-input>
         </el-form-item>
-        <el-checkbox class="remember-box" v-model="loginForm.rememberMe" style="margin:0px 0px 20px 0px;">{{ $t('login.rememberForm') }}</el-checkbox>
-        <div class="cursor transition-3 forgot-box" @click="dialogStore.fnDialogForgot({ dialogParentFlag: 'login' })">
-          {{ $t('login.forgotStr') }}
-        </div>
+        <el-checkbox class="remember-box" v-model="loginForm.rememberMe" style="margin:0px 0px 20px 0px;">Remember me</el-checkbox>
+        <div class="cursor transition-3 forgot-box" @click="dialogStore.fnDialogForgot({ dialogParentFlag: 'login' })">Forgot Password?</div>
         <div class="btn-box">
           <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="handleLogin">
             Login
           </van-button>
         </div>
-        <van-divider :style="{ color: '#999999', borderColor: '#DDDDDD', padding: '0' }">
-          {{ $t('login.dividerStr') }}
-        </van-divider>
+        <van-divider :style="{ color: '#999999', borderColor: '#DDDDDD', padding: '0' }"> Or Login with </van-divider>
         <!-- 注意老功能：第三方登录没写完 -->
         <div class="other-login-cont">
           <div class="cursor flex-center other-login-item" style="width: 100%;" @click="doSocialLogin('google')">
@@ -133,7 +129,7 @@ const handleLogin = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: t('login.loginSuccessHint'),
+          message: 'Login successful',
           onClose: async () => {
             const firstUrl = appStore.firstUrl || '/index';
             const firstUrlObj = appStore.firstUrlObj || {};

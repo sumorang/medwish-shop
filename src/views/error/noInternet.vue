@@ -2,8 +2,8 @@
   <!-- 断网情况 -->
   <div class="noInternet">
     <img src="@/assets/images/icon_connection@2x.png" />
-    <h5>{{ $t('noInternet.titleStr') }}</h5>
-    <p v-html="$t('noInternet.infoStr')"></p>
+    <h5>Oops, No Internet Found!</h5>
+    <p>There is a connection error. Please check your <br />connection and try again</p>
   </div>
 </template>
 

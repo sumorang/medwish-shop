@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView :title="$t('static.aboutMedWishStr')"></NavBarView>
+    <NavBarView title="About MedWish.com"></NavBarView>
     <div class="com-pages-about">
       <p><img src="@/assets/images/static/about.jpg" alt="medical equipment supplier" title="medical equipment supplier" /><br /></p>
       <p>

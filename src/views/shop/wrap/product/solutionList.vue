@@ -26,7 +26,7 @@
                       <!-- <span>$</span> -->
                       {{ (item.activityPrice || item.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
                     </div>
-                    <div class="text-uniline money-iem gray">{{ $t('product.soldStr') }}: {{ item?.sold || 0 }}</div>
+                    <div class="text-uniline money-iem gray">sold: {{ item?.sold || 0 }}</div>
                   </div>
                   <!-- 注意409价格 -->
                   <div class="flex-center cart-box" v-if="token" @click.stop="fnShopping(item)">

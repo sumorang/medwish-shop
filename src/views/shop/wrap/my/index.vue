@@ -27,7 +27,7 @@
             <div class="text-uniline">{{ userStore.userInfo?.companyPosition || '' }}</div>
           </div>
           <div class="info avatar-info" v-else>
-            <div class="name line">{{ $t('my.noLoginStr') }}</div>
+            <div class="name line">Login/Register</div>
           </div>
         </div>
         <div class="header-top-right" @click="router.push({ path: '/settings' })">
@@ -46,24 +46,24 @@
       <!-- 订单 -->
       <nav class="article-nav">
         <div class="nav-common-title">
-          {{ $t('my.orderTitleStr') }}
+          My Orders
           <span class="right" @click="router.push('/order')">
-            {{ $t('my.allStr') }}
+            View All
             <van-icon name="arrow" />
           </span>
         </div>
         <div class="menu">
           <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 1 } })">
             <img src="@/assets/images/wrap/img/my/icon_services1.svg" />
-            <div class="text">{{ $t('orderList.unpaidStr') }}</div>
+            <div class="text">Unpaid</div>
           </div>
           <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 2 } })">
             <img src="@/assets/images/wrap/img/my/icon_services2.svg" />
-            <div class="text">{{ $t('orderList.processingStr') }}</div>
+            <div class="text">Processing</div>
           </div>
           <!-- <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 3 } })">
             <img src="@/assets/images/wrap/img/icon_order3.png" />
-            <div class="text">{{ $t('orderList.shippedStr') }}</div>
+            <div class="text">Shipped</div>
           </div> -->
           <div class="menu-li" @click="router.push('/after-sale')">
             <img src="@/assets/images/wrap/img/my/icon_services3.svg" />
@@ -71,13 +71,13 @@
           </div>
           <div class="menu-li" @click="router.push({ path: '/order', query: { tabFlag: 5 } })">
             <img src="@/assets/images/wrap/img/my/icon_services4.svg" />
-            <div class="text">{{ $t('orderList.completedStr') }}</div>
+            <div class="text">Completed</div>
           </div>
         </div>
       </nav>
       <!-- 静态介绍 -->
       <nav class="article-nav">
-        <div class="nav-common-title">{{ $t('my.servicesStr') }}</div>
+        <div class="nav-common-title">More Services</div>
         <div class="menu">
           <div
             class="menu-li"
@@ -160,10 +160,10 @@ const proxy = instance.proxy as any;
 const productActive = ref(0);
 const productTitlist = ref([
   {
-    lable: t('my.productStr'),
+    lable: 'Recommended products',
   },
   {
-    lable: t('my.wishlistStr'),
+    lable: 'Wishlist',
   }
 ]);
 const fnProductListChange = (index) => {

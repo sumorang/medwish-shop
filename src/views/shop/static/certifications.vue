@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView :title="$t('static.certificationsStr')"></NavBarView>
+    <NavBarView title="Certifications"></NavBarView>
     <div class="com-pages-about">
       <div>
         <p><strong>Certifications</strong></p>

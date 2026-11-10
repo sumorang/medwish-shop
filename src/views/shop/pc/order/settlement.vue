@@ -212,7 +212,7 @@ const proxy = instance.proxy as any;
 const addressItem = ref({} as any);
 const fnDialogAddress = () => {
   dialogStore.openDialog({
-    title: t('addressEdit.titleNavStr'),
+    title: 'Shipping Address',
     class: "com-dialog-box com-dialog-title com-dialog-pull",
     router: "addressEditView",
     width: "500px",
@@ -241,7 +241,7 @@ const fnGetOrderInfo = (watchFlag: any) => {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('settlement.addressHint')
+      message: 'Please enter the address'
     });
     return;
   }
@@ -292,7 +292,7 @@ const fnGetOrderInfo = (watchFlag: any) => {
       Toast({
         className: 'hierarchy',
         type: 'fail',
-        message: t('settlement.orderNoHint'),
+        message: 'This order does not exist',
         onClose: () => {
           router.push({ path: "/index" });
         }
@@ -323,7 +323,7 @@ const fnSubmit = () => {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('settlement.addressHint')
+      message: 'Please enter the address'
     });
     return;
   }

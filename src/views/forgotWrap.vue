@@ -1,7 +1,7 @@
 <template>
   <!-- 忘记密码 - h5 -->
   <div class="forgot">
-    <NavBarView :title="$t('forgot.titleStr')"></NavBarView>
+    <NavBarView title="Password Manager"></NavBarView>
     <div class="com-vanform-box forgot-cont">
       <van-form ref="forgotRef">
         <div class="forgot-send-box">
@@ -9,7 +9,7 @@
             v-model="forgotForm.email"
             type="text"
             name="Email"
-            :label="$t('forgot.emailForm')"
+            label="Email"
             placeholder=" "
             :readonly="userStore?.userInfo?.userName"
             :disabled="codeLoading"
@@ -17,14 +17,14 @@
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
           />
           <div class="cursor send-box" :class="{ 'disabled': codeLoading }" @click="fnGetCode">
-            {{ (codeLoadingTime && codeLoadingTime >= 0) ? (codeLoadingTime + 's') : $t('forgot.codeStr') }}
+            {{ (codeLoadingTime && codeLoadingTime >= 0) ? (codeLoadingTime + 's') : 'send code' }}
           </div>
         </div>
         <van-field
           v-model="forgotForm.password"
           type="password"
           name="New Password"
-          :label="$t('forgot.passwordForm')"
+          label="New Password"
           placeholder=" "
           required
           :rules="[ { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }, { pattern: /^.{5,20}$/, message: 'The value contains 5 to 20 characters' } ]"
@@ -33,7 +33,7 @@
           v-model="forgotForm.confirmPassword"
           type="password"
           name="Confirm New Password"
-          :label="$t('forgot.passwordTwoForm')"
+          label="Confirm New Password"
           placeholder=" "
           required
           :rules="[
@@ -45,7 +45,7 @@
           v-model="forgotForm.code"
           type="text"
           name="Code"
-          :label="$t('forgot.codeForm')"
+          label="Code"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -88,7 +88,7 @@ const fnGetCode = async () => {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('forgot.emailHint')
+      message: 'Please fill in email'
     });
     return;
   }
@@ -99,7 +99,7 @@ const fnGetCode = async () => {
     // Toast({
     //   className: 'hierarchy',
     //   type: 'success',
-    //   message: t('forgot.codeSuccessHint')
+    //   message: 'Successfully sent'
     // });
   }).catch(() => {
     // codeLoading.value = false;
@@ -130,7 +130,7 @@ const handleForgot = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('forgot.passwordSuccessHint'),
+        message: 'Password modified successfully',
         onClose: () => {
           router.push("/login");
         }

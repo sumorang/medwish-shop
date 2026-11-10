@@ -639,13 +639,13 @@ const fnPay = (item: any) => {
   if(!(item?.payType && (item?.payType == 4 || item?.payType == 7 || item?.payType == 10))) {
     Toast({
       className: 'hierarchy',
-      message: t('orderConfirm.payTypeHint')
+      message: 'Please pay offline'
     });
     return;
   }
   Dialog.confirm({
     title: ' ',
-    message: t('orderConfirm.payHint'),
+    message: 'Do you want to make the payment now',
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {
@@ -709,13 +709,13 @@ const fnPayLocalCurrency = (item: any) => {
   if(!(item?.payType && item?.payType == 8)) {
     Toast({
       className: 'hierarchy',
-      message: t('orderConfirm.payTypeHint')
+      message: 'Please pay offline'
     });
     return;
   }
   Dialog.confirm({
     title: ' ',
-    message: t('orderConfirm.payHint'),
+    message: 'Do you want to make the payment now',
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {
@@ -737,13 +737,13 @@ const fnPayCreditCard = (item: any) => {
   if(!(item?.payType && item?.payType == 9)) {
     Toast({
       className: 'hierarchy',
-      message: t('orderConfirm.payTypeHint')
+      message: 'Please pay offline'
     });
     return;
   }
   Dialog.confirm({
     title: ' ',
-    message: t('orderConfirm.payHint'),
+    message: 'Do you want to make the payment now',
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {

@@ -1,10 +1,10 @@
 <template>
   <div class="com-static-box">
-    <NavBarView :title="$t('static.contactUsStr')"></NavBarView>
+    <NavBarView title="Contact Us"></NavBarView>
     <div class="com-pages-about">
       <div class="contact-us-cont">
         <div class="contact-title">
-          <h3>{{ $t('static.contactUsStr') }}</h3>
+          <h3>Contact Us</h3>
           <p v-if="appStore.winW > proxy?.$winW">Any question ? Just write us a message!</p>
           <p v-else>Any question ?<br />Just write us a message!</p>
         </div>

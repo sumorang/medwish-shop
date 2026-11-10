@@ -18,20 +18,20 @@
           <el-form-item prop="firstName" label="Full Name">
             <el-input v-model="registerForm.firstName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
           </el-form-item>
-          <el-form-item prop="email" :label="$t('register.emailForm')">
+          <el-form-item prop="email" label="Email">
             <el-input v-model="registerForm.email" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
           </el-form-item>
-          <el-form-item prop="nation" :label="$t('register.nationForm')">
+          <el-form-item prop="nation" label="Nation">
             <el-select v-model="registerForm.nation" size="large" filterable clearable placeholder=" " style="width: 100%">
               <el-option v-for="item in flagIconList" :key="item.countryId" :label="item.countryEnglishName" :value="item.countryEnglishName">
                 <span class="flag-icon" :class="'flag-icon-' + item?.countryDomainName?.toLowerCase()"></span> {{ item?.countryEnglishName }}
               </el-option>
             </el-select>
           </el-form-item>
-          <el-form-item prop="password" :label="$t('register.passwordForm')">
+          <el-form-item prop="password" label="Password">
             <el-input v-model="registerForm.password" type="password" show-password size="large" auto-complete="off" placeholder=" "></el-input>
           </el-form-item>
-          <el-form-item prop="identityType" :label="$t('register.identityTypeForm')">
+          <el-form-item prop="identityType" label="Identity Type">
             <el-select v-model="registerForm.identityType" size="large" filterable clearable placeholder=" " style="width: 100%">
               <el-option v-for="item in shop_identity_type" :key="item.value" :label="item.label" :value="item.value"></el-option>
             </el-select>
@@ -52,12 +52,12 @@
           <el-form-item :rules="registerRules.ruleFlag">
             <el-checkbox-group v-model="ruleFlag">
               <el-checkbox label="1" value="1" class="checkbox-green-box">
-                {{ $t('register.rulesLeftForm') }}
+                By registering, you are agreeing with our
                 <!-- router.push('/terms-and-conditions') -->
-                <span class="green" @click="dialogComStore.fnDialogComTermsConditions">{{ $t('register.rulesOneForm') }}</span>
-                {{ $t('register.rulesAndForm') }}
+                <span class="green" @click="dialogComStore.fnDialogComTermsConditions">Terms of Use</span>
+                and
                 <!-- router.push('/privacy-policy') -->
-                <span class="green" @click="dialogComStore.fnDialogComPrivacyPolicy">{{ $t('register.rulesTwoForm') }}</span>
+                <span class="green" @click="dialogComStore.fnDialogComPrivacyPolicy">Privacy Policy</span>
               </el-checkbox>
             </el-checkbox-group>
           </el-form-item>
@@ -188,7 +188,7 @@ const handleRegister = () => {
             Toast({
               className: 'hierarchy com-toast-text-left',
               type: 'success',
-              message: t('register.registeSuccessrHint'),
+              message: 'You have now successfully registered account to log in',
               onClose: () => {
                 if(dialogStore?.dialogPares?.dialogFlag) {
                   dialogStore?.closeDialog();
@@ -205,7 +205,7 @@ const handleRegister = () => {
       } else {
         Toast({
           className: 'hierarchy',
-          message: t('register.rulesHint')
+          message: 'Please check the following Term of use and Pricacy Policy'
         });
         ruleRef.value?.validate();
       }
@@ -226,7 +226,7 @@ const handleLogin = async (obj: any = {}) => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('login.loginSuccessHint'),
+      message: 'Login successful',
       onClose: async () => {
         const firstUrl = appStore.firstUrl || '/index';
         appStore.changeFirstUrl('/index'); // 清除登录url标识

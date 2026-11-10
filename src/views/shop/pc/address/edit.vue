@@ -8,13 +8,13 @@
       <div class="right-content">
         <div class="com-form-box adress-edit-form">
           <el-form ref="adressRef" :model="adressForm" :rules="adressRules" label-position="top">
-            <el-form-item prop="recipientFirstName" :label="$t('addressEdit.firstNameForm')">
+            <el-form-item prop="recipientFirstName" label="First Name">
               <el-input v-model="adressForm.recipientFirstName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="recipientLastName" :label="$t('addressEdit.lastNameForm')">
+            <el-form-item prop="recipientLastName" label="Last Name">
               <el-input v-model="adressForm.recipientLastName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="nation" :label="$t('addressEdit.nationForm')">
+            <el-form-item prop="nation" label="Nation">
               <el-select v-model="adressForm.nation" size="large" filterable clearable placeholder=" " style="width: 100%">
                 <el-option v-for="item in flagIconList" :key="item.countryId" :label="item.countryEnglishName" :value="item.countryEnglishName">
                   <span class="flag-icon" :class="'flag-icon-' + item?.countryDomainName?.toLowerCase()"></span> {{ item?.countryEnglishName }}
@@ -22,7 +22,7 @@
               </el-select>
             </el-form-item>
             <!--  -->
-            <el-form-item prop="recipientPhonenumber" :label="$t('addressEdit.phoneForm')">
+            <el-form-item prop="recipientPhonenumber" label="Phone">
               <el-input v-model="adressForm.recipientPhonenumber" size="large" auto-complete="off">
                 <template #prepend>
                   <el-select v-model="adressForm.countryPhonenumber" size="large" filterable placeholder=" " style="width: 93px">
@@ -39,22 +39,22 @@
                 </template>
               </el-input>
             </el-form-item>
-            <el-form-item prop="address1" :label="$t('addressEdit.addressForm1')">
+            <el-form-item prop="address1" label="Address Line 1">
               <el-input v-model="adressForm.address1" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="address2" :label="$t('addressEdit.addressForm2')">
+            <el-form-item prop="address2" label="Address Line 2">
               <el-input v-model="adressForm.address2" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="stateProvince" :label="$t('addressEdit.provinceForm')">
+            <el-form-item prop="stateProvince" label="State/Province">
               <el-input v-model="adressForm.stateProvince" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="city" :label="$t('addressEdit.cityForm')">
+            <el-form-item prop="city" label="City">
               <el-input v-model="adressForm.city" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="port" :label="$t('addressEdit.portForm')">
+            <el-form-item prop="port" label="Port">
               <el-input v-model="adressForm.port" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
-            <el-form-item prop="postCode" :label="$t('addressEdit.postalcodeForm')">
+            <el-form-item prop="postCode" label="Post/Zip Code">
               <el-input v-model="adressForm.postCode" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
             <div class="btn-box">
@@ -139,7 +139,7 @@ const fnSave = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: adressForm.value?.id ? t('addressEdit.editSuccessrHint') : t('addressEdit.editSuccessrHint'),
+          message: adressForm.value?.id ? 'Address modification successful' : 'Address added successfully',
           onClose: () => {
             // 弹框情况点击判断
             if(dialogStore?.dialogPares?.dialogFlag) {

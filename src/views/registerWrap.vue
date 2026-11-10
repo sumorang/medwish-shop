@@ -2,13 +2,11 @@
   <!-- 注册页 - h5 -->
   <div class="register">
     <div class="register-title">
-      <h3>{{ $t('register.titleStr') }}</h3>
-      <h6>{{ $t('register.introduceStr') }}</h6>
+      <h3>Create account!</h3>
+      <h6>Register to get started.</h6>
       <h6>
-        {{ $t('register.loginIntroduceStr') }}
-        <router-link class="cursor link-type forgot-box" style="color: #fff;text-decoration: underline;" :to="'/login'">
-          {{ $t('register.goLoginStr') }}
-        </router-link>
+        Already have an account?
+        <router-link class="cursor link-type forgot-box" style="color: #fff;text-decoration: underline;" :to="'/login'"> Log in </router-link>
       </h6>
     </div>
     <div class="com-vanform-box form-box">
@@ -18,7 +16,7 @@
             v-model="registerForm.firstName"
             type="text"
             name="First Name"
-            :label="$t('register.firstNameForm')"
+            label="First Name"
             placeholder=" "
             required
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -27,7 +25,7 @@
             v-model="registerForm.lastName"
             type="text"
             name="Last Name"
-            :label="$t('register.lastNameForm')"
+            label="Last Name"
             placeholder=" "
             required
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -47,7 +45,7 @@
             right-icon="arrow"
             readonly
             name="Nation"
-            :label="$t('register.nationForm')"
+            label="Nation"
             placeholder=" "
             @click="showCompanyPicker = true"
           />
@@ -57,7 +55,7 @@
             right-icon="arrow"
             readonly
             name="Phone"
-            :label="$t('register.phoneForm')"
+            label="Phone"
             placeholder=" "
             required
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -82,7 +80,7 @@
             v-model.trim="registerForm.email"
             type="text"
             name="email"
-            :label="$t('register.emailForm')"
+            label="Email"
             placeholder=" "
             required
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -91,7 +89,7 @@
             v-model.trim="registerForm.password"
             type="password"
             name="password"
-            :label="$t('register.passwordForm')"
+            label="Password"
             placeholder=" "
             required
             :rules="[ { required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }, { pattern: /^.{5,20}$/, message: 'The value contains 5 to 20 characters' } ]"
@@ -100,7 +98,7 @@
             v-model.trim="registerForm.confirmPassword"
             type="password"
             name="confirmPassword"
-            :label="$t('register.passwordTwoForm')"
+            label="Confirm Password"
             placeholder=" "
             required
             :rules="[
@@ -113,7 +111,7 @@
             right-icon="arrow"
             readonly
             name="identityType"
-            :label="$t('register.identityTypeForm')"
+            label="Identity Type"
             placeholder=" "
             required
             :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -129,13 +127,7 @@
               @cancel="showIdentityTypePicker = false"
             />
           </van-popup>
-          <van-field
-            v-model="registerForm.recommender"
-            type="text"
-            name="recommender"
-            :label="$t('register.referrerForm')"
-            placeholder="who invite you register?"
-          />
+          <van-field v-model="registerForm.recommender" type="text" name="recommender" label="Recommender" placeholder="who invite you register?" />
         </van-form>
         <div class="btn-box com-vanform-btn-box" style="margin-top: 10px;">
           <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="handleRegister">
@@ -146,10 +138,10 @@
           <van-form ref="ruleRef">
             <van-checkbox-group v-model="ruleFlag">
               <van-checkbox shape="square">
-                {{ $t('register.rulesLeftForm') }}
-                <span class="green" @click="dialogComStore.fnDialogComTermsConditions">{{ $t('register.rulesOneForm') }}</span>
-                {{ $t('register.rulesAndForm') }}
-                <span class="green" @click="dialogComStore.fnDialogComPrivacyPolicy">{{ $t('register.rulesTwoForm') }}</span>
+                By registering, you are agreeing with our
+                <span class="green" @click="dialogComStore.fnDialogComTermsConditions">Terms of Use</span>
+                and
+                <span class="green" @click="dialogComStore.fnDialogComPrivacyPolicy">Privacy Policy</span>
               </van-checkbox>
             </van-checkbox-group>
             <van-field
@@ -168,7 +160,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationSearchVal" @search="onNationSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationSearch(nationSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationSearch(nationSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
@@ -185,7 +177,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationPhoneSearchVal" @search="onNationPhoneSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
@@ -295,7 +287,7 @@ const handleRegister = () => {
           Toast({
             className: 'hierarchy com-toast-text-left',
             type: 'success',
-            message: t('register.registeSuccessrHint'),
+            message: 'You have now successfully registered account to log in',
             onClose: () => {
               router.push("/login");
             }
@@ -309,7 +301,7 @@ const handleRegister = () => {
       ruleRef.value?.validate()
       Toast({
         className: 'hierarchy',
-        message: t('register.rulesHint')
+        message: 'Please check the following Term of use and Pricacy Policy'
       });
     }
   });
@@ -327,7 +319,7 @@ const handleLogin = async(obj: any = {}) => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('login.loginSuccessHint'),
+      message: 'Login successful',
       onClose: async () => {
         const firstUrl = appStore.firstUrl || '/index';
         appStore.changeFirstUrl('/index'); // 清除登录url标识

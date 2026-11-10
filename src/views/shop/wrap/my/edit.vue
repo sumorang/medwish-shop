@@ -1,14 +1,14 @@
 <template>
   <!-- 个人信息编辑页面 - h5 -->
   <div class="my-info-edit">
-    <NavBarView :title="$t('myEdit.titleNavStr')"></NavBarView>
+    <NavBarView title="Your Profile"></NavBarView>
     <div class="com-vanform-box my-info-edit-cont">
       <van-form ref="myinfoRef">
         <van-field
           v-model="myInfoForm.firstName"
           type="text"
           name="First Name"
-          :label="$t('myEdit.firstNameForm')"
+          label="First Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -17,7 +17,7 @@
           v-model="myInfoForm.lastName"
           type="text"
           name="Last Name"
-          :label="$t('myEdit.lastNameForm')"
+          label="Last Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -26,18 +26,18 @@
           v-model="myInfoForm.companyName"
           type="text"
           name="CompanyName"
-          :label="$t('myEdit.companyNameForm')"
+          label="Company Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
-        <van-field v-model="myInfoForm.companyPosition" type="text" name="Job title" :label="$t('myEdit.jobTitleForm')" placeholder=" " />
+        <van-field v-model="myInfoForm.companyPosition" type="text" name="Job title" label="Job Title" placeholder=" " />
         <van-field
           v-model="myInfoForm.sexStr"
           right-icon="arrow"
           readonly
           name="Gender"
-          :label="$t('myEdit.genderForm')"
+          label="That's how you like to be called"
           placeholder=" "
           @click="showSexPicker = true"
         />
@@ -56,7 +56,7 @@
           right-icon="arrow"
           readonly
           name="Birthday"
-          :label="$t('myEdit.birthdayForm')"
+          label="Birthday"
           placeholder="Have a birthday surprise"
           @click="showBirthdayPicker = true; birthdayDate = myInfoForm?.birthday || new Date();"
         />
@@ -73,14 +73,14 @@
           />
         </van-popup>
         <!-- required :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]" -->
-        <van-field v-model="myInfoForm.email" readonly type="text" name="Email" :label="$t('myEdit.emailForm')" placeholder=" " />
+        <van-field v-model="myInfoForm.email" readonly type="text" name="Email" label="Email" placeholder=" " />
         <!-- phone组合框 -->
         <van-field
           v-model="myInfoForm.countryPhonenumberStr"
           right-icon="arrow"
           readonly
           name="Phone"
-          :label="$t('myEdit.phoneForm')"
+          label="Phone"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -106,7 +106,7 @@
           readonly
           type="text"
           name="recommender"
-          :label="$t('register.referrerForm')"
+          label="Recommender"
           placeholder=" "
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         /> -->
@@ -123,7 +123,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationPhoneSearchVal" @search="onNationPhoneSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
@@ -172,13 +172,13 @@ const myInfoForm = ref({
 
 // 性别下拉框
 const sexList = ref([{
-  name: t('myEdit.manStr'),
+  name: 'gentleman',
   value: '0'
 }, {
-  name: t('myEdit.womanStr'),
+  name: 'lady',
   value: '1'
 }, {
-  name: t('myEdit.unknownStr'),
+  name: 'unknown',
   value: '2'
 }])
 const showSexPicker = ref(false);
@@ -261,7 +261,7 @@ const fnSave = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('myEdit.editSuccessrHint'),
+        message: 'Edited successfully',
         onClose: () => {
           fnGetUserInfo();
           router.push("/my-info");

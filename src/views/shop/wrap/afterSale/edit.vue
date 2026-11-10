@@ -206,7 +206,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationSearchVal" @search="onNationSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationSearch(nationSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationSearch(nationSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"

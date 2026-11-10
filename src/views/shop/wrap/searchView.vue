@@ -2,7 +2,7 @@
   <div class="search-view">
     <NavBarView title=" "></NavBarView>
     <div class="search-box">
-      <van-search v-model="searchVal" @search="onSearch" shape="round" background="transparent" :placeholder="$t('search.searchStr')" />
+      <van-search v-model="searchVal" @search="onSearch" shape="round" background="transparent" placeholder="Search..." />
       <!-- 以图搜图 -->
       <div class="font-size-16 pic-icon">
         <van-uploader
@@ -24,17 +24,17 @@
           </div>
         </van-uploader>
       </div>
-      <div class="search-btn" @click="onSearch(searchVal)">{{ $t('search.searchBtnText') }}</div>
+      <div class="search-btn" @click="onSearch(searchVal)">search</div>
     </div>
     <div class="search-cont-box">
       <div class="clearfix search-tit-box" v-if="searchList && searchList.length > 0">
-        <div class="title-box">{{ $t('search.searchHistoryText') }}<van-icon @click="appStore.changeSearchHistory(false)" name="delete-o" /></div>
+        <div class="title-box">Search Discovery<van-icon @click="appStore.changeSearchHistory(false)" name="delete-o" /></div>
         <div class="cursor search-tit-item" v-for="(item, index) in searchList" :key="item" @click="fnSearchHistoryClick(item)">
           {{ item }}<van-icon @click.stop="fnClose(item, index)" name="cross" />
         </div>
       </div>
       <div class="trending-search-box">
-        <div class="title-box">{{ $t('search.trendText') }}</div>
+        <div class="title-box">Trending Search</div>
         <div class="cursor trending-search-item" v-for="item in productList" :key="item.id" @click="fnProductDetailClick(item)">
           <div class="img">
             <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />

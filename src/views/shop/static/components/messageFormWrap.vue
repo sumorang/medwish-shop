@@ -7,7 +7,7 @@
           v-model="myInfoForm.firstName"
           type="text"
           name="First Name"
-          :label="$t('contactUs.firstNameForm')"
+          label="First Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -16,17 +16,17 @@
           v-model="myInfoForm.lastName"
           type="text"
           name="Last Name"
-          :label="$t('contactUs.lastNameForm')"
+          label="Last Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
-        <van-field v-model="myInfoForm.jobTitle" type="text" name="Job Title" :label="$t('contactUs.jobTitleForm')" placeholder=" " />
+        <van-field v-model="myInfoForm.jobTitle" type="text" name="Job Title" label="Job title" placeholder=" " />
         <van-field
           v-model="myInfoForm.email"
           type="text"
           name="Email"
-          :label="$t('contactUs.emailForm')"
+          label="Email"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -36,7 +36,7 @@
           right-icon="arrow"
           readonly
           name="Nation"
-          :label="$t('contactUs.nationStr')"
+          label="Nation"
           placeholder=" "
           @click="showCompanyPicker = true"
         />
@@ -46,7 +46,7 @@
           right-icon="arrow"
           readonly
           name="Phone"
-          :label="$t('contactUs.phoneForm')"
+          label="Phone"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -71,7 +71,7 @@
           v-model="myInfoForm.organizationName"
           type="text"
           name="companyName"
-          :label="$t('contactUs.companyNameForm')"
+          label="Company Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -80,7 +80,7 @@
           v-model="myInfoForm.message"
           type="textarea"
           name="message"
-          :label="$t('contactUs.messageForm')"
+          label="Message"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -99,7 +99,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationSearchVal" @search="onNationSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationSearch(nationSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationSearch(nationSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
@@ -116,7 +116,7 @@
     <div class="search-popup-box">
       <div class="search-box">
         <van-search v-model="nationPhoneSearchVal" @search="onNationPhoneSearch" shape="round" background="transparent" placeholder=" " />
-        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">{{ $t('search.searchBtnStr') }}</div>
+        <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">seek</div>
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"

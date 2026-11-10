@@ -1,9 +1,9 @@
 <template>
   <div class="cart cart-wrap">
-    <NavBarView :title="$t('cart.titleNavStr')" :searchFlag="true"></NavBarView>
+    <NavBarView title="Shopping Cart" :searchFlag="true"></NavBarView>
     <div class="article">
       <div class="common-title">
-        {{ $t('cart.titeleStr') }}
+        Your cart
         <div style="float: right;font-size: 0.3rem;font-weight: normal;color: #008016;cursor: pointer;">
           <span @click="fnAddPocket()" style="margin-right: 15px;">New pocket</span>
           <span @click="router.push('/share')" style="margin-right: 15px;">Share</span>
@@ -119,7 +119,7 @@
                     <template #right>
                       <van-button
                         square
-                        :text="$t('cart.delStr')"
+                        text="Delete"
                         type="danger"
                         class="delete-button"
                         style="height: 100%;"
@@ -141,7 +141,7 @@
   </div>
   <div class="footer">
     <div class="footer-left">
-      <van-checkbox v-model="checkedAll" @click="handleAllClick">{{ $t('cart.allFooterStr') }}</van-checkbox>
+      <van-checkbox v-model="checkedAll" @click="handleAllClick">All</van-checkbox>
     </div>
     <div class="footer-right">
       <div class="price-box">
@@ -471,8 +471,8 @@ const fnCartDel = async (id: any) => {
   if(id) {
     await Dialog.confirm({
       className: 'com-logout-dialog',
-      title: t('cart.titleNavStr'),
-      message: t('cart.delPopupStr'),
+      title: 'Shopping Cart',
+      message: 'Are you sure you want to delete?',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {
@@ -488,8 +488,8 @@ const fnPocketDel = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
       className: 'com-logout-dialog',
-      title: t('cart.titleNavStr'),
-      message: t('cart.delPopupStr'),
+      title: 'Shopping Cart',
+      message: 'Are you sure you want to delete?',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {
@@ -507,7 +507,7 @@ const fnPocketDefault = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
       className: 'com-logout-dialog',
-      title: t('cart.titleNavStr'),
+      title: 'Shopping Cart',
       message: 'Set as Active Pocket ',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',

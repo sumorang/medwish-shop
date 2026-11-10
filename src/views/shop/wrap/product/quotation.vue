@@ -1,14 +1,14 @@
 <template>
   <!-- quotation - h5 -->
   <div class="quotation">
-    <div class="quotation-title" v-html="$t('quotation.infoStr')"></div>
+    <div class="quotation-title">Not satisfied with the unit price? Get a free quote on <br />bulk quantities within 8 hours.</div>
     <div class="com-vanform-box quotation-cont">
       <van-form ref="quotationFormRef">
         <van-field
           v-model="quotationForm.name"
           type="text"
           name="name"
-          :label="$t('quotation.nameForm')"
+          label="Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -19,7 +19,7 @@
           v-model="quotationForm.email"
           type="text"
           name="email"
-          :label="$t('quotation.emailForm')"
+          label="Email"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -30,7 +30,7 @@
           v-model="quotationForm.nation"
           type="text"
           name="nation"
-          :label="$t('quotation.nationForm')"
+          label="Nation"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -41,7 +41,7 @@
           v-model="quotationForm.phonenumber"
           type="text"
           name="phonenumber"
-          :label="$t('quotation.phoneForm')"
+          label="Phone No.(+Country Code)"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -52,7 +52,7 @@
           v-model="quotationForm.organization"
           type="text"
           name="organization"
-          :label="$t('quotation.companyNameForm')"
+          label="Company/Hospital Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -64,7 +64,7 @@
           disabled
           type="text"
           name="productName"
-          :label="$t('quotation.productNameForm')"
+          label="Product"
           placeholder=" "
           @focus="dialogStore?.fnIsKeyboardOpen(true)"
           @blur="dialogStore?.fnIsKeyboardOpen(false)"
@@ -73,7 +73,7 @@
           v-model="quotationForm.message"
           type="text"
           name="message"
-          :label="$t('quotation.messageForm')"
+          label="Message"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"

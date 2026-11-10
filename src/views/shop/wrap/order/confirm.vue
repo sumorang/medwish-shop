@@ -1,6 +1,6 @@
 <template>
   <div class="confirm">
-    <NavBarView :title="$t('orderConfirm.titleNavStr')" leftUrl="/order"></NavBarView>
+    <NavBarView title="Order Confirmation" leftUrl="/order"></NavBarView>
     <div class="article-box">
       <div class="article">
         <div class="confirm-box">
@@ -539,13 +539,13 @@ const fnPay = () => {
   if(!(productObj.value?.payType && (productObj.value?.payType == 4 || productObj.value?.payType == 7 || productObj.value?.payType == 10))) {
     Toast({
       className: 'hierarchy',
-      message: t('orderConfirm.payTypeHint')
+      message: 'Please pay offline'
     });
     return;
   }
   Dialog.confirm({
     title: ' ',
-    message: t('orderConfirm.payHint'),
+    message: 'Do you want to make the payment now',
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {
@@ -609,13 +609,13 @@ const fnPayLocalCurrency = () => {
   if(!(productObj.value?.payType && productObj.value?.payType == 8)) {
     Toast({
       className: 'hierarchy',
-      message: t('orderConfirm.payTypeHint')
+      message: 'Please pay offline'
     });
     return;
   }
   Dialog.confirm({
     title: ' ',
-    message: t('orderConfirm.payHint'),
+    message: 'Do you want to make the payment now',
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {
@@ -637,13 +637,13 @@ const fnPayCreditCard = () => {
   if(!(productObj.value?.payType && productObj.value?.payType == 9)) {
     Toast({
       className: 'hierarchy',
-      message: t('orderConfirm.payTypeHint')
+      message: 'Please pay offline'
     });
     return;
   }
   Dialog.confirm({
     title: ' ',
-    message: t('orderConfirm.payHint'),
+    message: 'Do you want to make the payment now',
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {

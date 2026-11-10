@@ -5,26 +5,26 @@
       <img src="@/assets/images/pc/logoLogin.png" />
     </div>
     <div class="register-title">
-      <h3>{{ $t('forgot.titleStr') }}</h3>
+      <h3>Password Manager</h3>
     </div>
     <div class="com-form-box forgot-form">
       <el-form ref="forgotRef" :model="forgotForm" :rules="forgotRules" label-position="top">
-        <el-form-item prop="email" :label="$t('forgot.emailForm')">
+        <el-form-item prop="email" label="Email">
           <el-input v-model="forgotForm.email" :readonly="userStore?.userInfo?.userName" :disabled="codeLoading" size="large" auto-complete="off">
             <template #append>
               <el-button @click="fnGetCode">
-                {{ (codeLoadingTime && codeLoadingTime >= 0) ? (codeLoadingTime + 's') : $t('forgot.codeStr') }}
+                {{ (codeLoadingTime && codeLoadingTime >= 0) ? (codeLoadingTime + 's') : 'send code' }}
               </el-button>
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item prop="password" :label="$t('forgot.passwordForm')">
+        <el-form-item prop="password" label="New Password">
           <el-input v-model="forgotForm.password" type="password" show-password size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="confirmPassword" :label="$t('forgot.passwordTwoForm')">
+        <el-form-item prop="confirmPassword" label="Confirm New Password">
           <el-input v-model="forgotForm.confirmPassword" type="password" show-password size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="code" :label="$t('forgot.codeForm')">
+        <el-form-item prop="code" label="Code">
           <el-input v-model="forgotForm.code" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
         <div class="btn-box">
@@ -86,7 +86,7 @@ const fnGetCode = async () => {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('forgot.emailHint')
+      message: 'Please fill in email'
     });
     return;
   }
@@ -97,7 +97,7 @@ const fnGetCode = async () => {
     // Toast({
     //   className: 'hierarchy',
     //   type: 'success',
-    //   message: t('forgot.codeSuccessHint')
+    //   message: 'Successfully sent'
     // });
   }).catch(() => {
     // codeLoading.value = false;
@@ -129,7 +129,7 @@ const handleForgot = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: t('forgot.passwordSuccessHint'),
+          message: 'Password modified successfully',
           onClose: () => {
             if(dialogStore?.dialogPares?.dialogFlag) {
               dialogStore?.closeDialog();

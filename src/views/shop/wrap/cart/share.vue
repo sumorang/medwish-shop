@@ -2,9 +2,7 @@
   <div class="cart">
     <NavBarView title="Shopping Cart Share"></NavBarView>
     <div class="article" style="padding-bottom: 20px;">
-      <div class="common-title">
-        {{ $t('cart.titeleStr') }}
-      </div>
+      <div class="common-title">Your cart</div>
       <div class="shopping" v-if="cartAllList && cartAllList.length > 0">
         <van-checkbox-group v-model="checkboxList" ref="checkboxGroup">
           <div v-for="item in cartAllList" :key="item.shopId">
@@ -63,7 +61,7 @@
   </div>
   <div class="footer">
     <div class="footer-left">
-      <van-checkbox v-model="checkedAll" @click="checkedFlag = false">{{ $t('cart.allFooterStr') }}</van-checkbox>
+      <van-checkbox v-model="checkedAll" @click="checkedFlag = false">All</van-checkbox>
     </div>
     <div class="footer-right" style="width: auto;">
       <div class="pay-btn" style="width: auto;padding-left: 0.3rem;padding-right: 0.3rem;" @click="fnShareLink">Generate Shareable Link</div>

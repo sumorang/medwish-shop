@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView :title="$t('static.contactUsStr')"></NavBarView>
+    <NavBarView title="Contact Us"></NavBarView>
     <div class="com-pages-about">
       <div class="ino-need-help-wrap  ">
         <div class="ty-wysiwyg-content" data-ca-live-editor-object-id="0" data-ca-live-editor-object-type="">
@@ -56,7 +56,7 @@
         </div>
         <!-- 表单 -->
         <div class="cont right message-form-cont">
-          <MessageForm v-if="appStore.winW > $winW" :key="refreshMessageFormPcIndex" @refreshMessageForm="refreshMessageForm"></MessageForm>
+          <MessageForm v-if="appStore.winW > proxy?.$winW" :key="refreshMessageFormPcIndex" @refreshMessageForm="refreshMessageForm"></MessageForm>
           <MessageFormWrap v-else :key="refreshMessageFormIndex" @refreshMessageForm="refreshMessageForm"></MessageFormWrap>
         </div>
       </div>
@@ -73,6 +73,9 @@ import useUserStore from '@/store/modules/user';
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const refreshMessageFormIndex = ref(0);
 const refreshMessageFormPcIndex = ref(0);

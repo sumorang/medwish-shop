@@ -5,26 +5,26 @@
       <el-form ref="myinfoRef" :model="myInfoForm" :rules="myInfoRules" label-position="top">
         <el-row :gutter="24">
           <el-col :span="12">
-            <el-form-item prop="firstName" :label="$t('contactUs.firstNameForm')">
+            <el-form-item prop="firstName" label="First Name">
               <el-input v-model="myInfoForm.firstName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item prop="lastName" :label="$t('contactUs.lastNameForm')">
+            <el-form-item prop="lastName" label="Last Name">
               <el-input v-model="myInfoForm.lastName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item prop="jobTitle" :label="$t('contactUs.jobTitleForm')">
+            <el-form-item prop="jobTitle" label="Job title">
               <el-input v-model="myInfoForm.jobTitle" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item prop="email" :label="$t('contactUs.emailForm')">
+            <el-form-item prop="email" label="Email">
               <el-input v-model="myInfoForm.email" type="text" size="large" auto-complete="off" placeholder=" "></el-input> </el-form-item
           ></el-col>
           <el-col :span="12">
-            <el-form-item prop="nation" :label="$t('contactUs.nationStr')">
+            <el-form-item prop="nation" label="Nation">
               <el-select v-model="myInfoForm.nation" size="large" filterable clearable placeholder=" " style="width: 100%">
                 <el-option v-for="item in flagIconList" :key="item.countryId" :label="item.countryEnglishName" :value="item.countryEnglishName">
                   <span class="flag-icon" :class="'flag-icon-' + item?.countryDomainName?.toLowerCase()"></span> {{ item?.countryEnglishName }}
@@ -33,12 +33,12 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item prop="organizationName" :label="$t('contactUs.companyNameForm')">
+            <el-form-item prop="organizationName" label="Company Name">
               <el-input v-model="myInfoForm.organizationName" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item prop="phonenumber" :label="$t('contactUs.phoneForm')">
+            <el-form-item prop="phonenumber" label="Phone">
               <el-input v-model="myInfoForm.phonenumber" size="large" auto-complete="off">
                 <template #prepend>
                   <el-select v-model="myInfoForm.countryPhonenumber" size="large" filterable placeholder=" " style="width: 93px">
@@ -57,7 +57,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item prop="message" :label="$t('contactUs.messageForm')">
+            <el-form-item prop="message" label="Message">
               <el-input v-model="myInfoForm.message" type="textarea" :rows="3" size="large" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>

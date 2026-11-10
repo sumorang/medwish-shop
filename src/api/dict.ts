@@ -268,7 +268,7 @@ export const fnGetPayObj = () => {
           'Supports credit card payment. Transaction fees and credit limits are determined by your card‑issuing bank. Please check your available limit before paying.'
       },
       {
-        lable: i18n.global.t('settlement.payPalTitleStr'),
+        lable: 'payPal',
         subTit: '',
         info: '',
         infoList: [],
@@ -278,9 +278,9 @@ export const fnGetPayObj = () => {
         bigClass: false
       },
       {
-        lable: i18n.global.t('settlement.ttOneTitleStr'),
+        lable: 'T/T 50% Prepaid, 50% Paid before Shipment',
         subTit: '',
-        info: i18n.global.t('settlement.ttTwoInfoStr'),
+        info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
         infoList: [],
         imgSrc: payttImg,
         value: 0,
@@ -288,9 +288,9 @@ export const fnGetPayObj = () => {
         bigClass: false
       },
       {
-        lable: i18n.global.t('settlement.ttTwoTitleStr'),
+        lable: 'T/T Full Payment',
         subTit: '',
-        info: i18n.global.t('settlement.ttTwoInfoStr'),
+        info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
         infoList: [],
         imgSrc: payttImg,
         value: 1,
@@ -298,7 +298,7 @@ export const fnGetPayObj = () => {
         bigClass: false
       },
       {
-        lable: i18n.global.t('settlement.lcTitleStr'),
+        lable: 'L/C Full Payment',
         subTit: '',
         info: '',
         infoList: [],
@@ -330,8 +330,8 @@ export const fnGetPayObj = () => {
       //     'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
       // },
       {
-        lable: i18n.global.t('settlement.serviceTitleStr'),
-        subTit: i18n.global.t('settlement.serviceInfoStr'),
+        lable: 'Financing Service',
+        subTit: 'Apply With Your Financial Report',
         info: '',
         infoList: [
           {

@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView :title="$t('static.returnAndRefundPolicyStr')"></NavBarView>
+    <NavBarView title="Return and Refund Policy"></NavBarView>
     <div class="com-pages-about" style="text-align: left;">
       <div>
         <p class="text-center">By placing an order, You confirm that You have read, understood and accepted these following policy.</p>

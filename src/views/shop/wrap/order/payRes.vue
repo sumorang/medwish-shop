@@ -1,15 +1,15 @@
 <template>
   <!-- 支付成功/失败页面 -->
-  <div class="login-other" :class="{ 'pc': appStore.winW > $winW }">
-    <NavBarView :title="$t('payRes.titleNavStr')" :leftBtnNo="true"></NavBarView>
+  <div class="login-other" :class="{ 'pc': appStore.winW > proxy?.$winW }">
+    <NavBarView title="Payment" :leftBtnNo="true"></NavBarView>
     <div class="box">
       <div class="cont-box" v-if="statusFlag">
         <div class="img">
           <img src="@/assets/images/payment_icon_successful@2x.png" />
         </div>
         <div class="text-box">
-          <h3>{{ $t('payRes.successStr') }}</h3>
-          <p>{{ $t('payRes.successInfoStr') }}</p>
+          <h3>Payment Successful!</h3>
+          <p>Thank you for your purchase.</p>
         </div>
       </div>
       <div class="cont-box" v-else>
@@ -17,14 +17,14 @@
           <img src="@/assets/images/payment_icon_failed@2x.png" />
         </div>
         <div class="text-box">
-          <h3>{{ $t('payRes.failStr') }}</h3>
-          <p>{{ $t('payRes.failInfoStr') }}</p>
+          <h3>Payment failed!</h3>
+          <p>Please try again.</p>
         </div>
       </div>
     </div>
     <div class="btn-box com-bot-btn-box">
       <van-button
-        v-if="appStore.winW > $winW"
+        v-if="appStore.winW > proxy?.$winW"
         class="com-van-btn round-four"
         style="width: 100%;"
         type="primary"
@@ -63,6 +63,9 @@ import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
 const route = useRoute();
 const router = useRouter();
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 
 const statusFlag = ref(true);
 statusFlag.value = route?.query?.status === '1';

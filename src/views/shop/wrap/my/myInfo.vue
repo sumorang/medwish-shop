@@ -1,6 +1,6 @@
 <template>
   <div class="my-info">
-    <NavBarView :title="$t('myInfo.titleNavStr')"></NavBarView>
+    <NavBarView title="Profile"></NavBarView>
     <div class="photo">
       <div class="photo-box">
         <!-- 300M限制 -->
@@ -32,7 +32,7 @@
       <div class="nav-li" @click="router.push({ path: '/my-info-edit' })">
         <div class="li-left">
           <img src="@/assets/images/wrap/img/icon_menu1.png" />
-          {{ $t('myInfo.profileStr') }}
+          Your profile
         </div>
         <div class="li-right"></div>
       </div>
@@ -46,14 +46,14 @@
       <div class="nav-li" @click="router.push({ path: '/address-edit' })">
         <div class="li-left">
           <img src="@/assets/images/wrap/img/icon_menu3.png" />
-          {{ $t('myInfo.transportationStr') }}
+          Shopping Address
         </div>
         <div class="li-right"></div>
       </div>
       <div class="nav-li" @click="router.push({ path: '/forgot' })">
         <div class="li-left">
           <img src="@/assets/images/wrap/img/icon_menu4.png" />
-          {{ $t('myInfo.passwordStr') }}
+          Password Manager
         </div>
         <div class="li-right"></div>
       </div>

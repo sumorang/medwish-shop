@@ -1,7 +1,7 @@
 <template>
   <!-- 金融 -->
   <div class="financing-services">
-    <NavBarView :title="$t('static.financingServiceStr')"></NavBarView>
+    <NavBarView title="Financing Service"></NavBarView>
     <div class="financing-services-top">
       <h1 v-if="appStore.winW > proxy?.$winW">MEDICAL FINANCING SERVICE</h1>
       <h1 v-else>MEDICAL FINANCING<br />SERVICE</h1>

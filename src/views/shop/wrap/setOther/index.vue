@@ -1,46 +1,46 @@
 <template>
   <div class="setting">
-    <NavBarView :title="$t('setting.titleNavStr')"></NavBarView>
+    <NavBarView title="Settings"></NavBarView>
     <div class="setting-box">
       <div class="text-uniline setting-item" @click="router.push('/about-medwish')">
-        {{ $t('setting.aboutMedWishStr') }}
+        About MedWish.com
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/contact-us')">
-        {{ $t('setting.contactUsStr') }}
+        Contact Us
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/return-and-refund-policy')">
-        {{ $t('setting.returnAndRefundPolicyStr') }}
+        Return and Refund Policy
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/privacy-policy')">
-        {{ $t('setting.privacyPolicyStr') }}
+        Privacy Policy
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/transaction-rules')">
-        {{ $t('setting.transactionRulesStr') }}
+        Transaction Rules
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/certifications')">
-        {{ $t('setting.certificationsStr') }}
+        Certifications
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/shipping-policy')">
-        {{ $t('setting.shippingPolicyStr') }}
+        Shipping Policy
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/terms-and-conditions')">
-        {{ $t('setting.termsConditionsStr') }}
+        Terms & Conditions
         <van-icon class="icon-right" name="arrow" />
       </div>
       <div class="text-uniline setting-item" @click="router.push('/financing-services')">
-        {{ $t('setting.financingServiceStr') }}
+        Financing Service
         <van-icon class="icon-right" name="arrow" />
       </div>
       <!-- 退出登录 -->
       <div class="text-uniline setting-item" v-if="userStore.token" @click="fnLogOut">
-        {{ $t('setting.signOutStr') }}
+        sign out
         <van-icon class="icon-right" name="arrow" />
       </div>
     </div>

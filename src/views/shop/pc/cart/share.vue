@@ -50,7 +50,7 @@
       </van-checkbox-group>
       <div class="clearfix footer">
         <div class="footer-left">
-          <van-checkbox v-model="checkedAll" @click="checkedFlag = false">{{ $t('cart.allFooterStr') }}</van-checkbox>
+          <van-checkbox v-model="checkedAll" @click="checkedFlag = false">All</van-checkbox>
         </div>
         <div class="footer-right" style="text-align: right;">
           <van-button class="com-van-btn round-four" type="primary" @click="fnShareLink">Generate Shareable Link</van-button>

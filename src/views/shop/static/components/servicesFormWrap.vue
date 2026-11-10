@@ -1,14 +1,14 @@
 <template>
   <!-- 金融表单 - h5 -->
   <div class="financing-services-form">
-    <NavBarView :title="$t('static.financingServiceStr')"></NavBarView>
+    <NavBarView title="Financing Service"></NavBarView>
     <div class="com-vanform-box financing-services-form-cont">
       <van-form ref="myinfoRef">
         <van-field
           v-model="myInfoForm.firstName"
           type="text"
           name="First Name"
-          :label="$t('financingService.firstNameForm')"
+          label="First Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -17,7 +17,7 @@
           v-model="myInfoForm.lastName"
           type="text"
           name="Last Name"
-          :label="$t('financingService.lastNameForm')"
+          label="Last Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -26,7 +26,7 @@
           v-model="myInfoForm.email"
           type="text"
           name="Email"
-          :label="$t('financingService.emailForm')"
+          label="Email"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -35,7 +35,7 @@
           v-model="myInfoForm.country"
           type="text"
           name="Country"
-          :label="$t('financingService.nationStr')"
+          label="Country"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -44,17 +44,17 @@
           v-model="myInfoForm.telephone"
           type="text"
           name="Telephone"
-          :label="$t('financingService.phoneForm')"
+          label="Telephone"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
         />
-        <van-field v-model="myInfoForm.whatsapp" type="text" name="Whatsapp" :label="$t('financingService.whatsappForm')" placeholder=" " />
+        <van-field v-model="myInfoForm.whatsapp" type="text" name="Whatsapp" label="Whatsapp" placeholder=" " />
         <van-field
           v-model="myInfoForm.companyName"
           type="text"
           name="Company Name"
-          :label="$t('financingService.companyNameForm')"
+          label="Company Name"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -63,7 +63,7 @@
           v-model="myInfoForm.companyAddress"
           type="text"
           name="Company Address"
-          :label="$t('financingService.addressForm')"
+          label="Company Address"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.inputHint || '' }]"
@@ -74,7 +74,7 @@
           right-icon="arrow"
           readonly
           name="areYou"
-          :label="$t('financingService.areYouForm')"
+          label="Are you?"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -95,7 +95,7 @@
           right-icon="arrow"
           readonly
           name="whatKindOfProductAreYouInterestedIn"
-          :label="$t('financingService.whatKindOfProductAreYouInterestedInForm')"
+          label="What kind of product are you interested in?"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -116,7 +116,7 @@
           right-icon="arrow"
           readonly
           name="whatAboutYourCompanyRevenue"
-          :label="$t('financingService.whatAboutYourCompanyRevenueForm')"
+          label="What about your company revenue?"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -137,7 +137,7 @@
           right-icon="arrow"
           readonly
           name="doYouImportFromChinaBefore"
-          :label="$t('financingService.doYouImportFromChinaBeforeForm')"
+          label="Do you import from China Before?"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -158,7 +158,7 @@
           right-icon="arrow"
           readonly
           name="whichServiceDoYouApply"
-          :label="$t('financingService.whichServiceDoYouApplyForm')"
+          label="Which Service Do You Apply?"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"
@@ -179,7 +179,7 @@
           v-model="myInfoForm.howMuchDoYouApply"
           type="text"
           name="howMuchDoYouApply"
-          :label="$t('financingService.howMuchDoYouApplyForm')"
+          label="How Much Do You Apply? ($50,000-$1,000,000)"
           placeholder=" "
         />
         <van-field
@@ -187,7 +187,7 @@
           right-icon="arrow"
           readonly
           name="creditPeriod"
-          :label="$t('financingService.creditPeriodForm')"
+          label="Credit Period"
           placeholder=" "
           required
           :rules="[{ required: true, message: proxy?.$commonTitObj?.common?.selectHint || '' }]"

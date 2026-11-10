@@ -511,7 +511,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {
@@ -523,7 +522,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {
@@ -535,7 +533,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {
@@ -547,7 +544,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {
@@ -559,7 +555,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {
@@ -571,7 +566,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {
@@ -583,7 +577,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {
@@ -613,7 +606,6 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-              // headWrapNavBarStr: i18n.global.t('forgot.titleStr')
             }
           },
           {

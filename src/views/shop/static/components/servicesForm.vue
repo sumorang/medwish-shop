@@ -5,42 +5,42 @@
       <el-form ref="myinfoRef" :model="myInfoForm" :rules="myInfoRules" label-position="top">
         <el-row :gutter="0">
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.firstNameForm')" prop="firstName" style="width: 77%;">
+            <el-form-item label="First Name" prop="firstName" style="width: 77%;">
               <el-input v-model="myInfoForm.firstName" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.lastNameForm')" prop="lastName" style="width: 77%;">
+            <el-form-item label="Last Name" prop="lastName" style="width: 77%;">
               <el-input v-model="myInfoForm.lastName" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.emailForm')" prop="email" style="width: 77%;">
+            <el-form-item label="Email" prop="email" style="width: 77%;">
               <el-input v-model="myInfoForm.email" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.nationStr')" prop="country" style="width: 77%;">
+            <el-form-item label="Country" prop="country" style="width: 77%;">
               <el-input v-model="myInfoForm.country" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.phoneForm')" prop="telephone" style="width: 77%;">
+            <el-form-item label="Telephone" prop="telephone" style="width: 77%;">
               <el-input v-model="myInfoForm.telephone" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.whatsappForm')" prop="whatsapp" style="width: 77%;">
+            <el-form-item label="Whatsapp" prop="whatsapp" style="width: 77%;">
               <el-input v-model="myInfoForm.whatsapp" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.companyNameForm')" prop="companyName" style="width: 77%;">
+            <el-form-item label="Company Name" prop="companyName" style="width: 77%;">
               <el-input v-model="myInfoForm.companyName" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.addressForm')" prop="companyAddress" style="width: 77%;">
+            <el-form-item label="Company Address" prop="companyAddress" style="width: 77%;">
               <el-input v-model="myInfoForm.companyAddress" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
@@ -48,7 +48,7 @@
         <el-divider></el-divider>
         <el-row :gutter="0">
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.areYouForm')" prop="areYou" style="width: 95%;" class="com-column-radio">
+            <el-form-item label="Are you?" prop="areYou" style="width: 95%;" class="com-column-radio">
               <el-radio-group v-model="myInfoForm.areYou" size="">
                 <el-radio v-for="item in rolesList" :key="item.name" :label="item.name"></el-radio>
               </el-radio-group>
@@ -56,7 +56,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item
-              :label="$t('financingService.whatKindOfProductAreYouInterestedInForm')"
+              label="What kind of product are you interested in?"
               prop="whatKindOfProductAreYouInterestedIn"
               style="width: 95%;"
               class="com-column-radio"
@@ -67,34 +67,19 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item
-              :label="$t('financingService.whatAboutYourCompanyRevenueForm')"
-              prop="whatAboutYourCompanyRevenue"
-              style="width: 95%;"
-              class="com-column-radio"
-            >
+            <el-form-item label="What about your company revenue?" prop="whatAboutYourCompanyRevenue" style="width: 95%;" class="com-column-radio">
               <el-radio-group v-model="myInfoForm.whatAboutYourCompanyRevenue" size="">
                 <el-radio v-for="item in incomeList" :key="item.name" :label="item.name"></el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item
-              :label="$t('financingService.doYouImportFromChinaBeforeForm')"
-              prop="doYouImportFromChinaBefore"
-              style="width: 95%;"
-              class="com-column-radio"
-            >
+            <el-form-item label="Do you import from China Before?" prop="doYouImportFromChinaBefore" style="width: 95%;" class="com-column-radio">
               <el-radio-group v-model="myInfoForm.doYouImportFromChinaBefore" size="">
                 <el-radio v-for="item in entranceList" :key="item.name" :label="item.name"></el-radio>
               </el-radio-group>
             </el-form-item>
-            <el-form-item
-              :label="$t('financingService.whichServiceDoYouApplyForm')"
-              prop="whichServiceDoYouApply"
-              style="width: 95%;"
-              class="com-column-radio"
-            >
+            <el-form-item label="Which Service Do You Apply?" prop="whichServiceDoYouApply" style="width: 95%;" class="com-column-radio">
               <el-radio-group v-model="myInfoForm.whichServiceDoYouApply" size="">
                 <el-radio v-for="item in serveList" :key="item.name" :label="item.name"></el-radio>
               </el-radio-group>
@@ -104,12 +89,12 @@
         <el-divider></el-divider>
         <el-row :gutter="0">
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.howMuchDoYouApplyForm')" prop="howMuchDoYouApply" style="width: 77%;">
+            <el-form-item label="How Much Do You Apply? ($50,000-$1,000,000)" prop="howMuchDoYouApply" style="width: 77%;">
               <el-input v-model="myInfoForm.howMuchDoYouApply" type="text" size="" auto-complete="off" placeholder=" "></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('financingService.creditPeriodForm')" prop="creditPeriod" style="width: 95%;" class="com-column-radio">
+            <el-form-item label="Credit Period" prop="creditPeriod" style="width: 95%;" class="com-column-radio">
               <el-radio-group v-model="myInfoForm.creditPeriod" size="">
                 <el-radio v-for="item in promptList" :key="item.name" :label="item.name"></el-radio>
               </el-radio-group>

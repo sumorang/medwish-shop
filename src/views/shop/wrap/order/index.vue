@@ -1,6 +1,6 @@
 <template>
   <div class="order">
-    <NavBarView :title="$t('orderList.titleNavStr')"></NavBarView>
+    <NavBarView title="My Orders"></NavBarView>
     <div class="tabs-box">
       <van-tabs v-model:active="tabActive" :swipe-threshold="4" color="#008016">
         <template v-for="item in tabList" :key="item.value">

@@ -153,7 +153,7 @@ const fnPocketDefault = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
       className: 'com-logout-dialog z-index-9999',
-      title: t('cart.titleNavStr'),
+      title: 'Shopping Cart',
       message: 'Set as Active Pocket ',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
@@ -171,8 +171,8 @@ const fnPocketDel = async (item: any) => {
   if(item?.pocketId) {
     await Dialog.confirm({
       className: 'com-logout-dialog z-index-9999',
-      title: t('cart.titleNavStr'),
-      message: t('cart.delPopupStr'),
+      title: 'Shopping Cart',
+      message: 'Are you sure you want to delete?',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {

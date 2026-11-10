@@ -373,7 +373,7 @@ const fnGetCode = async () => {
     // Toast({
     //   className: 'hierarchy',
     //   type: 'success',
-    //   message: t('forgot.codeSuccessHint')
+    //   message: 'Successfully sent'
     // });
   }).catch(() => {
     // codeLoading.value = false;

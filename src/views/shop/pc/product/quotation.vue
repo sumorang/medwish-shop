@@ -1,28 +1,28 @@
 <template>
   <!-- quotation - pc -->
   <div class="quotation-pc">
-    <div class="quotation-title" v-html="$t('quotation.infoStr')"></div>
+    <div class="quotation-title">Not satisfied with the unit price? Get a free quote on <br />bulk quantities within 8 hours.</div>
     <div class="com-form-box quotation-form">
       <el-form ref="quotationFormRef" :model="quotationForm" :rules="quotationFormRules" label-position="top">
-        <el-form-item prop="name" :label="$t('quotation.nameForm')">
+        <el-form-item prop="name" label="Name">
           <el-input v-model="quotationForm.name" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="email" :label="$t('quotation.emailForm')">
+        <el-form-item prop="email" label="Email">
           <el-input v-model="quotationForm.email" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="nation" :label="$t('quotation.nationForm')">
+        <el-form-item prop="nation" label="Nation">
           <el-input v-model="quotationForm.nation" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="phonenumber" :label="$t('quotation.phoneForm')">
+        <el-form-item prop="phonenumber" label="Phone No.(+Country Code)">
           <el-input v-model="quotationForm.phonenumber" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="organization" :label="$t('quotation.companyNameForm')">
+        <el-form-item prop="organization" label="Company/Hospital Name">
           <el-input v-model="quotationForm.organization" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="productName" :label="$t('quotation.productNameForm')">
+        <el-form-item prop="productName" label="Product">
           <el-input v-model="quotationForm.productName" disabled type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
-        <el-form-item prop="message" :label="$t('quotation.messageForm')">
+        <el-form-item prop="message" label="Message">
           <el-input v-model="quotationForm.message" type="text" size="large" auto-complete="off" placeholder=" "></el-input>
         </el-form-item>
         <div class="btn-box">

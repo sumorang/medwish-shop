@@ -64,7 +64,7 @@
             <!-- 注意409价格 -->
             <div class="article-price notranslate" v-if="productDetailObj?.activityPrice">
               USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
-              <span class="unit">/{{ $t('product.setStr') }}</span>
+              <span class="unit">/set</span>
               <div class="article-save">
                 You save:
                 <span
@@ -72,7 +72,7 @@
                   >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
                 >
               </div>
-              <div class="sold">{{ $t('product.soldStr') }}: {{ productDetailObj?.sold || 0 }}</div>
+              <div class="sold">sold: {{ productDetailObj?.sold || 0 }}</div>
             </div>
           </template>
           <!-- 起售量和批发信息 -->
@@ -277,7 +277,7 @@
           <template v-if="productDetailObj?.isForeignBrand == 1">
             <!-- 描述 -->
             <div class="article-info">
-              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <!-- <div class="main-title">DESCRIPTION</div> -->
               <div class="com-editor-detail">
                 <div class="ql-container ql-snow com-detail-box">
                   <div class="ql-editor">
@@ -314,7 +314,7 @@
             </div>
             <!-- 描述 -->
             <div class="article-info">
-              <!-- <div class="main-title">{{ $t('product.detailTitleStr') }}</div> -->
+              <!-- <div class="main-title">DESCRIPTION</div> -->
               <div class="com-editor-detail">
                 <div class="ql-container ql-snow com-detail-box">
                   <div class="ql-editor">
@@ -481,7 +481,7 @@
     </template>
     <!-- 推荐商品 -->
     <div class="product-box">
-      <div class="title">{{ $t('product.recommendText') }}</div>
+      <div class="title">Related Products</div>
       <div class="clearfix product-cont">
         <ProductListView :token="userStore.token" :productDetail="true" :productDetailId="routeQueryId"></ProductListView>
       </div>
@@ -493,7 +493,7 @@
         <div style="width: 100%;" class="footer-top-colect" :class="{ 'active': collectFlag }" @click="fnCollectFlagChange(routeQueryId)">
           <img v-if="collectFlag" src="@/assets/images/wrap/img/product_icon_like@2x.png" />
           <img v-else src="@/assets/images/wrap/img/icon_collect.png" />
-          <span>{{ $t('product.wishlistStr') }}</span>
+          <span>Wishlist</span>
         </div>
       </div>
     </div>
@@ -507,7 +507,7 @@
         <div class="footer-top-colect" :class="{ 'active': collectFlag }" @click="fnCollectFlagChange(routeQueryId)">
           <img v-if="collectFlag" src="@/assets/images/wrap/img/product_icon_like@2x.png" />
           <img v-else src="@/assets/images/wrap/img/icon_collect.png" />
-          <span>{{ $t('product.wishlistStr') }}</span>
+          <span>Wishlist</span>
         </div>
       </div>
       <div class="footer-bottom">
@@ -539,7 +539,7 @@
               </span>
             </div>
             <div class="btn-right" v-else-if="status === 'on'">
-              <span class="pay-btn" @click="fnSettlement">{{ $t('product.checkFooterStr') }}</span>
+              <span class="pay-btn" @click="fnSettlement">check out</span>
             </div>
             <div class="btn-right" v-else>
               <span class="pay-btn" style="opacity: 0.6;">Sold out</span>
@@ -550,13 +550,13 @@
           <div class="btn-right">
             <template v-if="route?.query?.pointexchangeFlag">
               <!-- 到订单结算页 -->
-              <span class="pay-btn" @click="fnSettlement('pointexchangeFlag')">{{ $t('product.checkFooterStr') }}</span>
+              <span class="pay-btn" @click="fnSettlement('pointexchangeFlag')">check out</span>
             </template>
             <template v-else>
               <!-- 在购物车加，但不跳转至购物车 -->
-              <span class="add-btn" @click="fnAddShopCart">{{ $t('product.cartFooterStr') }}</span>
+              <span class="add-btn" @click="fnAddShopCart">Add To Cart</span>
               <!-- 到订单结算页 -->
-              <span class="pay-btn" @click="fnSettlement">{{ $t('product.checkFooterStr') }}</span>
+              <span class="pay-btn" @click="fnSettlement">check out</span>
             </template>
           </div>
         </template>

@@ -22,12 +22,8 @@
               {{ item?.realTotalPrice ? fnComCurrency(item?.realTotalPrice).divide(100).format() : '0' }}
             </div>
           </div>
-          <div class="cursor pay-btn" v-if="item.status == 1 && (item?.payType == 4 || item?.payType == 7)" @click.stop="fnPay(item)">
-            {{ $t('orderList.payBtn') }}
-          </div>
-          <div class="cursor pay-btn" v-if="item.status == 1 && item?.isPayed != 1 && item?.payType == 10" @click.stop="fnPay(item)">
-            {{ $t('orderList.payBtn') }}
-          </div>
+          <div class="cursor pay-btn" v-if="item.status == 1 && (item?.payType == 4 || item?.payType == 7)" @click.stop="fnPay(item)">Pay Now</div>
+          <div class="cursor pay-btn" v-if="item.status == 1 && item?.isPayed != 1 && item?.payType == 10" @click.stop="fnPay(item)">Pay Now</div>
         </div>
         <div style="clear: both;"></div>
       </van-list>
@@ -146,14 +142,14 @@ export default {
       if(!(item?.payType && (item?.payType == 4 || item?.payType == 7 || item?.payType == 10))) {
         this.$toast({
           className: 'hierarchy',
-          message: t('orderConfirm.payTypeHint')
+          message: 'Please pay offline'
         });
         return;
       }
       let that = this;
       this.$dialog.confirm({
         title: ' ',
-        message: this.$t('orderConfirm.payHint'),
+        message: 'Do you want to make the payment now',
         confirmButtonText: this.proxy?.$commonTitObj?.common?.confirmText || '',
         cancelButtonText: this.proxy?.$commonTitObj?.common?.cancelText || '',
       }).then(async () => {

@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView v-if="!dialogComStore?.dialogPares?.dialogFlag" :title="$t('static.termsConditionsStr')"></NavBarView>
+    <NavBarView v-if="!dialogComStore?.dialogPares?.dialogFlag" title="Terms & Conditions"></NavBarView>
     <div class="com-pages-about">
       <div>
         <h3 class="text-center">General rules of the Medwish.com platform</h3>

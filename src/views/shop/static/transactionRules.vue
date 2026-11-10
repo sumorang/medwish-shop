@@ -1,6 +1,6 @@
 <template>
   <div class="com-static-box">
-    <NavBarView :title="$t('static.transactionRulesStr')"></NavBarView>
+    <NavBarView title="Transaction Rules"></NavBarView>
     <div class="com-pages-about">
       <div>
         <p class="text-center"><strong>Transaction&nbsp;</strong><strong>R</strong><strong>ules</strong></p>
