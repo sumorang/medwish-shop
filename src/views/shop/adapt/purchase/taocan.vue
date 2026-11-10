@@ -19,7 +19,7 @@
       :watchSlidesVisibility="true"
     >
       <swiper-slide v-for="item in bannerList" :key="item.id">
-        <article class="bcard" @click="$router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })">
+        <article class="bcard" @click="fnProductDetailClick(item)">
           <div class="b-img">
             <div style="width: 100%;height: 250px;overflow: hidden;background-color: #fff;">
               <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="cover" :lazy="false" :watermarkFlag="true" />
@@ -84,7 +84,7 @@ import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 export default {
   components: {
     Swiper,
@@ -107,12 +107,14 @@ export default {
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
+    const { fnProductDetailClick } = useProductDetailClick();
     return {
       swiperActivityTopKeyModules: [Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y, Grid],
       t,
       appStore,
       userStore,
       dialogStore,
+      fnProductDetailClick,
     };
   },
   watch: {

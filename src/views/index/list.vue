@@ -21,15 +21,12 @@
             <div
               class="product-item"
               :style="boxShadow ? 'box-shadow: 0 0 10px rgba(0, 0, 0, 0.1)' : ''"
-              @click="$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName, pointexchangeFlag: pointexchangeFlag ? '1' : '' } })"
+              @click="fnProductDetailClick(item, false, pointexchangeFlag ? '1' : '')"
             >
               <div class="img" style="position: relative;">
                 <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
                   <i
-                    @click.stop="() => {
-                      let routeData = this.$router.resolve({path: '/product-detail', query: { id: collectFlag ? item.id : item.id, titleStr: item.productName }});
-                      this.proxy?.fnOpenRoute(routeData);
-                    }"
+                    @click.stop="fnProductDetailClick(item, true, pointexchangeFlag ? '1' : '')"
                     class="icon-shop icon-shop-tiaozhuan"
                     style="font-size: 20px;color: #dddddd;margin-right: 3px;cursor: pointer;"
                   ></i>
@@ -110,6 +107,7 @@ import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 export default {
   props: {
     token: {
@@ -175,12 +173,14 @@ export default {
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
     const instance = getCurrentInstance();
+    const { fnProductDetailClick } = useProductDetailClick();
     const proxy = instance.proxy;
     return {
       t,
       appStore,
       userStore,
       dialogStore,
+      fnProductDetailClick,
       proxy,
     };
   },

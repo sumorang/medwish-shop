@@ -8,19 +8,11 @@
       <div class="right-content">
         <!-- list -->
         <div class="com-list-pc" v-if="listArr && listArr.length > 0">
-          <div
-            class="product-item"
-            v-for="item in listArr"
-            :key="item.id"
-            @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-          >
+          <div class="product-item" v-for="item in listArr" :key="item.id" @click="fnProductDetailClick(item)">
             <div class="transition-3 img" style="position: relative;">
               <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
                 <i
-                  @click.stop="() => {
-                    let routeData = router.resolve({path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  }});
-                    proxy?.fnOpenRoute(routeData);
-                  }"
+                  @click.stop="fnProductDetailClick(item, true)"
                   class="icon-shop icon-shop-tiaozhuan"
                   style="font-size: 20px;color: #dddddd;margin-right: 3px;cursor: pointer;"
                 ></i>
@@ -79,16 +71,16 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { getCollectFlagProductList, changeShoppingCart, changeCollectProduct } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
 import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
+import useDialogStore from '@/store/modules/dialog';
 const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 

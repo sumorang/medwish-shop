@@ -5,7 +5,6 @@
         <div v-for="item in cartAllList" :key="item.shopId">
           <div class="clearfix shopping-item" v-for="itemTwo in item?.shopCartItem" :key="itemTwo.id">
             <van-checkbox :name="itemTwo.id" />
-            <!-- @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })" -->
             <div class="clearfix shopping-li" style="width: 100%;">
               <div class="img">
                 <imageCom :src="itemTwo?.productMainImgUrl" :resizeFlag="[ 120 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />

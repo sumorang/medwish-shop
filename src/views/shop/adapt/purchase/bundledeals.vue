@@ -14,12 +14,7 @@
           </div>
         </div>
         <div class="bundle-grid" v-loading="loading">
-          <article
-            class="bcard"
-            @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-            v-for="item in tableList || []"
-            :key="item?.id"
-          >
+          <article class="bcard" @click="fnProductDetailClick(item)" v-for="item in tableList || []" :key="item?.id">
             <div class="b-img">
               <div style="width: 100%;height: 250px;overflow: hidden;background-color: #fff;">
                 <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
@@ -80,16 +75,18 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { trackCartAddClick } from "@/utils/track";
 import { getProductListIndex, changeShoppingCart } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
+import useDialogStore from '@/store/modules/dialog';
 const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 

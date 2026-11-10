@@ -20,11 +20,7 @@
       :watchSlidesProgress="true"
       :watchSlidesVisibility="true"
     >
-      <swiper-slide
-        v-for="item in bannerList"
-        :key="item.id"
-        @click="$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
-      >
+      <swiper-slide v-for="item in bannerList" :key="item.id" @click="fnProductDetailClick(item)">
         <div class="activity-item">
           <div class="transition-3 img">
             <imageCom
@@ -77,7 +73,7 @@ import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 export default {
   components: {
     Swiper,
@@ -112,12 +108,14 @@ export default {
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
+    const { fnProductDetailClick } = useProductDetailClick();
     return {
       swiperActivityTopKeyModules: [Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y, Grid],
       t,
       appStore,
       userStore,
       dialogStore,
+      fnProductDetailClick,
     };
   },
   watch: {

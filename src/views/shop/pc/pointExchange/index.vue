@@ -10,19 +10,11 @@
         <h5 class="font-size-12 font-line-1-3" style="margin-bottom: 15px;" v-if="titleObj?.titleDec" v-html="titleObj?.titleDec"></h5>
         <!-- list -->
         <div class="com-list-pc" v-if="listArr && listArr.length > 0">
-          <div
-            class="product-item"
-            v-for="item in listArr"
-            :key="item.id"
-            @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName, pointexchangeFlag: '1'  } })"
-          >
+          <div class="product-item" v-for="item in listArr" :key="item.id" @click="fnProductDetailClick(item, false, '1')">
             <div class="transition-3 img" style="position: relative;">
               <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
                 <i
-                  @click.stop="() => {
-                    let routeData = router.resolve({path: '/product-detail', query: { id: item?.id, titleStr: item?.productName, pointexchangeFlag: '1'  }});
-                    proxy?.fnOpenRoute(routeData);
-                  }"
+                  @click.stop="fnProductDetailClick(item, true, '1')"
                   class="icon-shop icon-shop-tiaozhuan"
                   style="font-size: 20px;color: #dddddd;margin-right: 3px;cursor: pointer;"
                 ></i>
@@ -94,16 +86,16 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { trackCartAddClick } from "@/utils/track";
 import { getProductListIndex, changeShoppingCart } from '@/api/shop/common';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
 import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
+import useDialogStore from '@/store/modules/dialog';
 const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 

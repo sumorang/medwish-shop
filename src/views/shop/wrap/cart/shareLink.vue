@@ -14,7 +14,6 @@
                 <div class="shopping-item-box">
                   <div class="shopping-item">
                     <van-checkbox :name="itemTwo.id" />
-                    <!-- @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })" -->
                     <div class="shopping-li">
                       <div class="img">
                         <imageCom

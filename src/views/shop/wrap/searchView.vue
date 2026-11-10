@@ -35,12 +35,7 @@
       </div>
       <div class="trending-search-box">
         <div class="title-box">{{ $t('search.trendText') }}</div>
-        <div
-          class="cursor trending-search-item"
-          v-for="item in productList"
-          :key="item.id"
-          @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
-        >
+        <div class="cursor trending-search-item" v-for="item in productList" :key="item.id" @click="fnProductDetailClick(item)">
           <div class="img">
             <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
           </div>
@@ -57,14 +52,16 @@
 <script setup lang="ts">
 import { Toast } from 'vant';
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { trackSearchClick } from '@/utils/track';
 import { fnFileToBase } from "@/utils/index";
 import { uploadFile } from '@/api/shop/common';
 import { getSearchProductList } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import useAppStore from '@/store/modules/app';
-const { t } = useI18n();
 const appStore = useAppStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const router = useRouter();
 
 const searchVal = ref('');

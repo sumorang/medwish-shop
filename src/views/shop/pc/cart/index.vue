@@ -61,10 +61,7 @@
                     <div class="shopping-item-box" v-for="itemTwo in item?.shopCartItem" :key="itemTwo.id">
                       <div class="clearfix shopping-item">
                         <van-checkbox :name="itemTwo.id" />
-                        <div
-                          class="clearfix shopping-li"
-                          @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } }); emit('fnDropdownCartShow')"
-                        >
+                        <div class="clearfix shopping-li" @click="fnProductDetailClick(itemTwo); emit('fnDropdownCartShow')">
                           <div class="img">
                             <imageCom
                               :src="itemTwo?.productMainImgUrl"
@@ -210,10 +207,7 @@
                 >
                   <div class="clearfix shopping-item" v-for="itemTwo in item?.shopCartItem" :key="itemTwo.id">
                     <van-checkbox :name="itemTwo.id" />
-                    <div
-                      class="clearfix shopping-li"
-                      @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })"
-                    >
+                    <div class="clearfix shopping-li" @click="fnProductDetailClick(itemTwo)">
                       <div class="img">
                         <imageCom
                           :src="itemTwo?.productMainImgUrl"
@@ -355,6 +349,7 @@
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { getCurrentInstance } from 'vue';
 import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
@@ -363,12 +358,9 @@ import { listpocketAdd, listpocketDefault, listpocketDel } from '@/api/shop/comm
 import PriceAllView from "@/views/common/priceAll.vue";
 import ShareView from "./share.vue"
 import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-const instance = getCurrentInstance() as ComponentInternalInstance;
-const proxy = instance.proxy as any;
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const router = useRouter();
 const props = defineProps({
   pcFlag: {
@@ -377,6 +369,9 @@ const props = defineProps({
   },
 });
 const emit = defineEmits(['fnDropdownCartShow']);
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const shopCheckboxRefs = ref<Record<string, any>>({});
 const setShopCheckboxRef = (el: any, pocketId: string) => {

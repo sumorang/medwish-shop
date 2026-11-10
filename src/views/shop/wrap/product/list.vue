@@ -13,11 +13,11 @@
       >
         <div class="waterfall-container">
           <div class="product-item-box" v-for="item in listArr" :key="item.id">
-            <div class="product-item" @click="fnDetail(item)">
+            <div class="product-item" @click="fnProductDetailClick(item)">
               <div class="transition-3 img" style="position: relative;">
                 <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
                   <i
-                    @click.stop="fnDetail(item, 'open')"
+                    @click.stop="fnProductDetailClick(item, true)"
                     class="icon-shop icon-shop-tiaozhuan"
                     style="font-size: 20px;color: #dddddd;margin-right: 3px;cursor: pointer;"
                   ></i>
@@ -82,6 +82,7 @@ import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 import { useCategoryClick } from '@/composables/useProductPageturns';
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 export default {
   props: {
     token: {
@@ -118,6 +119,7 @@ export default {
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
     const { fnArrDispose } = useCategoryClick();
+    const { fnProductDetailClick } = useProductDetailClick();
     return {
       t,
       appStore,
@@ -125,6 +127,7 @@ export default {
       dialogStore,
       proxy,
       fnArrDispose,
+      fnProductDetailClick,
     };
   },
   computed: {
@@ -374,16 +377,7 @@ export default {
         loadingToast.clear();
       })
     },
-    // 跳转商品详情
-    fnDetail(item, flag = '') {
-      if(flag == 'open') {
-        let routeData = this.$router.resolve({path: '/product-detail', query: { id: item.id, titleStr: item.productName }});
-        this.proxy?.fnOpenRoute(routeData);
-      } else {
-        this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })
-      }
-    },
-// 打开报价弹窗
+    // 打开报价弹窗
     fnQuotation(item) {
       this.dialogStore.openDialog({
         title: this.t("quotation.titleStr"), // 弹窗标题（国际化）

@@ -96,12 +96,7 @@
             <span class="flash-sub"> 4 rotating SKUs daily · while stock lasts </span>
           </div>
           <div class="flash-grid" v-loading="loadingSeckill">
-            <article
-              class="fcard"
-              @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-              v-for="item in tableListSeckill || []"
-              :key="item?.id"
-            >
+            <article class="fcard" @click="fnProductDetailClick(item)" v-for="item in tableListSeckill || []" :key="item?.id">
               <div class="ph">
                 <div style="width: 100%;height: 165px;overflow: hidden;background-color: #fff;">
                   <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
@@ -171,12 +166,7 @@
       <template v-if="tableListFree && tableListFree?.length > 0">
         <div class="product-grid" v-loading="loadingFree">
           <!-- card -->
-          <article
-            class="pcard"
-            @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-            v-for="item in tableListFree || []"
-            :key="item?.id"
-          >
+          <article class="pcard" @click="fnProductDetailClick(item)" v-for="item in tableListFree || []" :key="item?.id">
             <div class="thumb">
               <div style="width: 100%;height: 210px;overflow: hidden;background-color: #fff;">
                 <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
@@ -239,50 +229,6 @@
       <div class="bundle-content" :key="tableListBundleKey" v-loading="loadingBundle">
         <TaocanView v-if="tableListBundle && tableListBundle?.length > 0" :bannerList="tableListBundle"></TaocanView>
       </div>
-      <!-- <div class="bundle-grid" v-loading="loadingBundle">
-        <article
-          class="bcard"
-          @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-          v-for="item in tableListBundle || []"
-          :key="item?.id"
-        >
-          <div class="b-img">
-            <div style="width: 100%;height: 250px;overflow: hidden;background-color: #fff;">
-              <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
-            </div>
-            <span class="b-badge">View Package Contents</span>
-          </div>
-          <div class="b-body">
-            <h3 class="text-uniline">{{ item?.productModel || '' }}</h3>
-            <p class="text-uniline-two b-scene">{{ item?.productName || '' }}</p>
-            <div class="b-items" v-for="(itemTwo, indexTwo) in item?.tcDec?.split('&')" :key="indexTwo">
-              <div class="text-uniline b-item" v-if="parseFloat(itemTwo + '') < 4"><span class="sq">×1</span>{{ item || '' }}</div>
-            </div>
-            <div class="text-uniline b-price">
-              <span class="text-uniline now">
-                {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
-              </span>
-              <span class="text-uniline was">
-                {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
-              </span>
-              <span class="text-uniline save" v-if="item?.savePrice">
-                SAVE
-                {{ item?.savePrice ? proxy?.fnComCurrency(item.savePrice).divide(100).format() : '0' }}
-              </span>
-            </div>
-            <template v-if="userStore?.userInfo?.userId">
-              <div class="b-actions">
-                <button class="btn-cart" @click.stop="fnShopping(item)"><van-icon name="shopping-cart-o" /> Add Package to Cart</button>
-                <button class="btn-view">View Package</button>
-              </div>
-            </template>
-            <template v-else>
-              <button v-if="appStore.winW > proxy?.$winW" class="login-add" @click.stop="dialogStore.fnDialogLogin">Login</button>
-              <button v-else class="login-add" @click.stop="router.push('/login')">Login</button>
-            </template>
-          </div>
-        </article>
-      </div> -->
     </div>
   </section>
 
@@ -320,12 +266,7 @@
       </div>
 
       <div class="tab-panel show product-grid" v-loading="loadingDiscount">
-        <article
-          class="pcard"
-          @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-          v-for="item in tableListDiscount || []"
-          :key="item?.id"
-        >
+        <article class="pcard" @click="fnProductDetailClick(item)" v-for="item in tableListDiscount || []" :key="item?.id">
           <div class="thumb">
             <div style="width: 100%;height: 210px;overflow: hidden;background-color: #fff;">
               <imageCom :src="item?.mainImgUrl" :resizeFlag="[]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
@@ -561,18 +502,20 @@
 import moment from 'moment';
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import TaocanView from "./taocan.vue";
 import { useTransition } from '@vueuse/core';
 import { trackCartAddClick } from "@/utils/track";
 import { getProductListIndex, changeShoppingCart } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
+import useDialogStore from '@/store/modules/dialog';
 const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 

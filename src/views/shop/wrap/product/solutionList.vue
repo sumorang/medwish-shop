@@ -13,7 +13,7 @@
       >
         <div class="waterfall-container">
           <div class="product-item-box" v-for="item in listArr" :key="item.id">
-            <div class="cursor product-list-item" @click="fnDetail(item)">
+            <div class="cursor product-list-item" @click="fnProductDetailClick(item)">
               <div class="img">
                 <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 160 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
@@ -61,6 +61,7 @@ import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 export default {
   props: {
     token: {
@@ -91,11 +92,13 @@ export default {
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
+    const { fnProductDetailClick } = useProductDetailClick();
     return {
       t,
       appStore,
       userStore,
       dialogStore,
+      fnProductDetailClick,
     };
   },
   created() {
@@ -197,10 +200,6 @@ export default {
       }).catch(() => {
         loadingToast.clear();
       })
-    },
-    // 跳转商品详情
-    fnDetail(item) {
-      this.$router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })
     },
     fnQuotation(item) {
       this.dialogStore.openDialog({

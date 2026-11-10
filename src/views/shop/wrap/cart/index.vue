@@ -56,10 +56,7 @@
                     <div class="shopping-item-box">
                       <div class="shopping-item">
                         <van-checkbox :name="itemTwo.id" />
-                        <div
-                          class="shopping-li"
-                          @click="router.push({ path: '/product-detail', query: { id: itemTwo.productId, titleStr: itemTwo.productName } })"
-                        >
+                        <div class="shopping-li" @click="fnProductDetailClick(itemTwo)">
                           <div class="img">
                             <imageCom
                               :src="itemTwo?.productMainImgUrl"
@@ -196,19 +193,22 @@
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { getCurrentInstance } from 'vue';
 import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
 import { listpocketAdd, listpocketDefault, listpocketDel } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
-import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
+const userStore = useUserStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
+const router = useRouter();
+
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
-const router = useRouter();
 //
 const shopCheckboxRefs = ref<Record<string, any>>({});
 const setShopCheckboxRef = (el: any, pocketId: string) => {

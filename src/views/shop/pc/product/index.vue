@@ -114,19 +114,11 @@
             </div>
           </template>
           <div class="com-list-all-cont" v-if="listArr && listArr.length > 0">
-            <div
-              class="product-item"
-              v-for="item in listArr"
-              :key="item.id"
-              @click="router.push({ path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  } })"
-            >
+            <div class="product-item" v-for="item in listArr" :key="item.id" @click="fnProductDetailClick(item)">
               <div class="transition-3 img">
                 <div style="position: absolute;z-index: 99;top: 0;right: 0;font-size: 0;display: flex;">
                   <i
-                    @click.stop="() => {
-                      let routeData = router.resolve({path: '/product-detail', query: { id: item?.id, titleStr: item?.productName  }});
-                      proxy?.fnOpenRoute(routeData);
-                    }"
+                    @click.stop="fnProductDetailClick(item, true)"
                     class="icon-shop icon-shop-tiaozhuan"
                     style="font-size: 20px;color: #dddddd;margin-right: 3px;cursor: pointer;"
                   ></i>
@@ -196,21 +188,23 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { useMeta } from 'vue-meta';
 import { trackCategoryClick, trackCartAddClick } from "@/utils/track";
 import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
 import { getProductList, getProductListIndex, changeShoppingCart, getSolutionDetail, getNavSubsetList, getNavAllTree, getProductListSolution, getNavParentId, getProductListPicSearch, listcooperativebrandDetail, listbrandTag } from '@/api/shop/common';
 import BreadcrumbView from "./common/breadcrumb.vue";
-import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
+const userStore = useUserStore();
 import useDialogStore from '@/store/modules/dialog';
+const dialogStore = useDialogStore();
 import { useCategoryClick } from '@/composables/useProductPageturns';
 const { fnArrDispose, fnCategoryClick } = useCategoryClick();
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
-const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 const props = defineProps({

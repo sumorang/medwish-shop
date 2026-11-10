@@ -8,13 +8,7 @@
     <div class="bg-box">
       <div class="setmeal-content">
         <div class="setmeal-title">Super Value Bundle | Flash Sale Now</div>
-        <div
-          class="setmeal-box"
-          style="cursor: pointer;"
-          v-for="(item, index) in setmealList"
-          :key="index"
-          @click="router.push({ path: '/product-detail', query: { id: item?.id  } })"
-        >
+        <div class="setmeal-box" style="cursor: pointer;" v-for="(item, index) in setmealList" :key="index" @click="fnProductDetailClick(item)">
           <div class="img-box">
             <img v-if="index === 0" src="@/assets/huodong/1.png" />
             <img v-else-if="index === 1" src="@/assets/huodong/2.png" />
@@ -69,15 +63,17 @@
 <script setup lang="ts">
 import { Toast } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import ProductListView from "@/views/index/list.vue";
 import ProductListPcView from "@/views/index/listPc.vue";
 import { getProductDetail, changeShoppingCart } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
 const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 

@@ -124,12 +124,7 @@
             <div class="infinite-list-wrapper trending-search-box">
               <div class="title-box">Products search result ({{ countSearch || 0 }})</div>
               <div v-infinite-scroll="loadProduct" :infinite-scroll-disabled="disabledSearch">
-                <div
-                  class="cursor trending-search-item"
-                  v-for="item in listSearch"
-                  :key="item.id"
-                  @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
-                >
+                <div class="cursor trending-search-item" v-for="item in listSearch" :key="item.id" @click="fnProductDetailClick(item)">
                   <div class="img">
                     <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 110 ]" :srcList="[]" fit="contain" :lazy="true" />
                   </div>
@@ -395,6 +390,7 @@
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { fnFileToBase } from "@/utils/index";
 import { trackWhatsAppClick, trackSearchClick, trackCartAddClick, trackLanguageSwitch } from "@/utils/track";
 import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList, uploadFileList } from '@/api/shop/common';
@@ -405,12 +401,13 @@ import NavAllView from './navAll.vue';
 import NavOneView from './navOne.vue';
 import CartWrap from "@/views/shop/pc/cart/index.vue";
 import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
+import useDialogStore from '@/store/modules/dialog';
 const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 

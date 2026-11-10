@@ -96,7 +96,7 @@
                                   class="xinghao-box"
                                   v-for="itemTwo in (item?.productVoList || [])?.slice(0, 10)"
                                   :key="itemTwo?.id"
-                                  @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                                  @click.stop="fnProductDetailClick(itemTwo)"
                                 >
                                   {{ itemTwo?.productModel }}
                                 </div>
@@ -108,7 +108,7 @@
                               class="xinghao-box"
                               v-for="itemTwo in (item?.productVoList || [])"
                               :key="itemTwo?.id"
-                              @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo.id, titleStr: itemTwo.productName } })"
+                              @click.stop="fnProductDetailClick(itemTwo)"
                             >
                               {{ itemTwo?.productModel }}
                             </div>
@@ -177,10 +177,8 @@
 
 <script setup lang="ts">
 import { listbrand, listbrandOutClassify } from '@/api/shop/common';
-import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-const appStore = useAppStore();
-const userStore = useUserStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 

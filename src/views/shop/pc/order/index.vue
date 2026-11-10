@@ -77,7 +77,7 @@
               v-show="indexTwo === 0 || item?.detailFlag"
               v-for="(itemTwo, indexTwo) in item?.orderItems || []"
               :key="itemTwo?.productId || indexTwo"
-              @click.stop="router.push({ path: '/product-detail', query: { id: itemTwo?.productId, titleStr: itemTwo?.productName } })"
+              @click.stop="fnProductDetailClick(itemTwo)"
             >
               <div class="clearfix shopping-li">
                 <div class="img">
@@ -469,6 +469,7 @@
 import moment from "moment";
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { copyText } from "@/utils/index";
 import { trackWhatsAppClick } from "@/utils/track";
 import { getOrderList, getOrderInfoPay, getOrderInfoPayCreditCard, listsalesorderMaterialFlow, orderPay, orderPayCreditCard, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
@@ -476,13 +477,10 @@ import { blobValidate } from '@/utils/ruoyi';
 import { fnGetDeliveryWay } from '@/api/dict';
 import FileSaver from 'file-saver';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
-import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 //

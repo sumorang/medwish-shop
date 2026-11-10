@@ -184,12 +184,7 @@
         <div class="confirm-box" style="padding-left: 0.2rem; padding-right: 0.2rem;">
           <div class="common-title">{{ $t('orderCom.productListTitStr') }}</div>
           <div class="product">
-            <div
-              class="product-li"
-              v-for="item in productList"
-              :key="item.orderItemId"
-              @click="router.push({ path: '/product-detail', query: { id: item.productId, titleStr: item.productName } })"
-            >
+            <div class="product-li" v-for="item in productList" :key="item.orderItemId" @click="fnProductDetailClick(item)">
               <div class="img">
                 <imageCom :src="item?.pic" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
@@ -429,6 +424,7 @@
 import moment from "moment";
 import { Toast, Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { trackWhatsAppClick } from "@/utils/track";
 import { copyText } from "@/utils/index";
 import { getOrderInfoPay, getOrderInfoPayCreditCard, listsalesorderMaterialFlow, orderPay, orderPayCreditCard, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';
@@ -440,8 +436,9 @@ import AfterSaleEdit from "@/views/shop/wrap/afterSale/edit.vue";
 import BankInfoView from "@/views/shop/adapt/bankInfo.vue";
 import MaterialFlowView from "@/views/shop/adapt/materialFlow.vue";
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const route = useRoute();
 const router = useRouter();
 //

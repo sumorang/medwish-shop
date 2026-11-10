@@ -260,7 +260,7 @@
           v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
           v-for="(item, index) in productLeftList"
           :key="item.id"
-          @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
+          @click="fnProductDetailClick(item)"
         >
           <div class="transition-3 img">
             <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
@@ -304,7 +304,7 @@
           v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
           v-for="(item, index) in productRightList"
           :key="item.id"
-          @click="router.push({ path: '/product-detail', query: { id: item.id, titleStr: item.productName } })"
+          @click="fnProductDetailClick(item)"
         >
           <div class="transition-3 img">
             <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
@@ -479,12 +479,9 @@
 <script setup lang="ts">
 import { Dialog } from "vant";
 import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 import { useMeta } from 'vue-meta';
-import { useCategoryClick, useProductAllClick } from '@/composables/useProductPageturns';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
-import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-import useDialogStore from '@/store/modules/dialog';
 import ZanshiView from "./index/zanshi.vue";
 import SwiperTop from "./index/carouselTop.vue";
 import SwiperType from "./index/carouselType.vue";
@@ -497,12 +494,17 @@ import NewsListWrap from "./index/newsList.vue";
 import NewsListPc from "./index/newsListPc.vue";
 import JoinPc from "./index/joinPc.vue";
 import JoinWrap from "./index/joinWrap.vue";
-const { t } = useI18n();
+import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
+const userStore = useUserStore();
+import useDialogStore from '@/store/modules/dialog';
+const dialogStore = useDialogStore();
+import { useCategoryClick, useProductAllClick } from '@/composables/useProductPageturns';
 const { fnCategoryClick } = useCategoryClick();
 const { fnProductAllClick } = useProductAllClick();
-const appStore = useAppStore();
-const userStore = useUserStore();
-const dialogStore = useDialogStore();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
