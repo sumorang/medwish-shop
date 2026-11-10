@@ -147,8 +147,8 @@
               <!-- 误删 - 解决rem状态下滚动不触底问题 -->
               <div style="height: 10px;"></div>
             </div>
-            <p class="info-p" v-if="loadSearch">{{ $t('common.pageLoadingText') }}</p>
-            <p class="info-p" v-if="noMore && !startSearch">{{ $t('common.pageFinishedText') }}</p>
+            <p class="info-p" v-if="loadSearch">{{ proxy?.$commonTitObj?.common?.pageLoadingText || '' }}</p>
+            <p class="info-p" v-if="noMore && !startSearch">{{ proxy?.$commonTitObj?.common?.pageFinishedText || '' }}</p>
           </el-scrollbar>
         </div>
       </div>
@@ -177,7 +177,7 @@
                       size="normal"
                       @click="fnMyClick('/my-info-edit')"
                     >
-                      {{ $t("common.loginStr") }}
+                      Login
                     </van-button>
                     <van-button
                       class="com-van-btn"
@@ -188,7 +188,7 @@
                       plain
                       @click="dialogStore.fnDialogRegister"
                     >
-                      {{ $t("common.registerStr") }}
+                      Register
                     </van-button>
                   </div>
                   <van-divider :style="{ color: '#999999', borderColor: '#DDDDDD', padding: '0', margin: '5px' }">Or</van-divider>
@@ -701,10 +701,10 @@ const doSocialLogin = (type: string) => {
 const fnLogOut = () => {
   Dialog.confirm({
     className: 'com-logout-dialog',
-    title: t('common.logoutTitleText'),
-    message: t('common.logoutHint'),
-    confirmButtonText: t('common.logoutConfirmBtnText'),
-    cancelButtonText: t('common.logoutCancelBtnText'),
+    title: proxy?.$commonTitObj?.common?.logoutTitleText || '',
+    message: proxy?.$commonTitObj?.common?.logoutContText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.logoutConfirmText || '',
+    cancelButtonText: proxy?.$commonTitObj?.common?.logoutCancelText || '',
   }).then(() => {
     userStore.logout();
     router.push('/index');

@@ -92,7 +92,7 @@
         {{ proxy?.$commonTitObj?.common?.cancelText || '' }}
       </van-button>
       <van-button class="com-van-btn round-four freedom" type="primary" size="large" @click.prevent="fnSave">
-        {{ $t("common.saveStr") }}
+        {{ proxy?.$commonTitObj?.common?.saveText || '' }}
       </van-button>
     </div>
   </div>

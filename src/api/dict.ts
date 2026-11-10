@@ -50,7 +50,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
       titleStr: 'Order summary',
       listArr: [
         {
-          lable: i18n.global.t('orderCom.retailPriceStr'),
+          lable: 'Retail Price',
           extraClass: '',
           extraMoneyClass: 'gray',
           showKey: 'totalMoney',
@@ -58,7 +58,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         // {
-        //   lable: i18n.global.t('orderCom.subtotalStr'),
+        //   lable: 'Subtotal',
         //   extraClass: '',
         //   extraMoneyClass: '',
         //   showKey: 'subtotalMoney',
@@ -66,7 +66,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
         //   specialFlag: ''
         // },
         // {
-        //   lable: i18n.global.t('orderCom.shippingStr'),
+        //   lable: 'Shipping',
         //   extraClass: '',
         //   extraMoneyClass: '',
         //   showKey: 'shippingMoney',
@@ -74,7 +74,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
         //   specialFlag: 'shipping'
         // },
         {
-          lable: i18n.global.t('orderCom.discountStr'),
+          lable: 'Discount',
           extraClass: '',
           extraMoneyClass: 'tangerine',
           showKey: 'discountMoney',
@@ -82,7 +82,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         {
-          lable: i18n.global.t('orderCom.partsPriceStr'),
+          lable: 'Parts Price',
           extraClass: '',
           extraMoneyClass: '',
           showKey: 'totalSelectionPrice',
@@ -90,7 +90,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         {
-          lable: i18n.global.t('orderCom.grandTotalStr'),
+          lable: 'Grand Total',
           extraClass: 'price-all-item-all',
           extraMoneyClass: '',
           showKey: 'resultMoney',
@@ -102,10 +102,10 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
   } else if (pageFlag == 'pointexchangeFlag') {
     obj = {
       titleStr: 'Order summary',
-      shippingRemarkTit: i18n.global.t('orderCom.shippingStr'), // 当grandTotal时运费备注标题
+      shippingRemarkTit: 'Shipping', // 当grandTotal时运费备注标题
       listArr: [
         {
-          lable: i18n.global.t('orderCom.retailPriceStr'),
+          lable: 'Retail Price',
           extraClass: '',
           extraMoneyClass: 'gray',
           showKey: 'totalMoney',
@@ -113,7 +113,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: '' // 特殊标识 - 用于运费不确定情况
         },
         {
-          lable: i18n.global.t('orderCom.subtotalStr'),
+          lable: 'Subtotal',
           extraClass: '',
           extraMoneyClass: '',
           showKey: 'subtotalMoney',
@@ -121,7 +121,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         {
-          lable: i18n.global.t('orderCom.shippingStr'),
+          lable: 'Shipping',
           extraClass: '',
           extraMoneyClass: '',
           showKey: 'shippingMoney',
@@ -129,7 +129,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: 'shipping'
         },
         {
-          lable: i18n.global.t('orderCom.discountStr'),
+          lable: 'Discount',
           extraClass: '',
           extraMoneyClass: 'tangerine',
           showKey: 'discountMoney',
@@ -137,7 +137,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         {
-          lable: i18n.global.t('orderCom.partsPriceStr'),
+          lable: 'Parts Price',
           extraClass: '',
           extraMoneyClass: '',
           showKey: 'totalSelectionPrice',
@@ -154,7 +154,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           pointsFlag: true
         },
         {
-          lable: i18n.global.t('orderCom.grandTotalStr'),
+          lable: 'Grand Total',
           extraClass: 'price-all-item-all',
           extraMoneyClass: '',
           showKey: 'pointsPrice',
@@ -166,10 +166,10 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
   } else {
     obj = {
       titleStr: 'Order summary',
-      shippingRemarkTit: i18n.global.t('orderCom.shippingStr'), // 当grandTotal时运费备注标题
+      shippingRemarkTit: 'Shipping', // 当grandTotal时运费备注标题
       listArr: [
         {
-          lable: i18n.global.t('orderCom.retailPriceStr'),
+          lable: 'Retail Price',
           extraClass: '',
           extraMoneyClass: 'gray',
           showKey: 'totalMoney',
@@ -177,7 +177,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: '' // 特殊标识 - 用于运费不确定情况
         },
         {
-          lable: i18n.global.t('orderCom.subtotalStr'),
+          lable: 'Subtotal',
           extraClass: '',
           extraMoneyClass: '',
           showKey: 'subtotalMoney',
@@ -185,7 +185,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         {
-          lable: i18n.global.t('orderCom.shippingStr'),
+          lable: 'Shipping',
           extraClass: '',
           extraMoneyClass: '',
           showKey: 'shippingMoney',
@@ -193,7 +193,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: 'shipping'
         },
         {
-          lable: i18n.global.t('orderCom.discountStr'),
+          lable: 'Discount',
           extraClass: '',
           extraMoneyClass: 'tangerine',
           showKey: 'discountMoney',
@@ -201,7 +201,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         {
-          lable: i18n.global.t('orderCom.partsPriceStr'),
+          lable: 'Parts Price',
           extraClass: '',
           extraMoneyClass: '',
           showKey: 'totalSelectionPrice',
@@ -209,7 +209,7 @@ export const fnGetPriceAll = (pageFlag: any = '') => {
           specialFlag: ''
         },
         {
-          lable: i18n.global.t('orderCom.grandTotalStr'),
+          lable: 'Grand Total',
           extraClass: 'price-all-item-all',
           extraMoneyClass: '',
           showKey: 'resultMoney',
@@ -453,9 +453,11 @@ export const commonTitObj = {
     confirmText: 'Confirm',
     cancelText: 'Cancel',
     closeText: 'Close',
+    saveText: 'Save',
     successOperationText: 'operate successfully',
     failOperationText: 'operation failure',
-    // 表单验证
+    nolistText: 'Go Shopping',
+    // 表单验证提示
     inputHint: 'please enter',
     selectHint: 'please choose',
     passwordHint: 'Two different passwords',
@@ -466,7 +468,17 @@ export const commonTitObj = {
     fileCountAstrictHint: 'The number of files has exceeded the limit', // 文件个数超出限制
     fileFormatAstrictHint: 'Upload pictures only', // 只能上传图片
     fileSuccessTextHint: 'upload successful',
-    fileFailTextHint: 'Upload failed, please upload again'
+    fileFailTextHint: 'Upload failed, please upload again',
+    //分页
+    pageLoosingText: 'Refresh',
+    pageFinishedText: 'END',
+    pageLoadingText: 'Loading...',
+    pageErrorText: 'Fail',
+    // 未登录或登录过期或退出登录判断
+    logoutTitleText: 'Logout',
+    logoutContText: 'Are you sure you want to log out?', // 退出登录
+    logoutConfirmText: 'Yes,Logout',
+    logoutCancelText: 'Cancel Logout'
   },
   // 首页
   indexMoreText: 'More',

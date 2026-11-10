@@ -71,7 +71,7 @@
                 size="normal"
                 @click.prevent="fnSave"
               >
-                {{ $t("common.sendMessageStr") }}
+                Send Message
               </van-button>
             </div>
           </el-col>

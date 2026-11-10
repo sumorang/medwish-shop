@@ -53,7 +53,7 @@
       </van-form>
       <div class="btn-box com-vanform-btn-box">
         <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="handleForgot">
-          {{ $t('common.changePasswordStr') }}
+          Change Password
         </van-button>
       </div>
     </div>

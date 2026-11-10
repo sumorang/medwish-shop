@@ -37,7 +37,7 @@
     </div>
     <template v-if="detailObj?.allPrice && Number(detailObj?.allPrice) > 0">
       <div class="settlement-li-item">
-        <div class="settlement-title">{{ $t('orderCom.paymentTitStr') }}</div>
+        <div class="settlement-title">Payment Methods</div>
         <div class="payment-box">
           <van-radio-group v-model="payType">
             <div
@@ -95,7 +95,7 @@
             @oversize="fnFileOversize"
           >
             <div class="transition-3 btn-item">
-              <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
+              <el-icon><Plus /></el-icon>Bank Receipt
             </div>
           </van-uploader>
         </div> -->

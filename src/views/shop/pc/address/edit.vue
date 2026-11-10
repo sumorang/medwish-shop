@@ -59,7 +59,7 @@
             </el-form-item>
             <div class="btn-box">
               <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnSave">
-                {{ $t("common.saveStr") }}
+                {{ proxy?.$commonTitObj?.common?.saveText || '' }}
               </van-button>
             </div>
           </el-form>

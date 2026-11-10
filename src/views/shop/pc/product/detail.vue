@@ -134,7 +134,7 @@
             </div>
             <!-- 注意409价格 -->
             <div class="article-save" v-if="productDetailObj?.savePrice">
-              {{ $t('product.saveStr') }}:
+              You save:
               <span
                 class="save-price notranslate"
                 >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
@@ -306,9 +306,7 @@
             </template>
             <template v-else>
               <div class="btn-box">
-                <div class="btn-item red" @click="dialogStore.fnDialogLogin">
-                  <van-icon name="debit-pay" />{{ $t("common.loginToViewThePriceStr") }}
-                </div>
+                <div class="btn-item red" @click="dialogStore.fnDialogLogin"><van-icon name="debit-pay" />Log in and add to cart</div>
                 <div class="btn-item plain" @click.stop="fnQuotation(productDetailObj)"><van-icon name="debit-pay" />Get Quotation</div>
               </div>
             </template>
@@ -331,9 +329,7 @@
               </div>
             </div>
             <div class="btn-box" v-else>
-              <div class="btn-item red" @click="dialogStore.fnDialogLogin">
-                <van-icon name="debit-pay" />{{ $t("common.loginToViewThePriceStr") }}
-              </div>
+              <div class="btn-item red" @click="dialogStore.fnDialogLogin"><van-icon name="debit-pay" />Log in and add to cart</div>
               <div class="btn-item plain" @click.stop="fnQuotation(productDetailObj)"><van-icon name="debit-pay" />Get Quotation</div>
             </div>
           </template>

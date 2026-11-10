@@ -57,7 +57,7 @@
       </div>
       <div class="shopping-no-box" v-else>
         <img src="@/assets/images/cart_icon_empty@2x.png" />
-        <p>{{ $t('common.nolistText') }}</p>
+        <p>{{ proxy?.$commonTitObj?.common?.nolistText || '' }}</p>
       </div>
     </div>
   </div>

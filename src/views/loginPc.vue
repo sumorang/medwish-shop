@@ -31,7 +31,7 @@
         </div>
         <div class="btn-box">
           <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="handleLogin">
-            {{ $t('common.loginStr') }}
+            Login
           </van-button>
         </div>
         <van-divider :style="{ color: '#999999', borderColor: '#DDDDDD', padding: '0' }">

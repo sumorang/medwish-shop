@@ -66,7 +66,7 @@
       </div>
       <div class="btn-box">
         <van-button class="com-van-btn round-four" type="primary" size="large" @click="emits('btnSubmit')">
-          {{ moneyObj?.deliveryWayObj?.shipping ? $t('common.submitStr') : $t('common.checkOutStr') }}
+          {{ moneyObj?.deliveryWayObj?.shipping ? 'Submit' : 'Check Out' }}
         </van-button>
       </div>
       <div class="coupon-pc-box" v-if="couponFlag == 'wrap' && !route?.query?.pointexchangeFlag">

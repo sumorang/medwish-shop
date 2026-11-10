@@ -25,7 +25,7 @@
         <div class="content">
           <!-- 运输方式 -->
           <div>
-            <div class="settlement-title">{{ $t('orderCom.shippingTitStr') }}</div>
+            <div class="settlement-title">Shipping Term</div>
             <div class="delivery-way-box">
               <div
                 class="delivery-way-item"
@@ -45,7 +45,7 @@
           </div>
           <!-- 支付方式 -->
           <div>
-            <div class="settlement-title" style="padding-top: 0.21rem;">{{ $t('orderCom.paymentTitStr') }}</div>
+            <div class="settlement-title" style="padding-top: 0.21rem;">Payment Methods</div>
             <div class="payment">
               <van-radio-group v-model="payType">
                 <div
@@ -88,7 +88,7 @@
           </div>
           <!-- 订单信息 -->
           <div>
-            <div class="settlement-title">{{ $t('orderCom.productListTitStr') }}</div>
+            <div class="settlement-title">Order Detail</div>
             <div class="product" style="position: relative;overflow: visible;">
               <div class="cart-del-btn">
                 <span @click="productList.reverse()">Reverse</span>
@@ -188,7 +188,7 @@
     <template v-if="route?.query?.pointexchangeFlag">
       <div class="price-box">
         <div class="text-uniline">
-          <span>{{ $t('common.totalFooterStr') }}:</span>
+          <span>Total:</span>
           <span class="price notranslate" v-if="moneyObj?.points">
             {{ 
               proxy?.fnComCurrency(moneyObj?.points).divide(5).format({ 
@@ -207,11 +207,11 @@
     <template v-else>
       <div class="price-box">
         <div class="text-uniline">
-          <span>{{ $t('common.totalFooterStr') }}:</span>
+          <span>Total:</span>
           <span class="price notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
         </div>
         <div class="text-uniline save">
-          {{ $t('common.saveFooterStr') }}:
+          Save:
           <span class="notranslate">{{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}</span>
         </div>
       </div>

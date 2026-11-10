@@ -44,7 +44,7 @@
               size="normal"
               @click.prevent="handleRegister"
             >
-              {{ $t("common.registerStr") }}
+              Register
             </van-button>
           </div>
         </el-form>

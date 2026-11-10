@@ -66,7 +66,7 @@
               USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
               <span class="unit">/{{ $t('product.setStr') }}</span>
               <div class="article-save">
-                {{ $t('product.saveStr') }}:
+                You save:
                 <span
                   class="save-price notranslate"
                   >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
@@ -513,11 +513,11 @@
       <div class="footer-bottom">
         <div class="price-box">
           <div class="text-uniline">
-            <span>{{ $t('common.totalFooterStr') }}:</span>
+            <span>Total:</span>
             <span class="price notranslate">{{ activityPriceTotal ? proxy?.fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
           </div>
           <div class="text-uniline save">
-            {{ $t('common.saveFooterStr') }}:
+            Save:
             <span class="notranslate">{{ savePriceTotal ? proxy?.fnComCurrency(savePriceTotal).divide(100).format() : '0' }}</span>
           </div>
         </div>
@@ -575,7 +575,7 @@
         size="normal"
         @click.stop="router.push('/login')"
       >
-        {{ $t("common.loginToViewThePriceStr") }}
+        Log in and add to cart
       </van-button>
       <van-button
         class="com-van-btn round-four"

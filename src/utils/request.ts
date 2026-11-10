@@ -12,7 +12,6 @@ import { getLanguage } from '@/lang';
 import { encryptBase64, encryptWithAes, generateAesKey, decryptWithAes, decryptBase64 } from '@/utils/crypto';
 import { encrypt, decrypt } from '@/utils/jsencrypt';
 import { Dialog } from 'vant';
-import i18n from '@/lang/index';
 
 const encryptHeader = 'encrypt-key';
 let downloadLoadingInstance: LoadingInstance;
@@ -157,11 +156,11 @@ service.interceptors.response.use(
         //
         Dialog.confirm({
           className: 'com-logout-dialog overdue',
-          title: i18n.global.t('common.logoutTitleText'),
-          message: `<div>${ i18n.global.t('common.logoutDateBeforeHint') },${ useUserStore()?.userInfo?.userName }!</div><div>${ i18n.global.t('common.logoutDateHint') }</div>`,
+          title: 'Logout',
+          message: `<div>Hi,${ useUserStore()?.userInfo?.userName }!</div><div>Are you sure you want to log out from <span>Medwish.com?</span></div>`,
           allowHtml: true,
-          confirmButtonText: i18n.global.t('common.logoutDateConfirmBtnText'),
-          cancelButtonText: i18n.global.t('common.logoutCancelBtnText'),
+          confirmButtonText: 'Log in',
+          cancelButtonText: 'Cancel Logout',
         }).then(() => {
           isRelogin.show = false;
           useUserStore().logout().then(() => {

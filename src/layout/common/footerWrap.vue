@@ -2,28 +2,28 @@
   <!-- h5端尾部 -->
   <van-tabbar class="com-footer-warp" v-model="active" @change="onChange">
     <van-tabbar-item replace>
-      {{ $t('common.homeText') }}
+      Home
       <template #icon>
         <img v-show="active === 0" src="@/assets/images/wrap/icon/icon_home2@2x.png" />
         <img v-show="active !== 0" src="@/assets/images/wrap/icon/icon_home@2x.png" />
       </template>
     </van-tabbar-item>
     <van-tabbar-item replace :badge="cartCount || ''">
-      {{ $t('common.cartText') }}
+      Cart
       <template #icon>
         <img v-show="active === 1" src="@/assets/images/wrap/icon/icon_cart2@2x.png" />
         <img v-show="active !== 1" src="@/assets/images/wrap/icon/icon_cart@2x.png" />
       </template>
     </van-tabbar-item>
     <van-tabbar-item replace icon="search">
-      {{ $t('common.orderText') }}
+      Order
       <template #icon>
         <img v-show="active === 2" src="@/assets/images/wrap/icon/icon_category2@2x.png" />
         <img v-show="active !== 2" src="@/assets/images/wrap/icon/icon_category11@2x.png" />
       </template>
     </van-tabbar-item>
     <van-tabbar-item replace icon="contact">
-      {{ $t('common.meText') }}
+      Me
       <template #icon>
         <img v-show="active === 3" src="@/assets/images/wrap/icon/icon_me1@2x.png" />
         <img v-show="active !== 3" src="@/assets/images/wrap/icon/icon_me@2x.png" />

@@ -28,14 +28,14 @@
           <div class="order-list-title" @click="item.detailFlag = !item?.detailFlag; item?.detailFlag && fnGetOrderInfoPay(item)">
             <div class="title-text">
               <el-row :gutter="10">
-                <el-col :span="10">{{ $t("orderCom.orderIdStr") }}: {{ item?.orderCode || '' }}</el-col>
+                <el-col :span="10">Order.No: {{ item?.orderCode || '' }}</el-col>
                 <el-col :span="8">
-                  {{ $t("orderCom.grandTotalStr") }}:
+                  Grand Total:
                   <span class="notranslate">
                     {{ proxy?.fnComCurrency(item?.detailObj?.realTotalPrice || item?.realTotalPrice || 0).divide(100).format() }}
                   </span>
                 </el-col>
-                <el-col :span="6">{{ $t("orderCom.orderTotalStr") }}: {{ item?.allCount || '' }}</el-col>
+                <el-col :span="6">Total: {{ item?.allCount || '' }}</el-col>
               </el-row>
             </div>
             <div class="right-icon">
@@ -47,7 +47,7 @@
             <el-row :gutter="0">
               <el-col :span="8">
                 <div class="top-box">
-                  <h3>{{ $t("orderCom.orderIdStr") }}</h3>
+                  <h3>Order.No</h3>
                   <p v-if="item?.orderCode" style="cursor: pointer;" @click="copyText(item?.orderCode)">
                     {{ item?.orderCode || '' }}
                     <el-icon style="margin-left: 5px;transform: translateY(2px);"><DocumentCopy /></el-icon>
@@ -56,13 +56,13 @@
               </el-col>
               <el-col :span="8">
                 <div class="top-box">
-                  <h3>{{ $t("orderCom.createTimeStr") }}</h3>
+                  <h3>Delivery Time</h3>
                   <p>{{ item?.createTime || '' }}</p>
                 </div>
               </el-col>
               <el-col :span="8">
                 <div class="top-box">
-                  <h3>{{ $t("orderCom.orderStatusStr") }}</h3>
+                  <h3>Status</h3>
                   <p>
                     {{ proxy?.selectDictLabel(shop_order_status, item?.detailObj?.status || item?.status) }}
                   </p>
@@ -123,17 +123,17 @@
               </el-col>
               <el-col :span="7">
                 <div class="order-detail-info-item">
-                  <!-- <h3>{{ $t("orderCom.partsPriceStr") }}</h3>
+                  <!-- <h3>Parts Price</h3>
                   <p class="notranslate">{{ fnComCurrency(item?.detailObj?.totalSelectionPrice || 0).divide(100).format() }}</p> -->
-                  <h3>{{ $t("orderCom.shippingTitStr") }}</h3>
+                  <h3>Shipping Term</h3>
                   <p>{{ item?.detailObj?.dvyTypeLabel || '' }}</p>
-                  <h3>{{ $t("orderCom.paymentTitStr") }}</h3>
+                  <h3>Payment Methods</h3>
                   <p>{{ item?.detailObj?.payTypeLabel || '-' }}</p>
                   <p style="color: #1890FF;cursor: pointer;text-decoration: underline;text-transform: capitalize;" @click="fnDialogBankInfo">
-                    {{ $t("orderCom.bankInfoStr") }}
+                    Bank Information
                   </p>
                   <!-- 之前物流不显示 -->
-                  <!-- <h3 v-if="item?.detailObj?.materialFlowObj?.abcd2">{{ $t("orderCom.materialFlowStr") }}</h3>
+                  <!-- <h3 v-if="item?.detailObj?.materialFlowObj?.abcd2">Tracking Number</h3>
                   <p
                     v-if="item?.detailObj?.materialFlowObj?.abcd2"
                     style="color: #1890FF;cursor: pointer;text-decoration: underline;text-transform: capitalize;"
@@ -150,7 +150,7 @@
                   <el-row :gutter="5">
                     <el-col :span="10">
                       <h3 style="display: flex;align-items: center;">
-                        {{ $t('orderCom.grandTotalStr') }}
+                        Grand Total
                         <el-icon
                           style="cursor: pointer;margin-left: 3px;font-size: 20px;"
                           @click="item.detailInteriorFlag = !item.detailInteriorFlag"
@@ -173,7 +173,7 @@
                   </el-row>
                   <el-row :gutter="5" v-show="item.detailInteriorFlag">
                     <el-col :span="10">
-                      <p style="color: #000;">{{ $t('orderCom.shippingStr') }}</p>
+                      <p style="color: #000;">Shipping</p>
                     </el-col>
                     <el-col :span="14">
                       <p style="text-align: right;" v-if="item?.detailObj?.status == 7">{{ item?.detailObj?.deliveryWayObj?.shipping || '-' }}</p>
@@ -182,7 +182,7 @@
                       </p>
                     </el-col>
                     <el-col :span="10">
-                      <p style="color: #000;">{{ $t("orderCom.partsPriceStr") }}</p>
+                      <p style="color: #000;">Parts Price</p>
                     </el-col>
                     <el-col :span="14">
                       <p class="notranslate" style="text-align: right;">
@@ -190,7 +190,7 @@
                       </p>
                     </el-col>
                     <el-col :span="10">
-                      <p style="color: #000;">{{ $t('orderCom.subtotalStr') }}</p>
+                      <p style="color: #000;">Subtotal</p>
                     </el-col>
                     <el-col :span="14">
                       <p class="notranslate" style="text-align: right;">
@@ -270,7 +270,7 @@
             <el-row :gutter="0" v-if="item?.detailObj?.receiptFileUrl">
               <el-col :span="24">
                 <div class="order-detail-info-item">
-                  <h3>{{ $t('orderCom.bankReceiptStr') }}</h3>
+                  <h3>Bank Receipt</h3>
                   <div class="file-info-item">
                     <div
                       class="file-item"
@@ -419,7 +419,7 @@
                 @oversize="fnFileOversize"
               >
                 <div class="transition-3 btn-item">
-                  <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
+                  <el-icon><Plus /></el-icon>Bank Receipt
                 </div>
               </van-uploader>
             </div>

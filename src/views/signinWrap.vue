@@ -76,7 +76,7 @@
         </van-form>
         <div class="btn-box com-vanform-btn-box" style="margin-top: 10px;">
           <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="handleRegister">
-            {{ $t("common.registerStr") }}
+            Register
           </van-button>
         </div>
         <div class="com-vanform-btn-box rule-box">

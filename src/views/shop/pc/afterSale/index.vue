@@ -28,7 +28,7 @@
           <div class="order-list-title" @click="item.detailFlag = !item?.detailFlag">
             <div class="title-text">
               <el-row :gutter="10">
-                <el-col :span="12">{{ $t("orderCom.orderIdStr") }}: {{ item?.id || '' }} </el-col>
+                <el-col :span="12">Order.No: {{ item?.id || '' }} </el-col>
                 <el-col :span="12">Status: {{ item?.statusLabel || '' }}</el-col>
               </el-row>
             </div>
@@ -57,14 +57,10 @@
                   <div class="order-detail-sale-top">
                     <el-row :gutter="0">
                       <el-col :span="12">
-                        <div class="top-box">
-                          <span class="title-text">{{ $t("orderCom.orderPiStr") }}：</span>{{ item?.piNo || '' }}
-                        </div>
+                        <div class="top-box"><span class="title-text">PI.No：</span>{{ item?.piNo || '' }}</div>
                       </el-col>
                       <el-col :span="12">
-                        <div class="top-box">
-                          <span class="title-text">{{ $t("orderCom.afterSaleIdStr") }}：</span>{{ item?.id || '' }}
-                        </div>
+                        <div class="top-box"><span class="title-text">After-sale.No：</span>{{ item?.id || '' }}</div>
                       </el-col>
                     </el-row>
                   </div>
@@ -236,7 +232,7 @@
                   <el-row :gutter="0" v-if="item?.receiptFileUrl">
                     <el-col :span="24">
                       <div class="order-detail-info-item">
-                        <h3>{{ $t('orderCom.bankReceiptStr') }}</h3>
+                        <h3>Bank Receipt</h3>
                         <div class="file-info-item">
                           <div
                             class="file-item"
@@ -286,7 +282,7 @@
                   @oversize="fnFileOversize"
                 >
                   <div class="transition-3 btn-item">
-                    <el-icon><Plus /></el-icon>{{ $t("common.bankReceiptStr") }}
+                    <el-icon><Plus /></el-icon>Bank Receipt
                   </div>
                 </van-uploader>
               </div>

@@ -58,14 +58,17 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 // 注销
 const fnLogOut = () => {
   Dialog.confirm({
     className: 'com-logout-dialog',
-    title: t('common.logoutTitleText'),
-    message: t('common.logoutHint'),
-    confirmButtonText: t('common.logoutConfirmBtnText'),
-    cancelButtonText: t('common.logoutCancelBtnText'),
+    title: proxy?.$commonTitObj?.common?.logoutTitleText || '',
+    message: proxy?.$commonTitObj?.common?.logoutContText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.logoutConfirmText || '',
+    cancelButtonText: proxy?.$commonTitObj?.common?.logoutCancelText || '',
   }).then(() => {
     userStore.logout();
     router.push('/index');

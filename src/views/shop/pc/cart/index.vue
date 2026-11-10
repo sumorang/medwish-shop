@@ -79,7 +79,7 @@
                               {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
                             </div>
                             <div class="text-uniline save">
-                              {{ $t("common.saveFooterStr") }}:
+                              Save:
                               <span class="notranslate">
                                 {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
                               </span>
@@ -126,23 +126,19 @@
           </div>
           <div class="shopping-no-box" v-else>
             <img src="@/assets/images/cart_icon_empty@2x.png" />
-            <p>{{ $t('common.nolistText') }}</p>
+            <p>{{ proxy?.$commonTitObj?.common?.nolistText || '' }}</p>
           </div>
         </div>
       </el-scrollbar>
     </div>
     <div class="cart-btn-box">
       <div class="price-all-item-all">
-        <span>{{ $t('orderCom.grandTotalStr') }}:</span>
+        <span>Grand Total:</span>
         <span class="money notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
       </div>
       <div class="clearfix btn-box">
-        <div class="transition-3 com-btn-item plain" @click="router.push('/cart'); emit('fnDropdownCartShow')">
-          {{ $t('common.viewCartStr') }}
-        </div>
-        <div :style="loading ? 'cursor: no-drop;' : ''" class="transition-3 com-btn-item" @click="() => { if(!loading) fnSubmit(); }">
-          {{ $t('common.checkOutStr') }}
-        </div>
+        <div class="transition-3 com-btn-item plain" @click="router.push('/cart'); emit('fnDropdownCartShow')">View Cart</div>
+        <div :style="loading ? 'cursor: no-drop;' : ''" class="transition-3 com-btn-item" @click="() => { if(!loading) fnSubmit(); }">Check Out</div>
       </div>
     </div>
   </div>
@@ -273,7 +269,7 @@
                         {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
                       </div>
                       <div class="text-uniline save notranslate">
-                        {{ $t("common.saveFooterStr") }}:
+                        Save:
                         {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
                       </div>
                     </div>
@@ -292,11 +288,11 @@
             <div class="footer-right">
               <div class="price-box">
                 <div class="text-uniline">
-                  <span>{{ $t('common.totalFooterStr') }}:</span>
+                  <span>Total:</span>
                   <span class="price notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
                 </div>
                 <div class="text-uniline save">
-                  {{ $t('common.saveFooterStr') }}:
+                  Save:
                   <span class="notranslate">{{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}</span>
                 </div>
               </div>
@@ -305,7 +301,7 @@
         </div>
         <div class="shopping-no-box" v-else>
           <img src="@/assets/images/cart_icon_empty@2x.png" />
-          <p>{{ $t('common.nolistText') }}</p>
+          <p>{{ proxy?.$commonTitObj?.common?.nolistText || '' }}</p>
         </div>
         <div class="back-btn-box">
           <div class="back-btn-item" @click="router.push('/index')">Back to shopping</div>

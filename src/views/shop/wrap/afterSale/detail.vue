@@ -108,7 +108,7 @@
                 The fee will be calculated and displayed within 12 hours.
               </div>
               <div class="after-sale-box" style="padding-left: 0;padding-right: 0;" v-if="receiptFileUrlArr && receiptFileUrlArr?.length > 0">
-                <div class="title-box">{{ $t('orderCom.bankReceiptStr') }}</div>
+                <div class="title-box">Bank Receipt</div>
                 <div class="detail-item-box">
                   <van-uploader v-model="receiptFileUrlArr" multiple :readonly="true" :deletable="false" />
                 </div>
@@ -129,7 +129,7 @@
           <!-- 支付 -->
           <div class="btn-div">
             <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnDialogPay(detailObj)">
-              {{ $t('common.payNowStr') }}
+              Pay Now
             </van-button>
           </div>
           <!-- 上传水单 -->
@@ -145,7 +145,7 @@
               @oversize="fnFileOversize"
             >
               <van-button class="com-van-btn round-four" style="width: calc(100vw - 0.42rem);" type="primary" size="normal" icon="plus">
-                {{ $t("common.bankReceiptStr") }}
+                Bank Receipt
               </van-button>
             </van-uploader>
           </div>

@@ -31,7 +31,7 @@
         size="normal"
         @click="router.push({ path: '/order' })"
       >
-        {{ $t("common.viewOrderStr") }}
+        view Order
       </van-button>
       <van-button
         v-else
@@ -41,7 +41,7 @@
         size="normal"
         @click="router.push({ path: '/confirm', query: { id: route?.query?.id } })"
       >
-        {{ $t("common.viewOrderStr") }}
+        view Order
       </van-button>
       <van-button
         class="com-van-btn round-four"
@@ -51,7 +51,7 @@
         plain
         @click="router.push('/index')"
       >
-        {{ $t("common.homeStr") }}
+        Home
       </van-button>
     </div>
   </div>

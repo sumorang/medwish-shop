@@ -1,12 +1,12 @@
 <template>
   <div class="com-list" v-if="listArr && listArr.length > 0">
-    <van-pull-refresh v-model="refreshing" :loosing-text="$t('common.pageLoosingText')" @refresh="fnRefresh">
+    <van-pull-refresh v-model="refreshing" :loosing-text="proxy?.$commonTitObj?.common?.pageLoosingText || ''" @refresh="fnRefresh">
       <van-list
         v-model:loading="loading"
         :finished="finished"
-        :finished-text="$t('common.pageFinishedText')"
-        :loading-text="$t('common.pageLoadingText')"
-        :error-text="$t('common.pageErrorText')"
+        :finished-text="proxy?.$commonTitObj?.common?.pageFinishedText || ''"
+        :loading-text="proxy?.$commonTitObj?.common?.pageLoadingText || ''"
+        :error-text="proxy?.$commonTitObj?.common?.pageErrorText || ''"
         @load="fnLoad"
         :offset="10"
         :immediate-check="false"
@@ -37,7 +37,7 @@
     <div class="img">
       <img src="@/assets/images/orderImg.png" alt="" />
     </div>
-    <div class="text-box">{{ $t('common.nolistText') }}</div>
+    <div class="text-box">{{ proxy?.$commonTitObj?.common?.nolistText || '' }}</div>
   </div>
 </template>
 

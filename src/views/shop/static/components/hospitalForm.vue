@@ -83,7 +83,7 @@
             size="normal"
             @click.prevent="fnSave"
           >
-            {{ $t("common.saveStr") }}
+            {{ proxy?.$commonTitObj?.common?.saveText || '' }}
           </van-button>
         </div>
       </el-form>

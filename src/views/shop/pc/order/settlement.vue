@@ -25,9 +25,7 @@
         </div>
         <!-- 产品 -->
         <div class="settlement-li-item">
-          <div class="settlement-title">
-            {{ $t("orderCom.productListTitStr") }}
-          </div>
+          <div class="settlement-title">Order Detail</div>
           <div class="order-list-box">
             <div class="cart-del-btn">
               <span @click="productList.reverse()">Reverse</span>
@@ -109,7 +107,7 @@
         </div>
         <!-- 运输 -->
         <div class="settlement-li-item">
-          <div class="settlement-title">{{ $t('orderCom.shippingTitStr') }}</div>
+          <div class="settlement-title">Shipping Term</div>
           <div class="delivery-way-box">
             <div
               class="delivery-way-item"
@@ -129,7 +127,7 @@
         </div>
         <!-- 支付 -->
         <div class="settlement-li-item">
-          <div class="settlement-title">{{ $t('orderCom.paymentTitStr') }}</div>
+          <div class="settlement-title">Payment Methods</div>
           <div class="payment-box">
             <van-radio-group v-model="payType">
               <div

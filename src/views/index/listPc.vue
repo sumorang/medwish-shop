@@ -56,7 +56,7 @@
     <div class="img">
       <img src="@/assets/images/wishlistImg.png" alt="" />
     </div>
-    <div class="text-box" v-if="collectFlag">{{ $t('common.nolistText') }}</div>
+    <div class="text-box" v-if="collectFlag">{{ proxy?.$commonTitObj?.common?.nolistText || '' }}</div>
   </div>
 </template>
 

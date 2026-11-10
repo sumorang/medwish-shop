@@ -1,12 +1,12 @@
 <template>
   <div class="com-list" v-if="listArr && listArr.length > 0">
-    <van-pull-refresh v-model="refreshing" :loosing-text="$t('common.pageLoosingText')" @refresh="fnRefresh">
+    <van-pull-refresh v-model="refreshing" :loosing-text="proxy?.$commonTitObj?.common?.pageLoosingText || ''" @refresh="fnRefresh">
       <van-list
         v-model:loading="loading"
         :finished="finished"
-        :finished-text="$t('common.pageFinishedText')"
-        :loading-text="$t('common.pageLoadingText')"
-        :error-text="$t('common.pageErrorText')"
+        :finished-text="proxy?.$commonTitObj?.common?.pageFinishedText || ''"
+        :loading-text="proxy?.$commonTitObj?.common?.pageLoadingText || ''"
+        :error-text="proxy?.$commonTitObj?.common?.pageErrorText || ''"
         @load="fnLoad"
         :offset="10"
         :immediate-check="false"
@@ -47,6 +47,13 @@ export default {
         pageSize: 10000,
       },
       total: 0,
+    };
+  },
+  setup() {
+    const instance = getCurrentInstance();
+    const proxy = instance.proxy;
+    return {
+      proxy,
     };
   },
   created() {

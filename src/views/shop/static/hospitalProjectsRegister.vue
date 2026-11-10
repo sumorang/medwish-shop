@@ -104,7 +104,7 @@
             size="large"
             @click="router.push('/hospital-projects-register-form')"
           >
-            {{ $t('common.contactUsStr') }}
+            Contact Us
           </van-button>
         </div>
       </div>
@@ -199,7 +199,7 @@
             size="large"
             @click="router.push('/hospital-projects-register-form')"
           >
-            {{ $t('common.contactUsStr') }}
+            Contact Us
           </van-button>
         </div>
       </div>
@@ -218,7 +218,7 @@
             size="large"
             @click="router.push('/hospital-projects-register-form')"
           >
-            {{ $t('common.contactUsStr') }}
+            Contact Us
           </van-button>
         </div>
       </div>

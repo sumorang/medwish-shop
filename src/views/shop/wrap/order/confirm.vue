@@ -7,7 +7,7 @@
           <el-row :gutter="0">
             <el-col :span="24">
               <div class="cursor confirm-item across">
-                <h3>{{ $t('orderCom.orderIdStr') }}</h3>
+                <h3>Order.No</h3>
                 <p v-if="productObj?.orderCode" @click="copyText(productObj?.orderCode)">
                   {{ productObj?.orderCode || '' }}
                   <el-icon style="margin-left: 5px;transform: translateY(2px);"><DocumentCopy /></el-icon>
@@ -16,13 +16,13 @@
             </el-col>
             <el-col :span="24">
               <div class="cursor confirm-item across">
-                <h3>{{ $t('orderCom.createTimeStr') }}</h3>
+                <h3>Delivery Time</h3>
                 <p>{{ productObj?.createTime }}</p>
               </div>
             </el-col>
             <el-col :span="24">
               <div class="cursor confirm-item across">
-                <h3>{{ $t('orderCom.orderStatusStr') }}</h3>
+                <h3>Status</h3>
                 <p>{{ proxy?.selectDictLabel(shop_order_status, productObj?.status) }}</p>
               </div>
             </el-col>
@@ -52,7 +52,7 @@
             </el-col>
             <el-col :span="24">
               <div class="cursor confirm-item across">
-                <h3>{{ $t('orderCom.shippingTitStr') }}</h3>
+                <h3>Shipping Term</h3>
                 <p>{{ productObj?.dvyTypeLabel }}</p>
               </div>
             </el-col>
@@ -64,7 +64,7 @@
             </el-col>
             <el-col :span="24">
               <div class="cursor confirm-item across">
-                <h3>{{ $t('orderCom.paymentTitStr') }}</h3>
+                <h3>Payment Methods</h3>
                 <p @click.stop="dialogBankVisible = true">
                   {{ productObj?.payTypeLabel || '-' }}
                   <van-icon name="arrow" />
@@ -74,7 +74,7 @@
             <!-- 之前物流不显示 -->
             <!-- <el-col :span="24" v-if="productObj?.materialFlowObj?.abcd2">
               <div class="cursor confirm-item across">
-                <h3>{{ $t('orderCom.materialFlowStr') }}</h3>
+                <h3>Tracking Number</h3>
                 <p @click.stop="dialogMaterialFlowVisible = true">
                   {{ productObj?.materialFlowObj?.abcd2 || '-' }}
                   <van-icon name="arrow" />
@@ -83,7 +83,7 @@
             </el-col> -->
             <el-col :span="24">
               <div class="cursor confirm-item across">
-                <h3>{{ $t('orderCom.grandTotalStr') }}</h3>
+                <h3>Grand Total</h3>
                 <p
                   class="notranslate"
                   @click.stop="() => { pricePopupShow = true; copyText(((parseFloat(productObj?.realTotalPrice) || 0) / 100).toFixed(2)) }"
@@ -96,7 +96,7 @@
             </el-col>
             <el-col :span="24" v-if="productObj?.receiptFileUrl">
               <div class="cursor confirm-item" style="text-align: left;">
-                <h3>{{ $t('orderCom.bankReceiptStr') }}</h3>
+                <h3>Bank Receipt</h3>
                 <div class="file-info-item">
                   <div
                     class="file-item"
@@ -182,7 +182,7 @@
         </div>
 
         <div class="confirm-box" style="padding-left: 0.2rem; padding-right: 0.2rem;">
-          <div class="common-title">{{ $t('orderCom.productListTitStr') }}</div>
+          <div class="common-title">Order Detail</div>
           <div class="product">
             <div class="product-li" v-for="item in productList" :key="item.orderItemId" @click="fnProductDetailClick(item)">
               <div class="img">
@@ -221,43 +221,39 @@
               @oversize="fnFileOversize"
             >
               <van-button class="com-van-btn round-four" style="width: calc(100vw - 0.42rem);" type="primary" size="normal" icon="plus">
-                {{ $t("common.bankReceiptStr") }}
+                Bank Receipt
               </van-button>
             </van-uploader>
           </div>
           <!-- 只要未支付状态并且支付方式为paypal的4、7、10都可以在线支付 -->
           <div class="btn-div" v-if="productObj?.status == 1 && (productObj?.payType == 4 || productObj?.payType == 7)">
-            <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnPay">
-              {{ $t('common.payNowStr') }}
-            </van-button>
+            <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnPay"> Pay Now </van-button>
           </div>
           <div class="btn-div" v-if="productObj?.status == 1 && productObj?.isPayed != 1 && productObj?.payType == 10">
-            <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnPay">
-              {{ $t('common.payNowStr') }}
-            </van-button>
+            <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnPay"> Pay Now </van-button>
           </div>
           <!-- 只要未支付状态并且支付方式为paypal的8都可以本地在线支付 -->
           <div class="btn-div" v-if="productObj?.status == 1 && productObj?.payType == 8">
             <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnPayLocalCurrency">
-              {{ $t('common.payNowStr') }}
+              Pay Now
             </van-button>
           </div>
           <!-- 只要未支付状态并且支付方式为paypal的9都可以信用卡在线支付，exPayWay不为空 -->
           <div class="btn-div" v-if="productObj?.status == 1 && productObj?.payType == 9">
             <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnPayCreditCard">
-              {{ $t('common.payNowStr') }}
+              Pay Now
             </van-button>
           </div>
           <!-- 只要状态为7，提示运费 -->
           <div class="btn-div" v-if="productObj?.status == 7">
             <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.prevent="fnPayShipping">
-              {{ $t('common.payNowStr') }}
+              Pay Now
             </van-button>
           </div>
           <!-- 售后 -->
           <div class="btn-div" v-if="productObj?.status == 5">
             <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnDialogAfterSale(productObj)">
-              {{ $t('common.applyAfterSaleStr') }}
+              apply after-sale
             </van-button>
           </div>
           <!-- 物流 -->
@@ -284,13 +280,13 @@
               size="normal"
               @click.stop="fnConfirmDelivery(productObj?.orderId)"
             >
-              {{ $t('common.confirmDeliveryStr') }}
+              Confirm Delivery
             </van-button>
           </div>
           <!-- 再来一单 -->
           <div class="btn-div">
             <van-button @click.stop="fnDialogCart(productObj)" class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal">
-              {{ $t('common.rebuyStr') }}
+              Rebuy
             </van-button>
           </div>
           <div class="btn-div">
@@ -304,12 +300,12 @@
                 fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue)
               }"
             >
-              {{ $t('common.customerServiceStr') }}
+              Customer Service
             </van-button>
           </div>
           <div class="btn-div">
             <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnDownload">
-              {{ $t('common.downloadStr') }}
+              Download
             </van-button>
           </div>
         </div>
@@ -324,19 +320,19 @@
         <el-row :gutter="0">
           <el-col :span="24">
             <div class="cursor confirm-item across">
-              <h3>{{ $t('orderCom.partsPriceStr') }}</h3>
+              <h3>Parts Price</h3>
               <p class="notranslate">{{ proxy?.fnComCurrency(productObj?.totalSelectionPrice || 0).divide(100).format() }}</p>
             </div>
           </el-col>
           <el-col :span="24">
             <div class="cursor confirm-item across">
-              <h3>{{ $t('orderCom.subtotalStr') }}</h3>
+              <h3>Subtotal</h3>
               <p class="notranslate">{{ proxy?.fnComCurrency(productObj?.subtotal || 0).divide(100).format() }}</p>
             </div>
           </el-col>
           <el-col :span="24">
             <div class="cursor confirm-item across">
-              <h3>{{ $t('orderCom.shippingStr') }}</h3>
+              <h3>Shipping</h3>
               <p v-if="productObj?.status == 7">{{ productObj?.deliveryWayObj?.shipping || '-' }}</p>
               <p class="notranslate" v-else>{{ proxy?.fnComCurrency(productObj?.shipping || 0).divide(100).format() }}</p>
             </div>
@@ -387,7 +383,7 @@
           </template>
           <el-col :span="24">
             <div class="cursor confirm-item across">
-              <h3>{{ $t('orderCom.grandTotalStr') }}</h3>
+              <h3>Grand Total</h3>
               <p class="notranslate" @click="copyText(((parseFloat(productObj?.realTotalPrice) || 0) / 100).toFixed(2))">
                 {{ proxy?.fnComCurrency(productObj?.realTotalPrice || 0).divide(100).format() }}
                 <el-icon style="margin-left: 5px;transform: translateY(2px);"><DocumentCopy /></el-icon>
@@ -414,7 +410,7 @@
     <BankInfoView popupTitle="Bank Information" @fnCloseDialog="dialogBankVisible = false"></BankInfoView>
   </van-popup>
   <!-- 物流信息 - 伪弹框 -->
-  <!-- :popupTitle="`${ $t("orderCom.materialFlowStr") }`" -->
+  <!-- popupTitle="Tracking Number" -->
   <van-popup v-model:show="dialogMaterialFlowVisible" round position="bottom" :safe-area-inset-bottom="true">
     <MaterialFlowView :activitiesObj="productObj?.materialFlowObj || {}" @fnCloseDialog="dialogMaterialFlowVisible = false"></MaterialFlowView>
   </van-popup>
