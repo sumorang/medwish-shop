@@ -1,6 +1,6 @@
 <template>
   <!-- 面包屑内容 - 都是默认情况 -->
-  <BreadcrumbView pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
+  <BreadcrumbView v-if="productDetailObj?.productTypes" pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
   <!-- 产品详情 -->
   <div class="article product-detail">
     <template v-if="productShowFlag == 'true'">

@@ -460,8 +460,6 @@ export const commonTitObj = {
     cancelBtnText: 'Cancel',
     closeBtnText: 'Close'
   },
-  // 插件公共
-  actionCancelBtnText: 'Close',
   // 首页
   indexMoreText: 'More',
   //
