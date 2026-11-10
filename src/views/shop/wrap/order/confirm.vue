@@ -404,7 +404,7 @@
       </div>
       <div class="btn-box com-price-popup-btn">
         <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click="pricePopupShow = false">
-          {{ proxy?.$commonTitObj?.common?.confirmBtnText || '' }}
+          {{ proxy?.$commonTitObj?.common?.confirmText || '' }}
         </van-button>
       </div>
     </div>
@@ -550,7 +550,7 @@ const fnPay = () => {
   Dialog.confirm({
     title: ' ',
     message: t('orderConfirm.payHint'),
-    confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: t('common.dialogCancelBtnText'),
   }).then(async () => {
     // 支付接口
@@ -620,7 +620,7 @@ const fnPayLocalCurrency = () => {
   Dialog.confirm({
     title: ' ',
     message: t('orderConfirm.payHint'),
-    confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: t('common.dialogCancelBtnText'),
   }).then(async () => {
     window.open('https://www.xtransfer.com/cashier/purchase-order/@mylink/80da579cd614435b9e9c6a0105ebd6cc');
@@ -648,7 +648,7 @@ const fnPayCreditCard = () => {
   Dialog.confirm({
     title: ' ',
     message: t('orderConfirm.payHint'),
-    confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: t('common.dialogCancelBtnText'),
   }).then(async () => {
     window.open(productObj.value?.exPayWay);

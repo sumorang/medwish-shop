@@ -67,6 +67,13 @@ export default {
       total: 0,
     };
   },
+  setup() {
+    const instance = getCurrentInstance();
+    const proxy = instance.proxy;
+    return {
+      proxy,
+    };
+  },
   created() {
     this.fnInit();
   },
@@ -147,7 +154,7 @@ export default {
       this.$dialog.confirm({
         title: ' ',
         message: this.$t('orderConfirm.payHint'),
-        confirmButtonText: this.proxy?.$commonTitObj?.common?.confirmBtnText || '',
+        confirmButtonText: this.proxy?.$commonTitObj?.common?.confirmText || '',
         cancelButtonText: this.$t('common.dialogCancelBtnText'),
       }).then(async () => {
         // 支付接口

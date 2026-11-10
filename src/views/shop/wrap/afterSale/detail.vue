@@ -233,7 +233,7 @@ const fnDialogFeeConfirm = async(item: any) => {
   Dialog.confirm({
     title: ' ',
     message: 'Please confirm the cost.',
-    confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: t('common.dialogCancelBtnText'),
   }).then(async () => {
     await afterSaledit({ id: item?.id, fwStart: '2' }).then(res => {

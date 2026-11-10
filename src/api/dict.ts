@@ -456,12 +456,12 @@ export const commonTitObj = {
     passwordHint: 'Two different passwords',
     formSuccessHint: 'successfully submitted',
     //
-    confirmBtnText: 'Confirm',
-    cancelBtnText: 'Cancel',
-    closeBtnText: 'Close'
+    confirmText: 'Confirm',
+    cancelText: 'Cancel',
+    closeText: 'Close'
   },
   // 首页
   indexMoreText: 'More',
   //
-  quotationStr: 'Get Quotation'
+  quotationText: 'Get Quotation'
 };

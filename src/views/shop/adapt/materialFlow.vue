@@ -8,7 +8,7 @@
     </div>
     <div class="btn-box com-price-popup-btn">
       <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click="dialogStore?.closeDialog">
-        {{ proxy?.$commonTitObj?.common?.confirmBtnText || '' }}
+        {{ proxy?.$commonTitObj?.common?.confirmText || '' }}
       </van-button>
     </div>
   </div> -->
@@ -54,7 +54,7 @@
     </div>
     <div class="btn-box com-price-popup-btn">
       <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click="emit('fnCloseDialog')">
-        {{ proxy?.$commonTitObj?.common?.confirmBtnText || '' }}
+        {{ proxy?.$commonTitObj?.common?.confirmText || '' }}
       </van-button>
     </div>
   </div>

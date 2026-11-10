@@ -81,7 +81,7 @@
                 </div>
                 <div class="btn-box quotation-btn-box" v-else>
                   <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click.stop="fnQuotation(item)">
-                    {{ $t("common.quotationStr") }}
+                    {{ proxy?.$commonTitObj?.quotationText }}
                   </van-button>
                 </div>
               </div>
@@ -172,8 +172,8 @@ export default {
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
-    const instance = getCurrentInstance();
     const { fnProductDetailClick } = useProductDetailClick();
+    const instance = getCurrentInstance();
     const proxy = instance.proxy;
     return {
       t,
@@ -423,7 +423,7 @@ export default {
     },
     fnQuotation(item) {
       this.dialogStore.openDialog({
-        title: this.t("quotation.titleStr"),
+        title: this.proxy?.$commonTitObj?.quotationText,
         class: "com-dialog-box com-dialog-title com-dialog-pull",
         router: "quotationView",
         width: "500px",

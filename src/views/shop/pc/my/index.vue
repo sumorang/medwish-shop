@@ -41,7 +41,7 @@
               </div>
               <div class="btn quotation-btn-box" v-else>
                 <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click.stop="fnQuotation(item)">
-                  {{ $t("common.quotationStr") }}
+                  {{ proxy?.$commonTitObj?.quotationText }}
                 </van-button>
               </div>
             </div>
@@ -175,7 +175,7 @@ const fnCollectFlagChange = async (id) => {
 //quotation
 const fnQuotation = (item: any) => {
   dialogStore.openDialog({
-    title: t("quotation.titleStr"),
+    title: proxy?.$commonTitObj?.quotationText,
     class: "com-dialog-box com-dialog-title com-dialog-pull",
     router: "quotationView",
     width: "500px",

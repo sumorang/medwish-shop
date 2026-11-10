@@ -108,6 +108,8 @@ export default {
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
     const { fnProductDetailClick } = useProductDetailClick();
+    const instance = getCurrentInstance();
+    const proxy = instance.proxy;
     return {
       swiperActivityTopKeyModules: [Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y, Grid],
       t,
@@ -115,6 +117,7 @@ export default {
       userStore,
       dialogStore,
       fnProductDetailClick,
+      proxy,
     };
   },
   watch: {
@@ -154,7 +157,7 @@ export default {
     },
     fnQuotation(item) {
       this.dialogStore.openDialog({
-        title: this.t("quotation.titleStr"), // 对话框标题
+        title: this.proxy?.$commonTitObj?.quotationText, // 对话框标题
         class: "com-dialog-box com-dialog-title com-dialog-pull", // 对话框样式类
         router: "quotationView", // 路由名称
         width: "500px", // 对话框宽度

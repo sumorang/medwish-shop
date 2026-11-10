@@ -53,7 +53,7 @@
                 </div>
                 <div class="btn-box quotation-btn-box" v-else>
                   <van-button class="com-van-btn" round style="width: 100%;" type="primary" size="small" @click.stop="fnQuotation(item)">
-                    {{ $t("common.quotationStr") }}
+                    {{ proxy?.$commonTitObj?.quotationText }}
                   </van-button>
                 </div>
               </div>
@@ -380,7 +380,7 @@ export default {
     // 打开报价弹窗
     fnQuotation(item) {
       this.dialogStore.openDialog({
-        title: this.t("quotation.titleStr"), // 弹窗标题（国际化）
+        title: this.proxy?.$commonTitObj?.quotationText, // 弹窗标题（国际化）
         class: "com-dialog-box com-dialog-title com-dialog-pull", // 弹窗样式
         router: "quotationView", // 弹窗路由
         width: "500px", // 弹窗宽度

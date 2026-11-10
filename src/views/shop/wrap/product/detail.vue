@@ -187,7 +187,7 @@
             <van-popup v-model:show="showSelectionPicker" :key="showSelectionKey" position="bottom">
               <!-- :columns-field-names="{ text: 'selectionValue'  }" -->
               <van-picker
-                :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
+                :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
                 :cancel-button-text="$t('common.pickerCancelBtnText')"
                 :columns="[ { selectionValue: 'Without' }, ...(showSelectionObj?.productSelectionVoList || []) ]"
                 @confirm="onSelectionConfirm"
@@ -564,7 +564,7 @@
     </div>
     <div class="btn-box footer quotation-box" v-else-if="userStore?.token">
       <van-button class="com-van-btn round-four" style="width: 100%;" type="primary" size="normal" @click.stop="fnQuotation(productDetailObj)">
-        {{ $t("common.quotationStr") }}
+        {{ proxy?.$commonTitObj?.quotationText }}
       </van-button>
     </div>
     <div class="btn-box footer quotation-box" v-else>
@@ -585,7 +585,7 @@
         plain
         @click.stop="fnQuotation(productDetailObj)"
       >
-        {{ $t("common.quotationStr") }}
+        {{ proxy?.$commonTitObj?.quotationText }}
       </van-button>
     </div>
   </template>
@@ -849,7 +849,7 @@ watch(route, (val: any) => {
 //quotation
 const fnQuotation = (item: any) => {
   dialogStore.openDialog({
-    title: t("quotation.titleStr"),
+    title: proxy?.$commonTitObj?.quotationText,
     class: "com-dialog-box com-dialog-title com-dialog-pull",
     router: "quotationView",
     width: "500px",

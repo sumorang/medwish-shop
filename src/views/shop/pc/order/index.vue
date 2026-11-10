@@ -646,7 +646,7 @@ const fnPay = (item: any) => {
   Dialog.confirm({
     title: ' ',
     message: t('orderConfirm.payHint'),
-    confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: t('common.dialogCancelBtnText'),
   }).then(async () => {
     // 支付接口
@@ -716,7 +716,7 @@ const fnPayLocalCurrency = (item: any) => {
   Dialog.confirm({
     title: ' ',
     message: t('orderConfirm.payHint'),
-    confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: t('common.dialogCancelBtnText'),
   }).then(async () => {
     window.open('https://www.xtransfer.com/cashier/purchase-order/@mylink/80da579cd614435b9e9c6a0105ebd6cc');
@@ -744,7 +744,7 @@ const fnPayCreditCard = (item: any) => {
   Dialog.confirm({
     title: ' ',
     message: t('orderConfirm.payHint'),
-    confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+    confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
     cancelButtonText: t('common.dialogCancelBtnText'),
   }).then(async () => {
     window.open(item?.exPayWay);

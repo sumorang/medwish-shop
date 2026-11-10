@@ -51,7 +51,7 @@
               :size="appStore.winW > $winW ? 'small' : 'mini'"
               @click.stop="fnQuotation(item)"
             >
-              {{ $t("common.quotationStr") }}
+              {{ proxy?.$commonTitObj?.quotationText }}
             </van-button>
           </div>
         </div>
@@ -109,6 +109,8 @@ export default {
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
     const { fnProductDetailClick } = useProductDetailClick();
+    const instance = getCurrentInstance();
+    const proxy = instance.proxy;
     return {
       swiperActivityTopKeyModules: [Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y, Grid],
       t,
@@ -116,6 +118,7 @@ export default {
       userStore,
       dialogStore,
       fnProductDetailClick,
+      proxy,
     };
   },
   watch: {
@@ -129,7 +132,7 @@ export default {
   methods: {
     fnQuotation(item) {
       this.dialogStore.openDialog({
-        title: this.t("quotation.titleStr"),
+        title: this.proxy?.$commonTitObj?.quotationText,
         class: "com-dialog-box com-dialog-title com-dialog-pull",
         router: "quotationView",
         width: "500px",

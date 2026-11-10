@@ -663,7 +663,7 @@ const fnCartDel = async () => {
       className: 'com-logout-dialog',
       title: t('cart.titleNavStr'),
       message: t('cart.delPopupStr'),
-      confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+      confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: t('common.dialogCancelBtnText'),
     }).then(async () => {
       await deleteShoppingCart(ids);
@@ -692,7 +692,7 @@ const fnPocketDel = async (item: any) => {
       className: 'com-logout-dialog z-index-9999',
       title: t('cart.titleNavStr'),
       message: t('cart.delPopupStr'),
-      confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+      confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: t('common.dialogCancelBtnText'),
     }).then(async () => {
       await listpocketDel(item?.pocketId);
@@ -711,7 +711,7 @@ const fnPocketDefault = async (item: any) => {
       className: 'com-logout-dialog z-index-9999',
       title: t('cart.titleNavStr'),
       message: 'Set as Active Pocket ',
-      confirmButtonText: proxy?.$commonTitObj?.common?.confirmBtnText || '',
+      confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
       cancelButtonText: t('common.dialogCancelBtnText'),
     }).then(async () => {
       await listpocketDefault({ pocketId: item?.pocketId });

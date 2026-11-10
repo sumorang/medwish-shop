@@ -82,7 +82,7 @@
         />
         <van-popup v-model:show="showRolesPicker" position="bottom">
           <van-picker
-            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="rolesList"
             :columns-field-names="{ text: 'name' }"
@@ -103,7 +103,7 @@
         />
         <van-popup v-model:show="showProductPicker" position="bottom">
           <van-picker
-            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="productList"
             :columns-field-names="{ text: 'name' }"
@@ -124,7 +124,7 @@
         />
         <van-popup v-model:show="showIncomePicker" position="bottom">
           <van-picker
-            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="incomeList"
             :columns-field-names="{ text: 'name' }"
@@ -145,7 +145,7 @@
         />
         <van-popup v-model:show="showEntrancePicker" position="bottom">
           <van-picker
-            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="entranceList"
             :columns-field-names="{ text: 'name' }"
@@ -166,7 +166,7 @@
         />
         <van-popup v-model:show="showServePicker" position="bottom">
           <van-picker
-            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="serveList"
             :columns-field-names="{ text: 'name' }"
@@ -195,7 +195,7 @@
         />
         <van-popup v-model:show="showPromptPicker" position="bottom">
           <van-picker
-            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
+            :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
             :cancel-button-text="$t('common.pickerCancelBtnText')"
             :columns="promptList"
             :columns-field-names="{ text: 'name' }"

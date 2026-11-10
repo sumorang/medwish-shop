@@ -121,8 +121,8 @@
           />
           <van-popup v-model:show="showIdentityTypePicker" position="bottom">
             <van-picker
-              :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
-              :cancel-button-text="proxy?.$commonTitObj?.common?.cancelBtnText|| ''"
+              :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
+              :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
               :columns="shop_identity_type"
               :columns-field-names="{ text: 'label' }"
               @confirm="onIdentityTypeConfirm"
@@ -171,8 +171,8 @@
         <div class="search-btn" @click="onNationSearch(nationSearchVal)">{{ $t('search.searchBtnStr') }}</div>
       </div>
       <van-picker
-        :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
-        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelBtnText|| ''"
+        :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCompanyConfirm"
@@ -188,8 +188,8 @@
         <div class="search-btn" @click="onNationPhoneSearch(nationPhoneSearchVal)">{{ $t('search.searchBtnStr') }}</div>
       </div>
       <van-picker
-        :confirm-button-text="proxy?.$commonTitObj?.common?.confirmBtnText || ''"
-        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelBtnText|| ''"
+        :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationPhoneShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCountryPhonenumberConfirm"

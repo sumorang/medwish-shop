@@ -899,7 +899,7 @@ watch(route, async (val: any) => {
 //quotation
 const fnQuotation = (item: any) => {
   dialogStore.openDialog({
-    title: t("quotation.titleStr"),
+    title: proxy?.$commonTitObj?.quotationText,
     class: "com-dialog-box com-dialog-title com-dialog-pull",
     router: "quotationView",
     width: "500px",
