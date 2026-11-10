@@ -628,7 +628,6 @@
 <script setup lang="ts">
 import moment from "moment";
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
 import { trackProductUploadClick, trackCartAddClick } from '@/utils/track';
 import { fnGetEvaluateList } from '@/api/dict';
@@ -642,7 +641,6 @@ import ProductListView from "../../../index/listPc.vue";
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();

@@ -230,13 +230,11 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import { changeShoppingCartListPP, getProductList } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import EnquiryView from "./enquiry.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
-const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 

@@ -1,4 +1,3 @@
-import i18n from '@/lang/index';
 /**
  * 静态字典
  */

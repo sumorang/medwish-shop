@@ -56,7 +56,6 @@
 <script setup lang="ts">
 import { fnLocalCacheSet, fnLocalCacheGet, fnLocalCacheRemove } from '@/store/index';
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { getCodeImg, getTenantList } from '@/api/login';
 import { authBinding } from '@/api/system/social/auth';
 import { useUserStore } from '@/store/modules/user';
@@ -64,7 +63,6 @@ import { LoginData, TenantVO } from '@/api/types';
 import { HttpStatus } from "@/enums/RespEnum";
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();

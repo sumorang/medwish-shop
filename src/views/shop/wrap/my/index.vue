@@ -143,12 +143,10 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
 import { trackWhatsAppClick } from "@/utils/track";
 import ProductListView from "@/views/index/list.vue";
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();

@@ -37,11 +37,9 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { trackQuotationClick } from '@/utils/track';
 import { quotationSubmit } from '@/api/shop/common';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const dialogStore = useDialogStore();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;

@@ -70,7 +70,6 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { getFlagIconData } from '@/api/shop/flagIcon'
 import { getCodeImg, register, getTenantList } from '@/api/login';
 import { RegisterForm, TenantVO, FlagIconInfo } from '@/api/types';
@@ -78,7 +77,6 @@ import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
 import useDialogComStore from '@/store/modules/dialogCom';
-const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();

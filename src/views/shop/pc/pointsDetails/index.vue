@@ -124,17 +124,10 @@
 </template>
 
 <script setup lang="ts">
-import { Col, Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import { getPointsdetailsList } from '@/api/shop/common';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
 import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
-const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
 

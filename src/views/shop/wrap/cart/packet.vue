@@ -26,13 +26,11 @@
 
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
 import { getShoppingCartList, listpocketDefault, listpocketDel, listpocketAdd, listpocketRebuy } from '@/api/shop/common';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
-const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 

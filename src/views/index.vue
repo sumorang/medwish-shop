@@ -478,8 +478,6 @@
 
 <script setup lang="ts">
 import { Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { useMeta } from 'vue-meta';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
 import ZanshiView from "./index/zanshi.vue";

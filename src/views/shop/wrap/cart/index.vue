@@ -192,15 +192,11 @@
 
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { getCurrentInstance } from 'vue';
 import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
 import { listpocketAdd, listpocketDefault, listpocketDel } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
-import useAppStore from '@/store/modules/app';
-const appStore = useAppStore();
 import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
 import { useProductDetailClick } from '@/composables/useProductDetailPageturns';

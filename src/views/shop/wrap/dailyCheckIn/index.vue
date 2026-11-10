@@ -134,14 +134,10 @@
 <script setup lang="ts">
 import moment from "moment";
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { checkInNow } from '@/api/shop/common';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
 const userStore = useUserStore();
-const route = useRoute();
-const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;

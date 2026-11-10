@@ -162,17 +162,11 @@
 
 <script setup lang="ts">
 import { Toast, Dialog } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { getDicts } from '@/api/system/dict/data';
 import { afterSaleDetail, uploadFile, uploadReceiptAftersale, afterSaledit } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import ServiceSituationView from "./serviceSituation.vue"
-import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();

@@ -389,8 +389,6 @@
 
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { fnFileToBase } from "@/utils/index";
 import { trackWhatsAppClick, trackSearchClick, trackCartAddClick, trackLanguageSwitch } from "@/utils/track";
 import { getSearchProductList, changeShoppingCart, changeCollectProduct, getProductList, uploadFileList } from '@/api/shop/common';

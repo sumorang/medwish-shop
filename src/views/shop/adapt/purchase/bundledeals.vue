@@ -74,8 +74,6 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { trackCartAddClick } from "@/utils/track";
 import { getProductListIndex, changeShoppingCart } from '@/api/shop/common';

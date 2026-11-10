@@ -70,20 +70,14 @@
 </template>
 
 <script setup lang="ts">
-import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
+import { Toast } from "vant";
 import { getCurrentInstance } from 'vue';
 import { copyText } from "@/utils/index";
 import { getShoppingCartList, getShoppingCartShareLink } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
-import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
+
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
-const router = useRouter();
 // 所有购物车list信息
 const countMax = ref(9999999);
 const cartAllList = ref([] as any);

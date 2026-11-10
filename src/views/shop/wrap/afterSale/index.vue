@@ -13,15 +13,9 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
 import { getDicts } from '@/api/system/dict/data';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import OrderList from "./list.vue";
-import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const route = useRoute();
 // tab数据
 const tabActive = ref(route.query?.tabFlag ? (route.query?.tabFlag + '') : 'All');

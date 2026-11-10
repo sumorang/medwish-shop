@@ -344,8 +344,6 @@
 
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { getCurrentInstance } from 'vue';
 import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';

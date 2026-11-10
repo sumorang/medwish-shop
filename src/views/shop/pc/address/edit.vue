@@ -71,7 +71,6 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { getFlagIconData } from '@/api/shop/flagIcon';
 import { editAddress, getDefaultAddress } from '@/api/shop/common';
 import { FlagIconInfo } from '@/api/types';
@@ -79,7 +78,6 @@ import LeftNavView from "@/views/common/pc/leftNav.vue";
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();

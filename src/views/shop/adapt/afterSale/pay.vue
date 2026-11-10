@@ -106,15 +106,9 @@
 
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
 import { afterSaleDetail, afterSaledit, orderPay, uploadFile, uploadReceiptAftersale } from '@/api/shop/common';
 import { fnGetPayObj } from '@/api/dict';
-import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();

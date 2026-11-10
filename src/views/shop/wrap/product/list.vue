@@ -77,7 +77,6 @@ import { fnBaseToFile, compressFileRecursive } from "@/utils/index";
 import { removeEmptyValues } from '@/utils/index';
 import { getProductList, getProductListIndex, changeShoppingCart, getProductListPicSearch } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
-import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -113,15 +112,13 @@ export default {
   },
   setup() {
     const instance = getCurrentInstance();
-    const proxy = instance.proxy;
-    const { t } = useI18n();
+    const proxy = instance.proxy;s
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
     const { fnArrDispose } = useCategoryClick();
     const { fnProductDetailClick } = useProductDetailClick();
     return {
-      t,
       appStore,
       userStore,
       dialogStore,

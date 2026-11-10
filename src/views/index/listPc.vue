@@ -62,8 +62,6 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { getProductList, getCollectFlagProductList, getProductDetailList, changeShoppingCart, getProductListIndex } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import useUserStore from '@/store/modules/user';

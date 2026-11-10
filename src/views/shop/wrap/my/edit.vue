@@ -140,15 +140,11 @@
 <script setup lang="ts">
 import moment from "moment";
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { getFlagIconData } from '@/api/shop/flagIcon'
 import { editUserInfo } from '@/api/shop/common';
 import { FlagIconInfo } from '@/api/types';
 import NavBarView from "@/views/common/wrap/navBar.vue";
-import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
 

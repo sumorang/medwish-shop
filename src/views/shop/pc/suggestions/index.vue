@@ -60,14 +60,9 @@
 <script setup lang="ts">
 import LeftNavView from "@/views/common/pc/leftNav.vue";
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { suggestionsFormSub } from '@/api/shop/common';
-import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
-const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;

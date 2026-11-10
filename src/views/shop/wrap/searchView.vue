@@ -51,8 +51,6 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { trackSearchClick } from '@/utils/track';
 import { fnFileToBase } from "@/utils/index";
 import { uploadFile } from '@/api/shop/common';

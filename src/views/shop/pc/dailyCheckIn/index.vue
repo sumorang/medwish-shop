@@ -193,7 +193,7 @@
                   <div class="rules-box-cont">
                     <div class="rules-li" v-for="(item, index) in rulesList" :key="index">
                       <div class="icon-box">
-                        <div class="font-size-12 font-line-1-3 font-weight-600 flex-normal icon-text">{{ index + 1 }}</div>
+                        <div class="font-size-12 font-line-1-3 font-weight-600 flex-normal icon-text">{{ parseFloat(index + '') + 1 }}</div>
                       </div>
                       <div class="text-box">
                         <h3 class="font-size-12 font-line-1-3 font-weight-600">{{ item?.label || '' }}</h3>
@@ -213,11 +213,9 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
 import { checkInNow, getPointsdetailsList } from '@/api/shop/common';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
 const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();

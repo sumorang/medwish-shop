@@ -419,8 +419,6 @@
 <script setup lang="ts">
 import moment from "moment";
 import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { trackWhatsAppClick } from "@/utils/track";
 import { copyText } from "@/utils/index";
 import { getOrderInfoPay, getOrderInfoPayCreditCard, listsalesorderMaterialFlow, orderPay, orderPayCreditCard, orderDownload, uploadFile, uploadReceipt, confirmDelivery } from '@/api/shop/common';

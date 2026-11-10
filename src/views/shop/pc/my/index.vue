@@ -70,8 +70,6 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { getCollectFlagProductList, changeShoppingCart, changeCollectProduct } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import LeftNavView from "@/views/common/pc/leftNav.vue";
@@ -81,8 +79,6 @@ import useDialogStore from '@/store/modules/dialog';
 const dialogStore = useDialogStore();
 import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 const { fnProductDetailClick } = useProductDetailClick();
-const route = useRoute();
-const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;

@@ -62,11 +62,9 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { getForgotPasswordCode, forgotPassword } from '@/api/shop/common';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
 const userStore = useUserStore();
 const router = useRouter();
 

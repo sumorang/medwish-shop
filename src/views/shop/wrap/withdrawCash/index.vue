@@ -271,18 +271,13 @@
 
 <script lang="ts" setup>
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import moment from "moment";
 import { ref, computed } from 'vue';
 import bankInfoListView from '@/views/shop/adapt/bankList/index.vue';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import { getForgotPasswordCode, listwithdrawalRecordAdd, listwithdrawalRecord, listwithdrawalRecordDetail, uploadFile } from '@/api/shop/common';
-import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import router from '@/router';
-import { file } from 'jszip';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;

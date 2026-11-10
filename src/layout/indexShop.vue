@@ -97,7 +97,6 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { blobValidate } from '@/utils/ruoyi';
 import { trackWhatsAppClick } from '@/utils/track';
 import FileSaver from 'file-saver';
@@ -109,7 +108,6 @@ import FooterView from "./common/footer.vue";
 import FooterWrap from "./common/footerWrap.vue";
 import useAppStore from '@/store/modules/app';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
 const dialogStore = useDialogStore();
 const route = useRoute();

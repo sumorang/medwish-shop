@@ -189,7 +189,6 @@
 <script setup lang="ts">
 import Draggable from 'vuedraggable';
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import { trackSettlementClick } from '@/utils/track';
 import { getFlagIconData } from '@/api/shop/flagIcon';
 import { getOrderInfo, getOrderInfoSubmit, getDefaultAddress } from '@/api/shop/common';
@@ -197,11 +196,8 @@ import { FlagIconInfo } from '@/api/types';
 import { fnGetDeliveryWay, fnGetPriceAll, fnGetMoneyObj, fnGetPayObj } from '@/api/dict';
 import PriceAllView from "@/views/common/priceAll.vue";
 import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const appStore = useAppStore();
-const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();

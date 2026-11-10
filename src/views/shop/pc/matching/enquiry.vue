@@ -91,16 +91,9 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { getFlagIconData } from '@/api/shop/flagIcon'
 import { listenquiryAdd } from '@/api/shop/common';
 import { FlagIconInfo } from '@/api/types';
-import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
-const router = useRouter();
 const emit = defineEmits(['refreshMessageForm']);
 const props = defineProps({
   startObj: {

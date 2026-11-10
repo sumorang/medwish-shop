@@ -62,8 +62,6 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import ProductListView from "@/views/index/list.vue";
 import ProductListPcView from "@/views/index/listPc.vue";
 import { getProductDetail, changeShoppingCart } from '@/api/shop/common';

@@ -16,9 +16,7 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import { uploadFile } from '@/api/shop/common';
-const { t } = useI18n();
 const emit = defineEmits(['update:modelValue']);
 
 const instance = getCurrentInstance() as ComponentInternalInstance;

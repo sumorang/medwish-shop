@@ -69,7 +69,6 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import 'swiper/css/lazy';
 // import 'swiper/css/Direction';
-import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -104,7 +103,6 @@ export default {
     };
   },
   setup() {
-    const { t } = useI18n();
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
@@ -113,7 +111,6 @@ export default {
     const proxy = instance.proxy;
     return {
       swiperActivityTopKeyModules: [Lazy, Autoplay, Navigation, Pagination, Scrollbar, A11y, Grid],
-      t,
       appStore,
       userStore,
       dialogStore,

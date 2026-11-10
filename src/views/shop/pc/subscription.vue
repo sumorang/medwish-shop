@@ -62,13 +62,11 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { FlagIconInfo } from '@/api/types';
 import { getFlagIconData } from '@/api/shop/flagIcon';
 import { subscriptionForm } from '@/api/shop/common';
 import useDialogStore from '@/store/modules/dialog';
 import useDialogComStore from '@/store/modules/dialogCom';
-const { t } = useI18n();
 const dialogStore = useDialogStore();
 const dialogComStore = useDialogComStore();
 

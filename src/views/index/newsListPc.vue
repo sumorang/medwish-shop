@@ -30,14 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import { getNewsList } from '@/api/shop/common';
-import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const router = useRouter();
 const props = defineProps({
   articleType: {

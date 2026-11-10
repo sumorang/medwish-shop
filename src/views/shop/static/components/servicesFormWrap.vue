@@ -215,14 +215,8 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { financingServicesFormSub } from '@/api/shop/common';
 import NavBarView from "@/views/common/wrap/navBar.vue";
-import useAppStore from '@/store/modules/app';
-import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;

@@ -68,17 +68,13 @@
 
 <script setup lang="ts">
 import { Toast, Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
 import { getCurrentInstance } from 'vue';
 import { getShoppingCartShareLinkDetail, getShoppingCartShareLinkAdd } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
 import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
+const userStore = useUserStore();
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
 // 所有购物车list信息

@@ -39,11 +39,9 @@
 
 <script setup lang="ts">
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { getForgotPasswordCode, forgotPassword } from '@/api/shop/common';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const router = useRouter();

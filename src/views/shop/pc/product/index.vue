@@ -187,8 +187,6 @@
 
 <script setup lang="ts">
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import { useMeta } from 'vue-meta';
 import { trackCategoryClick, trackCartAddClick } from "@/utils/track";
 import { fnBaseToFile, compressFileRecursive } from "@/utils/index";

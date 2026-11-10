@@ -371,14 +371,12 @@
 
 <script lang="ts" setup>
 import { Toast } from 'vant';
-import { useI18n } from 'vue-i18n';
 import { ref, computed } from 'vue';
 import { trackWhatsAppClick } from "@/utils/track";
 import bankInfoListView from '@/views/shop/adapt/bankList/index.vue';
 import { getForgotPasswordCode, listwithdrawalRecordAdd, listwithdrawalRecord, listwithdrawalRecordDetail, uploadFile } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
 const appStore = useAppStore();
 const userStore = useUserStore();
 

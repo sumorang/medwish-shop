@@ -47,19 +47,13 @@
 </template>
 
 <script setup lang="ts">
-import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import PointsDetailsListView from "./list.vue";
 import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-import useDialogStore from '@/store/modules/dialog';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
-const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
+
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 // tabs

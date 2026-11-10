@@ -501,8 +501,6 @@
 <script setup lang="ts">
 import moment from 'moment';
 import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import TaocanView from "./taocan.vue";
 import { useTransition } from '@vueuse/core';

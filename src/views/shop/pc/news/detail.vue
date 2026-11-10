@@ -20,17 +20,10 @@
 
 <script setup lang="ts">
 import moment from "moment";
-import { Toast } from "vant";
-import { useI18n } from 'vue-i18n';
 import { useMeta } from 'vue-meta';
 import { removeEmptyValues } from '@/utils/index';
 import blogObj from "@/api/blog.json";
 import { getNewsDetail } from '@/api/shop/common';
-import useUserStore from '@/store/modules/user';
-import useAppStore from '@/store/modules/app';
-const { t } = useI18n();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const route = useRoute();
 const blogData = JSON.parse(JSON.stringify(blogObj));
 // 备用路由

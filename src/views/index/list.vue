@@ -103,7 +103,6 @@
 <script>
 import { getProductList, getCollectFlagProductList, getProductDetailList, changeShoppingCart, getProductListIndex } from '@/api/shop/common';
 import { trackCartAddClick } from '@/utils/track';
-import { useI18n } from 'vue-i18n';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -168,7 +167,6 @@ export default {
     };
   },
   setup() {
-    const { t } = useI18n();
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
@@ -176,7 +174,6 @@ export default {
     const instance = getCurrentInstance();
     const proxy = instance.proxy;
     return {
-      t,
       appStore,
       userStore,
       dialogStore,

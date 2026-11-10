@@ -49,12 +49,8 @@
 
 <script setup lang="ts">
 import { Dialog } from "vant";
-import { useI18n } from 'vue-i18n';
 import NavBarView from "@/views/common/wrap/navBar.vue";
-import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
-const { t } = useI18n();
-const appStore = useAppStore();
 const userStore = useUserStore();
 const router = useRouter();
 
