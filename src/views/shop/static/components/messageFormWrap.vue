@@ -103,7 +103,7 @@
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-        :cancel-button-text="$t('common.pickerCancelBtnText')"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCompanyConfirm"
@@ -120,7 +120,7 @@
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-        :cancel-button-text="$t('common.pickerCancelBtnText')"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationPhoneShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCountryPhonenumberConfirm"

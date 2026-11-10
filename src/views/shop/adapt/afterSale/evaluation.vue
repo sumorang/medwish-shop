@@ -77,7 +77,7 @@ const fnSubmit = async() => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     proxy.mittBus.emit('fnResAftersale');
     dialogStore?.closeDialog();

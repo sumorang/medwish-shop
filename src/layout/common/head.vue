@@ -649,7 +649,7 @@ const fnShopping = (item: any) => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     if(item?.isCartItem == 'N') item.isCartItem = 'Y';
     userStore.fnCartCount(); // 记录购物车数量
@@ -671,7 +671,7 @@ const fnCollect = (item: any) => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     if(item?.isCollect == 'N') item.isCollect = 'Y';
     userStore.fnCollectCount(); // 记录收藏数量
@@ -737,7 +737,7 @@ const listHandleBeforeUpload = (file: any) => {
   if (fileSizeImg.value) {
     const isLt = file.size / 1024 / 1024 < fileSizeImg.value;
     if (!isLt) {
-      proxy?.$modal.msgError(t('common.fileSizeAstrictHint'));
+      proxy?.$modal.msgError(proxy?.$commonTitObj?.common?.fileSizeAstrictHint || '');
       return false;
     }
   }
@@ -764,7 +764,7 @@ const listHandleUploadPush = async (file: any) => {
   } else {
     fileList.value = [];
     proxy?.$modal.closeLoading();
-    proxy?.$modal.msgError(t('common.fileFailTextHint'));
+    proxy?.$modal.msgError(proxy?.$commonTitObj?.common?.fileFailTextHint || '');
   }
 }
 /* 上传文件结束 */
@@ -805,7 +805,7 @@ const handleUploadSuccess = async (res: any, file: any) => {
   } else {
     fileList.value = [];
     proxy?.$modal.closeLoading();
-    proxy?.$modal.msgError(res?.msg || t('common.fileFailTextHint'));
+    proxy?.$modal.msgError(res?.msg || proxy?.$commonTitObj?.common?.fileFailTextHint || '');
   }
 
 }
@@ -815,14 +815,14 @@ const handleBeforeUpload = (file: any) => {
   const isJPG = type.includes(file.type?.toLowerCase());
   //检验文件格式
   if (!isJPG) {
-    proxy?.$modal.msgError(t('common.fileFormatAstrictHint'));
+    proxy?.$modal.msgError(proxy?.$commonTitObj?.common?.fileFormatAstrictHint || '');
     return false;
   }
   // 校检文件大小
   if (fileSizeImg.value) {
     const isLt = file.size / 1024 / 1024 < fileSizeImg.value;
     if (!isLt) {
-      proxy?.$modal.msgError(t('common.fileSizeAstrictHint'));
+      proxy?.$modal.msgError(proxy?.$commonTitObj?.common?.fileSizeAstrictHint || '');
       return false;
     }
   }
@@ -833,11 +833,11 @@ const handleBeforeUpload = (file: any) => {
 const handleUploadError = (err: any) => {
   fileList.value = [];
   proxy?.$modal.closeLoading();
-  proxy?.$modal.msgError(t('common.fileFailTextHint'));
+  proxy?.$modal.msgError(proxy?.$commonTitObj?.common?.fileFailTextHint || '');
 }
 // 图片个数超出
 const handleExceed = () => {
-  proxy?.$modal.msgError(t('common.fileCountAstrictHint'));
+  proxy?.$modal.msgError(proxy?.$commonTitObj?.common?.fileCountAstrictHint || '');
 }
 // 不上传至服务器 - 浏览器存图片源文件
 const handleUploadPush = async (file: any) => {
@@ -864,7 +864,7 @@ const handleUploadPush = async (file: any) => {
   } else {
     fileList.value = [];
     proxy?.$modal.closeLoading();
-    proxy?.$modal.msgError(t('common.fileFailTextHint'));
+    proxy?.$modal.msgError(proxy?.$commonTitObj?.common?.fileFailTextHint || '');
   }
 }
 /* 上传图片结束 */

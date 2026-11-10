@@ -215,7 +215,7 @@ const fnDownloadLink = async(fileUrl: any, fileName: any) => {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('common.failOperation')
+      message: proxy?.$commonTitObj?.common?.failOperationText || ''
     });
   }
 }

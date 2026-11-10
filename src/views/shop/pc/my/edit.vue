@@ -133,7 +133,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if (file.length > 1) {
     Toast({
       className: 'hierarchy',
-      message: t('common.fileAstrictHint')
+      message: proxy?.$commonTitObj?.common?.fileAstrictHint || ''
     });
     return false;
   }
@@ -142,7 +142,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if(!(type && (type.split("/")[0] === "image"))) {
     Toast({
       className: 'hierarchy',
-      message: t('common.fileFormatAstrictHint')
+      message: proxy?.$commonTitObj?.common?.fileFormatAstrictHint || ''
     });
     return false;
   }
@@ -179,14 +179,14 @@ const fnFileAfterRead = async (file: any) => { // 文件读取完成之后
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.fileSuccessTextHint')
+      message: proxy?.$commonTitObj?.common?.fileSuccessTextHint || ''
     });
   }else {
     fileList.value = [];
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('common.fileFailTextHint')
+      message: proxy?.$commonTitObj?.common?.fileFailTextHint || ''
     });
   }
 }
@@ -196,7 +196,7 @@ const fnFileBeforeDelete = (files, item) => { // 文件删除前
 const fnFileOversize = () => { // 文件大小超出限制时
   Toast({
     className: 'hierarchy',
-    message: t('common.fileSizeAstrictHint')
+    message: proxy?.$commonTitObj?.common?.fileSizeAstrictHint || ''
   });
 }
 // 修改个人信息

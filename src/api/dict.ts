@@ -450,15 +450,23 @@ export const fnGetEvaluateList = () => {
 // 公共字段
 export const commonTitObj = {
   common: {
+    confirmText: 'Confirm',
+    cancelText: 'Cancel',
+    closeText: 'Close',
+    successOperationText: 'operate successfully',
+    failOperationText: 'operation failure',
     // 表单验证
     inputHint: 'please enter',
     selectHint: 'please choose',
     passwordHint: 'Two different passwords',
     formSuccessHint: 'successfully submitted',
-    //
-    confirmText: 'Confirm',
-    cancelText: 'Cancel',
-    closeText: 'Close'
+    // 上传文件提示
+    fileAstrictHint: 'Only one image can be uploaded at a time', // 单次只能上传一张图片
+    fileSizeAstrictHint: 'The file size exceeds the limit', // 文件大小超出限制
+    fileCountAstrictHint: 'The number of files has exceeded the limit', // 文件个数超出限制
+    fileFormatAstrictHint: 'Upload pictures only', // 只能上传图片
+    fileSuccessTextHint: 'upload successful',
+    fileFailTextHint: 'Upload failed, please upload again'
   },
   // 首页
   indexMoreText: 'More',

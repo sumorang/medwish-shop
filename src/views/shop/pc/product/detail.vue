@@ -847,7 +847,7 @@ const fnAddShopCart = () => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     userStore.fnCartCount(); // 记录购物车数量
   }).catch(() => {

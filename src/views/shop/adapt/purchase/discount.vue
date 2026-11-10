@@ -179,7 +179,7 @@ const fnShopping = (item: any) => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     // getList(); // 不需要刷新
     userStore.fnCartCount(); // 记录购物车数量

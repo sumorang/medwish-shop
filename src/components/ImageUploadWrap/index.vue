@@ -20,6 +20,9 @@ import { useI18n } from 'vue-i18n';
 import { uploadFile } from '@/api/shop/common';
 const { t } = useI18n();
 const emit = defineEmits(['update:modelValue']);
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 //
 const fileList = ref([]);
 const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
@@ -34,7 +37,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
     if(returnFlag) {
       Toast({
         className: 'hierarchy',
-        message: t('common.fileFormatAstrictHint')
+        message: proxy?.$commonTitObj?.common?.fileFormatAstrictHint || ''
       });
       return false;
     }
@@ -43,7 +46,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
     if(!(type && (type.split("/")[0] === "image"))) {
       Toast({
         className: 'hierarchy',
-        message: t('common.fileFormatAstrictHint')
+        message: proxy?.$commonTitObj?.common?.fileFormatAstrictHint || ''
       });
       return false;
     }
@@ -63,13 +66,13 @@ const fnFileAfterRead = async (file: any) => { // 文件读取完成之后
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.fileSuccessTextHint')
+        message: proxy?.$commonTitObj?.common?.fileSuccessTextHint || ''
       });
     }else {
       Toast({
         className: 'hierarchy',
         type: 'fail',
-        message: t('common.fileFailTextHint')
+        message: proxy?.$commonTitObj?.common?.fileFailTextHint || ''
       });
     }
   }else {
@@ -78,13 +81,13 @@ const fnFileAfterRead = async (file: any) => { // 文件读取完成之后
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.fileSuccessTextHint')
+        message: proxy?.$commonTitObj?.common?.fileSuccessTextHint || ''
       });
     }else {
       Toast({
         className: 'hierarchy',
         type: 'fail',
-        message: t('common.fileFailTextHint')
+        message: proxy?.$commonTitObj?.common?.fileFailTextHint || ''
       });
     }
   }
@@ -124,7 +127,7 @@ const fnFileBeforeDelete = (files, item) => { // 文件删除前
 const fnFileOversize = () => { // 文件大小超出限制时
   Toast({
     className: 'hierarchy',
-    message: t('common.fileSizeAstrictHint')
+    message: proxy?.$commonTitObj?.common?.fileSizeAstrictHint || ''
   });
 }
 </script>

@@ -155,7 +155,7 @@ export default {
         title: ' ',
         message: this.$t('orderConfirm.payHint'),
         confirmButtonText: this.proxy?.$commonTitObj?.common?.confirmText || '',
-        cancelButtonText: this.$t('common.dialogCancelBtnText'),
+        cancelButtonText: this.proxy?.$commonTitObj?.common?.cancelText || '',
       }).then(async () => {
         // 支付接口
         that.$toast.loading({

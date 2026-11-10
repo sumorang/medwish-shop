@@ -234,14 +234,14 @@ const fnDialogFeeConfirm = async(item: any) => {
     title: ' ',
     message: 'Please confirm the cost.',
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
-    cancelButtonText: t('common.dialogCancelBtnText'),
+    cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {
     await afterSaledit({ id: item?.id, fwStart: '2' }).then(res => {
       item.fwStart = '2';
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.successOperation')
+        message: proxy?.$commonTitObj?.common?.successOperationText || ''
       });
     });
   })
@@ -257,7 +257,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if (file.length > 1) {
     Toast({
       className: 'hierarchy',
-      message: t('common.fileAstrictHint')
+      message: proxy?.$commonTitObj?.common?.fileAstrictHint || ''
     });
     return false;
   }
@@ -266,7 +266,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if(!(type && (type.split("/")[0] === "image" || type == "application/pdf"))) {
     Toast({
       className: 'hierarchy',
-      message: t('common.fileFormatAstrictHint')
+      message: proxy?.$commonTitObj?.common?.fileFormatAstrictHint || ''
     });
     return false;
   }
@@ -303,20 +303,20 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.fileSuccessTextHint')
+      message: proxy?.$commonTitObj?.common?.fileSuccessTextHint || ''
     });
   }else {
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('common.fileFailTextHint')
+      message: proxy?.$commonTitObj?.common?.fileFailTextHint || ''
     });
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时
   Toast({
     className: 'hierarchy',
-    message: t('common.fileSizeAstrictHint')
+    message: proxy?.$commonTitObj?.common?.fileSizeAstrictHint || ''
   });
 }
 </script>

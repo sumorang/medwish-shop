@@ -188,7 +188,7 @@
               <!-- :columns-field-names="{ text: 'selectionValue'  }" -->
               <van-picker
                 :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-                :cancel-button-text="$t('common.pickerCancelBtnText')"
+                :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
                 :columns="[ { selectionValue: 'Without' }, ...(showSelectionObj?.productSelectionVoList || []) ]"
                 @confirm="onSelectionConfirm"
                 @cancel="showSelectionPicker = false"
@@ -798,7 +798,7 @@ const fnAddShopCart = () => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     userStore.fnCartCount(); // 记录购物车数量
   }).catch(() => {

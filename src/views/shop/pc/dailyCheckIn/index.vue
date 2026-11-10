@@ -222,6 +222,9 @@ const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 // 签到规则
 const rulesList = ref([
   {
@@ -249,7 +252,7 @@ const fnCheckInNow = () => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     refresh();
   })

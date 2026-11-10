@@ -220,7 +220,7 @@ const fnAddCart = () => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation'),
+      message: proxy?.$commonTitObj?.common?.successOperationText || '',
       onClose: () => {
         checkboxList.value = [];
         // 注意：清除缓存信息

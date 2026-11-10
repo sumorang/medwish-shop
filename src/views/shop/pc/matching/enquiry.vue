@@ -164,7 +164,7 @@ const fnSave = () => {
         Toast({
           className: 'hierarchy',
           type: 'success',
-          message: t('common.successOperation'),
+          message: proxy?.$commonTitObj?.common?.successOperationText || '',
           onClose: () => {
             emit("refreshMessageForm"); // 清除数据
           }

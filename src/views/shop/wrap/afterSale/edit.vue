@@ -38,7 +38,7 @@
             <van-popup v-model:show="showTypePicker" position="bottom">
               <div class="van-picker__toolbar">
                 <button type="button" class="van-picker__cancel van-haptics-feedback" @click.stop="showTypePicker = false">
-                  {{ $t('common.pickerCancelBtnText') }}
+                  {{ proxy?.$commonTitObj?.common?.cancelText || '' }}
                 </button>
                 <button type="button" class="van-picker__confirm van-haptics-feedback" @click.stop="onTypeConfirm(typeSel)">
                   {{ proxy?.$commonTitObj?.common?.confirmText || '' }}
@@ -68,7 +68,7 @@
             <van-popup v-model:show="showOrderItemIdsPicker" position="bottom">
               <div class="van-picker__toolbar">
                 <button type="button" class="van-picker__cancel van-haptics-feedback" @click.stop="showOrderItemIdsPicker = false">
-                  {{ $t('common.pickerCancelBtnText') }}
+                  {{ proxy?.$commonTitObj?.common?.cancelText || '' }}
                 </button>
                 <button type="button" class="van-picker__confirm van-haptics-feedback" @click.stop="onOrderItemIdsConfirm(orderItemIdsSel)">
                   {{ proxy?.$commonTitObj?.common?.confirmText || '' }}
@@ -210,7 +210,7 @@
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-        :cancel-button-text="$t('common.pickerCancelBtnText')"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCompanyConfirm"

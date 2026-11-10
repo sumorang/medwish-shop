@@ -66,7 +66,7 @@
           <van-popup v-model:show="showIdentityTypePicker" position="bottom">
             <van-picker
               :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-              :cancel-button-text="$t('common.pickerCancelBtnText')"
+              :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
               :columns="shop_identity_type"
               :columns-field-names="{ text: 'label' }"
               @confirm="onIdentityTypeConfirm"
@@ -109,7 +109,7 @@
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-        :cancel-button-text="$t('common.pickerCancelBtnText')"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCompanyConfirm"
@@ -126,7 +126,7 @@
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-        :cancel-button-text="$t('common.pickerCancelBtnText')"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationPhoneShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCountryPhonenumberConfirm"

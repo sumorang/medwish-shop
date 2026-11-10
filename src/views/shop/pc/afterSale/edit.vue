@@ -89,7 +89,7 @@
     </div>
     <div class="btn-box sale-btn-box">
       <van-button class="com-van-btn round-four freedom" type="primary" size="large" plain @click.prevent="dialogStore?.closeDialog()">
-        {{ $t("common.cancelStr") }}
+        {{ proxy?.$commonTitObj?.common?.cancelText || '' }}
       </van-button>
       <van-button class="com-van-btn round-four freedom" type="primary" size="large" @click.prevent="fnSave">
         {{ $t("common.saveStr") }}

@@ -44,7 +44,7 @@
         <van-popup v-model:show="showSexPicker" position="bottom">
           <van-picker
             :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-            :cancel-button-text="$t('common.pickerCancelBtnText')"
+            :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
             :columns="sexList"
             :columns-field-names="{ text: 'name' }"
             @confirm="onSexConfirm"
@@ -64,7 +64,7 @@
           <van-datetime-picker
             v-model="birthdayDate"
             :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-            :cancel-button-text="$t('common.pickerCancelBtnText')"
+            :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
             type="date"
             :min-date="minDate"
             :max-date="maxDate"
@@ -127,7 +127,7 @@
       </div>
       <van-picker
         :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-        :cancel-button-text="$t('common.pickerCancelBtnText')"
+        :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
         :columns="nationPhoneShowList"
         :columns-field-names="{ text: 'countryEnglishName' }"
         @confirm="onCountryPhonenumberConfirm"

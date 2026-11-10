@@ -143,6 +143,9 @@ const userStore = useUserStore();
 const route = useRoute();
 const router = useRouter();
 
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
+
 // 小型日历 - 暂时没用上
 const dayList = ref([] as any);
 const weekList = ref(['S', 'M', 'T', 'W', 'T', 'F', 'S'] as any);
@@ -170,7 +173,7 @@ const fnCheckInNow = () => {
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.successOperation')
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
     });
     refresh();
   })

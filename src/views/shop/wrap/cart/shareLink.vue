@@ -200,7 +200,7 @@ const fnShareLink = () => {
       Toast({
         className: 'hierarchy',
         type: 'success',
-        message: t('common.successOperation'),
+        message: proxy?.$commonTitObj?.common?.successOperationText || '',
         onClose: () => {
           router.push({ path: '/cart' });
         }

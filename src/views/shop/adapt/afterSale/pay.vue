@@ -169,7 +169,7 @@ const fnPayBef = async (item: any) => {
   Toast({
     className: 'hierarchy',
     type: 'success',
-    message: t('common.successOperation')
+    message: proxy?.$commonTitObj?.common?.successOperationText || ''
   });
   // 支付
   let payTypeStr = payType.value + 1;
@@ -208,7 +208,7 @@ const fnPay = async (item: any) => {
   //   title: ' ',
   //   message: t('orderConfirm.payHint'),
   //   confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
-  //   cancelButtonText: t('common.dialogCancelBtnText'),
+  //   cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   // }).then(async () => {
     // 支付接口
     Toast.loading({
@@ -244,7 +244,7 @@ const fnPayLocalCurrency = (item: any) => {
   //   title: ' ',
   //   message: t('orderConfirm.payHint'),
   //   confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
-  //   cancelButtonText: t('common.dialogCancelBtnText'),
+  //   cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   // }).then(async () => {
     window.open('https://www.xtransfer.com/cashier/purchase-order/@mylink/80da579cd614435b9e9c6a0105ebd6cc');
   // })
@@ -272,7 +272,7 @@ const fnPayCreditCard = (item: any) => {
     title: ' ',
     message: t('orderConfirm.payHint'),
     confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
-    cancelButtonText: t('common.dialogCancelBtnText'),
+    cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
   }).then(async () => {
     window.open(item?.exPayWay);
   })
@@ -282,7 +282,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if (file.length > 1) {
     Toast({
       className: 'hierarchy',
-      message: t('common.fileAstrictHint')
+      message: proxy?.$commonTitObj?.common?.fileAstrictHint || ''
     });
     return false;
   }
@@ -291,7 +291,7 @@ const fnFileBeforeRead = (file: any) => { // 文件读取完成之前
   if(!(type && (type.split("/")[0] === "image" || type == "application/pdf"))) {
     Toast({
       className: 'hierarchy',
-      message: t('common.fileFormatAstrictHint')
+      message: proxy?.$commonTitObj?.common?.fileFormatAstrictHint || ''
     });
     return false;
   }
@@ -327,7 +327,7 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
     Toast({
       className: 'hierarchy',
       type: 'success',
-      message: t('common.fileSuccessTextHint')
+      message: proxy?.$commonTitObj?.common?.fileSuccessTextHint || ''
     });
     // 弹框消失
     dialogStore?.closeDialog();
@@ -335,14 +335,14 @@ const fnFileAfterRead = async (file: any, item: any) => { // 文件读取完成�
     Toast({
       className: 'hierarchy',
       type: 'fail',
-      message: t('common.fileFailTextHint')
+      message: proxy?.$commonTitObj?.common?.fileFailTextHint || ''
     });
   }
 }
 const fnFileOversize = () => { // 文件大小超出限制时
   Toast({
     className: 'hierarchy',
-    message: t('common.fileSizeAstrictHint')
+    message: proxy?.$commonTitObj?.common?.fileSizeAstrictHint || ''
   });
 }
 

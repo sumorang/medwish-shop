@@ -161,7 +161,7 @@
     <!-- :columns-field-names="{ text: 'selectionValue'  }" -->
     <van-picker
       :confirm-button-text="proxy?.$commonTitObj?.common?.confirmText || ''"
-      :cancel-button-text="$t('common.pickerCancelBtnText')"
+      :cancel-button-text="proxy?.$commonTitObj?.common?.cancelText || ''"
       :columns="[ { selectionValue: 'Without' }, ...(showSelectionObj?.columnsList || []) ]"
       @confirm="onSelectionConfirm"
       @cancel="showSelectionPicker = false"
@@ -474,10 +474,10 @@ const fnCartDel = async (id: any) => {
       title: t('cart.titleNavStr'),
       message: t('cart.delPopupStr'),
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
-      cancelButtonText: t('common.dialogCancelBtnText'),
+      cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {
       await deleteShoppingCart(id);
-      proxy?.$modal.msgSuccess(t('common.successOperation'));
+      proxy?.$modal.msgSuccess(proxy?.$commonTitObj?.common?.successOperationText || '');
       fnGetShoppingCartList();
       userStore.fnCartCount(); // 记录购物车数量
     });
@@ -491,10 +491,10 @@ const fnPocketDel = async (item: any) => {
       title: t('cart.titleNavStr'),
       message: t('cart.delPopupStr'),
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
-      cancelButtonText: t('common.dialogCancelBtnText'),
+      cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {
       await listpocketDel(item?.pocketId);
-      proxy?.$modal.msgSuccess(t('common.successOperation'));
+      proxy?.$modal.msgSuccess(proxy?.$commonTitObj?.common?.successOperationText || '');
       fnGetShoppingCartList();
       userStore.fnCartCount(); // 记录购物车数量
     });
@@ -510,10 +510,10 @@ const fnPocketDefault = async (item: any) => {
       title: t('cart.titleNavStr'),
       message: 'Set as Active Pocket ',
       confirmButtonText: proxy?.$commonTitObj?.common?.confirmText || '',
-      cancelButtonText: t('common.dialogCancelBtnText'),
+      cancelButtonText: proxy?.$commonTitObj?.common?.cancelText || '',
     }).then(async () => {
       await listpocketDefault({ pocketId: item?.pocketId });
-      proxy?.$modal.msgSuccess(t('common.successOperation'));
+      proxy?.$modal.msgSuccess(proxy?.$commonTitObj?.common?.successOperationText || '');
       fnGetShoppingCartList();
     });
   } else {
@@ -529,7 +529,7 @@ const fnAddPocket = () => {
   });
   listpocketAdd().then(res => {
     Toast.clear();
-    proxy?.$modal.msgSuccess(t('common.successOperation'));
+    proxy?.$modal.msgSuccess(proxy?.$commonTitObj?.common?.successOperationText || '');
     fnGetShoppingCartList();
   }).catch(() => {
     Toast.clear();

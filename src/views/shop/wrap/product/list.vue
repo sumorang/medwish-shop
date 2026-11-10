@@ -369,7 +369,7 @@ export default {
         this.$toast({
           className: 'hierarchy',
           type: 'success',
-          message: this.$t('common.successOperation')
+          message: this.proxy?.$commonTitObj?.common?.successOperationText || ''
         });
         if(item?.isCartItem == 'N') item.isCartItem = 'Y';
         this.userStore.fnCartCount(); // 记录购物车数量
