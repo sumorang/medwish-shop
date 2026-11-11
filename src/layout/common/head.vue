@@ -463,64 +463,43 @@ const dropdownCurrencyShow = ref(false);
 // 语言
 const dropdownLanguageRef = ref();
 const dropdownLanguageShow = ref(false);
-const translatejsAct = ref(0 as any);
+const translatejsAct = ref(0 as any); // 默认英语
 const translatejsList = ref([
   {
     label: 'English',
     value: 0,
-    lang: 'english',
     gglang: 'en'
   },
   {
     label: 'Español',
     value: 1,
-    lang: 'spanish',
     gglang: 'es'
   },
   {
     label: 'Français',
     value: 2,
-    lang: 'french',
     gglang: 'fr'
   },
   {
     label: 'Português',
     value: 3,
-    lang: 'portuguese',
     gglang: 'pt'
   },
   {
     label: '简体中文',
     value: 4,
-    lang: 'chinese_simplified',
     gglang: 'zh-CN'
   },
 ] as any);
-const fnGetTranslatejsActStart = () => {
-  let lang = localStorage.getItem('translateLang') || 'english';
-  let langIndex = translatejsList.value.findIndex((item: any) => item.lang == lang);
-  if(langIndex == -1) langIndex = 0;
-  translatejsAct.value = langIndex;
-  fnTranslatejsActChange(translatejsList.value[translatejsAct.value || 0], 'start');
-}
-const fnTranslatejsActChange = (item: any, start: any = '') => {
-  if(item?.value) {
-    translatejsAct.value = item?.value;
-    window.localStorage.setItem('translateLang', item?.lang);
-    changeLang(item?.gglang, start);
-  } else {
-    translatejsAct.value = 0;
-    window.localStorage.setItem('translateLang', translatejsList.value[0]?.lang);
-    changeLang(translatejsList.value[0]?.gglang, start);
-  }
-};
-const changeLang = (lang: any, start: any = '') => {
+const fnTranslatejsActChange = (item: any, start: any = false) => {
   const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
   if (!combo) return;
-  if(!start) trackLanguageSwitch(lang);
-
-  combo.value = lang;
+  combo.value = item?.gglang;
   combo.dispatchEvent(new Event('change'));
+  //
+  let actIndex = item?.value || 0;
+  translatejsAct.value = actIndex;
+  if(!start) trackLanguageSwitch(item?.gglang); // 埋点 - 语言切换
 };
 // 购物车
 const dropdownCartRef = ref();
@@ -868,8 +847,7 @@ const handleUploadPush = async (file: any) => {
 /* 上传图片结束 */
 
 onMounted(() => {
-  // 语言
-  fnGetTranslatejsActStart();
+  fnTranslatejsActChange(translatejsList.value[translatejsAct.value], true);
 });
 </script>
 

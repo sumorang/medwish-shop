@@ -124,7 +124,7 @@
   /> -->
   <van-action-sheet v-model:show="translatejsShow" :cancel-text="proxy?.$commonTitObj?.common?.closeText" @cancel="translatejsShow = false">
     <div class="notranslate content">
-      <div v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActSelect(item)">
+      <div v-for="(item, index) in translatejsList" :key="index" @click="fnTranslatejsActChange(item)">
         <a class="ignore" href="#">
           <button type="button" class="van-action-sheet__item" :style="item?.color ? `color: ${ item?.color }` : ''">
             <span class="van-action-sheet__name">{{ item?.name || '' }}</span>
@@ -225,68 +225,52 @@ const currencyList = ref([
 ]);
 // 语言
 const translatejsShow = ref(false);
+const translatejsAct = ref(0 as any); // 默认英语
 const translatejsListStart = [
   {
     name: 'English',
     value: 0,
-    lang: 'english',
     gglang: 'en'
   },
   {
     name: 'Español',
     value: 1,
-    lang: 'spanish',
     gglang: 'es'
   },
   {
     name: 'Français',
     value: 2,
-    lang: 'french',
     gglang: 'fr'
   },
   {
     name: 'Português',
     value: 3,
-    lang: 'portuguese',
     gglang: 'pt'
   },
   {
     name: '简体中文',
     value: 4,
-    lang: 'chinese_simplified',
     gglang: 'zh-CN'
   },
 ] as any;
 const translatejsList = ref(JSON.parse(JSON.stringify(translatejsListStart)) as any);
-const fnGetTranslatejsActStart = () => {
-  let lang = localStorage.getItem('translateLang') || 'english'; // 从本地存储获取当前语言，默认英语
-  let langIndex = translatejsList.value.findIndex((item: any) => item.lang == lang); // 查找语言索引
-  if(langIndex == -1) langIndex = 0; // 未找到则默认使用第一个
-  translatejsList.value[langIndex].color = '#008016'; // 设置选中项颜色
-  fnTranslatejsActSelect(translatejsList.value[langIndex || 0]); // 执行选中逻辑
-}
-const fnTranslatejsActSelect = (item: any, start: any = '') => {
-  let langIndex = item?.value || 0;
-  window.localStorage.setItem('translateLang', item?.lang || translatejsList.value[0]?.lang);
-  translatejsList.value = JSON.parse(JSON.stringify(translatejsListStart));
-  translatejsList.value[langIndex].color = '#008016';
-  translatejsShow.value = false;
-  changeLang(translatejsList.value[langIndex || 0]?.gglang, start);
-}
-const changeLang = (lang: any, start: any = '') => {
+const fnTranslatejsActChange = (item: any, start: any = false) => {
   const combo = document.querySelector('.goog-te-combo') as HTMLSelectElement;
   if (!combo) return;
-  if(!start) trackLanguageSwitch(lang);
-
-  combo.value = lang;
+  combo.value = item?.gglang;
   combo.dispatchEvent(new Event('change'));
+  //
+  let actIndex = item?.value || 0;
+  translatejsList.value = JSON.parse(JSON.stringify(translatejsListStart));
+  translatejsList.value[actIndex].color = '#008016';
+  translatejsShow.value = false;
+  if(!start) trackLanguageSwitch(item?.gglang); // 埋点 - 语言切换
 };
 // 采购节
 const cgjFlag = ref(true as boolean);
 
 onMounted(() => {
-  // 语言
-  fnGetTranslatejsActStart();
+  fnTranslatejsActChange(translatejsList.value[translatejsAct.value || 0], true);
 });
 </script>
 

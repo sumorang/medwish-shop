@@ -308,7 +308,7 @@
     <script type="text/javascript">
       function googleTranslateElementInit() {
         new google.translate.TranslateElement({
-          pageLanguage: 'en',
+          pageLanguage: 'en', // 默认英语
           includedLanguages: 'en,es,fr,pt,zh-CN',
           autoDisplay: false
         }, 'google_translate_element');
@@ -322,18 +322,3 @@
   </noscript>
   <!-- End Google Tag Manager (noscript) -->
 </html>
-
-<!-- <script>
-  translate.setUseVersion2(); //设置使用v2.x 版本
-  translate.selectLanguageTag.languages = 'english,chinese_simplified,chinese_traditional,spanish';//设定select切换语言所支持的语种 注释掉为所有语言
-  // translate.setAutoDiscriminateLocalLanguage(); //设置用户第一次用时，自动识别其所在国家的语种进行切换
-  translate.language.setLocal('english'); //设置本地语种（当前网页的语种）。
-  translate.language.setDefaultTo('english'); //设置默认语种（当前网页的语种）。
-  translate.service.use('giteeAI');//设置使用的翻译服务 我这里是使用的免费无上限 - client.edge
-  translate.listener.start();
-  setTimeout(function () {//这里是等待数据加载2秒后 在进行翻译 不然会有的翻译不出来加载慢
-    translate.execute();//进行翻译
-    var lang = translate.language.getCurrent();
-    window.localStorage.setItem('translateLang', lang);
-  }, 2000)
-</script> -->
