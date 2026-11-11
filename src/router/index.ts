@@ -215,7 +215,7 @@ export const constantRoutes: RouteOption[] = [
           },
           // 动态路由 - 产品列表页、产品详情页
           {
-            path: '/:pathMatch(.*)*',
+            path: '/product/:pathMatch(.*)*',
             component: () => import('@/views/pageResolver.vue'),
             name: 'product-pageResolver',
             hidden: true,

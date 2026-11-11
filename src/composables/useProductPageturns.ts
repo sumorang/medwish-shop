@@ -20,9 +20,9 @@ export function useCategoryClick() {
   const fnLangCodeUrl = (item: any) => {
     let strArr = [] as any; // url拼接数组 - 分类
     if (item?.id) {
-      let idArr = appStore?.navTreeObjId[item?.id] || [];
+      let idArr = appStore?.navTreeObjId[item?.id]?.crumbsArr || [];
       if (Array.isArray(idArr)) {
-        strArr = idArr.map((child: any) => fnGetSlug(appStore?.navTreeObjId[child?.id || '']?.langCode || ''));
+        strArr = idArr.map((childId: any) => fnGetSlug(appStore?.navTreeObjId[childId || '']?.langCode || ''));
         strArr = removeEmptyValues(strArr);
       }
     }
@@ -31,10 +31,10 @@ export function useCategoryClick() {
     if (Array.isArray(strArr) && strArr.length > 0) {
       url = (strArr || []).join('/');
     } else if (item?.langCode) {
-      url = '/' + fnGetSlug(item?.langCode);
+      url = fnGetSlug(item?.langCode);
     }
     // 跳转
-    if (url) router.push({ path: url });
+    if (url) router.push({ path: '/product/' + url });
   };
   // 按 id 拼接路径跳转 - 第一个为主id - name:product
   const fnArrDispose = (arr: any, ids: string) => {

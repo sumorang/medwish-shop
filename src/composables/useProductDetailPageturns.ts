@@ -16,9 +16,9 @@ export function useProductDetailClick() {
     let strArr = [] as any; // url拼接数组 - 分类
     if (item?.productTypes) {
       const appStore = useAppStore();
-      let idArr = appStore?.navTreeObjId[item?.productTypes] || [];
+      let idArr = appStore?.navTreeObjId[item?.productTypes]?.crumbsArr || [];
       if (Array.isArray(idArr)) {
-        strArr = idArr.map((child: any) => fnGetSlug(appStore?.navTreeObjId[child?.id || '']?.langCode || ''));
+        strArr = idArr.map((childId: any) => fnGetSlug(appStore?.navTreeObjId[childId || '']?.langCode || ''));
         strArr = removeEmptyValues(strArr);
       }
     }
@@ -34,7 +34,7 @@ export function useProductDetailClick() {
     // 跳转
     if (url) {
       let routeObj = {
-        path: url,
+        path: '/product/' + url,
         query: {
           pointexchangeFlag: pointexchangeFlag || ''
         }
