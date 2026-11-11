@@ -37,7 +37,7 @@ service.interceptors.request.use(
     // 对应国际化资源文件后缀
     config.headers['Content-Language'] = 'en_US';
     // 多语言
-    // config.headers['Db-Language'] = 'en'; // 默认是英语
+    config.headers['Db-Language'] = 'en'; // 默认是英语
     config?.params?.lang && delete config.params.lang;
     config?.data?.lang && delete config.data.lang;
     //
