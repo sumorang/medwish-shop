@@ -40,9 +40,6 @@ import { fnGetLinkOutObj } from '@/api/dict';
 import { getConfigKey, updateConfigByKey } from '@/api/system/config';
 import { parseTime, addDateRange, handleTree, selectDictLabel, selectDictLabels } from '@/utils/ruoyi';
 
-// 国际化
-import i18n from '@/lang/index';
-
 // 适配rem
 import initFontSizePc from '@/utils/rem';
 import { comWinW } from '@/utils/rem';
@@ -93,7 +90,6 @@ app.use(Lazyload, {
 });
 app.use(router);
 app.use(store);
-app.use(i18n);
 app.use(plugins);
 app.use(
   createMetaManager(false, {

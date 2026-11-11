@@ -17,7 +17,6 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
       alias: {
         '~': path.resolve(__dirname, './'),
         '@': path.resolve(__dirname, './src'),
-        'vue-i18n': 'vue-i18n/dist/vue-i18n.cjs.js',
         '@khmyznikov/pwa-install/bundle': path.resolve(__dirname, 'node_modules/@khmyznikov/pwa-install/dist/pwa-install.bundle.js')
       },
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.vue']
@@ -107,7 +106,6 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
         'echarts',
         '@wangeditor/editor',
         '@wangeditor/editor-for-vue',
-        'vue-i18n',
         '@vueup/vue-quill',
         '@iconify/iconify',
 

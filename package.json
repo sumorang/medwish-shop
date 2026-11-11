@@ -69,7 +69,6 @@
     "vue": "3.2.45",
     "vue-clipboard3": "^2.0.0",
     "vue-cropper": "1.0.3",
-    "vue-i18n": "9.2.2",
     "vue-meta": "^3.0.0-alpha.8",
     "vue-photo-zoom-pro": "^3.0.1",
     "vue-router": "4.1.4",
@@ -80,7 +79,6 @@
   },
   "devDependencies": {
     "@iconify/json": "^2.2.40",
-    "@intlify/unplugin-vue-i18n": "0.8.2",
     "@types/crypto-js": "^4.1.1",
     "@types/file-saver": "2.0.5",
     "@types/js-cookie": "3.0.3",

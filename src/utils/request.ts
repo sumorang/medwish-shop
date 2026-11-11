@@ -8,7 +8,6 @@ import { HttpStatus } from '@/enums/RespEnum';
 import { errorCode } from '@/utils/errorCode';
 import { LoadingInstance } from 'element-plus/es/components/loading/src/loading';
 import FileSaver from 'file-saver';
-import { getLanguage } from '@/lang';
 import { encryptBase64, encryptWithAes, generateAesKey, decryptWithAes, decryptBase64 } from '@/utils/crypto';
 import { encrypt, decrypt } from '@/utils/jsencrypt';
 import { Dialog } from 'vant';
@@ -33,31 +32,12 @@ const service = axios.create({
 });
 
 // 请求拦截器
-const languageObj: any = {
-  en_US: 'en',
-  zh_CN: 'zh',
-  sp_ES: 'es'
-};
 service.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     // 对应国际化资源文件后缀
-    config.headers['Content-Language'] = getLanguage();
+    config.headers['Content-Language'] = 'en_US';
     // 多语言
     // config.headers['Db-Language'] = 'en'; // 默认是英语
-    let dbLanguage = languageObj[getLanguage()];
-    if (config?.params?.lang || config?.data?.lang) {
-      // 特殊情况
-      dbLanguage = languageObj[config?.params?.lang || config?.data?.lang];
-    }
-    if (config?.headers?.isLanguage) config.headers['Db-Language'] = dbLanguage;
-    // config.params = {
-    //   ...config.params,
-    //   lang: config.headers['Db-Language'] || 'en'
-    // };
-    // config.data = {
-    //   ...config.data,
-    //   lang: config.headers['Db-Language'] || 'en'
-    // };
     config?.params?.lang && delete config.params.lang;
     config?.data?.lang && delete config.data.lang;
     //
