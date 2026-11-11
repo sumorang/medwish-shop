@@ -34,11 +34,11 @@ export function useProductDetailClick() {
     // 跳转
     if (url) {
       let routeObj = {
-        path: '/product/' + url,
-        query: {
-          pointexchangeFlag: pointexchangeFlag || ''
-        }
+        path: '/product/' + url
       } as any;
+      if (pointexchangeFlag) {
+        routeObj.query = { pointexchangeFlag: pointexchangeFlag || '' };
+      }
       if (blank) {
         const routeData = router.resolve(routeObj);
         window.open(routeData.href, '_blank');
@@ -53,10 +53,12 @@ export function useProductDetailClick() {
       path: '/product-detail',
       query: {
         id: item?.id,
-        titleStr: item?.productName,
-        pointexchangeFlag: pointexchangeFlag || ''
+        titleStr: item?.productName
       }
     } as any;
+    if (pointexchangeFlag) {
+      routeObj.query.pointexchangeFlag = pointexchangeFlag || '';
+    }
     if (blank) {
       const routeData = router.resolve(routeObj);
       window.open(routeData.href, '_blank');
