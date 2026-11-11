@@ -1,6 +1,6 @@
 <template>
   <!-- 城市合作伙伴 -->
-  <NavBarView :title="$t('static.cityPartnerStr')"></NavBarView>
+  <NavBarView title="City partner"></NavBarView>
   <div class="city-partner-top">
     <div class="com-content top-content">
       <h3>Global City Partners Recruitment</h3>
