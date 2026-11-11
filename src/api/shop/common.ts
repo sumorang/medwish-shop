@@ -5,8 +5,7 @@ export function getSeoProduct(id) {
   return request({
     url: `/shop/pm/product/seo/${id}`,
     headers: {
-      isToken: false,
-      isLanguage: true
+      isToken: false
     },
     method: 'get'
   });
@@ -17,8 +16,7 @@ export function getNavAllTree(data: any = {}) {
   return request({
     url: '/shop/pm/productType/ProductTypeTree',
     headers: {
-      isToken: false,
-      isLanguage: true
+      isToken: false
     },
     method: 'get',
     params: data
@@ -30,8 +28,7 @@ export function getNavUrl(data: any = {}) {
   return request({
     url: '/shop/pm/productType/getInfoByLangCode',
     headers: {
-      isToken: false,
-      isLanguage: true
+      isToken: false
     },
     method: 'post',
     data
@@ -43,8 +40,7 @@ export function getNavParentId(typeId) {
   return request({
     url: `/shop/pm/productType/${typeId}`,
     headers: {
-      isToken: false,
-      isLanguage: true
+      isToken: false
     },
     method: 'get'
   });
@@ -55,8 +51,7 @@ export function getNavSubsetList(typeId) {
   return request({
     url: `/shop/pm/productType/list/child/${typeId}`,
     headers: {
-      isToken: false,
-      isLanguage: true
+      isToken: false
     },
     method: 'get'
   });
@@ -204,7 +199,6 @@ export function getActivityListIndex(data) {
     url: '/shop/pm/activity/list',
     headers: {
       isToken: false
-      // isLanguage: true
     },
     method: 'get',
     params: {
@@ -221,7 +215,6 @@ export function getProductListIndex(data) {
     headers: {
       isToken: false,
       haveToken: true
-      // isLanguage: true
     },
     method: 'get',
     params: {
@@ -291,9 +284,8 @@ export function getProductList(data) {
   return request({
     url: '/shop/pm/product/list', // 产品列表接口地址
     headers: {
-      isToken: false, // 不强制要求token
-      haveToken: true, // 存在token则带上
-      isLanguage: true // 带上语言参数
+      isToken: false,
+      haveToken: true
     },
     method: 'post', // 使用POST方法
     data: {
@@ -324,8 +316,7 @@ export function getProductListSolution(data) {
     url: '/shop/pm/hospitalSolution/category/products',
     headers: {
       isToken: false,
-      haveToken: true,
-      isLanguage: true
+      haveToken: true
     },
     method: 'post',
     data: {
@@ -339,8 +330,7 @@ export function getProductListSolution1(data) {
     url: '/shop/pm/product/listByTypeId',
     headers: {
       isToken: false,
-      haveToken: true,
-      isLanguage: true
+      haveToken: true
     },
     method: 'post',
     data: {
@@ -356,8 +346,7 @@ export function getSearchProductList(data) {
     url: '/shop/pm/product/recommend/list',
     headers: {
       isToken: false,
-      haveToken: true,
-      isLanguage: true
+      haveToken: true
     },
     method: 'get',
     params: data
@@ -371,8 +360,7 @@ export function getProductDetail(id) {
     url: `/shop/pm/product/getDetail`,
     headers: {
       isToken: false,
-      haveToken: true,
-      isLanguage: true
+      haveToken: true
     },
     method: 'get',
     params: {
@@ -387,8 +375,7 @@ export function getProductDetailList(data) {
   return request({
     url: '/shop/pm/product/keyWordsProductList',
     headers: {
-      isToken: false,
-      isLanguage: true
+      isToken: false
     },
     method: 'post',
     data: {
@@ -705,9 +692,6 @@ export function getDefaultAddress() {
 export function getCollectFlagProductCount() {
   return request({
     url: `/shop/pm/collection/count`,
-    // headers: {
-    //   isLanguage: true
-    // },
     method: 'get',
     params: {
       exNation: '0' // city主站
@@ -720,9 +704,6 @@ export function getCollectFlagProductList(data) {
   return request({
     // url: '/shop/pm/collection/page',
     url: '/shop/pm/collection/prods',
-    // headers: {
-    //   isLanguage: true
-    // },
     method: 'get',
     params: {
       ...(data || {}),
@@ -735,9 +716,6 @@ export function getCollectFlagProductList(data) {
 export function getCollectProductInfo(data) {
   return request({
     url: '/shop/pm/collection/isCollection',
-    // headers: {
-    //   isLanguage: true
-    // },
     method: 'get',
     params: data
   });
@@ -747,9 +725,6 @@ export function getCollectProductInfo(data) {
 export function changeCollectProduct(data) {
   return request({
     url: '/shop/pm/collection/addOrCancel',
-    // headers: {
-    //   isLanguage: true
-    // },
     method: 'post',
     data: {
       ...(data || {}),

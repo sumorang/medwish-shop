@@ -41,9 +41,8 @@ service.interceptors.request.use(
     config?.params?.lang && delete config.params.lang;
     config?.data?.lang && delete config.data.lang;
     //
-
-    const isToken = (config.headers || {}).isToken === false;
-    const haveToken = (config.headers || {}).haveToken || false;
+    const isToken = (config.headers || {}).isToken === false; // 不强制要求token
+    const haveToken = (config.headers || {}).haveToken || false; // 存在token则带上
     // 是否需要防止数据重复提交
     const isRepeatSubmit = (config.headers || {}).repeatSubmit === false;
     // 是否需要加密
