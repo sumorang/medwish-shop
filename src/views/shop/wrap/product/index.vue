@@ -86,12 +86,14 @@ import { listcooperativebrandDetail, listbrandTag, getNavParentId, getSolutionDe
 import { removeEmptyValues } from '@/utils/index';
 import SwiperList from "./swiperList.vue";
 import ProductList from "./list.vue";
-import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
+const appStore = useAppStore();
+import useUserStore from '@/store/modules/user';
+const userStore = useUserStore();
+import productListOneObj from "@/api/productListOne.json";
+const productListOneData = JSON.parse(JSON.stringify(productListOneObj));
 import { useCategoryClick } from '@/composables/useProductPageturns';
 const { fnArrDispose } = useCategoryClick();
-const appStore = useAppStore();
-const userStore = useUserStore();
 const route = useRoute();
 const props = defineProps({
   listObj: {
@@ -106,7 +108,7 @@ const proxy = instance.proxy as any;
 // 备用路由
 const navItemObj = ref({} as any);
 const routeQueryId = computed(() => {
-  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
+  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || productListOneData[route?.path || ''] || ''] || {};
   //
   let ids = '';
   if(routeItem?.id) ids = fnArrDispose(routeItem?.children, routeItem?.id);
@@ -128,7 +130,7 @@ const routeQueryId = computed(() => {
   return route?.query?.id || ids + '' || specialId || '' as any;
 });
 const routeQueryTitleName = computed(() => {
-  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
+  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || productListOneData[route?.path || ''] || ''] || {};
   //
   let specialStr = '';
   if(route?.path === '/fda-product') {
