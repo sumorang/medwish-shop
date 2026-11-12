@@ -23,8 +23,8 @@ export function useProductDetailClick() {
       }
     }
     // 加产品型号
-    if (item?.productModel) {
-      strArr.push(fnGetSlug(item?.productModel));
+    if (item?.langCode) {
+      strArr.push(fnGetSlug(item?.langCode));
     }
     // 获取url
     let url = '' as any;
@@ -52,8 +52,7 @@ export function useProductDetailClick() {
     let routeObj = {
       path: '/product-detail',
       query: {
-        id: item?.id,
-        titleStr: item?.productName
+        id: item?.id
       }
     } as any;
     if (pointexchangeFlag) {
@@ -70,7 +69,7 @@ export function useProductDetailClick() {
   const fnProductDetailClick = (item: any, blank: any = false, pointexchangeFlag: any = '') => {
     if (item?.id) {
       // 判断langCode或id
-      if (item?.productModel) {
+      if (item?.langCode) {
         fnLangCodeUrl(item, blank, pointexchangeFlag);
       } else {
         fnIdUrl(item, blank, pointexchangeFlag);

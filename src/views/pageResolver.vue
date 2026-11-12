@@ -49,7 +49,7 @@ const fnResolve = async () => {
     return;
   }
   // 判断是否为详情页面
-  const detailRes = await getNavUrlDetail({ model: segments[segments.length - 1] });
+  const detailRes = await getNavUrlDetail({ langCode: segments[segments.length - 1] });
   if(detailRes?.data?.id) {
     detailObj.value = detailRes?.data || {};
     pageType.value = 'detail';
