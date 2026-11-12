@@ -251,6 +251,25 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
+            path: '/product-detail',
+            component: () => import('@/views/shop/adapt/product/detail.vue'),
+            name: 'productDetail',
+            meta: {
+              title: 'Product Detail | Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: false,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              },
+              scrollTop: true, // 回到顶部按钮样式
+              bubbleFlag: true
+            }
+          },
+          {
             path: '/solution',
             alias: ['/hospital-solution', '/hospital-solution/:path(.*)', '/hospital-solution-stg-9', '/hospital-solution-stg-9a'],
             component: () => import('@/views/shop/adapt/solution.vue'),
@@ -283,25 +302,6 @@ export const constantRoutes: RouteOption[] = [
                 wathsappBtnShow: false,
                 navBtnShow: false
               }
-            }
-          },
-          {
-            path: '/product-detail',
-            component: () => import('@/views/shop/adapt/product/detail.vue'),
-            name: 'productDetail',
-            meta: {
-              title: 'Product Detail | Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: false,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              },
-              scrollTop: true, // 回到顶部按钮样式
-              bubbleFlag: true
             }
           },
           {
