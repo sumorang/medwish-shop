@@ -332,7 +332,7 @@ export const fnGetSlug = (str: any) => {
     .toLowerCase()
     .replace(/&/g, ' and ') // 必须 ----- "a&b" → "a and b"
     .replace(/[\/\s]+/g, '-') // 必须 ----- 斜杠/任意空白串 → 单个连字符
-    .replace(/[^a-z0-9-]+/g, '') // 可选 ----- 其余字符串删除或者-
+    .replace(/[^a-z0-9-]+/g, '-') // 可选 ----- 其余字符串删除或者-
     .replace(/-{2,}/g, '-') // 必须 ----- 合并连续连字符
     .replace(/^-+|-+$/g, ''); // 必须 ----- 去掉首尾连字符
   // let resStr = '';
