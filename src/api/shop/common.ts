@@ -35,6 +35,22 @@ export function getNavUrl(data: any = {}) {
   });
 }
 
+// 详情 - url
+export function getNavUrlDetail(data: any = {}) {
+  return request({
+    url: '/shop/pm/product/getDetailByModel',
+    headers: {
+      isToken: false,
+      haveToken: true
+    },
+    method: 'get',
+    params: {
+      ...(data || {}),
+      exNation: '0' // city主站
+    }
+  });
+}
+
 // 根据产品分类编号获取详细信息 - 多语言1
 export function getNavParentId(typeId) {
   return request({

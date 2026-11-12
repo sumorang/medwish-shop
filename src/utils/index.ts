@@ -326,19 +326,28 @@ export const removeEmptyValues = (arr: any) => {
 
 // url slug
 export const fnGetSlug = (str: any) => {
-  let resStr = '';
-  if (str) {
-    str = str.split(' ');
-    str = removeEmptyValues(str);
-    str = str.join('-');
-    str = str.split('&');
-    str = str.join('and');
-    str = str.split('/');
-    str = removeEmptyValues(str);
-    str = str.join('-');
-    resStr = str.toLowerCase();
-  }
-  return resStr;
+  if (!str) return '';
+  return String(str)
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, ' and ') // 必须 ----- "a&b" → "a and b"
+    .replace(/[\/\s]+/g, '-') // 必须 ----- 斜杠/任意空白串 → 单个连字符
+    .replace(/[^a-z0-9-]+/g, '') // 可选 ----- 其余字符串删除或者-
+    .replace(/-{2,}/g, '-') // 必须 ----- 合并连续连字符
+    .replace(/^-+|-+$/g, ''); // 必须 ----- 去掉首尾连字符
+  // let resStr = '';
+  // if (str) {
+  //   str = str.split(' ');
+  //   str = removeEmptyValues(str);
+  //   str = str.join('-');
+  //   str = str.split('&');
+  //   str = str.join('and');
+  //   str = str.split('/');
+  //   str = removeEmptyValues(str);
+  //   str = str.join('-');
+  //   resStr = str.toLowerCase();
+  // }
+  // return resStr;
 };
 
 /**

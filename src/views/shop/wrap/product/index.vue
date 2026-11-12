@@ -1,6 +1,6 @@
 <template>
   <div class="product-view">
-    <template v-if="!route?.query?.pageFlag == 'brand'">
+    <template v-if="route?.query?.pageFlag != 'brand'">
       <div class="product-top" v-if="appStore.navTreeList && appStore.navTreeList.length > 0">
         <SwiperList :bannerList="appStore.navTreeList"></SwiperList>
       </div>

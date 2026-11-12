@@ -648,16 +648,24 @@ const route = useRoute();
 const router = useRouter();
 const productData = JSON.parse(JSON.stringify(productObj));
 const evaluateList = ref(fnGetEvaluateList() as any);
+const props = defineProps({
+  listObj: {
+    type: Object,
+    default: () => {}
+  },
+})
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 // 备用路由
 const routeQueryId = computed(() => {
+  // 老数据
   let routeStr = route?.path?.split('/') as any;
   routeStr = removeEmptyValues(routeStr);
   routeStr = routeStr.pop();
   let id = productData[routeStr] || '';
-  return route?.query?.id || id + '' || '';
+  //
+  return route?.query?.id || props?.listObj?.id || id + '' || '';
 })
 // 详情
 const batchPriceShow = ref(true);
