@@ -1,6 +1,8 @@
 import { createWebHistory, createRouter, RouteOption } from 'vue-router';
 import useAppStore from '@/store/modules/app';
 import { comWinW } from '@/utils/rem';
+import productObj from '@/api/product.json';
+import productListObj from '@/api/productList.json';
 import blogToObj from '@/api/blogTo.json';
 const blogToData = JSON.parse(JSON.stringify(blogToObj));
 /* Layout */
@@ -219,6 +221,56 @@ export const constantRoutes: RouteOption[] = [
             component: () => import('@/views/pageResolver.vue'),
             name: 'product-pageResolver',
             hidden: true,
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: true,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              }
+            }
+          },
+          // 旧社媒链接兼容：裸 slug 重定向到产品详情/列表页
+          // 匹配顺序：静态路由 > 参数路由 > 通配路由，此路由仅捕获未匹配的裸 slug
+          {
+            path: '/:pathMatch(.*)*',
+            hidden: true,
+            redirect: (to) => {
+              const path = to.path;
+              const slug = path.replace(/^\//, ''); // 去掉前导 /，用于查 product.json
+
+              // 1. 先查 product.json —— 产品详情 slug
+              if (slug && productObj && (productObj as any)[slug]) {
+                return { path: '/product-detail', query: { id: String((productObj as any)[slug]) } };
+              }
+
+              // 2. 再查 productList.json —— 产品列表分类路径
+              // productList.json 的 key 有的带末尾 / 有的不带，需要两种格式都试
+              if (productListObj) {
+                const listData = productListObj as any;
+                // 精确匹配
+                if (listData[path]) {
+                  return { path: '/product', query: { id: String(listData[path]) } };
+                }
+                // 补末尾 / 再匹配（例如用户访问 /or-room-and-apparatus/xxx 而 key 是 /or-room-and-apparatus/xxx/）
+                const withTrailingSlash = path.endsWith('/') ? path : path + '/';
+                if (listData[withTrailingSlash]) {
+                  return { path: '/product', query: { id: String(listData[withTrailingSlash]) } };
+                }
+                // 去末尾 / 再匹配
+                const withoutTrailingSlash = path.endsWith('/') ? path.slice(0, -1) : path;
+                if (listData[withoutTrailingSlash]) {
+                  return { path: '/product', query: { id: String(listData[withoutTrailingSlash]) } };
+                }
+              }
+
+              // 3. 都找不到，回首页
+              return { path: '/index' };
+            },
             meta: {
               title: 'Medwish.com',
               icon: 'dashboard',
