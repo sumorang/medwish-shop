@@ -649,7 +649,7 @@ const router = useRouter();
 const productData = JSON.parse(JSON.stringify(productObj));
 const evaluateList = ref(fnGetEvaluateList() as any);
 const props = defineProps({
-  listObj: {
+  detailObj: {
     type: Object,
     default: () => {}
   },
@@ -665,7 +665,7 @@ const routeQueryId = computed(() => {
   routeStr = routeStr.pop();
   let id = productData[routeStr] || '';
   //
-  return route?.query?.id || props?.listObj?.id || id + '' || '';
+  return route?.query?.id || props?.detailObj?.id || id + '' || '';
 })
 // 详情
 const batchPriceShow = ref(true);
