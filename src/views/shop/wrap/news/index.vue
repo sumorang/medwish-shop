@@ -101,8 +101,13 @@ const fnGoUrl = (url) => {
 // 小导航 - 分类
 const classificationRef = ref(null as any);
 const newsTit = computed(() => {
-  let newsObj = categorynewsList.value?.find(item => item?.id == routeQueryId.value) || {};
-  return newsObj?.label || '';
+  const id = routeQueryId.value;
+  for (const item of categorynewsList.value || []) {
+    if (item?.id == id) return item?.label || '';
+    const child = item?.children?.find(child => child?.id == id);
+    if (child) return child?.label || '';
+  }
+  return '';
 });
 // seo
 const { meta } = useMeta({
