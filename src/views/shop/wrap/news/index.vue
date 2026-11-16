@@ -3,17 +3,37 @@
     <div class="com-van-dropdown">
       <van-dropdown-menu active-color="#008016">
         <van-dropdown-item ref="classificationRef" :title="newsTit || 'classification'">
-          <van-cell
-            :title="dict.label"
-            :title-class="{ 'theme-color': routeQueryId == dict?.value, 'two-box': dict?.elTagClass == 'two' }"
-            v-for="dict in shop_article_type"
-            :key="dict?.value"
-            @click="fnNewsNavClick(dict)"
-          >
-            <template #right-icon>
-              <van-icon v-show="routeQueryId == dict?.value" class="theme-color" name="success" />
+          <template v-for="item in categorynewsList" :key="item?.id">
+            <template v-if="item?.children && item?.children?.length > 0">
+              <van-cell :title="item.label" :title-class="{ 'theme-color': routeQueryId == item?.id, 'two-box': item?.parentId != 0 }">
+                <template #right-icon>
+                  <van-icon v-show="routeQueryId == item?.id" class="theme-color" name="success" />
+                </template>
+              </van-cell>
+              <template v-for="itemTwo in item?.children" :key="itemTwo?.id">
+                <van-cell
+                  :title="itemTwo.label"
+                  :title-class="{ 'theme-color': routeQueryId == itemTwo?.id, 'two-box': itemTwo?.parentId != 0 }"
+                  @click="fnNewsListClick(itemTwo); classificationRef?.toggle();"
+                >
+                  <template #right-icon>
+                    <van-icon v-show="routeQueryId == itemTwo?.id" class="theme-color" name="success" />
+                  </template>
+                </van-cell>
+              </template>
             </template>
-          </van-cell>
+            <template v-else>
+              <van-cell
+                :title="item.label"
+                :title-class="{ 'theme-color': routeQueryId == item?.id, 'two-box': item?.parentId != 0 }"
+                @click="fnNewsListClick(item); classificationRef?.toggle();"
+              >
+                <template #right-icon>
+                  <van-icon v-show="routeQueryId == item?.id" class="theme-color" name="success" />
+                </template>
+              </van-cell>
+            </template>
+          </template>
         </van-dropdown-item>
       </van-dropdown-menu>
     </div>
@@ -25,18 +45,28 @@
 
 <script setup lang="ts">
 import { removeEmptyValues } from '@/utils/index';
+import { getCategorynewsList } from '@/api/shop/common';
 import { useMeta } from 'vue-meta';
 import NewsList from './list.vue';
 import useUserStore from '@/store/modules/user';
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
 const userStore = useUserStore();
+import { useNewsListClick } from "@/composables/useNewPageturns";
+const { fnNewsListClick } = useNewsListClick();
 const route = useRoute();
 const router = useRouter();
 //
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
-const { shop_article_type } = toRefs<any>(proxy?.useDict("shop_article_type"));
+// 获取文章分类
+const categorynewsList = ref([] as any);
+const fnGetCategorynewsList = () => {
+  getCategorynewsList().then(res => {
+    categorynewsList.value = res?.data || []
+  })
+}
+fnGetCategorynewsList();
 // 备用路由
 const navLeftObj = ref({
   'buying-guide': 1,
@@ -56,7 +86,7 @@ const routeQueryId = computed(() => {
   let id = navLeftObj.value[routeStr] || '';
   id = route?.query?.id || id + '' || '';
   //
-  let navItemObj = shop_article_type.value?.find(item => item?.value == id) || {};
+  let navItemObj = categorynewsList.value?.find(item => item?.id == id) || {};
   let imgSrc = route?.query?.imgSrc || navItemObj?.remark || '';
   appStore.changeNavImgObj({
     imgSrc: imgSrc
@@ -71,23 +101,9 @@ const fnGoUrl = (url) => {
 // 小导航 - 分类
 const classificationRef = ref(null as any);
 const newsTit = computed(() => {
-  let newsObj = shop_article_type.value?.find(item => item?.value == routeQueryId.value) || {};
+  let newsObj = categorynewsList.value?.find(item => item?.id == routeQueryId.value) || {};
   return newsObj?.label || '';
 });
-const fnNewsNavClick = (item: any) => {
-  if(item?.value == '3') {
-    router.push("/hospital-projects-register");
-  } else if(item?.value) {
-    router.push({
-      path: '/news',
-      query: {
-        id: item?.value,
-        imgSrc: item?.remark || ''
-      }
-    });
-    classificationRef.value?.toggle();
-  }
-}
 // seo
 const { meta } = useMeta({
   title: 'Full Categories Of Hospital Solution | Medwish.com',

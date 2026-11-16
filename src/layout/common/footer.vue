@@ -6,9 +6,9 @@
         <div class="footer-nav-item">
           <div class="title-box">Medwish.com Project Services</div>
           <div class="cursor transition-3 link-box" @click="router.push('/financing-services')">Medwish.com Financing Services</div>
-          <template v-for="dict in shop_article_type" :key="dict?.value">
-            <div class="cursor transition-3 link-box" @click="fnNewsNavClick(dict)" v-if="!(dict?.elTagClass == 'two')">
-              {{ dict?.label }}
+          <template v-for="item in categorynewsList" :key="item?.id">
+            <div class="cursor transition-3 link-box" @click="fnNewsListClick(item)">
+              {{ item?.label }}
             </div>
           </template>
         </div>
@@ -82,25 +82,22 @@
 </template>
 
 <script setup lang="ts">
+import { getCategorynewsList } from "@/api/shop/common";
+import { useNewsListClick } from "@/composables/useNewPageturns";
+const { fnNewsListClick } = useNewsListClick();
+
 const router = useRouter();
 //
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
-const { shop_article_type } = toRefs<any>(proxy?.useDict("shop_article_type"));
-// 文章
-const fnNewsNavClick = (item: any) => {
-  if(item?.value == '3') {
-    router.push("/hospital-projects-register");
-  } else if(item?.value) {
-    router.push({
-      path: '/news',
-      query: {
-        id: item?.value,
-        imgSrc: item?.remark || ''
-      }
-    });
-  }
+// 获取文章分类
+const categorynewsList = ref([] as any);
+const fnGetCategorynewsList = () => {
+  getCategorynewsList().then(res => {
+    categorynewsList.value = res?.data || []
+  })
 }
+fnGetCategorynewsList();
 // 跳转
 const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')

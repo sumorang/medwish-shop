@@ -5,14 +5,30 @@
         <!-- left -->
         <el-affix target=".content-box" :offset="appStore?.winW > 1000 ? 130 : 165" class="com-left-affix">
           <div class="com-left-nav">
-            <template v-for="dict in shop_article_type" :key="dict?.value">
-              <div
-                class="transition-3 left-nav-item"
-                :class="{ 'active': dict?.value == routeQueryId, 'two-box': dict?.elTagClass == 'two' }"
-                @click="fnNewsNavClick(dict)"
-              >
-                {{ dict?.label }}<el-icon><ArrowRight /></el-icon>
-              </div>
+            <template v-for="item in categorynewsList" :key="item?.id">
+              <template v-if="item?.children && item?.children?.length > 0">
+                <div class="transition-3 left-nav-item" :class="{ 'active': item?.id == routeQueryId, 'two-box': item?.parentId != 0 }">
+                  {{ item?.label }}<el-icon><ArrowRight /></el-icon>
+                </div>
+                <template v-for="itemTwo in item?.children" :key="itemTwo?.id">
+                  <div
+                    class="transition-3 left-nav-item"
+                    :class="{ 'active': itemTwo?.id == routeQueryId, 'two-box': itemTwo?.parentId != 0 }"
+                    @click="fnNewsListClick(itemTwo)"
+                  >
+                    {{ itemTwo?.label }}<el-icon><ArrowRight /></el-icon>
+                  </div>
+                </template>
+              </template>
+              <template v-else>
+                <div
+                  class="transition-3 left-nav-item"
+                  :class="{ 'active': item?.id == routeQueryId, 'two-box': item?.parentId != 0 }"
+                  @click="fnNewsListClick(item)"
+                >
+                  {{ item?.label }}<el-icon><ArrowRight /></el-icon>
+                </div>
+              </template>
             </template>
           </div>
         </el-affix>
@@ -87,15 +103,25 @@
 import moment from "moment";
 import { useMeta } from 'vue-meta';
 import { removeEmptyValues } from '@/utils/index';
-import { getNewsList } from '@/api/shop/common';
+import { getNewsList, getCategorynewsList } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
+import { useNewsListClick } from "@/composables/useNewPageturns";
+const { fnNewsListClick } = useNewsListClick();
 const route = useRoute();
 const router = useRouter();
 //
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
-const { shop_article_type } = toRefs<any>(proxy?.useDict("shop_article_type"));
+
+// 获取文章分类
+const categorynewsList = ref([] as any);
+const fnGetCategorynewsList = () => {
+  getCategorynewsList().then(res => {
+    categorynewsList.value = res?.data || []
+  })
+}
+fnGetCategorynewsList();
 // 备用路由
 const navLeftObj = ref({
   'buying-guide': 1,
@@ -115,7 +141,7 @@ const routeQueryId = computed(() => {
   let id = navLeftObj.value[routeStr] || '';
   id = route?.query?.id || id + '' || '';
   //
-  let navItemObj = shop_article_type.value?.find(item => item?.value == id) || {};
+  let navItemObj = categorynewsList.value?.find(item => item?.id == id) || {};
   let imgSrc = route?.query?.imgSrc || navItemObj?.remark || '';
   appStore.changeNavImgObj({
     imgSrc: imgSrc
@@ -132,20 +158,6 @@ const onSearch = () => {
   fnRefresh();
 }
 //
-const fnNewsNavClick = (item: any) => {
-  searchVal.value = '';
-  if(item?.value == '3') {
-    router.push("/hospital-projects-register");
-  } else if(item?.value) {
-    router.push({
-      path: '/news',
-      query: {
-        id: item?.value,
-        imgSrc: item?.remark || ''
-      }
-    });
-  }
-}
 watch(route, (val: any) => {
   if(val?.name?.split('-')[0] == 'news') {
     fnRefresh();

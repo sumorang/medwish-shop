@@ -750,6 +750,18 @@ export function changeCollectProduct(data) {
 }
 
 /* 文章 */
+// 文章分类列表
+export function getCategorynewsList(data: any = {}) {
+  return request({
+    url: '/shop/pm/articleCategory/listTree',
+    headers: {
+      isToken: false
+    },
+    method: 'get',
+    params: data
+  });
+}
+
 // 文章列表
 export function getNewsList(data) {
   return request({

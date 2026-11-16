@@ -357,20 +357,17 @@
       </div>
     </div>
     <!-- 文章 - h5 -->
-    <template v-if="appStore.winW <= proxy?.$winW" v-for="dict in [...shop_article_type].reverse()" :key="dict.value">
-      <div class="news-box" v-if="dict.value == '2'">
-        <div
-          class="cursor index-title-box pc-identical"
-          @click.stop="router.push({ path: '/news', query: { id: dict.value, imgSrc: dict?.remark } })"
-        >
-          {{ dict.label }}
+    <template v-if="appStore.winW <= proxy?.$winW" v-for="item in [...categorynewsList].reverse()" :key="item?.id">
+      <div class="news-box" v-if="item?.id == '2'">
+        <div class="cursor index-title-box pc-identical" @click.stop="fnNewsListClick(item)">
+          {{ item?.label }}
           <div class=" flex-center transition-3 more-right-box">
             {{ proxy?.$commonTitObj?.indexMoreText }}
             <el-icon><ArrowRightBold /></el-icon>
           </div>
         </div>
         <div class="clearfix news-cont">
-          <NewsListWrap :articleType="dict.value"></NewsListWrap>
+          <NewsListWrap :articleType="item.id"></NewsListWrap>
         </div>
       </div>
     </template>
@@ -426,20 +423,17 @@
       </div>
     </div>
     <!-- 文章 -pc -->
-    <template v-if="appStore.winW > proxy?.$winW" v-for="dict in [...shop_article_type].reverse()" :key="dict.value">
-      <div class="news-box" v-if="newsShowList.indexOf(dict.value) !== -1">
-        <div
-          class="cursor index-title-box wrap-no-more"
-          @click.stop="router.push({ path: '/news', query: { id: dict.value, imgSrc: dict?.remark } })"
-        >
-          {{ dict.label }}
+    <template v-if="appStore.winW > proxy?.$winW" v-for="item in [...categorynewsList].reverse()" :key="item?.id">
+      <div class="news-box" v-if="newsShowList.indexOf(`${item?.id}`) !== -1">
+        <div class="cursor index-title-box wrap-no-more" @click.stop="fnNewsListClick(item)">
+          {{ item?.label }}
           <div class="flex-center transition-3 more-right-box">
             {{ proxy?.$commonTitObj?.indexMoreText }}
             <el-icon><ArrowRightBold /></el-icon>
           </div>
         </div>
         <div class="clearfix news-cont">
-          <NewsListPc :articleType="dict.value"></NewsListPc>
+          <NewsListPc :articleType="item?.id"></NewsListPc>
         </div>
       </div>
     </template>
@@ -479,7 +473,7 @@
 <script setup lang="ts">
 import { Dialog } from "vant";
 import { useMeta } from 'vue-meta';
-import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand } from '@/api/shop/common';
+import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand, getCategorynewsList } from '@/api/shop/common';
 import ZanshiView from "./index/zanshi.vue";
 import SwiperTop from "./index/carouselTop.vue";
 import SwiperType from "./index/carouselType.vue";
@@ -503,6 +497,8 @@ const { fnCategoryClick } = useCategoryClick();
 const { fnProductAllClick } = useProductAllClick();
 import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 const { fnProductDetailClick } = useProductDetailClick();
+import { useNewsListClick } from "@/composables/useNewPageturns";
+const { fnNewsListClick } = useNewsListClick();
 const router = useRouter();
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
@@ -551,7 +547,13 @@ const fnGetProductList = (id) => {
   })
 }
 // 文章
-const { shop_article_type } = toRefs<any>(proxy?.useDict("shop_article_type"));
+const categorynewsList = ref([] as any);
+const fnGetCategorynewsList = () => {
+  getCategorynewsList().then(res => {
+    categorynewsList.value = res?.data || []
+  })
+}
+fnGetCategorynewsList();
 const newsShowList = ['1', '2'];
 // 跳转
 const fnGoUrl = (url) => {
