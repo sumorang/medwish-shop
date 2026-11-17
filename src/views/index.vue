@@ -675,7 +675,7 @@ const fnGetSeoData = async () => {
     { name: 'keywords', content: seoObj.value?.keyWords },
     { name: 'description', content: seoObj.value?.metaDescription }
   ];
-  // Schema
+  // FAQ
   let faqSchemaList = faqList.value?.map(item => {
     return {
       "@type": "Question",
@@ -686,6 +686,7 @@ const fnGetSeoData = async () => {
       }
     }
   });
+  // Schema
   const dynamicSchema: Record<string, any> = {
     "@context": "https://schema.org",
     "@graph": [
