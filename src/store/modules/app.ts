@@ -36,7 +36,19 @@ export const useAppStore = defineStore(
     const registerShow = ref(true as boolean); // 注册提醒
 
     // 货币 - 货币切换
-    const currency = ref('' as any);
+    const currency = ref('USD' as any); // USD 美元 / MXN 墨西哥比索
+    // 货币 - 汇率（相对美元，先写死，后期由后端接口获取）
+    const currencyRateObj = ref({
+      USD: 1,
+      MXN: 20
+    } as any);
+
+    const changeCurrency = (val: string): void => {
+      currency.value = val || 'USD';
+    };
+    const changeCurrencyRateObj = (val: any): void => {
+      currencyRateObj.value = { ...currencyRateObj.value, ...(val || {}) };
+    };
 
     const toggleSideBar = (withoutAnimation: boolean) => {
       if (sidebar.hide) {
@@ -192,6 +204,10 @@ export const useAppStore = defineStore(
       firstUrlObj,
       requestFlag,
       registerShow,
+      currency,
+      currencyRateObj,
+      changeCurrency,
+      changeCurrencyRateObj,
       size,
       timeObj,
       changeWinW,

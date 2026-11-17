@@ -20,6 +20,11 @@ declare module '@vue/runtime-core' {
     animate: typeof animate;
     mittBus: any;
     fnComCurrency: any;
+    $currencySignObj: any;
+    fnGetCurrencySign: any;
+    fnComExchange: any;
+    fnComCurrencyFormat: any;
+    fnComPrice: any;
     $winW: any;
 
     useDict: typeof useDict;

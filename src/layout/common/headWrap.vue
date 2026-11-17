@@ -111,6 +111,7 @@
     :actions="currencyList"
     :cancel-text="proxy?.$commonTitObj?.common?.closeText"
     close-on-click-action
+    @select="fnCurrencySelect"
     @cancel="currencyShow = false"
   />
   <!-- 动作面板 - 语言 -->
@@ -221,8 +222,24 @@ const fnGoUrl = (url) => {
 // 货币
 const currencyShow = ref(false);
 const currencyList = ref([
-  { name: 'U.S. dollar', color: '#008016' },
+  { name: 'U.S. dollar', value: 'USD', color: '#008016' },
+  { name: 'Mexican Peso', value: 'MXN' }
 ]);
+// 选中货币
+const fnCurrencySelect = (item: any) => {
+  currencyList.value.forEach((el) => {
+    el.color = el.value == item?.value ? '#008016' : '';
+  });
+  appStore.changeCurrency(item?.value || 'USD');
+  currencyShow.value = false;
+};
+// 初始化 - 同步store里的货币选中态
+const fnCurrencyInit = () => {
+  currencyList.value.forEach((el) => {
+    el.color = el.value == appStore.currency ? '#008016' : '';
+  });
+};
+fnCurrencyInit();
 // 语言
 const translatejsShow = ref(false);
 const translatejsAct = ref(0 as any); // 默认英语

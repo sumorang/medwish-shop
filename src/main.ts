@@ -13,6 +13,7 @@ import 'vant/lib/index.css';
 import App from './App.vue';
 import store from './store';
 import router from './router';
+import { useAppStore } from '@/store/modules/app';
 
 // 自定义指令
 import directive from './directive';
@@ -76,6 +77,32 @@ app.config.globalProperties.selectDictLabels = selectDictLabels;
 app.config.globalProperties.animate = animate;
 app.config.globalProperties.mittBus = mitt();
 app.config.globalProperties.fnComCurrency = currency;
+// 货币相关 - 换算 & 格式化
+const appStore = useAppStore(store);
+// 币种符号
+app.config.globalProperties.$currencySignObj = { USD: 'USD', MXN: 'Mex$' };
+app.config.globalProperties.fnGetCurrencySign = () => {
+  return appStore.currency === 'MXN' ? 'Mex$' : 'USD';
+};
+// 汇率换算 - 输入美元（分）值，按当前币种返回（分）
+app.config.globalProperties.fnComExchange = (val: any) => {
+  const rate = appStore.currencyRateObj?.[appStore.currency] || 1;
+  return currency(val || 0).multiply(rate || 1);
+};
+// 货币格式化 - 默认两位小数、千分位
+app.config.globalProperties.fnComCurrencyFormat = (val: any, opt: any = {}) => {
+  return app.config.globalProperties.fnComExchange(val).format({
+    symbol: app.config.globalProperties.fnGetCurrencySign(),
+    precision: 2,
+    ...opt
+  });
+};
+// 价格展示（美元分 -> 当前币种元）
+app.config.globalProperties.fnComPrice = (val: any) => {
+  return app.config.globalProperties.fnComExchange(val).divide(100).format({
+    symbol: app.config.globalProperties.fnGetCurrencySign()
+  });
+};
 app.config.globalProperties.$commonTitObj = commonTitObj;
 app.config.globalProperties.fnComThousandbitDivision = (val?: any) => {
   return new Intl.NumberFormat().format(val || 0);

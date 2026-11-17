@@ -340,7 +340,15 @@
             </div>
             <template #dropdown>
               <div class="com-dropdown-cont-box">
-                <div class="com-dropdown-item active">U.S. dollar</div>
+                <div
+                  v-for="(item, index) in currencyList"
+                  :key="index"
+                  class="com-dropdown-item"
+                  :class="{ 'active': item.value == appStore.currency }"
+                  @click="fnCurrencySelect(item)"
+                >
+                  {{ item.name }}
+                </div>
               </div>
             </template>
           </el-dropdown>
@@ -460,6 +468,14 @@ const navList = ref([
 // 货币
 const dropdownCurrencyRef = ref();
 const dropdownCurrencyShow = ref(false);
+const currencyList = ref([
+  { name: 'U.S. dollar', value: 'USD' },
+  { name: 'Mexican Peso', value: 'MXN' }
+]);
+const fnCurrencySelect = (item: any) => {
+  appStore.changeCurrency(item?.value || 'USD');
+  dropdownCurrencyRef.value?.handleClose?.();
+};
 // 语言
 const dropdownLanguageRef = ref();
 const dropdownLanguageShow = ref(false);
