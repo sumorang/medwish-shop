@@ -929,6 +929,7 @@ const fnGetSeoData = async (id) => {
       metaName: res?.data?.metaName || '',
       metaDescription: res?.data?.metaDescription || '',
       keyWords: res?.data?.keyWords || '',
+      faq: res?.data?.faq || ''
     };
     //
     if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle + ' | Medwish.com';
@@ -936,7 +937,17 @@ const fnGetSeoData = async (id) => {
       { name: 'keywords', content: seoObj.value?.keyWords },
       { name: 'description', content: seoObj.value?.metaDescription }
     ];
-    // Schema
+    // FAQ
+    if(seoObj.value?.faq) {
+      let arrList = JSON.parse(seoObj.value?.faq);
+      arrList = arrList.map(item => {
+        return {
+          name: item?.attrKey || '',
+          text: item?.attrValue || ''
+        }
+      });
+      faqList.value = arrList;
+    }
     let faqSchemaList = faqList.value?.map(item => {
       return {
         "@type": "Question",
@@ -947,6 +958,7 @@ const fnGetSeoData = async (id) => {
         }
       }
     });
+    // Schema
     const dynamicSchema: Record<string, any> = {
       "@context": "https://schema.org",
       "@graph": [

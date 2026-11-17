@@ -565,6 +565,8 @@ const fnInit = () => {
     fnRefresh();
   }
 }
+// FAQ
+const faqList = ref([] as any);
 // seo
 const { meta } = useMeta({
   title: 'Full Categories Of Hospital Solution | Medwish.com',
@@ -590,6 +592,7 @@ const fnGetSeoData = async () => {
       metaName: res?.data?.solutionName || '',
       metaDescription: res?.data?.description || '',
       keyWords: res?.data?.solutionName || '',
+      faq: res?.data?.faq || ''
     };
   }else if (routeQuerySearchVal.value == 'picSearch' && route?.query?.picSearchVal == 'picSearch') {
     // 以图搜图
@@ -606,6 +609,7 @@ const fnGetSeoData = async () => {
       metaName: res?.data?.typeName || '',
       metaDescription: res?.data?.description || '',
       keyWords: res?.data?.typeName || '',
+      faq: res?.data?.faq || ''
     };
   }
   //
@@ -614,6 +618,27 @@ const fnGetSeoData = async () => {
     { name: 'keywords', content: seoObj.value?.keyWords },
     { name: 'description', content: seoObj.value?.metaDescription }
   ];
+  // FAQ
+  if(seoObj.value?.faq) {
+    let arrList = JSON.parse(seoObj.value?.faq);
+    arrList = arrList.map(item => {
+      return {
+        name: item?.attrKey || '',
+        text: item?.attrValue || ''
+      }
+    });
+    faqList.value = arrList;
+  }
+  let faqSchemaList = faqList.value?.map(item => {
+    return {
+      "@type": "Question",
+      "name": item?.name || '',
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item?.text || ''
+      }
+    }
+  });
   // Schema
   const dynamicSchema: Record<string, any> = {
     "@context": "https://schema.org",
@@ -623,6 +648,11 @@ const fnGetSeoData = async () => {
         "name": seoObj.value?.keyWords || '',
         "url": window.location.href,
         "description": seoObj.value?.metaDescription || '',
+      },
+      // FAQ
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqSchemaList || [],
       },
       // 企业组织
       {

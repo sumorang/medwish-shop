@@ -44,6 +44,8 @@ const fnGetNewsDetail = (id) => {
   })
 }
 // fnGetNewsDetail(routeQueryId.value);
+// FAQ
+const faqList = ref([] as any);
 // seo
 const { meta } = useMeta({
   title: 'Medwish.com',
@@ -66,6 +68,7 @@ const fnGetSeoData = async (id) => {
       metaDescription: res?.data?.metaDescription || '',
       keyWords: res?.data?.metaKeywords || '',
       articleBody: res?.data?.articleBody || '',
+      faq: res?.data?.faq || ''
     };
     //
     if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle + ' | Medwish.com';
@@ -73,6 +76,27 @@ const fnGetSeoData = async (id) => {
       { name: 'keywords', content: seoObj.value?.keyWords },
       { name: 'description', content: seoObj.value?.metaDescription }
     ];
+    // FAQ
+    if(seoObj.value?.faq) {
+      let arrList = JSON.parse(seoObj.value?.faq);
+      arrList = arrList.map(item => {
+        return {
+          name: item?.attrKey || '',
+          text: item?.attrValue || ''
+        }
+      });
+      faqList.value = arrList;
+    }
+    let faqSchemaList = faqList.value?.map(item => {
+      return {
+        "@type": "Question",
+        "name": item?.name || '',
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item?.text || ''
+        }
+      }
+    });
     // Schema
     const dynamicSchema: Record<string, any> = {
       "@context": "https://schema.org",
@@ -100,6 +124,11 @@ const fnGetSeoData = async (id) => {
           "datePublished": seoObj.value?.publicationTime ? (moment.utc(seoObj.value?.publicationTime)) : '',
           "keywords": seoObj.value?.keyWords || '',
           "articleBody": seoObj.value?.articleBody || '',
+        },
+        // FAQ
+        {
+          "@type": "FAQPage",
+          "mainEntity": faqSchemaList || [],
         },
         // 企业组织
         {
