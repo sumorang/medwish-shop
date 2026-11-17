@@ -617,6 +617,41 @@ const fnGetBrandList = () => {
     brandList.value = res?.rows || [];
   })
 }
+// FAQ
+const faqList = ref([
+  {
+    "name": "What makes Medwish a one-stop hospital project solutions provider?",
+    "text": "Medwish brings together medical equipment sourcing, hospital furniture procurement, supplier coordination, international logistics, installation, and after-sales support within one platform. Buyers can source products for different hospital departments, including general wards, operating rooms, emergency departments, diagnostic imaging, maternity units, and laboratories. Instead of coordinating every product category independently, project buyers can discuss their procurement requirements through one platform.",
+  },
+  {
+    "name": "Can I buy medical equipment online through Medwish?",
+    "text": "Yes. Medwish allows international buyers to explore medical equipment categories and individual product listings online. Buyers can review available product information, specifications, and displayed prices where provided, then place orders or submit quotation requests according to the purchasing process for each product. For large hospital projects, buyers can also submit a complete medical equipment list for coordinated procurement.",
+  },
+  {
+    "name": "Can I upload my hospital equipment list and get a quotation from Medwish?",
+    "text": "Yes. Buyers preparing hospital projects can submit a medical equipment list, bill of quantities (BOQ), or department-based procurement schedule. Including product specifications, quantities, destination country, and preferred delivery timeline helps the team assess your requirements. This is particularly useful when purchasing equipment for multiple departments or an entire hospital. Submit your list to discuss a project-specific quotation.",
+  },
+  {
+    "name": "Is Medwish a hospital furniture platform or a medical equipment supplier?",
+    "text": "Medwish is a cross-border medical equipment procurement and sales platform connecting international healthcare buyers with medical equipment manufacturers and brands. Its product coverage includes hospital furniture, medical devices, diagnostic imaging equipment, operating room equipment, emergency supplies, laboratory equipment, and other clinical products. It also supports broader hospital project procurement beyond individual product transactions.",
+  },
+  {
+    "name": "Can I purchase hospital furniture and medical equipment together?",
+    "text": "Yes. Buyers can coordinate hospital furniture and medical equipment procurement through Medwish. A project package may cover patient beds, bedside cabinets, overbed tables, operating tables, surgical lights, emergency equipment, patient monitors, and other department-specific products. The exact package depends on your hospital's clinical requirements, specifications, and budget. Contact Medwish with your procurement list to discuss a combined sourcing plan.",
+  },
+  {
+    "name": "Does Medwish support international hospital projects outside China?",
+    "text": "Yes. Medwish serves international healthcare buyers and supports overseas hospital construction and equipment procurement projects. Project services can include product selection, procurement coordination, international logistics, installation, and after-sales support, depending on the agreed project scope and destination. Buyers can provide their country, hospital type, bed capacity, and project schedule to discuss suitable arrangements.",
+  },
+  {
+    "name": "Can Medwish help me find medical equipment manufacturers in China?",
+    "text": "Yes. Medwish connects overseas buyers with Chinese medical equipment manufacturers and brands across multiple product categories. When evaluating products, buyers should review the manufacturer's qualifications, model-specific technical documentation, applicable certifications, warranty terms, and destination-market compliance. Submit your preferred equipment categories or product specifications to explore sourcing options.",
+  },
+  {
+    "name": "How do I start a hospital project procurement inquiry with Medwish?",
+    "text": "You can start by providing your project country, hospital type, planned bed capacity, department list, estimated budget, and procurement timeline. If available, upload your equipment BOQ, architectural drawings, or existing supplier quotations. The more detailed your project information, the easier it is to discuss relevant equipment categories, procurement priorities, and quotation requirements.",
+  },
+] as any);
 // seo
 const { meta } = useMeta({
   title: 'Medwish.com',
@@ -628,10 +663,37 @@ const { meta } = useMeta({
 const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
 const fnGetSeoData = async () => {
+  seoObj.value = {
+    pageTittle: 'One-Stop Hospital Project Solutions Provider | Buy Medical Equipment List Online & Buy Hospital Furniture Platform',
+    metaName: '',
+    metaDescription: 'Medwish is a one-stop hospital project solutions provider connecting international healthcare buyers with medical equipment manufacturers and suppliers in China. Explore medical equipment, buy hospital furniture online, and source complete department packages through one platform. From equipment selection and procurement to international logistics, installation and after-sales support, Medwish helps simplify hospital projects worldwide. Submit your equipment list and request a quotation.',
+    keyWords: 'one-stop hospital project solutions provider, buy medical equipment list online, buy hospital furniture platform',
+  };
+  //
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  meta.meta = [
+    { name: 'keywords', content: seoObj.value?.keyWords },
+    { name: 'description', content: seoObj.value?.metaDescription }
+  ];
   // Schema
+  let faqSchemaList = faqList.value?.map(item => {
+    return {
+      "@type": "Question",
+      "name": item?.name || '',
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item?.text || ''
+      }
+    }
+  });
   const dynamicSchema: Record<string, any> = {
     "@context": "https://schema.org",
     "@graph": [
+      // FAQ
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqSchemaList || [],
+      },
       // 企业组织
       {
         "@type": "Organization",
