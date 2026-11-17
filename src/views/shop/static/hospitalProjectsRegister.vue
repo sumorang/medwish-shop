@@ -227,6 +227,7 @@
 </template>
 
 <script setup lang="ts">
+import { useMeta } from 'vue-meta';
 import HospitalProjectsRegisterSwiper from "./components/hospitalProjectsRegisterSwiper.vue";
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
@@ -235,6 +236,140 @@ const router = useRouter();
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 const { shop_news_hospital_video } = toRefs<any>(proxy?.useDict("shop_news_hospital_video"));
+
+// FAQ
+const faqList = ref([
+  {
+    "name": "How do you build a hospital project from planning to operation?",
+    "text": "Building a hospital project involves several coordinated stages: feasibility assessment, clinical service planning, site and architectural design, regulatory approvals, construction, medical equipment planning, procurement, installation, commissioning, and operational preparation. Equipment requirements should be developed alongside architectural and engineering plans rather than postponed until construction is complete. Medwish can support the medical equipment sourcing and procurement stages. Share your project location, planned capacity, and development stage to discuss the next steps.",
+  },
+  {
+    "name": "How much does it cost to set up a hospital?",
+    "text": "The cost of setting up a hospital depends on its location, land and construction expenses, bed capacity, clinical departments, equipment specifications, staffing, infrastructure, and regulatory requirements. Medical equipment and furniture can represent a substantial part of the investment, particularly for hospitals with operating rooms, ICUs, imaging departments, and laboratories. For a more useful preliminary equipment budget, provide your planned bed capacity, department list, country, and estimated investment range to Medwish.",
+  },
+  {
+    "name": "What medical equipment and furniture are needed to set up a new hospital?",
+    "text": "A new hospital typically requires equipment and furniture for general wards, emergency departments, ICUs, operating rooms, diagnostic imaging, laboratories, maternity units, and other specialty departments. Common items include hospital beds, bedside cabinets, operating tables, surgical lights, patient monitors, ventilators, X-ray systems, ultrasound machines, laboratory analyzers, and sterilization equipment. The exact list depends on the hospital's clinical services and operational capacity. Medwish can help coordinate sourcing across multiple departments.",
+  },
+  {
+    "name": "How do I prepare a hospital equipment list before starting procurement?",
+    "text": "Begin with the hospital's clinical service plan and divide the project into departments, rooms, and functional areas. For each area, identify the required equipment, specifications, quantities, accessories, utility connections, installation needs, and regulatory documentation. Organize these requirements into a bill of quantities (BOQ) to support supplier comparisons and budget planning. You can submit your preliminary BOQ or architectural drawings to Medwish to discuss equipment sourcing and package planning.",
+  },
+  {
+    "name": "What medical furniture is required for a complete hospital project?",
+    "text": "Medical furniture requirements vary by department. General wards typically need hospital beds, bedside cabinets, overbed tables, and mattresses. Emergency rooms require stretchers, examination beds, and treatment trolleys. Operating rooms may need operating tables, surgical furniture, instrument tables, and specialized storage. Additional furniture may be required for ICUs, maternity units, laboratories, and outpatient departments. Medwish can help coordinate medical furniture sourcing based on your department schedule and project specifications.",
+  },
+  {
+    "name": "Can I source medical equipment and hospital furniture from China for an entire hospital project?",
+    "text": "Yes. International buyers can source a wide range of medical equipment and hospital furniture from Chinese manufacturers and suppliers. The key is to coordinate product specifications, supplier qualifications, regulatory documentation, delivery schedules, installation requirements, and after-sales responsibilities. Medwish provides a cross-border procurement platform that connects overseas hospital projects with Chinese medical equipment manufacturers and brands. Submit your equipment list to discuss a coordinated procurement plan.",
+  },
+  {
+    "name": "What should I consider before selecting a hospital equipment supplier for a new project?",
+    "text": "Evaluate the supplier's product coverage, manufacturer relationships, technical documentation, relevant project experience, delivery capabilities, installation arrangements, warranty conditions, spare parts availability, and after-sales support. For large projects, also assess whether the supplier can coordinate multiple departments and manage a complete BOQ. Medwish supports multi-category hospital procurement and project coordination, helping buyers organize sourcing requirements through one platform.",
+  },
+  {
+    "name": "Can Medwish help with hospital equipment procurement before construction is completed?",
+    "text": "Yes. Early procurement planning can help identify room dimensions, equipment footprints, power requirements, medical gas interfaces, shielding needs, and other infrastructure dependencies before construction is finalized. Medwish can assist with equipment selection and procurement coordination according to the available project information. Share your architectural drawings, department plans, or preliminary BOQ to begin discussing the equipment requirements.",
+  },
+] as any);
+// seo
+const { meta } = useMeta({
+  title: 'Hospital Projects Register | Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async () => {
+  seoObj.value = {
+    pageTittle: 'How to Build a Hospital Project | How to Set Up a Hospital & Medical Furniture for Hospital',
+    metaName: 'Hospital Projects Register | Medwish.com',
+    metaDescription: 'Planning a new healthcare facility? Learn how to build a hospital project and how to set up a hospital, from department planning and medical equipment procurement to medical furniture for hospital wards, operating rooms, emergency departments and other clinical areas. Medwish supports international hospital projects with coordinated equipment sourcing, procurement, logistics and project services. Discuss your hospital development plan with our team.',
+    keyWords: 'how to build a hospital project, how to set up a hospital, medical furniture for hospital',
+  };
+  //
+  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
+  meta.meta = [
+    { name: 'keywords', content: seoObj.value?.keyWords },
+    { name: 'description', content: seoObj.value?.metaDescription }
+  ];
+  // FAQ
+  let faqSchemaList = faqList.value?.map(item => {
+    return {
+      "@type": "Question",
+      "name": item?.name || '',
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item?.text || ''
+      }
+    }
+  });
+  // Schema
+  const dynamicSchema: Record<string, any> = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": window.location.href,
+        "name": seoObj.value?.metaName || '',
+        "keywords": seoObj.value?.keyWords || '',
+        "description": seoObj.value?.metaDescription || '',
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Medwish.com",
+          "url": "https://www.medwish.com"
+        },
+      },
+      // FAQ
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqSchemaList || [],
+      },
+      // 企业组织
+      {
+        "@type": "Organization",
+        "name": "MedWish",
+        "url": "https://www.medwish.com",
+        "logo": "https://www.medwish.com/favicon.ico",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-13073336659",
+          "email": "info@medwish.com",
+          "availableLanguage": ["English", "Chinese", "Spanish"],
+          "contactType": "customer service"
+        },
+        "certification": ["CE","ISO 13485","FDA"],
+        "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Aoyang International Building",
+          "addressLocality": "Zhangjiagang",
+          "addressRegion": "Jiangsu",
+          "postalCode": "215600",
+          "addressCountry": "CN"
+        },
+        "sameAs": [
+          "https://www.facebook.com/medicalequipmentmarketplace",
+          "https://www.youtube.com/@medwishchina"
+        ],
+        "industry": "Medical Device Supply",
+        "foundingLocation": "Suzhou, China"
+      }
+    ],
+  };
+
+  // 手动触发插入Schema
+  schemaScript = document.createElement('script');
+  schemaScript.type = 'application/ld+json';
+  schemaScript.textContent = JSON.stringify(dynamicSchema);
+  document.head.appendChild(schemaScript);
+}
+
+onMounted(async () => {
+  await fnGetSeoData();
+});
 </script>
 
 <style lang="scss" scoped>
