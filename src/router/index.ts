@@ -302,6 +302,41 @@ export const constantRoutes: RouteOption[] = [
               }
             }
           },
+          // FDA/CE 活动页（URL 保持不变，与 /product 同组件）
+          {
+            path: '/fda-product',
+            component: () => import('@/views/shop/adapt/product/index.vue'),
+            name: 'fdaProduct',
+            meta: {
+              title: 'FDA Products | Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: true,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              }
+            }
+          },
+          {
+            path: '/ce-product',
+            component: () => import('@/views/shop/adapt/product/index.vue'),
+            name: 'ceProduct',
+            meta: {
+              title: 'CE Products | Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: true,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              }
+            }
+          },
           {
             path: '/product-detail',
             component: () => import('@/views/shop/adapt/product/detail.vue'),
