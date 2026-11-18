@@ -6,6 +6,7 @@ import site from '@/config/site';
 // 运输方式
 export const fnGetDeliveryWay = () => {
   let wayArr = [] as any;
+  // city国家站点
   if (site.id == 1) {
     wayArr = [
       {
@@ -256,115 +257,169 @@ import paycardImg from '@/assets/images/wrap/img/payment_icon_credicard@2x.png';
 import payfinImg from '@/assets/images/wrap/img/payment_icon_financing@2x.png';
 import ziyuanImg from '@/assets/images/wrap/img/ziyuan.png';
 export const fnGetPayObj = () => {
-  return {
-    defaultVal: 7,
-    listArr: [
-      // 本地币
-      {
-        lable: 'Local Currency',
-        subTit: '',
-        info: '',
-        infoList: [],
-        imgSrc: ziyuanImg,
-        value: 7,
-        showFlag: 0,
-        bigClass: false
-      },
-      {
-        lable: 'Credit card',
-        subTit: '',
-        info: '',
-        infoList: [],
-        imgSrc: paycardImg,
-        value: 9,
-        showFlag: 0,
-        bigClass: false,
-        infoHtml:
-          'Supports credit card payment. Transaction fees and credit limits are determined by your card‑issuing bank. Please check your available limit before paying.'
-      },
-      {
-        lable: 'payPal',
-        subTit: '',
-        info: '',
-        infoList: [],
-        imgSrc: paypalImg,
-        value: 3,
-        showFlag: 0,
-        bigClass: false
-      },
-      {
-        lable: 'T/T 50% Prepaid, 50% Paid before Shipment',
-        subTit: '',
-        info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
-        infoList: [],
-        imgSrc: payttImg,
-        value: 0,
-        showFlag: 0,
-        bigClass: false
-      },
-      {
-        lable: 'T/T Full Payment',
-        subTit: '',
-        info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
-        infoList: [],
-        imgSrc: payttImg,
-        value: 1,
-        showFlag: 0,
-        bigClass: false
-      },
-      {
-        lable: 'L/C Full Payment',
-        subTit: '',
-        info: '',
-        infoList: [],
-        imgSrc: paylcImg,
-        value: 2,
-        showFlag: 0,
-        bigClass: false
-      },
-      {
-        lable: 'Credit card (Pay with payPal account)',
-        subTit: '',
-        info: '',
-        infoList: [],
-        imgSrc: paycardImg,
-        value: 6,
-        showFlag: 0,
-        bigClass: false
-      },
-      // {
-      //   lable: 'Credit card',
-      //   subTit: '',
-      //   info: '',
-      //   infoList: [],
-      //   imgSrc: paycardImg,
-      //   value: 8,
-      //   showFlag: 0,
-      //   bigClass: false,
-      //   infoHtml:
-      //     'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
-      // },
-      {
-        lable: 'Financing Service',
-        subTit: 'Apply With Your Financial Report',
-        info: '',
-        infoList: [
-          {
-            lable: 'T/T',
-            value: 0
-          },
-          {
-            lable: 'L/C',
-            value: 1
-          }
-        ],
-        imgSrc: payfinImg,
-        value: 5,
-        showFlag: 5000000,
-        bigClass: true
-      }
-    ]
-  };
+  let payObj = {} as any;
+  // city国家站点
+  if (site.id == 1) {
+    payObj = {
+      defaultVal: 7,
+      listArr: [
+        // 本地币
+        {
+          lable: 'Local Currency(Mexico Pesos)',
+          subTit: '',
+          info: '',
+          infoList: [],
+          imgSrc: ziyuanImg,
+          value: 7,
+          showFlag: 0,
+          bigClass: false
+        },
+        {
+          lable: 'Credit card',
+          subTit: '',
+          info: '',
+          infoList: [],
+          imgSrc: paycardImg,
+          value: 9,
+          showFlag: 0,
+          bigClass: false,
+          infoHtml:
+            'Supports credit card payment. Transaction fees and credit limits are determined by your card‑issuing bank. Please check your available limit before paying.'
+        },
+        {
+          lable: 'T/T 50% Prepaid, 50% Paid before Shipment(USD Dollars)',
+          subTit: '',
+          info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
+          infoList: [],
+          imgSrc: payttImg,
+          value: 0,
+          showFlag: 0,
+          bigClass: false
+        },
+        {
+          lable: 'T/T Full Payment(USD Dollars)',
+          subTit: '',
+          info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
+          infoList: [],
+          imgSrc: payttImg,
+          value: 1,
+          showFlag: 0,
+          bigClass: false
+        }
+      ]
+    };
+  } else {
+    payObj = {
+      defaultVal: 7,
+      listArr: [
+        // 本地币
+        {
+          lable: 'Local Currency',
+          subTit: '',
+          info: '',
+          infoList: [],
+          imgSrc: ziyuanImg,
+          value: 7,
+          showFlag: 0,
+          bigClass: false
+        },
+        {
+          lable: 'Credit card',
+          subTit: '',
+          info: '',
+          infoList: [],
+          imgSrc: paycardImg,
+          value: 9,
+          showFlag: 0,
+          bigClass: false,
+          infoHtml:
+            'Supports credit card payment. Transaction fees and credit limits are determined by your card‑issuing bank. Please check your available limit before paying.'
+        },
+        {
+          lable: 'payPal',
+          subTit: '',
+          info: '',
+          infoList: [],
+          imgSrc: paypalImg,
+          value: 3,
+          showFlag: 0,
+          bigClass: false
+        },
+        {
+          lable: 'T/T 50% Prepaid, 50% Paid before Shipment',
+          subTit: '',
+          info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
+          infoList: [],
+          imgSrc: payttImg,
+          value: 0,
+          showFlag: 0,
+          bigClass: false
+        },
+        {
+          lable: 'T/T Full Payment',
+          subTit: '',
+          info: 'BANK INFORMATION<br />Bank Name: Agricultural Bank of China, Suzhou Branch<br />Address: 17-18/F, 21 Shishan Road, Suzhou, China<br />Account No.: 10525814040047938<br />SWIFT Bic: ABOCCNBJ103<br />Beneficiary: Jiangsu Medwish.com Network Technology Co., Ltd <br />',
+          infoList: [],
+          imgSrc: payttImg,
+          value: 1,
+          showFlag: 0,
+          bigClass: false
+        },
+        {
+          lable: 'L/C Full Payment',
+          subTit: '',
+          info: '',
+          infoList: [],
+          imgSrc: paylcImg,
+          value: 2,
+          showFlag: 0,
+          bigClass: false
+        },
+        {
+          lable: 'Credit card (Pay with payPal account)',
+          subTit: '',
+          info: '',
+          infoList: [],
+          imgSrc: paycardImg,
+          value: 6,
+          showFlag: 0,
+          bigClass: false
+        },
+        // {
+        //   lable: 'Credit card',
+        //   subTit: '',
+        //   info: '',
+        //   infoList: [],
+        //   imgSrc: paycardImg,
+        //   value: 8,
+        //   showFlag: 0,
+        //   bigClass: false,
+        //   infoHtml:
+        //     'Supporting Region: <br />The United States, The United Kingdom, Japan, Australia, Hong Kong (China), Austria, Belgium, Bulgaria, Croatia Cyprus, Czech Republic, Denmark (excluding Faroe Islands and Greenland), Estonia,Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden'
+        // },
+        {
+          lable: 'Financing Service',
+          subTit: 'Apply With Your Financial Report',
+          info: '',
+          infoList: [
+            {
+              lable: 'T/T',
+              value: 0
+            },
+            {
+              lable: 'L/C',
+              value: 1
+            }
+          ],
+          imgSrc: payfinImg,
+          value: 5,
+          showFlag: 5000000,
+          bigClass: true
+        }
+      ]
+    };
+  }
+  return payObj || {};
 };
 
 // 外链跳转 - 唯一
