@@ -23,7 +23,6 @@ declare module '@vue/runtime-core' {
     $currencySignObj: any;
     fnGetCurrencySign: any;
     fnComExchange: any;
-    fnComCurrencyFormat: any;
     fnComPrice: any;
     $winW: any;
 

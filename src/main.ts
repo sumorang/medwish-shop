@@ -87,14 +87,6 @@ app.config.globalProperties.fnComExchange = (val: any) => {
   const rate = appStore.currencyRateObj?.[appStore.currency] || 1;
   return currency(val || 0).multiply(rate || 1);
 };
-// 货币格式化 - 默认两位小数、千分位
-app.config.globalProperties.fnComCurrencyFormat = (val: any, opt: any = {}) => {
-  return app.config.globalProperties.fnComExchange(val).format({
-    symbol: app.config.globalProperties.fnGetCurrencySign(),
-    precision: 2,
-    ...opt
-  });
-};
 app.config.globalProperties.fnComPrice = (val: any) => {
   return app.config.globalProperties.fnComExchange(val).divide(100).format({
     symbol: app.config.globalProperties.fnGetCurrencySign()
