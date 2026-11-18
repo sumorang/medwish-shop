@@ -474,6 +474,7 @@
 import { Dialog } from "vant";
 import { useMeta } from 'vue-meta';
 import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbrand, getCategorynewsList } from '@/api/shop/common';
+import site from '@/config/site';
 import ZanshiView from "./index/zanshi.vue";
 import SwiperTop from "./index/carouselTop.vue";
 import SwiperType from "./index/carouselType.vue";
@@ -740,7 +741,7 @@ onMounted(async () => {
   await fnGetSeoData();
   //
   fnGetAdvertisementObj();
-  fnGetProductList(1);
+  fnGetProductList(site.isMexicoSite ? 19 : 1);
   fnGetProductList(2);
   fnGetProductList(3);
   fnGetProductList(15);
@@ -754,7 +755,7 @@ onUnmounted(() => {
 watch(() => userStore.token, (val) => {
   if(val) {
     fnGetAdvertisementObj();
-    fnGetProductList(1);
+    fnGetProductList(site.isMexicoSite ? 19 : 1);
     fnGetProductList(2);
     fnGetProductList(3);
     fnGetProductList(15);
