@@ -8,6 +8,15 @@ import path from 'path';
 const timestamp = new Date().getTime(); // 浏览器缓存
 export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
   const env = loadEnv(mode, process.cwd());
+
+  // city国家站点
+  const siteCode = process.env.SITE;
+  if (siteCode) {
+    const siteEnv = loadEnv(`site.${siteCode}`, process.cwd());
+    Object.assign(env, siteEnv);
+    console.log(`\n[SITE]  正在打包 ${siteCode} 站点 (SITE_ID=${env.VITE_SITE_ID})\n`);
+  }
+
   return {
     // 部署生产环境和开发环境下的URL。
     // 默认情况下，vite 会假设你的应用是被部署在一个域名的根路径上

@@ -994,7 +994,7 @@ export function listinvitationRecord(data: any) {
   });
 }
 
-/* 国家站点 */
+/* city国家站点 */
 // 专属站点
 export function getAddr() {
   return request({

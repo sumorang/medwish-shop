@@ -71,6 +71,14 @@ interface ImportMetaEnv {
   VITE_APP_RSA_PRIVATE_KEY: string;
   VITE_APP_CLIENT_ID: string;
   VITE_APP_WEBSOCKET: string;
+
+  // ===== city国家站点 =====
+  /** 站点 ID：0=主站  1=墨西哥  其它=后续扩展 */
+  VITE_SITE_ID: string;
+  /** 站点 code：main / mx / ...（对应 .env.site.<code>） */
+  VITE_SITE_CODE: string;
+  /** 站点中文名称 */
+  VITE_SITE_NAME: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;
