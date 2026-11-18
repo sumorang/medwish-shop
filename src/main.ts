@@ -82,8 +82,8 @@ app.config.globalProperties.$currencySignObj = { USD: '$', MXN: 'Mex$' }; // 币
 app.config.globalProperties.fnGetCurrencySign = () => {
   return app.config.globalProperties.$currencySignObj?.[appStore.currency] || '$';
 };
-// 汇率换算 - 输入美元（分）值，按当前币种返回（分）
 app.config.globalProperties.fnComExchange = (val: any) => {
+  // 汇率换算 - 默认美元
   const rate = appStore.currencyRateObj?.[appStore.currency] || 1;
   return currency(val || 0).multiply(rate || 1);
 };
@@ -95,7 +95,6 @@ app.config.globalProperties.fnComCurrencyFormat = (val: any, opt: any = {}) => {
     ...opt
   });
 };
-// 价格展示（美元分 -> 当前币种元）
 app.config.globalProperties.fnComPrice = (val: any) => {
   return app.config.globalProperties.fnComExchange(val).divide(100).format({
     symbol: app.config.globalProperties.fnGetCurrencySign()
