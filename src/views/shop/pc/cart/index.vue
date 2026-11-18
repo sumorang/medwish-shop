@@ -617,7 +617,7 @@ const fnCheckShoppingCart = (arr: any, isChecked: any, start: any = false) => {
     return {
       shopCartItemId: item,
       isChecked: isChecked,
-      exNation: String(site.id)
+      exNation: String(site.id) // city国家站点
     }
   })
   // loading局部

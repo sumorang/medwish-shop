@@ -1,43 +1,59 @@
+import site from '@/config/site';
 /**
  * 静态字典
  */
 
 // 运输方式
 export const fnGetDeliveryWay = () => {
-  return [
-    {
-      lable: 'EXW',
-      value: 0,
-      port: 'Add:Zhangjiagang',
-      money: 'Freeship',
-      info: '',
-      shipping: ''
-    },
-    {
-      lable: 'FOB',
-      value: 1,
-      port: 'Port:Shanghai/Guangzhou',
-      money: '300USD',
-      info: '',
-      shipping: ''
-    },
-    {
-      lable: 'CIF',
-      value: 2,
-      port: '',
-      money: 'Negotiable',
-      info: 'Shipping cost will added within 12hours',
-      shipping: 'Negotiable'
-    },
-    {
-      lable: 'DDU',
-      value: 3,
-      port: '',
-      money: 'Negotiable',
-      info: 'Shipping cost will added within 12hours',
-      shipping: 'Negotiable'
-    }
-  ];
+  let wayArr = [] as any;
+  if (site.id == 1) {
+    wayArr = [
+      {
+        lable: 'DDU',
+        value: 3,
+        port: '',
+        money: 'Freeship',
+        info: '',
+        shipping: '0'
+      }
+    ];
+  } else {
+    wayArr = [
+      {
+        lable: 'EXW',
+        value: 0,
+        port: 'Add:Zhangjiagang',
+        money: 'Freeship',
+        info: '',
+        shipping: ''
+      },
+      {
+        lable: 'FOB',
+        value: 1,
+        port: 'Port:Shanghai/Guangzhou',
+        money: '300USD',
+        info: '',
+        shipping: ''
+      },
+      {
+        lable: 'CIF',
+        value: 2,
+        port: '',
+        money: 'Negotiable',
+        info: 'Shipping cost will added within 12hours',
+        shipping: 'Negotiable'
+      },
+      {
+        lable: 'DDU',
+        value: 3,
+        port: '',
+        money: 'Negotiable',
+        info: 'Shipping cost will added within 12hours',
+        shipping: 'Negotiable'
+      }
+    ];
+  }
+  return wayArr || [];
 };
 
 // price-all-box 总体价格 - pageFlag: 页面标识

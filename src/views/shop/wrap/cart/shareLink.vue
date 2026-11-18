@@ -173,7 +173,7 @@ const fnShareLink = () => {
             count: itemTwo?.count || 1,
             flag: '1',
             productSelectionIds: itemTwo?.productSelectionIds || '',
-            exNation: String(site.id)
+            exNation: String(site.id) // city国家站点
           });
         }
       });

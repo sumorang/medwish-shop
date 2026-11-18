@@ -741,7 +741,7 @@ onMounted(async () => {
   await fnGetSeoData();
   //
   fnGetAdvertisementObj();
-  fnGetProductList(site.isMexicoSite ? 19 : 1);
+  fnGetProductList(site.id == 1 ? 19 : 1); // city国家站点
   fnGetProductList(2);
   fnGetProductList(3);
   fnGetProductList(15);
@@ -755,7 +755,7 @@ onUnmounted(() => {
 watch(() => userStore.token, (val) => {
   if(val) {
     fnGetAdvertisementObj();
-    fnGetProductList(site.isMexicoSite ? 19 : 1);
+    fnGetProductList(site.id == 1 ? 19 : 1); // city国家站点
     fnGetProductList(2);
     fnGetProductList(3);
     fnGetProductList(15);
