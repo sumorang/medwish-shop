@@ -1,5 +1,5 @@
 /**
- * 站点统一配置入口
+ * city国家站点 - 站点统一配置入口
  *
  * 使用方式：
  *   import site from '@/config/site';
@@ -17,8 +17,8 @@
 // 站点 ID 枚举（建议在这里集中管理，方便以后查）
 // ============================================================
 export const SITE_ID = {
-  MAIN: 0,     // 主站
-  MX: 1,       // 墨西哥
+  MAIN: 0, // 主站
+  MX: 1 // 墨西哥
   // BR: 2,    // 巴西（以后扩展）
 } as const;
 
@@ -46,5 +46,5 @@ export default {
   isMainSite,
   isMexicoSite,
   // 也可以用 code 判断
-  isSite: (code: string) => SITE_CODE === code,
+  isSite: (code: string) => SITE_CODE === code
 };
