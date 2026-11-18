@@ -35,7 +35,7 @@ export const useAppStore = defineStore(
     const requestFlag = ref('' as any); // 订单已结算不存在bug
     const registerShow = ref(true as boolean); // 注册提醒
 
-    // 货币 - 货币切换
+    // 货币 - 货币切换 - 默认美元
     const currency = ref('USD' as any); // USD 美元 / MXN 墨西哥比索
     // 货币 - 汇率（相对美元，先写死，后期由后端接口获取）
     const currencyRateObj = ref({
