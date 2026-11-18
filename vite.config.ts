@@ -7,14 +7,17 @@ import { terser } from 'terser';
 import path from 'path';
 const timestamp = new Date().getTime(); // 浏览器缓存
 export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
-  const env = loadEnv(mode, process.cwd());
+  const cwd = process.cwd();
 
-  // city国家站点
-  const siteCode = process.env.SITE;
+  // 支持 mode: "development" | "development.mx" | "production" | "production.mx"
+  //   development       → 仅加载 .env.development（主站）
+  //   development.mx    → 叠加 .env.development + .env.site.mx
+  const [baseMode, siteCode] = mode.split('.');
+  const env = loadEnv(baseMode, cwd);
   if (siteCode) {
-    const siteEnv = loadEnv(`site.${siteCode}`, process.cwd());
+    const siteEnv = loadEnv(`site.${siteCode}`, cwd);
     Object.assign(env, siteEnv);
-    console.log(`\n[SITE]  正在打包 ${siteCode} 站点 (SITE_ID=${env.VITE_SITE_ID})\n`);
+    console.log(`\n[SITE]  正在打包/开发 ${siteCode} 站点 (SITE_ID=${env.VITE_SITE_ID})\n`);
   }
 
   return {
