@@ -82,7 +82,7 @@ const appStore = useAppStore(store);
 // 币种符号
 app.config.globalProperties.$currencySignObj = { USD: 'USD', MXN: 'Mex$' };
 app.config.globalProperties.fnGetCurrencySign = () => {
-  return appStore.currency === 'MXN' ? 'Mex$' : 'USD';
+  return appStore.currency === 'MXN' ? 'Mex$' : '$';
 };
 // 汇率换算 - 输入美元（分）值，按当前币种返回（分）
 app.config.globalProperties.fnComExchange = (val: any) => {
