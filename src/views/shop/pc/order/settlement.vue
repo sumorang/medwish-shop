@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="settlement-pc">
     <div class="clearfix settlement-cont">
       <div class="title-box">Check Out</div>
@@ -71,7 +71,7 @@
                           }}
                         </template>
                         <template v-if="!route?.query?.pointexchangeFlag">
-                          {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
+                          {{ itemThree?.selectionPrice ? `(${ proxy?.fnComPrice(itemThree?.selectionPrice) })` : '' }}
                         </template>
                       </span>
                     </div>
@@ -92,11 +92,11 @@
                       </template>
                       <template v-else>
                         <div class="text-uniline price notranslate">
-                          {{ element?.productPriceFee ? proxy?.fnComCurrency(element?.productPriceFee).divide(100).format() : '0' }}
+                          {{ proxy?.fnComPrice(element?.productPriceFee || 0) }}
                         </div>
                       </template>
                       <!-- <div class="text-uniline save notranslate">
-                        {{ itemTwo?.savePriceFee ? fnComCurrency(itemTwo?.savePriceFee).divide(100).format() : '0' }}
+                        {{ proxy?.fnComPrice(itemTwo?.savePriceFee || 0) }}
                       </div> -->
                     </div>
                   </div>

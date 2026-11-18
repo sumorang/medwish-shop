@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="after-sale-detail">
     <NavBarView title="After-sales Feedback"></NavBarView>
     <div class="after-sale-content">
@@ -48,7 +48,7 @@
                     <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                       <span v-for="itemTwo in item?.productSelectionVoList || []" :key="itemTwo?.id">
                         {{ itemTwo?.selectionKey }}: {{ itemTwo?.selectionValue }}
-                        {{ itemTwo?.selectionPrice ? `(${ proxy?.fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
+                        {{ itemTwo?.selectionPrice ? `(${ proxy?.fnComPrice(itemTwo?.selectionPrice) })` : '' }}
                       </span>
                     </div>
                   </div>
@@ -91,18 +91,12 @@
         <el-collapse-item title="Bill details" name="2">
           <div>
             <div class="after-sale-box">
-              <div class="com-basic-item notranslate">
-                <span>Accessory Fee</span>{{ proxy?.fnComCurrency(detailObj?.pgPrice || 0).divide(100).format() }}
-              </div>
-              <div class="com-basic-item notranslate">
-                <span>Freight</span>{{ proxy?.fnComCurrency(detailObj?.ysPrice || 0).divide(100).format() }}
-              </div>
-              <div class="com-basic-item notranslate">
-                <span>Service Fee</span>{{ proxy?.fnComCurrency(detailObj?.fwPrice || 0).divide(100).format() }}
-              </div>
+              <div class="com-basic-item notranslate"><span>Accessory Fee</span>{{ proxy?.fnComPrice(detailObj?.pgPrice || 0) }}</div>
+              <div class="com-basic-item notranslate"><span>Freight</span>{{ proxy?.fnComPrice(detailObj?.ysPrice || 0) }}</div>
+              <div class="com-basic-item notranslate"><span>Service Fee</span>{{ proxy?.fnComPrice(detailObj?.fwPrice || 0) }}</div>
               <div class="com-basic-item notranslate">
                 <span>Total</span>
-                {{ proxy?.fnComCurrency((((parseFloat(detailObj?.pgPrice) || 0) + (parseFloat(detailObj?.ysPrice) || 0) + (parseFloat(detailObj?.fwPrice) || 0)).toFixed() || 0)).divide(100).format() }}
+                {{ proxy?.fnComPrice((((parseFloat(detailObj?.pgPrice) || 0) + (parseFloat(detailObj?.ysPrice) || 0) + (parseFloat(detailObj?.fwPrice) || 0)).toFixed() || 0)) }}
               </div>
               <div v-if="!(detailObj?.fwStart == '1' || detailObj?.fwStart == '2')" style="color: #1890ff;font-size: 12px;margin-top: 10px;">
                 The fee will be calculated and displayed within 12 hours.

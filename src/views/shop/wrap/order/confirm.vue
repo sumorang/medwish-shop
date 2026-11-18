@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="confirm">
     <NavBarView title="Order Confirmation" leftUrl="/order"></NavBarView>
     <div class="article-box">
@@ -88,7 +88,7 @@
                   class="notranslate"
                   @click.stop="() => { pricePopupShow = true; copyText(((parseFloat(productObj?.realTotalPrice) || 0) / 100).toFixed(2)) }"
                 >
-                  {{ productObj?.realTotalPrice ? proxy?.fnComCurrency(productObj?.realTotalPrice).divide(100).format() : '0' }}
+                  {{ proxy?.fnComPrice(productObj?.realTotalPrice || 0) }}
                   <el-icon style="margin-left: 5px;transform: translateY(2px);margin-right: 5px;"><DocumentCopy /></el-icon>
                   <van-icon name="arrow" />
                 </p>
@@ -195,11 +195,11 @@
                   <span class="split"></span>
                   QTY:{{ item?.count || '' }}
                 </div>
-                <div class="text-uniline price notranslate">{{ item?.price ? proxy?.fnComCurrency(item?.price).divide(100).format() : '0' }}</div>
+                <div class="text-uniline price notranslate">{{ proxy?.fnComPrice(item?.price || 0) }}</div>
                 <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                   <span v-for="itemTwo in item?.productSelectionVoList || []" :key="itemTwo?.id">
                     {{ itemTwo?.selectionKey }}: {{ itemTwo?.selectionValue}}
-                    {{ itemTwo?.selectionPrice ? `(${ proxy?.fnComCurrency(itemTwo?.selectionPrice).divide(100).format() })` : '' }}
+                    {{ itemTwo?.selectionPrice ? `(${ proxy?.fnComPrice(itemTwo?.selectionPrice) })` : '' }}
                   </span>
                 </div>
               </div>
@@ -321,20 +321,20 @@
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>Parts Price</h3>
-              <p class="notranslate">{{ proxy?.fnComCurrency(productObj?.totalSelectionPrice || 0).divide(100).format() }}</p>
+              <p class="notranslate">{{ proxy?.fnComPrice(productObj?.totalSelectionPrice || 0) }}</p>
             </div>
           </el-col>
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>Subtotal</h3>
-              <p class="notranslate">{{ proxy?.fnComCurrency(productObj?.subtotal || 0).divide(100).format() }}</p>
+              <p class="notranslate">{{ proxy?.fnComPrice(productObj?.subtotal || 0) }}</p>
             </div>
           </el-col>
           <el-col :span="24">
             <div class="cursor confirm-item across">
               <h3>Shipping</h3>
               <p v-if="productObj?.status == 7">{{ productObj?.deliveryWayObj?.shipping || '-' }}</p>
-              <p class="notranslate" v-else>{{ proxy?.fnComCurrency(productObj?.shipping || 0).divide(100).format() }}</p>
+              <p class="notranslate" v-else>{{ proxy?.fnComPrice(productObj?.shipping || 0) }}</p>
             </div>
           </el-col>
           <el-col :span="24" v-if="productObj?.pointFlag">
@@ -377,7 +377,7 @@
             <el-col :span="24" v-if="productObj?.reducePrice">
               <div class="cursor confirm-item across">
                 <h3><!-- CMEF 2025 -->Coupon</h3>
-                <p class="notranslate">-{{ proxy?.fnComCurrency(productObj?.reducePrice || 0).divide(100).format() }}</p>
+                <p class="notranslate">-{{ proxy?.fnComPrice(productObj?.reducePrice || 0) }}</p>
               </div>
             </el-col>
           </template>
@@ -385,7 +385,7 @@
             <div class="cursor confirm-item across">
               <h3>Grand Total</h3>
               <p class="notranslate" @click="copyText(((parseFloat(productObj?.realTotalPrice) || 0) / 100).toFixed(2))">
-                {{ proxy?.fnComCurrency(productObj?.realTotalPrice || 0).divide(100).format() }}
+                {{ proxy?.fnComPrice(productObj?.realTotalPrice || 0) }}
                 <el-icon style="margin-left: 5px;transform: translateY(2px);"><DocumentCopy /></el-icon>
               </p>
             </div>

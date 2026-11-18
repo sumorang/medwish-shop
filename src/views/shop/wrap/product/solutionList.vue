@@ -24,7 +24,7 @@
                   <div class="money-text">
                     <div class="text-uniline money-iem notranslate">
                       <!-- <span>$</span> -->
-                      {{ (item.activityPrice || item.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                      {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
                     </div>
                     <div class="text-uniline money-iem gray">sold: {{ item?.sold || 0 }}</div>
                   </div>

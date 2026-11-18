@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <!-- 套餐 -->
   <div class="setmeal-page">
     <div class="bar-box">
@@ -25,7 +25,7 @@
                 <h6>Sale Price</h6>
                 <p class="notranslate">
                   <!-- <span>$</span> -->
-                  {{ proxy?.fnComCurrency(item?.detailObj?.productPrice || 0).divide(100).format() }}
+                  {{ proxy?.fnComPrice(item?.detailObj?.productPrice || 0) }}
                 </p>
               </div>
               <div class="price-two">
@@ -36,13 +36,13 @@
                 <h6>Daily Price</h6>
                 <p class="notranslate">
                   <!-- <span>$</span> -->
-                  {{ proxy?.fnComCurrency(((parseFloat(item?.detailObj?.activityPrice) || 0) * 100 / (100 - item?.discountNum)).toFixed()).divide(100).format() }}
+                  {{ proxy?.fnComPrice(((parseFloat(item?.detailObj?.activityPrice) || 0) * 100 / (100 - item?.discountNum)).toFixed() || 0) }}
                 </p>
               </div>
             </div>
             <div class="price-bot-box notranslate" @click.stop="fnShopping(item)">
               <!-- <span>$</span> -->
-              {{ proxy?.fnComCurrency(item?.detailObj?.activityPrice || 0).divide(100).format() }}
+              {{ proxy?.fnComPrice(item?.detailObj?.activityPrice || 0) }}
             </div>
           </div>
         </div>

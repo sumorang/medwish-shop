@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="order-pc">
     <div class="clearfix com-leftnav-cont">
       <div class="leftnav-box">
@@ -92,7 +92,7 @@
                           <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                             <span v-for="itemThree in itemTwo?.productSelectionVoList || []" :key="itemThree?.id">
                               {{ itemThree?.selectionKey }}: {{ itemThree?.selectionValue }}
-                              {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
+                              {{ itemThree?.selectionPrice ? `(${ proxy?.fnComPrice(itemThree?.selectionPrice) })` : '' }}
                             </span>
                           </div>
                         </div>
@@ -206,21 +206,21 @@
                     <tbody>
                       <tr>
                         <td>Accessory Fee</td>
-                        <td class="notranslate">{{ proxy?.fnComCurrency(item?.pgPrice || 0).divide(100).format() }}</td>
+                        <td class="notranslate">{{ proxy?.fnComPrice(item?.pgPrice || 0) }}</td>
                       </tr>
                       <tr>
                         <td>Freight</td>
-                        <td class="notranslate">{{ proxy?.fnComCurrency(item?.ysPrice || 0).divide(100).format() }}</td>
+                        <td class="notranslate">{{ proxy?.fnComPrice(item?.ysPrice || 0) }}</td>
                       </tr>
                       <tr>
                         <td>Service Fee</td>
-                        <td class="notranslate">{{ proxy?.fnComCurrency(item?.fwPrice || 0).divide(100).format() }}</td>
+                        <td class="notranslate">{{ proxy?.fnComPrice(item?.fwPrice || 0) }}</td>
                       </tr>
                       <tr style="background:#fff;">
                         <td colspan="2" style="text-align:right; border-bottom:none;">
                           <strong>Total:</strong>
                           <span class="price-text notranslate" style="font-size:18px; color:var(--theme-green); border-bottom:none;">
-                            {{ proxy?.fnComCurrency((((parseFloat(item?.pgPrice) || 0) + (parseFloat(item?.ysPrice) || 0) + (parseFloat(item?.fwPrice) || 0)).toFixed() || 0)).divide(100).format() }}
+                            {{ proxy?.fnComPrice((((parseFloat(item?.pgPrice) || 0) + (parseFloat(item?.ysPrice) || 0) + (parseFloat(item?.fwPrice) || 0)).toFixed() || 0)) }}
                           </span>
                         </td>
                       </tr>

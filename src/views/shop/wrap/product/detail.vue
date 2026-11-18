@@ -59,18 +59,15 @@
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
               v-if="productDetailObj?.productPrice"
             >
-              {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
+              {{ proxy?.fnComPrice(productDetailObj?.productPrice || 0) }}
             </div>
             <!-- 注意409价格 -->
             <div class="article-price notranslate" v-if="productDetailObj?.activityPrice">
-              USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
+              {{ proxy?.fnComPrice(productDetailObj?.activityPrice || 0) }}
               <span class="unit">/set</span>
               <div class="article-save">
                 You save:
-                <span
-                  class="save-price notranslate"
-                  >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
-                >
+                <span class="save-price notranslate">{{ proxy?.fnComPrice(productDetailObj?.savePrice || 0) }}</span>
               </div>
               <div class="sold">sold: {{ productDetailObj?.sold || 0 }}</div>
             </div>
@@ -137,7 +134,7 @@
                 <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                   <div class="left-text">{{ item?.quantity }}+</div>
                   <div class="right-text notranslate">
-                    {{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}
+                    {{ proxy?.fnComPrice(item?.discountUnitPrice || 0) }}
                   </div>
                 </div>
               </div>
@@ -197,17 +194,17 @@
                   {{ option?.selectionValue }}
                   <template v-if="route?.query?.pointexchangeFlag && userStore?.token && option?.selectionDiscountPrice">
                     {{
-                    proxy?.fnComCurrency(option?.selectionDiscountPrice).divide(5).format({ 
-                      symbol: '', // 不显示单位
-                      precision: 0, // 保留两位小数
-                      formatWithSymbol: false, // 不显示货币符号
-                      decimal: '.', // 小数点
-                      thousand: ',' // 千位分隔符
-                    })
+                      proxy?.fnComCurrency(option?.selectionDiscountPrice).divide(5).format({ 
+                        symbol: '', // 不显示单位
+                        precision: 0, // 保留两位小数
+                        formatWithSymbol: false, // 不显示货币符号
+                        decimal: '.', // 小数点
+                        thousand: ',' // 千位分隔符
+                      })
                     }}
                   </template>
                   <template v-if="!route?.query?.pointexchangeFlag">
-                    {{ (userStore?.token && option?.selectionDiscountPrice) ? `(${ proxy?.fnComCurrency(option?.selectionDiscountPrice).divide(100).format() })` : '' }}
+                    {{ (userStore?.token && option?.selectionDiscountPrice) ? `(${ proxy?.fnComPrice(option?.selectionDiscountPrice) })` : '' }}
                   </template>
                 </template>
               </van-picker>
@@ -514,11 +511,11 @@
         <div class="price-box">
           <div class="text-uniline">
             <span>Total:</span>
-            <span class="price notranslate">{{ activityPriceTotal ? proxy?.fnComCurrency(activityPriceTotal).divide(100).format() : '0' }}</span>
+            <span class="price notranslate">{{ proxy?.fnComPrice(activityPriceTotal || 0) }}</span>
           </div>
           <div class="text-uniline save">
             Save:
-            <span class="notranslate">{{ savePriceTotal ? proxy?.fnComCurrency(savePriceTotal).divide(100).format() : '0' }}</span>
+            <span class="notranslate">{{ proxy?.fnComPrice(savePriceTotal || 0) }}</span>
           </div>
         </div>
         <!-- 积分 - 钱 -->
@@ -743,7 +740,7 @@ const showSelectionObj = ref({} as any);
 const onSelectionConfirm = (value, index) => {
   selectionArr.value[showSelectionObj.value?.indexes] = value || {};
   productDetailObj.value.productSelectionKeyVOList[showSelectionObj.value?.indexes].selectionValue = value.selectionValue || '';
-  productDetailObj.value.productSelectionKeyVOList[showSelectionObj.value?.indexes].selectionValueStr = (value?.selectionValue || '') + '' + ((userStore?.token && value?.selectionDiscountPrice) ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(value?.selectionDiscountPrice).divide(100).format() })` : '');
+  productDetailObj.value.productSelectionKeyVOList[showSelectionObj.value?.indexes].selectionValueStr = (value?.selectionValue || '') + '' + ((userStore?.token && value?.selectionDiscountPrice) ? `(${ instance?.appContext.config.globalProperties.fnComPrice(value?.selectionDiscountPrice) })` : '');
   showSelectionPicker.value = false;
 }
 watch(selectionArr, (val) => {

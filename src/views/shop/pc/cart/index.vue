@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <!-- 浮动框 -->
   <div class="cart-pop-cont cart-float-cont" v-if="pcFlag">
     <div class="cart-del-btn">
@@ -76,12 +76,12 @@
                             <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
                             <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
                             <div class="text-uniline price notranslate">
-                              {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
+                              {{ proxy?.fnComPrice(itemTwo.priceFee || 0) }}
                             </div>
                             <div class="text-uniline save">
                               Save:
                               <span class="notranslate">
-                                {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
+                                {{ proxy?.fnComPrice(itemTwo.savePriceFee || 0) }}
                               </span>
                             </div>
                           </div>
@@ -134,7 +134,7 @@
     <div class="cart-btn-box">
       <div class="price-all-item-all">
         <span>Grand Total:</span>
-        <span class="money notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
+        <span class="money notranslate">{{ proxy?.fnComPrice(moneyObj?.resultMoney || 0) }}</span>
       </div>
       <div class="clearfix btn-box">
         <div class="transition-3 com-btn-item plain" @click="router.push('/cart'); emit('fnDropdownCartShow')">View Cart</div>
@@ -246,7 +246,7 @@
                                 :value="itemFour"
                               >
                                 {{ itemFour?.selectionValue}}
-                                {{ (userStore?.token && itemFour?.selectionPrice) ? `(${ proxy?.fnComCurrency(itemFour?.selectionPrice).divide(100).format() })` : '' }}
+                                {{ (userStore?.token && itemFour?.selectionPrice) ? `(${ proxy?.fnComPrice(itemFour?.selectionPrice) })` : '' }}
                               </el-option>
                             </el-select>
                           </div>
@@ -266,11 +266,11 @@
                         />
                       </div>
                       <div class="text-uniline price notranslate">
-                        {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
+                        {{ proxy?.fnComPrice(itemTwo.priceFee || 0) }}
                       </div>
                       <div class="text-uniline save notranslate">
                         Save:
-                        {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
+                        {{ proxy?.fnComPrice(itemTwo.savePriceFee || 0) }}
                       </div>
                     </div>
                     <!-- <div class="delete-box">
@@ -289,11 +289,11 @@
               <div class="price-box">
                 <div class="text-uniline">
                   <span>Total:</span>
-                  <span class="price notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
+                  <span class="price notranslate">{{ proxy?.fnComPrice(moneyObj?.resultMoney || 0) }}</span>
                 </div>
                 <div class="text-uniline save">
                   Save:
-                  <span class="notranslate">{{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}</span>
+                  <span class="notranslate">{{ proxy?.fnComPrice(moneyObj?.discountMoney || 0) }}</span>
                 </div>
               </div>
             </div>
@@ -425,7 +425,7 @@ const fnGetShoppingCartList = () => {
                 }
                 // 选配
                 itemThree.selectionValue = selectionValue || undefined;
-                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(selectionValue?.selectionPrice).divide(100).format() })` : '');
+                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComPrice(selectionValue?.selectionPrice) })` : '');
               });
             }
           });

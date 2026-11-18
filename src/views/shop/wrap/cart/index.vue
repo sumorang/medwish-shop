@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="cart cart-wrap">
     <NavBarView title="Shopping Cart" :searchFlag="true"></NavBarView>
     <div class="article">
@@ -71,12 +71,12 @@
                             <div class="main-title">{{ itemTwo.productName }}</div>
                             <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
                             <div class="text-uniline price notranslate">
-                              {{ itemTwo.priceFee ? proxy?.fnComCurrency(itemTwo.priceFee).divide(100).format() : '0' }}
+                              {{ proxy?.fnComPrice(itemTwo.priceFee || 0) }}
                             </div>
                             <div class="text-uniline save">
                               Save:
                               <span class="notranslate">
-                                {{ itemTwo.savePriceFee ? proxy?.fnComCurrency(itemTwo.savePriceFee).divide(100).format() : '0' }}
+                                {{ proxy?.fnComPrice(itemTwo.savePriceFee || 0) }}
                               </span>
                             </div>
                           </div>
@@ -147,11 +147,11 @@
       <div class="price-box">
         <div class="text-uniline">
           <span>Total:</span>
-          <span class="price notranslate">{{ moneyAll ? proxy?.fnComCurrency(moneyAll).divide(100).format() : '0' }}</span>
+          <span class="price notranslate">{{ proxy?.fnComPrice(moneyAll || 0) }}</span>
         </div>
         <div class="text-uniline save">
           Save:
-          <span class="notranslate">{{ moneySaveAll ? proxy?.fnComCurrency(moneySaveAll).divide(100).format() : '0' }}</span>
+          <span class="notranslate">{{ proxy?.fnComPrice(moneySaveAll || 0) }}</span>
         </div>
       </div>
       <div class="pay-btn" @click="fnSubmit">Check Out</div>
@@ -168,7 +168,7 @@
     >
       <template #option="option">
         {{ option?.selectionValue }}
-        {{ (userStore?.token && option?.selectionPrice) ? `(${ proxy?.fnComCurrency(option?.selectionPrice).divide(100).format() })` : '' }}
+        {{ (userStore?.token && option?.selectionPrice) ? `(${ proxy?.fnComPrice(option?.selectionPrice) })` : '' }}
       </template>
     </van-picker>
   </van-popup>
@@ -260,7 +260,7 @@ const fnGetShoppingCartList = () => {
                 }
                 // 选配
                 itemThree.selectionValue = selectionValue;
-                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(selectionValue?.selectionPrice).divide(100).format() })` : '');
+                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComPrice(selectionValue?.selectionPrice) })` : '');
               });
             }
           });

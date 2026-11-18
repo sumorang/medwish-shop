@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="matching-layout">
     <NavBarView title="Intelligent Match"></NavBarView>
     <div>
@@ -77,7 +77,7 @@
                 </div>
                 <div class="right-cont">
                   <p class="text-uniline-two notranslate">
-                    {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
+                    {{ proxy?.fnComPrice(itemTwo.activityPrice || itemTwo.productPrice || 0) }}
                   </p>
                   <van-checkbox
                     :name="itemTwo.id"
@@ -121,7 +121,7 @@
                     </div>
                     <div class="right-cont">
                       <p class="text-uniline-two notranslate">
-                        {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
+                        {{ proxy?.fnComPrice(itemTwo.activityPrice || itemTwo.productPrice || 0) }}
                       </p>
                       <van-checkbox
                         :name="itemTwo.id"

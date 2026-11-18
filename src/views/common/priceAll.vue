@@ -34,7 +34,7 @@
                 })
               }}
             </template>
-            <template v-else>{{ item?.sign }}{{ proxy?.fnComCurrency(moneyObj[item?.showKey] || 0).divide(100).format() }}</template>
+            <template v-else>{{ item?.sign }}{{ proxy?.fnComPrice(moneyObj[item?.showKey] || 0) }}</template>
           </span>
         </div>
         <!-- 总价-运费 -->

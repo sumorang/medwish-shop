@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="cartpacket-box" v-loading="loading">
     <div class="cart-del-btn">
       <span @click="fnAddPocket()" style="margin-right: 15px;">New pocket</span>
@@ -76,7 +76,7 @@ const fnGetShoppingCartList = () => {
                 }
                 // 选配
                 itemThree.selectionValue = selectionValue || undefined;
-                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(selectionValue?.selectionPrice).divide(100).format() })` : '');
+                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComPrice(selectionValue?.selectionPrice) })` : '');
               });
             }
           });

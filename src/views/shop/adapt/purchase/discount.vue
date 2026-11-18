@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <NavBarView title="Purchasing Festival"></NavBarView>
 
   <div>
@@ -40,10 +40,10 @@
               <div class="meta">★★★★★ 5.0 · {{ item?.productModel || '' }}</div>
               <div class="text-uniline price-row">
                 <span class="text-uniline price-now">
-                  {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                  {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
                 </span>
                 <span class="text-uniline price-was">
-                  {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                  {{ proxy?.fnComPrice(item.productPrice || 0) }}
                 </span>
                 <span class="text-uniline save-chip" v-if="tableObj?.discount">-{{ tableObj?.discount }}%</span>
               </div>

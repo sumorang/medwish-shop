@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="swiper-box">
     <swiper
       :modules="swiperActivityTopKeyModules"
@@ -39,17 +39,17 @@
             </div>
             <div class="text-uniline b-price">
               <div class="text-uniline now">
-                {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                {{ fnComPrice(item.activityPrice || item.productPrice || 0) }}
               </div>
               <!-- <span class="text-uniline now">
-                {{ (item?.activityPrice || item?.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                {{ fnComPrice(item.activityPrice || item.productPrice || 0) }}
               </span> -->
               <!-- <span class="text-uniline was">
-                {{ item?.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                {{ fnComPrice(item.productPrice || 0) }}
               </span>
               <span class="text-uniline save" v-if="item?.savePrice">
                 SAVE
-                {{ item?.savePrice ? fnComCurrency(item.savePrice).divide(100).format() : '0' }}
+                {{ fnComPrice(item.savePrice || 0) }}
               </span> -->
             </div>
             <template v-if="userStore?.userInfo?.userId">

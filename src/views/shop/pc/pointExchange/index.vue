@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <!-- 积分兑换 -->
   <div class="point-exchange-pc">
     <div class="clearfix com-leftnav-cont">
@@ -44,10 +44,10 @@
                 </div>
                 <!-- <div class="money-text">
                   <div class="text-uniline money-iem notranslate">
-                    {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                    {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
                   </div>
                   <div class="text-uniline money-iem gray notranslate">
-                    {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                    {{ proxy?.fnComPrice(item.productPrice || 0) }}
                   </div>
                 </div> -->
                 <!-- <div class="flex-center transition-3 cart-box" :class="item?.isCartItem == 'Y' ? 'active' : ''" @click.stop="fnShopping(item)">

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="com-list" v-if="listArr && listArr.length > 0">
     <van-pull-refresh v-model="refreshing" :loosing-text="proxy?.$commonTitObj?.common?.pageLoosingText || ''" @refresh="fnRefresh">
       <van-list
@@ -19,7 +19,7 @@
             <div class="main-title">{{ item.orderCode + ' ' + selectDictLabel(statusList, item.status) }}</div>
             <div class="text-uniline sub-title">{{ item?.createTime }}</div>
             <div class="text-uniline price notranslate">
-              {{ item?.realTotalPrice ? fnComCurrency(item?.realTotalPrice).divide(100).format() : '0' }}
+              {{ fnComPrice(item?.realTotalPrice || 0) }}
             </div>
           </div>
           <div class="cursor pay-btn" v-if="item.status == 1 && (item?.payType == 4 || item?.payType == 7)" @click.stop="fnPay(item)">Pay Now</div>

@@ -33,11 +33,11 @@
                 <div class="money-cont" v-if="item?.productPrice">
                   <div class="money-text">
                     <div class="text-uniline money-iem notranslate">
-                      {{ (item.activityPrice || item.productPrice) ? fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                      {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
                     </div>
                     <!-- 价格横线 -->
                     <div class="text-uniline money-iem gray notranslate" v-if="!(item?.activityVo?.id == 17 || item?.activityVo?.id == 18)">
-                      {{ item.productPrice ? fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                      {{ proxy?.fnComPrice(item.productPrice || 0) }}
                     </div>
                   </div>
                   <!-- 注意409价格 -->

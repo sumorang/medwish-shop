@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div v-loading="loading" style="min-height: calc(90vh - 153px) !important;">
     <div class="shopping" v-if="cartAllList && cartAllList.length > 0">
       <van-checkbox-group v-model="checkboxList" ref="checkboxGroup">
@@ -37,7 +37,7 @@
                         :value="itemFour"
                       >
                         {{ itemFour?.selectionValue}}
-                        {{ (userStore?.token && itemFour?.selectionPrice) ? `(${ proxy?.fnComCurrency(itemFour?.selectionPrice).divide(100).format() })` : '' }}
+                        {{ (userStore?.token && itemFour?.selectionPrice) ? `(${ proxy?.fnComPrice(itemFour?.selectionPrice) })` : '' }}
                       </el-option>
                     </el-select>
                   </div>
@@ -111,7 +111,7 @@ const fnGetShoppingCartList = () => {
                   })
                 }
                 itemThree.selectionValue = selectionValue || undefined;
-                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(selectionValue?.selectionPrice).divide(100).format() })` : '');
+                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComPrice(selectionValue?.selectionPrice) })` : '');
               });
             }
           });

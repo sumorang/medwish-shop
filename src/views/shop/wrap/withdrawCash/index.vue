@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="min-h-screen bg-gray-50 text-gray-800 relative pb-16" style="padding-bottom: 0;">
     <NavBarView title="Points Withdrawal"></NavBarView>
 
@@ -203,7 +203,7 @@
             <div class="flex justify-between items-start">
               <div>
                 <div class="font-medium notranslate">
-                  {{ proxy?.fnComCurrency(item?.money || 0).divide(100).format() }}
+                  {{ proxy?.fnComPrice(item?.money || 0) }}
                 </div>
                 <div class="text-sm text-gray-500">{{ item?.createTime || '-' }}</div>
               </div>

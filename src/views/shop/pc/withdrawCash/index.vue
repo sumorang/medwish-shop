@@ -1,4 +1,4 @@
-<!-- 立即提现 -->
+﻿<!-- 立即提现 -->
 <template>
   <div class="min-h-screen bg-gray-50 flex flex-col">
     <main class="flex-grow">
@@ -243,7 +243,7 @@
                 <tr v-for="item in tableList" :key="item?.id">
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ item.createTime || '-' }}</td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 notranslate">
-                    {{ proxy?.fnComCurrency(item?.money || 0).divide(100).format() }}
+                    {{ proxy?.fnComPrice(item?.money || 0) }}
                   </td>
                   <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ item.usePoint || '0' }}</td>
                   <td class="px-6 py-4 whitespace-nowrap">

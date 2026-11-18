@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="cart">
     <NavBarView title="Shopping Cart Share"></NavBarView>
     <div class="article" style="padding-bottom: 20px;">
@@ -113,7 +113,7 @@ const fnGetShoppingCartList = () => {
                   })
                 }
                 itemThree.selectionValue = selectionValue;
-                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComCurrency(selectionValue?.selectionPrice).divide(100).format() })` : '');
+                itemThree.selectionValueStr = (selectionValue?.selectionValue || '') + '' + (selectionValue?.selectionPrice ? `(${ instance?.appContext.config.globalProperties.fnComPrice(selectionValue?.selectionPrice) })` : '');
               });
             }
           });

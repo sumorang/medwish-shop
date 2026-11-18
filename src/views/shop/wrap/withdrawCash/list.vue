@@ -1,4 +1,4 @@
-<!-- 提现记录列表 -->
+﻿<!-- 提现记录列表 -->
 <template>
   <div class="points-record">
     <NavBarView title="Points Withdrawal Record"></NavBarView>
@@ -21,7 +21,7 @@
                 <div class="flex justify-between items-start">
                   <div>
                     <div class="font-medium notranslate">
-                      {{ proxy?.fnComCurrency(item?.money || 0).divide(100).format() }}
+                      {{ proxy?.fnComPrice(item?.money || 0) }}
                     </div>
                     <div class="text-sm text-gray-500">{{ item.createTime || '-' }}</div>
                   </div>

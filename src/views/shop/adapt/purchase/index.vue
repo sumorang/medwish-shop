@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <NavBarView title="Purchasing Festival"></NavBarView>
 
   <!-- ======= HERO ======= -->
@@ -107,10 +107,10 @@
               <span class="ship-note2">📦 Ships with your order</span>
               <div class="text-uniline price-line">
                 <span class="text-uniline now">
-                  {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                  {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
                 </span>
                 <span class="text-uniline was">
-                  {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                  {{ proxy?.fnComPrice(item.productPrice || 0) }}
                 </span>
               </div>
               <template v-if="userStore?.userInfo?.userId">
@@ -181,10 +181,10 @@
               <div class="meta">★★★★★ 5.0 · {{ item?.productModel || '' }}</div>
               <div class="text-uniline price-row">
                 <span class="text-uniline price-now">
-                  {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                  {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
                 </span>
                 <!-- <span class="text-uniline price-was">
-                  {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                  {{ proxy?.fnComPrice(item.productPrice || 0) }}
                 </span> -->
               </div>
               <template v-if="userStore?.userInfo?.userId">
@@ -280,10 +280,10 @@
             <div class="meta">★★★★★ 5.0 · {{ item?.productModel || '' }}</div>
             <div class="text-uniline price-row">
               <span class="text-uniline price-now">
-                {{ (item?.activityPrice || item?.productPrice) ? proxy?.fnComCurrency(item.activityPrice || item.productPrice).divide(100).format() : '0' }}
+                {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
               </span>
               <span class="text-uniline price-was">
-                {{ item?.productPrice ? proxy?.fnComCurrency(item.productPrice).divide(100).format() : '0' }}
+                {{ proxy?.fnComPrice(item.productPrice || 0) }}
               </span>
               <span class="save-chip" v-if="tableObjDiscount?.discount">-{{ tableObjDiscount?.discount }}%</span>
             </div>

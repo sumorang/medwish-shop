@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="matching-layout">
     <div class="add-cart-btn-box">
       <el-button @click.stop="fnAddCart" style="width: 100%;" type="primary" size="large" color="#008016">Add to cart</el-button>
@@ -138,7 +138,7 @@
                         </div>
                         <div class="right-cont">
                           <p class="text-uniline-two notranslate">
-                            {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
+                            {{ proxy?.fnComPrice(itemTwo.activityPrice || itemTwo.productPrice || 0) }}
                           </p>
                           <van-checkbox
                             :name="itemTwo.id"
@@ -195,7 +195,7 @@
                             </div>
                             <div class="right-cont">
                               <p class="text-uniline-two notranslate">
-                                {{ proxy?.fnComCurrency(itemTwo.activityPrice || itemTwo.productPrice || 0).divide(100).format() }}
+                                {{ proxy?.fnComPrice(itemTwo.activityPrice || itemTwo.productPrice || 0) }}
                               </p>
                               <van-checkbox
                                 :name="itemTwo.id"

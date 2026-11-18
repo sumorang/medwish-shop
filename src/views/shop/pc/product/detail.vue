@@ -108,7 +108,7 @@
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
               v-if="moneyAll"
             >
-              {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(Number(productDetailObj?.productPrice) + Number(moneyAll)).divide(100).format() : '0' }}
+              {{ productDetailObj?.productPrice ? proxy?.fnComPrice((Number(productDetailObj?.productPrice) + Number(moneyAll)) || 0) : '0' }}
             </div>
             <!-- 注意409价格 -->
             <!-- 价格横线 -->
@@ -117,7 +117,7 @@
               v-show="!(productDetailObj?.activityVo?.id == 17 || productDetailObj?.activityVo?.id == 18)"
               v-else-if="productDetailObj?.productPrice"
             >
-              {{ productDetailObj?.productPrice ? proxy?.fnComCurrency(productDetailObj?.productPrice).divide(100).format() : '0' }}
+              {{ proxy?.fnComPrice(productDetailObj?.productPrice || 0) }}
             </div>
             <!-- 注意409价格 -->
             <!-- <div v-else-if="!userStore?.token" style="cursor: pointer;font-size: 18px;font-weight: 600;" @click="dialogStore.fnDialogLogin">
@@ -125,20 +125,16 @@
             </div> -->
             <!-- 注意409价格 -->
             <div class="article-price notranslate" v-if="moneyAll">
-              USD
-              {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(Number(productDetailObj?.activityPrice) + Number(moneyAll)).divide(100).format() : '0' }}
+              {{ productDetailObj?.activityPrice ? proxy?.fnComPrice((Number(productDetailObj?.activityPrice) + Number(moneyAll)) || 0) : '0' }}
             </div>
             <!-- 注意409价格 -->
             <div class="article-price notranslate" v-else-if="productDetailObj?.activityPrice">
-              USD {{ productDetailObj?.activityPrice ? proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(100).format() : '0' }}
+              {{ proxy?.fnComPrice(productDetailObj?.activityPrice || 0) }}
             </div>
             <!-- 注意409价格 -->
             <div class="article-save" v-if="productDetailObj?.savePrice">
               You save:
-              <span
-                class="save-price notranslate"
-                >{{ productDetailObj?.savePrice ? proxy?.fnComCurrency(productDetailObj?.savePrice).divide(100).format() : '0' }}</span
-              >
+              <span class="save-price notranslate">{{ proxy?.fnComPrice(productDetailObj?.savePrice || 0) }}</span>
             </div>
           </template>
           <div></div>
@@ -204,7 +200,7 @@
                 <div class="batch-price-item" v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                   <div class="left-text">{{ item?.quantity }}+</div>
                   <div class="right-text notranslate">
-                    {{ item?.discountUnitPrice ? proxy?.fnComCurrency(item?.discountUnitPrice).divide(100).format() : '0' }}
+                    {{ proxy?.fnComPrice(item?.discountUnitPrice || 0) }}
                   </div>
                 </div>
               </div>
@@ -273,7 +269,7 @@
                     }}
                   </template>
                   <template v-if="!route?.query?.pointexchangeFlag">
-                    {{ (userStore?.token && itemTwo?.selectionDiscountPrice) ? `(${ proxy?.fnComCurrency(itemTwo?.selectionDiscountPrice).divide(100).format() })` : '' }}
+                    {{ (userStore?.token && itemTwo?.selectionDiscountPrice) ? `(${ proxy?.fnComPrice(itemTwo?.selectionDiscountPrice) })` : '' }}
                   </template>
                 </el-option>
               </el-select>

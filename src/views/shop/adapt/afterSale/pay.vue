@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="pay-info-content">
     <div class="bill-details-box">
       <table class="data-table">
@@ -11,21 +11,21 @@
         <tbody>
           <tr>
             <td>Accessory Fee</td>
-            <td class="notranslate">{{ proxy?.fnComCurrency(detailObj?.pgPrice || 0).divide(100).format() }}</td>
+            <td class="notranslate">{{ proxy?.fnComPrice(detailObj?.pgPrice || 0) }}</td>
           </tr>
           <tr>
             <td>Freight</td>
-            <td class="notranslate">{{ proxy?.fnComCurrency(detailObj?.ysPrice || 0).divide(100).format() }}</td>
+            <td class="notranslate">{{ proxy?.fnComPrice(detailObj?.ysPrice || 0) }}</td>
           </tr>
           <tr>
             <td>Service Fee</td>
-            <td class="notranslate">{{ proxy?.fnComCurrency(detailObj?.fwPrice || 0).divide(100).format() }}</td>
+            <td class="notranslate">{{ proxy?.fnComPrice(detailObj?.fwPrice || 0) }}</td>
           </tr>
           <tr style="background:#fff;">
             <td colspan="2" style="text-align:right; border-bottom:none;">
               <strong>Total:</strong>
               <span class="price-text notranslate" style="font-size:18px; color:var(--theme-green); border-bottom:none;">
-                {{ proxy?.fnComCurrency(detailObj?.allPrice || 0).divide(100).format() }}
+                {{ proxy?.fnComPrice(detailObj?.allPrice || 0) }}
               </span>
             </td>
           </tr>

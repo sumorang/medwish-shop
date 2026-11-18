@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="settlement">
     <NavBarView title="Checkout"></NavBarView>
     <div class="article-box">
@@ -139,7 +139,7 @@
                             }}
                           </template>
                           <template v-if="!route?.query?.pointexchangeFlag">
-                            {{ itemThree?.selectionPrice ? `(${ proxy?.fnComCurrency(itemThree?.selectionPrice).divide(100).format() })` : '' }}
+                            {{ itemThree?.selectionPrice ? `(${ proxy?.fnComPrice(itemThree?.selectionPrice) })` : '' }}
                           </template>
                         </span>
                       </div>
@@ -157,7 +157,7 @@
                       </template>
                       <template v-else>
                         <div class="text-uniline price notranslate">
-                          {{ element?.productPriceFee ? proxy?.fnComCurrency(element?.productPriceFee).divide(100).format() : '0' }}
+                          {{ proxy?.fnComPrice(element?.productPriceFee || 0) }}
                         </div>
                       </template>
                     </div>
@@ -208,11 +208,11 @@
       <div class="price-box">
         <div class="text-uniline">
           <span>Total:</span>
-          <span class="price notranslate">{{ proxy?.fnComCurrency(moneyObj?.resultMoney || 0).divide(100).format() }}</span>
+          <span class="price notranslate">{{ proxy?.fnComPrice(moneyObj?.resultMoney || 0) }}</span>
         </div>
         <div class="text-uniline save">
           Save:
-          <span class="notranslate">{{ proxy?.fnComCurrency(moneyObj?.discountMoney || 0).divide(100).format() }}</span>
+          <span class="notranslate">{{ proxy?.fnComPrice(moneyObj?.discountMoney || 0) }}</span>
         </div>
       </div>
     </template>
