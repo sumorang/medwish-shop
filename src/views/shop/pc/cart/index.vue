@@ -349,6 +349,7 @@ import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
 import { fnGetPriceAll, fnGetMoneyObj } from '@/api/dict';
 import { listpocketAdd, listpocketDefault, listpocketDel } from '@/api/shop/common';
+import site from '@/config/site';
 import PriceAllView from "@/views/common/priceAll.vue";
 import ShareView from "./share.vue"
 import useUserStore from '@/store/modules/user';
@@ -616,7 +617,7 @@ const fnCheckShoppingCart = (arr: any, isChecked: any, start: any = false) => {
     return {
       shopCartItemId: item,
       isChecked: isChecked,
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   })
   // loading局部

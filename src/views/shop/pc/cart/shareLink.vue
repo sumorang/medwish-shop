@@ -70,6 +70,7 @@
 import { Toast, Dialog } from "vant";
 import { getCurrentInstance } from 'vue';
 import { getShoppingCartShareLinkDetail, getShoppingCartShareLinkAdd } from '@/api/shop/common';
+import site from '@/config/site';
 import { trackCartAddClick } from '@/utils/track';
 import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
@@ -169,7 +170,7 @@ const fnShareLink = () => {
             count: itemTwo?.count || 1,
             flag: '1',
             productSelectionIds: itemTwo?.productSelectionIds || '',
-            exNation: '0' // city主站
+            exNation: String(site.id)
           });
         }
       });

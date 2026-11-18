@@ -196,6 +196,7 @@ import { getCurrentInstance } from 'vue';
 import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartList, changeShoppingCart, checkShoppingCart, deleteShoppingCart } from '@/api/shop/common';
 import { listpocketAdd, listpocketDefault, listpocketDel } from '@/api/shop/common';
+import site from '@/config/site';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
@@ -441,7 +442,7 @@ const fnCheckShoppingCart = (arr: any, isChecked: any, start: any = false) => {
     return {
       shopCartItemId: item,
       isChecked: isChecked,
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   })
   Toast.loading({

@@ -1,4 +1,5 @@
 import request from '@/utils/request';
+import site from '@/config/site';
 
 // seo - 产品 - 多语言1
 export function getSeoProduct(id) {
@@ -46,7 +47,7 @@ export function getNavUrlDetail(data: any = {}) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -204,7 +205,7 @@ export function getBannerListIndex(data: any) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -219,7 +220,7 @@ export function getActivityListIndex(data) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -235,7 +236,7 @@ export function getProductListIndex(data) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -306,7 +307,7 @@ export function getProductList(data) {
     method: 'post', // 使用POST方法
     data: {
       ...(data || {}), // 合并传入的参数
-      exNation: '0' // city主站标识
+      exNation: String(site.id)
     }
   });
 }
@@ -337,7 +338,7 @@ export function getProductListSolution(data) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -351,7 +352,7 @@ export function getProductListSolution1(data) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -381,7 +382,7 @@ export function getProductDetail(id) {
     method: 'get',
     params: {
       id: id,
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -396,7 +397,7 @@ export function getProductDetailList(data) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -408,7 +409,7 @@ export function getProductPrice(data) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -420,7 +421,7 @@ export function getShoppingCartCount() {
     url: `/shop/pm/cartItem/cartCount`,
     method: 'get',
     params: {
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -431,7 +432,7 @@ export function getShoppingCartList() {
     url: `/shop/pm/cartItem/info`,
     method: 'get',
     params: {
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -443,7 +444,7 @@ export function changeShoppingCart(data) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -473,7 +474,7 @@ export function getShoppingCartShareLink(data: any = {}) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -485,7 +486,7 @@ export function getShoppingCartShareLinkDetail(data: any = {}) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -506,7 +507,7 @@ export function getOrderCount() {
     url: `/shop/pm/myOrder/order_count`,
     method: 'get',
     params: {
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -518,7 +519,7 @@ export function getOrderInfo(data) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -583,7 +584,7 @@ export function getOrderList(data) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -710,7 +711,7 @@ export function getCollectFlagProductCount() {
     url: `/shop/pm/collection/count`,
     method: 'get',
     params: {
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -723,7 +724,7 @@ export function getCollectFlagProductList(data) {
     method: 'get',
     params: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -744,7 +745,7 @@ export function changeCollectProduct(data) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }
@@ -1098,7 +1099,7 @@ export function listbrand(data: any = {}) {
     method: 'post',
     data: {
       ...(data || {}),
-      exNation: '0' // city主站
+      exNation: String(site.id)
     }
   });
 }

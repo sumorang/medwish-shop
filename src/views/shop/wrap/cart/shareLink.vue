@@ -77,6 +77,7 @@ import { Toast } from "vant";
 import { getCurrentInstance } from 'vue';
 import { trackCartAddClick } from '@/utils/track';
 import { getShoppingCartShareLinkDetail, getShoppingCartShareLinkAdd } from '@/api/shop/common';
+import site from '@/config/site';
 import NavBarView from "@/views/common/wrap/navBar.vue";
 const route = useRoute();
 const router = useRouter();
@@ -172,7 +173,7 @@ const fnShareLink = () => {
             count: itemTwo?.count || 1,
             flag: '1',
             productSelectionIds: itemTwo?.productSelectionIds || '',
-            exNation: '0' // city主站
+            exNation: String(site.id)
           });
         }
       });
