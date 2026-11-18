@@ -35,6 +35,14 @@ export default defineConfig(({ mode, command }: ConfigEnv): UserConfig => {
     },
     // https://cn.vitejs.dev/config/#resolve-extensions
     plugins: createPlugins(env, command === 'build'),
+    // 将合并后的站点环境变量（.env.site.*）注入 import.meta.env
+    // 注意：Vite 只按 mode 自动加载 .env / .env.<mode>，站点覆盖文件需要手动 define 注入
+    // 否则运行时 import.meta.env.VITE_APP_CONTEXT_PATH 等仍是主站的值，导致 /mx 路由被误命中跳转线上站
+    define: Object.fromEntries(
+      Object.entries(env)
+        .filter(([key]) => key.startsWith('VITE_'))
+        .map(([key, val]) => [`import.meta.env.${key}`, JSON.stringify(val)])
+    ),
     build: {
       target: 'esnext',
       sourcemap: false, // 设置为false，便不会出现源码，
