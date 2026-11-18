@@ -1,4 +1,4 @@
-import { getNavAllTree } from '@/api/shop/common';
+import { getNavAllTree, getExchangerate } from '@/api/shop/common';
 import { removeEmptyValues } from '@/utils/index';
 
 export const useAppStore = defineStore(
@@ -42,12 +42,29 @@ export const useAppStore = defineStore(
       USD: 1,
       MXN: 20
     } as any);
+    // 需要拉取汇率的目标币种（相对美元 baseCurrency: USD）
+    const currencyTargetList = ref(['MXN'] as any);
 
     const changeCurrency = (val: string): void => {
       currency.value = val || 'USD';
     };
     const changeCurrencyRateObj = (val: any): void => {
       currencyRateObj.value = { ...currencyRateObj.value, ...(val || {}) };
+    };
+    // 拉取汇率 - 遍历目标币种，写回 currencyRateObj
+    const fnGetExchangeRate = async (): Promise<void> => {
+      const list = currencyTargetList.value || [];
+      for (const target of list) {
+        try {
+          const res: any = await getExchangerate({ baseCurrency: 'USD', targetCurrency: target });
+          const rate = res?.data?.exchangeRate;
+          if (rate) {
+            currencyRateObj.value[target] = rate;
+          }
+        } catch (e) {
+          // 拉取失败保留兜底值
+        }
+      }
     };
 
     const toggleSideBar = (withoutAnimation: boolean) => {
@@ -206,8 +223,10 @@ export const useAppStore = defineStore(
       registerShow,
       currency,
       currencyRateObj,
+      currencyTargetList,
       changeCurrency,
       changeCurrencyRateObj,
+      fnGetExchangeRate,
       size,
       timeObj,
       changeWinW,

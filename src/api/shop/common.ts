@@ -994,6 +994,7 @@ export function listinvitationRecord(data: any) {
   });
 }
 
+/* 国家站点 */
 // 专属站点
 export function getAddr() {
   return request({
@@ -1002,6 +1003,15 @@ export function getAddr() {
       isToken: false
     },
     method: 'get'
+  });
+}
+
+// 查询汇率信息
+export function getExchangerate(data: any = {}) {
+  return request({
+    url: '/shop/pm/rates/getLatest',
+    method: 'get',
+    params: data
   });
 }
 

@@ -15,6 +15,7 @@ import store from './store';
 import router from './router';
 import { useAppStore } from '@/store/modules/app';
 const appStore = useAppStore(store);
+appStore.fnGetExchangeRate(); // 启动拉取一次汇率
 
 // 自定义指令
 import directive from './directive';
