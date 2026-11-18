@@ -78,7 +78,7 @@ app.config.globalProperties.selectDictLabels = selectDictLabels;
 app.config.globalProperties.animate = animate;
 app.config.globalProperties.mittBus = mitt();
 app.config.globalProperties.fnComCurrency = currency;
-app.config.globalProperties.$currencySignObj = { USD: 'USD', MXN: 'Mex$' }; // 币种符号
+app.config.globalProperties.$currencySignObj = { USD: '$', MXN: 'Mex$' }; // 币种符号
 app.config.globalProperties.fnGetCurrencySign = () => {
   return app.config.globalProperties.$currencySignObj?.[appStore.currency] || '$';
 };
