@@ -1,5 +1,5 @@
 <template>
-  <!-- top - pc -->
+  <!-- top - pc 开始 -->
   <div class="top-pc-box" v-if="appStore.winW > proxy?.$winW">
     <div class="clearfix index-box">
       <!-- nav -->
@@ -141,12 +141,14 @@
       </div>
     </div>
   </div>
+  <!-- top - pc 结束 -->
   <div class="index-box">
-    <!-- 顶部导航 - pc、h5公用 -->
+    <!-- top - h5 开始 -->
+    <!-- 顶部导航 - h5 -->
     <div class="carousel-top" v-if="appStore.winW <= proxy?.$winW">
       <SwiperTop></SwiperTop>
     </div>
-    <!-- 三大方式 - pc、h5公用 -->
+    <!-- 三大方式 - h5 -->
     <div class="clearfix type-box" v-if="appStore.winW <= proxy?.$winW">
       <div class="cursor flex-center type-item" @click="router.push('/financing-services')">
         <div class="img">
@@ -173,13 +175,10 @@
         <div class="text-uniline text">Live</div>
       </div>
     </div>
-    <!-- 小轮播 - pc、h5公用 -->
-    <!-- <div class="margin-bot type-bot-box">
-      <SwiperType></SwiperType>
-    </div> -->
-    <!-- 广告位 - h5 -->
-    <!-- city国家站点 -->
+    <!-- top - h5 结束 -->
+    <!-- 站点切换 - pc、h5公用 -->
     <div style="width: 96%;margin: 0 auto 8px;" v-if="appStore.winW <= proxy?.$winW" @click="fnJumpCountry">
+      <!-- city国家站点 -->
       <template v-if="site.id == 1">
         <img style="width: 100%;" src="@/assets/city/es/mxgW.png" />
       </template>
@@ -187,6 +186,7 @@
         <img style="width: 100%;" src="@/assets/city/en/mxgW.png" />
       </template>
     </div>
+    <!-- 活动图片 - h5 -->
     <div
       class="advertising-box"
       :key="advertisementCount"
@@ -195,10 +195,32 @@
     >
       <imageCom :src="advertisementObj?.imgUrl" :resizeFlag="[ 750 ]" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
     </div>
-    <!-- 占位 -->
     <div style="padding-top: 24px;" v-if="appStore.winW > proxy?.$winW"></div>
     <div style="padding-top: 0.21rem;" v-else></div>
-    <!-- solution -->
+    <!-- 库存 - pc、h5公用 -->
+    <!-- city国家站点 -->
+    <template v-if="site.id == 1">
+      <div class="activity-top-box" :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'" v-show="productList && productList.length > 0">
+        <div
+          class="cursor index-title-box pc-identical"
+          @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 1, titleName: productObj?.activityName, breadcrumbStr: productObj?.activityName } })"
+        >
+          <div class="icon-img">
+            <img src="@/assets/images/icon/Frame-green.png" />
+          </div>
+          {{ productObj?.activityName }}
+          <h6 class="text-uniline" v-if="productObj?.description">{{ productObj?.description }}</h6>
+          <div class="flex-center transition-3 more-right-box">
+            {{ proxy?.$commonTitObj?.indexMoreText }}
+            <el-icon><ArrowRightBold /></el-icon>
+          </div>
+        </div>
+        <div class="activity-cont">
+          <SwiperActivityTop :winW="appStore.winW" :token="userStore.token" :bannerObj="productObj" :bannerList="productList"></SwiperActivityTop>
+        </div>
+      </div>
+    </template>
+    <!-- solution - pc、h5公用 -->
     <div class="solution-box" v-if="solutionList && solutionList.length > 0">
       <div class="cursor index-title-box wrap-no-more" @click.stop="router.push({ path: '/solution' })">
         hospital solution
@@ -216,7 +238,7 @@
     <div class="solution-box" style="padding-bottom: 0;margin-bottom: 0;background-color: #fff;">
       <ZanshiView></ZanshiView>
     </div>
-    <!-- 品牌 -->
+    <!-- 品牌 - pc、h5公用 -->
     <div class="product-box brand-gou-box" v-if="brandList && brandList?.length > 0">
       <div class="cursor index-title-box pc-identical" style="color: #000;" @click.stop="router.push({ path: '/brand' })">
         Brand Zone
@@ -256,115 +278,123 @@
         </el-row>
       </div>
     </div>
-    <!-- 活动位 - pc、h5公用 -->
-    <div class="activity-top-box" :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'" v-show="productList && productList.length > 0">
-      <div
-        class="cursor index-title-box pc-identical"
-        @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 1, titleName: productObj?.activityName, breadcrumbStr: productObj?.activityName } })"
-      >
-        <div class="icon-img">
-          <img src="@/assets/images/icon/Frame-green.png" />
-        </div>
-        {{ productObj?.activityName }}
-        <h6 class="text-uniline" v-if="productObj?.description">{{ productObj?.description }}</h6>
-        <div class="flex-center transition-3 more-right-box">
-          {{ proxy?.$commonTitObj?.indexMoreText }}
-          <el-icon><ArrowRightBold /></el-icon>
-        </div>
-      </div>
-      <div class="activity-cont">
-        <SwiperActivityTop :winW="appStore.winW" :token="userStore.token" :bannerObj="productObj" :bannerList="productList"></SwiperActivityTop>
-      </div>
-    </div>
-    <div class="activity-bot-box activity-left-box" v-show="productLeftList && productLeftList.length > 0">
-      <!-- @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 2, titleName: productLeftObj?.activityName, breadcrumbStr: productLeftObj?.activityName } })" -->
-      <div class="cursor index-title-box pc-identical special" @click="router.push('/ce-product')">
-        <h3 class="text-uniline">{{ productLeftObj?.activityName }}</h3>
-        <h6 class="text-uniline">{{ productLeftObj?.description }}</h6>
-        <div class="cursor flex-center transition-3 more-right-box">
-          {{ appStore.winW > proxy?.$winW ? proxy?.$commonTitObj?.indexMoreText : '' }}
-          <el-icon><ArrowRightBold /></el-icon>
-        </div>
-      </div>
-      <div class="activity-cont">
+    <!-- 库存 - pc、h5公用 -->
+    <!-- city国家站点 -->
+    <template v-if="site.id == 0">
+      <div class="activity-top-box" :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'" v-show="productList && productList.length > 0">
         <div
-          class="activity-item activity-two-item"
-          v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
-          v-for="(item, index) in productLeftList"
-          :key="item.id"
-          @click="fnProductDetailClick(item)"
+          class="cursor index-title-box pc-identical"
+          @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 1, titleName: productObj?.activityName, breadcrumbStr: productObj?.activityName } })"
         >
-          <div class="transition-3 img">
-            <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+          <div class="icon-img">
+            <img src="@/assets/images/icon/Frame-green.png" />
+          </div>
+          {{ productObj?.activityName }}
+          <h6 class="text-uniline" v-if="productObj?.description">{{ productObj?.description }}</h6>
+          <div class="flex-center transition-3 more-right-box">
+            {{ proxy?.$commonTitObj?.indexMoreText }}
+            <el-icon><ArrowRightBold /></el-icon>
+          </div>
+        </div>
+        <div class="activity-cont">
+          <SwiperActivityTop :winW="appStore.winW" :token="userStore.token" :bannerObj="productObj" :bannerList="productList"></SwiperActivityTop>
+        </div>
+      </div>
+    </template>
+    <!-- CE/FDA - pc、h5公用 - 主站独有 -->
+    <!-- city国家站点 -->
+    <template v-if="site.id == 0">
+      <div class="activity-bot-box activity-left-box" v-show="productLeftList && productLeftList.length > 0">
+        <!-- @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 2, titleName: productLeftObj?.activityName, breadcrumbStr: productLeftObj?.activityName } })" -->
+        <div class="cursor index-title-box pc-identical special" @click="router.push('/ce-product')">
+          <h3 class="text-uniline">{{ productLeftObj?.activityName }}</h3>
+          <h6 class="text-uniline">{{ productLeftObj?.description }}</h6>
+          <div class="cursor flex-center transition-3 more-right-box">
+            {{ appStore.winW > proxy?.$winW ? proxy?.$commonTitObj?.indexMoreText : '' }}
+            <el-icon><ArrowRightBold /></el-icon>
+          </div>
+        </div>
+        <div class="activity-cont">
+          <div
+            class="activity-item activity-two-item"
+            v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
+            v-for="(item, index) in productLeftList"
+            :key="item.id"
+            @click="fnProductDetailClick(item)"
+          >
+            <div class="transition-3 img">
+              <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+              <!-- 注意409价格 -->
+              <div class="flex-center top-icon-box top-icon-two-box" v-if="productLeftObj?.discount">
+                <div class="text">-{{ productLeftObj?.discount }}%</div>
+              </div>
+            </div>
             <!-- 注意409价格 -->
-            <div class="flex-center top-icon-box top-icon-two-box" v-if="productLeftObj?.discount">
-              <div class="text">-{{ productLeftObj?.discount }}%</div>
+            <div class="text-uniline text-box notranslate" v-if="item?.activityPrice">
+              {{ proxy?.fnComPrice(item?.activityPrice || 0) }}
+            </div>
+            <div class="btn-box quotation-btn-box" style="padding-top: 4px;padding-bottom: 0;" v-else>
+              <van-button
+                class="com-van-btn"
+                round
+                style="width: 100%;"
+                type="primary"
+                :size="appStore.winW > proxy?.$winW ? 'small' : 'mini'"
+                @click.stop="fnQuotation(item)"
+              >
+                {{ proxy?.$commonTitObj?.quotationText }}
+              </van-button>
             </div>
           </div>
-          <!-- 注意409价格 -->
-          <div class="text-uniline text-box notranslate" v-if="item?.activityPrice">
-            {{ proxy?.fnComPrice(item?.activityPrice || 0) }}
-          </div>
-          <div class="btn-box quotation-btn-box" style="padding-top: 4px;padding-bottom: 0;" v-else>
-            <van-button
-              class="com-van-btn"
-              round
-              style="width: 100%;"
-              type="primary"
-              :size="appStore.winW > proxy?.$winW ? 'small' : 'mini'"
-              @click.stop="fnQuotation(item)"
-            >
-              {{ proxy?.$commonTitObj?.quotationText }}
-            </van-button>
-          </div>
         </div>
       </div>
-    </div>
-    <div class="activity-bot-box activity-right-box" v-show="productRightList && productRightList.length > 0">
-      <!-- @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 3, titleName: productRightObj?.activityName, breadcrumbStr: productRightObj?.activityName } })" -->
-      <div class="cursor index-title-box pc-identical special" @click="router.push('/fda-product')">
-        <h3 class="text-uniline">{{ productRightObj?.activityName }}</h3>
-        <h6 class="text-uniline">{{ productRightObj?.description }}</h6>
-        <div class="cursor flex-center transition-3 more-right-box">
-          {{ appStore.winW > proxy?.$winW ? proxy?.$commonTitObj?.indexMoreText : '' }}
-          <el-icon><ArrowRightBold /></el-icon>
+      <div class="activity-bot-box activity-right-box" v-show="productRightList && productRightList.length > 0">
+        <!-- @click="router.push({ path: '/product', query: { pageFlag: 'index', flag: 'index', id: 3, titleName: productRightObj?.activityName, breadcrumbStr: productRightObj?.activityName } })" -->
+        <div class="cursor index-title-box pc-identical special" @click="router.push('/fda-product')">
+          <h3 class="text-uniline">{{ productRightObj?.activityName }}</h3>
+          <h6 class="text-uniline">{{ productRightObj?.description }}</h6>
+          <div class="cursor flex-center transition-3 more-right-box">
+            {{ appStore.winW > proxy?.$winW ? proxy?.$commonTitObj?.indexMoreText : '' }}
+            <el-icon><ArrowRightBold /></el-icon>
+          </div>
         </div>
-      </div>
-      <div class="activity-cont">
-        <div
-          class="activity-item activity-two-item"
-          v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
-          v-for="(item, index) in productRightList"
-          :key="item.id"
-          @click="fnProductDetailClick(item)"
-        >
-          <div class="transition-3 img">
-            <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+        <div class="activity-cont">
+          <div
+            class="activity-item activity-two-item"
+            v-show="parseFloat(index + '') < (appStore.winW > proxy?.$winW ? 3 : 2)"
+            v-for="(item, index) in productRightList"
+            :key="item.id"
+            @click="fnProductDetailClick(item)"
+          >
+            <div class="transition-3 img">
+              <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 230 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+              <!-- 注意409价格 -->
+              <div class="flex-center top-icon-box top-icon-two-box" v-if="productRightObj?.discount">
+                <div class="text">-{{ productRightObj?.discount }}%</div>
+              </div>
+            </div>
             <!-- 注意409价格 -->
-            <div class="flex-center top-icon-box top-icon-two-box" v-if="productRightObj?.discount">
-              <div class="text">-{{ productRightObj?.discount }}%</div>
+            <div class="text-uniline text-box notranslate" v-if="item?.activityPrice">
+              {{ proxy?.fnComPrice(item?.activityPrice || 0) }}
+            </div>
+            <div class="btn-box quotation-btn-box" style="padding-top: 4px;padding-bottom: 0;" v-else>
+              <van-button
+                class="com-van-btn"
+                round
+                style="width: 100%;"
+                type="primary"
+                :size="appStore.winW > proxy?.$winW ? 'small' : 'mini'"
+                @click.stop="fnQuotation(item)"
+              >
+                {{ proxy?.$commonTitObj?.quotationText }}
+              </van-button>
             </div>
           </div>
-          <!-- 注意409价格 -->
-          <div class="text-uniline text-box notranslate" v-if="item?.activityPrice">
-            {{ proxy?.fnComPrice(item?.activityPrice || 0) }}
-          </div>
-          <div class="btn-box quotation-btn-box" style="padding-top: 4px;padding-bottom: 0;" v-else>
-            <van-button
-              class="com-van-btn"
-              round
-              style="width: 100%;"
-              type="primary"
-              :size="appStore.winW > proxy?.$winW ? 'small' : 'mini'"
-              @click.stop="fnQuotation(item)"
-            >
-              {{ proxy?.$commonTitObj?.quotationText }}
-            </van-button>
-          </div>
         </div>
       </div>
-    </div>
-    <div style="clear: both;"></div>
+      <div style="clear: both;"></div>
+    </template>
+    <!-- 新品 - pc、h5公用 -->
     <div
       class="activity-top-box"
       :class="appStore.navAloneTwoList.length > 0 ? '' : 'margin-top'"
@@ -509,7 +539,6 @@ import { getBannerListIndex, getProductListIndex, getSolutionListIndex, listbran
 import site from '@/config/site';
 import ZanshiView from "./index/zanshi.vue";
 import SwiperTop from "./index/carouselTop.vue";
-import SwiperType from "./index/carouselType.vue";
 import SwiperActivityTop from "./index/swiperActivityTop.vue";
 import ProductListView from "./index/list.vue";
 import ProductListPcView from "./index/listPc.vue";
