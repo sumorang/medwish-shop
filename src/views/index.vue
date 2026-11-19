@@ -94,23 +94,49 @@
           <div class="advertising-box" :key="advertisementCount" v-if="advertisementObj?.imgUrl" @click="fnGoUrl(advertisementObj?.url)">
             <imageCom :src="advertisementObj?.imgUrl" :resizeFlag="[ 240 ]" errorFlag="3" :srcList="[]" fit="cover" :lazy="true" />
           </div>
-          <div class="clearfix join-box" @click="fnJumpCountry" style="position: relative;">
-            <!-- <i class="icon-shop icon-shop-diadema icon-bg"></i> -->
-            <img style="position: absolute;bottom: 0px;right: 0px;width: 103px;height: auto;" src="@/assets/images/countryBg.png" />
-            <div class="join-btn-box">
-              Country Zone Visit Now<el-icon><ArrowRight /></el-icon>
-            </div>
-            <div class="members-box" style="padding-top: 22px;">
-              <div class="members-title" style="font-size: 24px;line-height: 28px;font-weight: 600;margin-bottom: 8px;padding-left: 13px;">
-                <!-- <i class="icon-shop icon-shop-diadema"></i> -->
-                <img style="width: 40px;height: auto;margin-right: 10px;" src="@/assets/images/mxgIcon.png" />
-                Mexico
+          <!-- city国家站点 -->
+          <template v-if="site.id == 1">
+            <div class="clearfix join-box" @click="fnJumpCountry">
+              <!-- icon-shop-diadema -->
+              <i class="icon-shop icon-shop-earth icon-bg"></i>
+              <div class="join-btn-box">
+                Visit Now<el-icon><ArrowRight /></el-icon>
               </div>
-              <p>Free Shipping</p>
-              <p>Mexican Spot Inventory</p>
-              <p>Payment In Local Currency</p>
+              <div class="members-box">
+                <div class="members-title">
+                  <i class="icon-shop icon-shop-earth"></i>
+                  <!-- members only -->
+                  Main Site
+                </div>
+                <p style="margin-top: 16px;">Access All Products</p>
+                <p>One-Stop Solution</p>
+                <p>Local Technical Support</p>
+                <!-- <p>Higher Discount</p>
+                <p>Reward Points</p>
+                <p>Exclusive Coupons</p>
+                <p>Complete Catalog</p> -->
+              </div>
             </div>
-          </div>
+          </template>
+          <template v-else>
+            <div class="clearfix join-box" @click="fnJumpCountry" style="position: relative;">
+              <!-- <i class="icon-shop icon-shop-diadema icon-bg"></i> -->
+              <img style="position: absolute;bottom: 0px;right: 0px;width: 103px;height: auto;" src="@/assets/images/countryBg.png" />
+              <div class="join-btn-box">
+                Country Zone Visit Now<el-icon><ArrowRight /></el-icon>
+              </div>
+              <div class="members-box" style="padding-top: 22px;">
+                <div class="members-title" style="font-size: 24px;line-height: 28px;font-weight: 600;margin-bottom: 8px;padding-left: 13px;">
+                  <!-- <i class="icon-shop icon-shop-diadema"></i> -->
+                  <img style="width: 40px;height: auto;margin-right: 10px;" src="@/assets/images/mxgIcon.png" />
+                  Mexico
+                </div>
+                <p>Free Shipping</p>
+                <p>Mexican Spot Inventory</p>
+                <p>Payment In Local Currency</p>
+              </div>
+            </div>
+          </template>
         </div>
       </div>
     </div>
@@ -151,9 +177,15 @@
     <!-- <div class="margin-bot type-bot-box">
       <SwiperType></SwiperType>
     </div> -->
-    <!-- 广告位 - pc、h5公用 -->
+    <!-- 广告位 - h5 -->
+    <!-- city国家站点 -->
     <div style="width: 96%;margin: 0 auto 8px;" v-if="appStore.winW <= proxy?.$winW" @click="fnJumpCountry">
-      <img style="width: 100%;" src="@/assets/images//mxgW.png" />
+      <template v-if="site.id == 1">
+        <img src="@/assets/images/city/es/mxgW.png" />
+      </template>
+      <template v-else>
+        <img style="width: 100%;" src="@/assets/city/en/mxgW.png" />
+      </template>
     </div>
     <div
       class="advertising-box"
@@ -609,7 +641,11 @@ const fnQuotation = (item: any) => {
   });
 }
 const fnJumpCountry = () => {
-  window.location.href = 'https://www.medwish.com/mx/index';
+  if(site.id == 1) {
+    window.location.href = 'https://www.medwish.com/index?cityflag=main';
+  } else {
+    window.location.href = 'https://www.medwish.com/mx/index';
+  }
 }
 // 品牌
 const brandList = ref([] as any);
