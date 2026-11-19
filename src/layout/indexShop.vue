@@ -85,17 +85,21 @@
       v-show="scrollY > 0"
       @click="fnScrollTop"
     ></div>
-    <!-- 采购节 -->
-    <template v-if="route?.name != 'purchase' && appStore.winW > proxy?.$winW">
-      <div class="top-fixed-cont-left" v-if="cgjFlag">
-        <el-icon @click.stop="cgjFlag = false" class="transition-3 close-btn"><CloseBold /></el-icon>
-        <img @click.stop="router.push('/purchase')" src="@/assets/images/cgj.png" />
-      </div>
+    <!-- 采购节 - 主站活动 -->
+    <!-- city国家站点 -->
+    <template v-if="site.id == 0">
+      <template v-if="route?.name != 'purchase' && appStore.winW > proxy?.$winW">
+        <div class="top-fixed-cont-left" v-if="cgjFlag">
+          <el-icon @click.stop="cgjFlag = false" class="transition-3 close-btn"><CloseBold /></el-icon>
+          <img @click.stop="router.push('/purchase')" src="@/assets/images/cgj.png" />
+        </div>
+      </template>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import site from '@/config/site';
 import { Toast } from 'vant';
 import { blobValidate } from '@/utils/ruoyi';
 import { trackWhatsAppClick } from '@/utils/track';

@@ -137,15 +137,19 @@
 
   <!--  -->
   <div class="scroll-top-box">
-    <template v-if="route?.name != 'purchase'">
-      <div
-        class="cursor scroll-top"
-        style="margin-bottom: 8px;width: 60px;height: auto;background-color: transparent;margin-left: -10px;position: relative;"
-        v-if="cgjFlag"
-      >
-        <el-icon @click.stop="cgjFlag = false" class="transition-3 close-btn"><CloseBold /></el-icon>
-        <img @click.stop="router.push('/purchase')" style="width: 100%;" src="@/assets/images/cgj.png" />
-      </div>
+    <!-- 采购节 - 主站活动 -->
+    <!-- city国家站点 -->
+    <template v-if="site.id == 0">
+      <template v-if="route?.name != 'purchase'">
+        <div
+          class="cursor scroll-top"
+          style="margin-bottom: 8px;width: 60px;height: auto;background-color: transparent;margin-left: -10px;position: relative;"
+          v-if="cgjFlag"
+        >
+          <el-icon @click.stop="cgjFlag = false" class="transition-3 close-btn"><CloseBold /></el-icon>
+          <img @click.stop="router.push('/purchase')" style="width: 100%;" src="@/assets/images/cgj.png" />
+        </div>
+      </template>
     </template>
     <!-- <div class="cursor scroll-top" style="margin-bottom: 8px;" v-if="canInstall" @click="install">
       <el-icon><Menu /></el-icon>
