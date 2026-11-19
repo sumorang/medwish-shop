@@ -181,7 +181,7 @@
     <!-- city国家站点 -->
     <div style="width: 96%;margin: 0 auto 8px;" v-if="appStore.winW <= proxy?.$winW" @click="fnJumpCountry">
       <template v-if="site.id == 1">
-        <img src="@/assets/images/city/es/mxgW.png" />
+        <img src="@/assets/city/es/mxgW.png" />
       </template>
       <template v-else>
         <img style="width: 100%;" src="@/assets/city/en/mxgW.png" />
