@@ -114,7 +114,7 @@ export default {
   },
   setup() {
     const instance = getCurrentInstance();
-    const proxy = instance.proxy;s
+    const proxy = instance.proxy;
     const appStore = useAppStore();
     const userStore = useUserStore();
     const dialogStore = useDialogStore();
