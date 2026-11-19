@@ -52,7 +52,7 @@ export function useProductDetailClick() {
     let routeObj = {
       path: '/product-detail',
       query: {
-        id: item?.id
+        id: item?.productId || item?.id
       }
     } as any;
     if (pointexchangeFlag) {
@@ -67,7 +67,7 @@ export function useProductDetailClick() {
   };
 
   const fnProductDetailClick = (item: any, blank: any = false, pointexchangeFlag: any = '') => {
-    if (item?.id) {
+    if (item?.productId || item?.id) {
       // 判断langCode或id
       if (item?.langCode) {
         fnLangCodeUrl(item, blank, pointexchangeFlag);
