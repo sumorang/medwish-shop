@@ -1,5 +1,6 @@
 import { getNavAllTree, getExchangerate } from '@/api/shop/common';
 import { removeEmptyValues } from '@/utils/index';
+import site from '@/config/site';
 
 export const useAppStore = defineStore(
   'app',
@@ -35,8 +36,8 @@ export const useAppStore = defineStore(
     const requestFlag = ref('' as any); // 订单已结算不存在bug
     const registerShow = ref(true as boolean); // 注册提醒
 
-    // 货币 - 货币切换 - 默认美元
-    const currency = ref('USD' as any); // USD 美元 / MXN 墨西哥比索
+    // 货币 - 货币切换 - 墨西哥站(site.id==1)默认墨西哥比索，主站默认美元
+    const currency = ref((site.id == 1 ? 'MXN' : 'USD') as any); // MXN 墨西哥比索 / USD 美元
     // 货币 - 汇率（相对美元，先写死，后期由后端接口获取）
     const currencyRateObj = ref({
       USD: 1,
@@ -46,7 +47,7 @@ export const useAppStore = defineStore(
     const currencyTargetList = ref(['MXN'] as any);
 
     const changeCurrency = (val: string): void => {
-      currency.value = val || 'USD';
+      currency.value = val || (site.id == 1 ? 'MXN' : 'USD');
     };
     const changeCurrencyRateObj = (val: any): void => {
       currencyRateObj.value = { ...currencyRateObj.value, ...(val || {}) };

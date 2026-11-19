@@ -407,6 +407,7 @@ import NavAllView from './navAll.vue';
 import NavOneView from './navOne.vue';
 import CartWrap from "@/views/shop/pc/cart/index.vue";
 import useAppStore from '@/store/modules/app';
+import site from '@/config/site';
 const appStore = useAppStore();
 import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
@@ -473,13 +474,13 @@ const currencyList = ref([
   { name: 'Mexican Peso', value: 'MXN' }
 ]);
 const fnCurrencySelect = (item: any) => {
-  appStore.changeCurrency(item?.value || 'USD');
+  appStore.changeCurrency(item?.value || (site.id == 1 ? 'MXN' : 'USD'));
   dropdownCurrencyRef.value?.handleClose?.();
 };
 // 语言
 const dropdownLanguageRef = ref();
 const dropdownLanguageShow = ref(false);
-const translatejsAct = ref(0 as any); // 默认英语
+const translatejsAct = ref((site.id == 1 ? 1 : 0) as any); // 默认语言：墨西哥站西语，主站英语
 const translatejsList = ref([
   {
     label: 'English',

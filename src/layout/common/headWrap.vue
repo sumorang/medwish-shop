@@ -166,6 +166,7 @@
 import { onMounted, onUnmounted } from 'vue';
 import { trackWhatsAppClick, trackLanguageSwitch } from "@/utils/track";
 import useAppStore from '@/store/modules/app';
+import site from '@/config/site';
 import { useCategoryClick, useProductAllClick } from '@/composables/useProductPageturns';
 const { fnCategoryClick } = useCategoryClick();
 const { fnProductAllClick } = useProductAllClick();
@@ -230,7 +231,7 @@ const fnCurrencySelect = (item: any) => {
   currencyList.value.forEach((el) => {
     el.color = el.value == item?.value ? '#008016' : '';
   });
-  appStore.changeCurrency(item?.value || 'USD');
+  appStore.changeCurrency(item?.value || (site.id == 1 ? 'MXN' : 'USD'));
   currencyShow.value = false;
 };
 // 初始化 - 同步store里的货币选中态
@@ -242,7 +243,7 @@ const fnCurrencyInit = () => {
 fnCurrencyInit();
 // 语言
 const translatejsShow = ref(false);
-const translatejsAct = ref(0 as any); // 默认英语
+const translatejsAct = ref((site.id == 1 ? 1 : 0) as any); // 默认语言：墨西哥站西语，主站英语
 const translatejsListStart = [
   {
     name: 'English',
