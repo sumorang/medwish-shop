@@ -34,7 +34,7 @@ export function useCategoryClick() {
       url = fnGetSlug(item?.langCode);
     }
     // 跳转
-    if (url) router.push({ path: '/product/' + url });
+    if (url) router.push({ path: '/' + url });
   };
   // 按 id 拼接路径跳转 - 第一个为主id - name:product
   const fnArrDispose = (arr: any, ids: string) => {

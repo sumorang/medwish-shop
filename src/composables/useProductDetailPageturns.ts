@@ -34,7 +34,7 @@ export function useProductDetailClick() {
     // 跳转
     if (url) {
       let routeObj = {
-        path: '/product/' + url
+        path: '/' + url
       } as any;
       if (pointexchangeFlag) {
         routeObj.query = { pointexchangeFlag: pointexchangeFlag || '' };
