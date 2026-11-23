@@ -1,4 +1,5 @@
 import { trackEvent, TrackEventData } from '@/api/track';
+import { Search } from 'vant';
 
 export const TrackEventEnum = {
   QUOTATION_CLICK: 'product_quotation', // quotation
@@ -12,6 +13,26 @@ export const TrackEventEnum = {
 } as const;
 
 export type TrackEventCode = keyof typeof TrackEventEnum;
+
+/*
+ * /mx
+ * /redirect    /redirect/:path(.*)
+ * /social-callback
+ */
+export const TrackEventEnumPage = {
+  INDEX_PAGE: 'index_page', // 首页
+  LOGIN_PAGE: 'login_page', // 登录页
+  REGISTER_PAGE: 'register_page', // 注册页
+  FORGOT_PAGE: 'forgot_page', // 忘记密码页
+  SEARCH_PAGE: 'search_page', // 搜索页
+  PRODUCTLIST_PAGE: 'product_list_page', // 产品列表页
+  PRODUCTDETAIL_PAGE: 'product_detail_page', // 产品详情页
+  SOLUTION_PAGE: 'solution_page', // 解决方案页
+  CART_PAGE: 'cart_page', // 购物车页
+  PURCHASE_PAGE: 'purchase_page' // 采购节页面
+} as const;
+
+export type TrackEventPageCode = keyof typeof TrackEventEnumPage;
 
 function genId() {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
