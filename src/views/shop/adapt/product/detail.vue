@@ -1,14 +1,276 @@
 <template>
-  <!-- 商品详情 -->
-  <ProductDetailPC v-if="appStore.winW > proxy?.$winW" :detailObj="detailObj"></ProductDetailPC>
-  <ProductDetailWrap v-else :detailObj="detailObj"></ProductDetailWrap>
+  <div class="product-detail-box">
+    <div class="container">
+      <!-- 面包屑内容 - 都是默认情况 -->
+      <BreadcrumbView v-if="productDetailObj?.productTypes" pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
+      <!-- 内容 -->
+      <div>
+        <div class="card pdp-hero" style="margin-top: 16px;">
+          <!-- 左：图库 -->
+          <div>
+            <SwiperDetail
+              :swiperWidth="appStore.winW > 1100 ? 460 : 460"
+              :outZoomer="appStore.winW > 1100"
+              :bannerList="productDetailObj?.productMediumInfoList"
+            ></SwiperDetail>
+          </div>
+
+          <!-- 右：信息 -->
+          <div class="hero-info">
+            <h1>12.1-Inch Multi-Parameter ICU Hospital Patient Monitor AG-BZ026</h1>
+
+            <div class="hero-meta">
+              <span class="stars">★★★★★</span><span>4.8</span>
+              <span class="meta-divider"></span>
+              <span><b class="link-green">126 Reviews</b></span>
+              <span class="meta-divider"></span>
+              <span>Model: <b>AG-BZ026</b></span>
+              <span class="meta-divider"></span>
+              <span>Brand: <b>AEGEA</b></span>
+            </div>
+
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-now">$469.00</span>
+                <span class="price-old">$493.85</span>
+                <span class="price-save">SAVE 5%</span>
+              </div>
+              <!-- 优化点④：阶梯价 -->
+              <div class="tier-table">
+                <div class="tier"><span class="anno">4</span><b>$469</b><span>1–4 sets</span></div>
+                <div class="tier"><b>$449</b><span>5–19 sets</span></div>
+                <div class="tier"><b>$429</b><span>20–99 sets</span></div>
+                <div class="tier"><b>Get Quote</b><span>100+ sets</span></div>
+              </div>
+            </div>
+
+            <!-- 优化点①：信任标签条（含买家保护总承诺，学 Mercado Libre Compra Protegida） -->
+            <div class="trust-strip">
+              <span class="trust-item"><span class="anno">1</span>🛡 18 Months Warranty</span>
+              <span class="trust-item">✔ CE · FDA Certified</span>
+              <span class="trust-item">✈ Worldwide Shipping</span>
+              <span class="trust-item">🛃 Customs Clearance Support</span>
+              <span class="trust-item">🔒 Secure Payment</span>
+              <span class="trust-item">✅ Buyer Protection</span>
+            </div>
+
+            <div class="key-attrs">
+              <div>Min. Order: <b>1 Set</b></div>
+              <div>Lead Time: <b>Ships in 3–7 days</b></div>
+              <div>Display: <b>12.1" TFT LED</b></div>
+              <div>Parameters: <b>ECG · NIBP · SpO2 · TEMP · RESP · PR</b></div>
+            </div>
+
+            <!-- 优化点③：资料下载前置 -->
+            <div class="docs-row">
+              <span class="doc-btn"><span class="anno">3</span>⬇ E-catalogue (PDF)</span>
+              <span class="doc-btn">⬇ Operation Manual</span>
+              <span class="doc-btn">⬇ Certificate</span>
+            </div>
+
+            <!-- 优化点②：双轨 CTA + WhatsApp -->
+            <div class="cta-row">
+              <button class="btn btn-quote"><span class="anno">2</span>Get Best Price / Request Quote</button>
+              <button class="btn btn-cart">Add to Cart</button>
+              <div class="btn-wa" title="WhatsApp">💬</div>
+            </div>
+            <div class="cta-note">⚡ Response within 12 hours · Bulk &amp; hospital project orders welcome</div>
+            <!-- 优化点⑩：配送承诺与买家保护前置（学 Mercado Libre 的确定性表达，主站通用） -->
+            <div class="delivery-box">
+              <div class="delivery-main"><span class="anno">10</span>🚚 Ships in 3–7 days · Worldwide delivery to 150+ countries</div>
+              <div class="delivery-sub">
+                EXW / FOB / CIF / DDP available · Damaged-on-arrival replacement &amp; not-as-described refund covered by <b>Buyer Protection</b>
+              </div>
+              <div class="delivery-sub">🛃 Customs clearance documents support for destination country</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tabs-card">
+          <div class="tabs-nav">
+            <button class="tab-btn" :class="{ active: tabActive == 'desc' }" @click="tabActive = 'desc'">Description</button>
+            <button class="tab-btn" :class="{ active: tabActive == 'spec' }" @click="tabActive = 'spec'">Specifications</button>
+            <button class="tab-btn" :class="{ active: tabActive == 'config' }" @click="tabActive = 'config'">Configuration</button>
+            <button class="tab-btn" :class="{ active: tabActive == 'faq' }" @click="tabActive = 'faq'">FAQ</button>
+            <button class="tab-btn" :class="{ active: tabActive == 'review' }" @click="tabActive = 'review'">Reviews (126)</button>
+          </div>
+
+          <div class="tab-pane" :class="{ active: tabActive == 'desc' }" id="tab-desc">
+            <div class="act-block">
+              <h3>Reliable Vital Signs Monitoring for ICU, OR &amp; General Wards</h3>
+              <p>
+                The AG-BZ026 patient monitor takes and displays vital signs including heart rate, blood pressure, SpO2, temperature and respiration.
+                Designed for adult, pediatric and neonatal intensive care, anesthesia and peri-operative care, OR and cardiac care environments.
+              </p>
+              <div class="act-img">📹 [首屏视频占位：设备在 ICU 病房真实使用场景，45s]</div>
+            </div>
+            <div class="act-block">
+              <h3>Core Advantages</h3>
+              <div class="feature-grid">
+                <div class="feature-item">
+                  <b>4× Faster Processing</b>
+                  <p>Advanced A9 mainboard with Linux OS, 4× faster than traditional products.</p>
+                </div>
+                <div class="feature-item">
+                  <b>2160h Trend Storage</b>
+                  <p>2160-hour trend table &amp; graph review, 2000 groups NIBP review, 2000 alarm events.</p>
+                </div>
+                <div class="feature-item">
+                  <b>Noiseless Design</b>
+                  <p>Fanless body with humanized handle — quiet, low consumption, easy to carry.</p>
+                </div>
+                <div class="feature-item">
+                  <b>Central Monitoring Ready</b>
+                  <p>Wired / wireless connection to central monitoring station.</p>
+                </div>
+                <div class="feature-item">
+                  <b>18 Types Arrhythmia Analysis</b>
+                  <p>Real-time S-T segment analysis and pacemaker detection.</p>
+                </div>
+                <div class="feature-item">
+                  <b>Multi-language UI</b>
+                  <p>Supports multi-language display and online software upgrading via net/USB.</p>
+                </div>
+              </div>
+            </div>
+            <div class="act-block">
+              <h3>Certified &amp; Trusted</h3>
+              <p>
+                CE and ISO13485 certified. Test reports and certificates available for download above. Used in 4,500+ hospitals across Africa, Middle
+                East, Southeast Asia and Latin America.
+              </p>
+              <div class="act-img">🖼 [认证证书与检测报告图片区]</div>
+            </div>
+            <div class="act-block">
+              <h3>Delivery &amp; After-sales</h3>
+              <p>
+                Ships in 3–7 days. DDP / DAP / CIF trade terms supported. 18-month warranty with video-guided installation, online technical support
+                and spare parts supply.
+              </p>
+            </div>
+          </div>
+
+          <!-- 优化点⑤：结构化参数表 -->
+          <div class="tab-pane" :class="{ active: tabActive == 'spec' }" id="tab-spec">
+            <table class="spec-table">
+              <tr><td class="k"><span class="anno">5</span>Model</td><td>AG-BZ026</td><td class="k">Brand</td><td>AEGEA</td></tr>
+              <tr><td class="k">Country of Origin</td><td>China</td><td class="k">Certification</td><td>CE, ISO13485</td></tr>
+              <tr><td class="k">Display</td><td>12.1-inch high-brightness TFT LED (touch screen optional)</td><td class="k">Waveforms</td><td>9–12 waveforms, 7-channel ECG display</td></tr>
+              <tr><td class="k">Standard Parameters</td><td>3/5-lead ECG, NIBP, SpO2, Pulse Rate, Temperature, Respiration</td><td class="k">Optional Parameters</td><td>2-TEMP, 1/2 IBP, Mainstream EtCO2, Nellcor / Masimo SpO2</td></tr>
+              <tr><td class="k">Alarm</td><td>Three-level acousto-optic alarm, sensor-off alarm, alarm review &amp; pause</td><td class="k">Printer</td><td>Built-in 50mm high-speed thermal printer (SEIKO, Japan)</td></tr>
+              <tr><td class="k">Data Storage</td><td>2160h trend table/graph, 2h waveform, 2000 NIBP groups, 2000 alarm events</td><td class="k">Connectivity</td><td>Wired / wireless central monitoring station connection</td></tr>
+              <tr><td class="k">Product Size</td><td>26.2 × 30 × 14.5 cm</td><td class="k">Material</td><td>ABS</td></tr>
+              <tr><td class="k">Packing Size</td><td>36 × 26 × 36 cm</td><td class="k">Gross Weight</td><td>5.8 kg</td></tr>
+              <tr><td class="k">Warranty</td><td>18 months</td><td class="k">MOQ</td><td>1 set</td></tr>
+              <tr><td class="k">Lead Time</td><td>3–7 days</td><td class="k">Loading Port</td><td>Shanghai / Ningbo / Guangzhou</td></tr>
+              <tr><td class="k">Trade Terms</td><td>EXW / FOB / CIF / DDP / DAP</td><td class="k">Payment</td><td>T/T, Credit Card, PayPal, L/C (bulk orders)</td></tr>
+              <tr><td class="k"><span class="anno">6</span>What's in the Box</td><td colspan="3">Monitor Unit ×1 · ECG Cable &amp; Leads (5-lead set ×1) · SpO2 Probe (Adult ×1) · NIBP Cuff (Adult ×1 + tube) · TEMP Probe ×1 · Power Cable ×1 · Printer Paper (50mm ×1 roll) · User Manual (EN/ES/FR)</td></tr>
+            </table>
+            <p class="spec-note">* 以上字段建议同步接入 Schema.org Product 结构化标记，供搜索引擎与 AI 引擎直接读取（GEO 优化）。</p>
+          </div>
+
+          <!-- 优化点⑦：配置对比表 -->
+          <div class="tab-pane" :class="{ active: tabActive == 'config' }" id="tab-config">
+            <table class="config-table">
+              <tr><th>Module</th><th>Standard Config <span class="tag-std">INCLUDED</span></th><th>Optional Config <span class="tag-opt">ADD-ON</span></th></tr>
+              <tr><td>Display</td><td>12.1" TFT LED</td><td>Touch screen</td></tr>
+              <tr><td>ECG</td><td>3/5-lead ECG</td><td>—</td></tr>
+              <tr><td>SpO2</td><td>Standard SpO2</td><td>Nellcor SpO2 / Masimo SpO2</td></tr>
+              <tr><td>Temperature</td><td>1-TEMP</td><td>2-TEMP</td></tr>
+              <tr><td>Blood Pressure</td><td>NIBP</td><td>1/2 IBP (invasive)</td></tr>
+              <tr><td>CO2</td><td>—</td><td>Mainstream EtCO2</td></tr>
+              <tr><td>Mounting</td><td>Desktop</td><td>Wall-mount / Trolley</td></tr>
+              <tr><td>Central Monitoring</td><td>Interface ready</td><td>Central Monitoring Station</td></tr>
+            </table>
+          </div>
+
+          <!-- 优化点⑧：产品级 FAQ -->
+          <div class="tab-pane" :class="{ active: tabActive == 'faq' }" id="tab-faq">
+            <div class="faq-item" :class="{ open: faqActive === 0 }">
+              <div class="faq-q" @click="fnFaqToggle(0)"><span><span class="anno">8</span>Does the AG-BZ026 support EtCO2 monitoring?</span>＋</div>
+              <div class="faq-a">Yes. Mainstream EtCO2 is available as an optional module. Select it in the Optional Configuration when requesting a quote.</div>
+            </div>
+            <div class="faq-item" :class="{ open: faqActive === 1 }">
+              <div class="faq-q" @click="fnFaqToggle(1)">What certificates come with this monitor?＋</div>
+              <div class="faq-a">CE and ISO13485. You can download the certificate directly from the download buttons at the top of this page; test reports are available on request.</div>
+            </div>
+            <div class="faq-item" :class="{ open: faqActive === 2 }">
+              <div class="faq-q" @click="fnFaqToggle(2)">What documents do you provide for customs clearance (e.g. Saudi Arabia, Nigeria, Mexico)?＋</div>
+              <div class="faq-a">We provide commercial invoice, packing list, certificate of origin, CE certificate and product registration support documents. Our team assists with SFDA / NAFDAC / COFEPRIS-related paperwork where applicable.</div>
+            </div>
+            <div class="faq-item" :class="{ open: faqActive === 3 }">
+              <div class="faq-q" @click="fnFaqToggle(3)">Is installation and training included?＋</div>
+              <div class="faq-a">The monitor is plug-and-play. We provide an English/Spanish operation manual, video-guided installation, and free online technical training for your biomedical team.</div>
+            </div>
+            <div class="faq-item" :class="{ open: faqActive === 4 }">
+              <div class="faq-q" @click="fnFaqToggle(4)">What's the lead time for a 50-set hospital order?＋</div>
+              <div class="faq-a">Standard configuration ships in 3–7 days; bulk orders of 50+ sets ship within 15 days with dedicated QC inspection reports before shipment.</div>
+            </div>
+            <div class="faq-item" :class="{ open: faqActive === 5 }">
+              <div class="faq-q" @click="fnFaqToggle(5)">Do you supply spare parts and probes after warranty?＋</div>
+              <div class="faq-a">Yes. All accessories and spare parts (probes, cuffs, ECG cables, printer paper) are stocked for long-term supply at distributor pricing.</div>
+            </div>
+          </div>
+
+          <!-- Reviews -->
+          <div class="tab-pane" :class="{ active: tabActive == 'review' }" id="tab-review">
+            <div class="review-summary">
+              <div><span class="score-big">4.8</span><span class="stars" style="font-size:18px">★★★★★</span></div>
+              <div style="color:var(--text-2);font-size:13px">Based on 126 verified hospital &amp; clinic purchases<br/>96% would recommend to other facilities</div>
+            </div>
+            <div class="review-item">
+              <div class="rhead"><b>Biomedical Engineer</b> · Kenya <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span></div>
+              <p>Installed 12 units in our ICU. Central monitoring connection worked out of the box. The 18-month warranty and spare parts availability were decisive for us.</p>
+            </div>
+            <div class="review-item">
+              <div class="rhead"><b>Procurement Manager</b> · Saudi Arabia <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span></div>
+              <p>Customs clearance documents were prepared in advance — zero delays at Dammam port. Touch screen option worth adding.</p>
+            </div>
+            <div class="review-item">
+              <div class="rhead"><b>Clinic Owner</b> · Mexico <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★☆</span></div>
+              <p>Ordered from local spot inventory in Mexico City, delivered in 3 days with payment in pesos. Spanish manual included.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 优化点⑨：关联推荐 + 科室方案交叉销售 -->
+        <div class="card rec-section">
+          <h2><span class="anno" style="vertical-align:0">9</span>Complete Your ICU — Frequently Purchased Together</h2>
+          <div class="rec-grid">
+            <div class="rec-card"><div class="rec-img">[ECG Machine]</div><div class="rec-body"><div class="rec-title">Hospital 3 Channel 12 Lead ECG Machine AG-BZ010</div><div class="rec-price">$659.00<s>$694.00</s></div></div></div>
+            <div class="rec-card"><div class="rec-img">[Infusion Pump]</div><div class="rec-body"><div class="rec-title">Hospital Infusion Pump HF-710A</div><div class="rec-price">$328.00<s>$345.00</s></div></div></div>
+            <div class="rec-card"><div class="rec-img">[Hospital Bed]</div><div class="rec-body"><div class="rec-title">Fully Electric 5-Function Hospital Bed AG-BY003C</div><div class="rec-price">$901.00<s>$948.00</s></div></div></div>
+            <div class="rec-card"><div class="rec-img">[Monitor PM12B]</div><div class="rec-body"><div class="rec-title">Patient Monitor PM12B</div><div class="rec-price">$391.00<s>$412.00</s></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import ProductDetailPC from '@/views/shop/pc/product/detail.vue';
-import ProductDetailWrap from '@/views/shop/wrap/product/detail.vue';
+import moment from "moment";
+import { Toast } from "vant";
+import { useMeta } from 'vue-meta';
+import { trackProductUploadClick, trackCartAddClick } from '@/utils/track';
+import { fnGetEvaluateList } from '@/api/dict';
+import { removeEmptyValues } from '@/utils/index';
+import productObj from "@/api/product.json";
+import { scoreTypeObj } from '@/api/types';
+import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId } from '@/api/shop/common';
+import BreadcrumbView from "@/views/shop/pc/product/common/breadcrumb.vue";
+import SwiperDetail from "@/views/shop/adapt/product/common/swiperDetail.vue";
+import ProductListView from "../../../index/listPc.vue";
 import useAppStore from '@/store/modules/app';
+import useUserStore from '@/store/modules/user';
+import useDialogStore from '@/store/modules/dialog';
 const appStore = useAppStore();
+const userStore = useUserStore();
+const dialogStore = useDialogStore();
+const route = useRoute();
+const router = useRouter();
+const productData = JSON.parse(JSON.stringify(productObj));
+const evaluateList = ref(fnGetEvaluateList() as any);
 const props = defineProps({
   detailObj: {
     type: Object,
@@ -18,4 +280,1147 @@ const props = defineProps({
 
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
+// 备用路由
+const routeQueryId = computed(() => {
+  // 老数据
+  let routeStr = route?.path?.split('/') as any;
+  routeStr = removeEmptyValues(routeStr);
+  routeStr = routeStr.pop();
+  let id = productData[routeStr] || '';
+  //
+  return route?.query?.id || props?.detailObj?.id || id + '' || '';
+})
+// 详情
+const batchPriceShow = ref(true);
+const productDetailObj = ref({} as any);
+const productShowFlag = ref('' as any); // 商品显示标识 err-错误 outage-下架 true-正确
+const fnGetProductDetail = async (id) => {
+  if (!id) return;
+  // Toast.loading({
+  //   className: 'hierarchy',
+  //   duration: 0,
+  //   forbidClick: true,
+  // });
+  await getProductDetail(id).then(res => {
+    if(res?.data) {
+      productShowFlag.value = 'true';
+      fnGetNavParentId(res?.data?.productTypes);
+      // Toast.clear();
+      productDetailObj.value = {
+        ...res.data,
+        certificate: res?.data?.certificate ? JSON.parse(res?.data?.certificate): [],
+        colorPages: res?.data?.colorPages ? JSON.parse(res?.data?.colorPages): [],
+        brochure: res?.data?.brochure ? JSON.parse(res?.data?.brochure): [],
+      };
+      // 评分信息-假数据
+      scoreArr.value = [];
+      let scoreArrStart = [] as any;
+      scoreArrStart.push({
+        name: getCharacter('upper') + getCharacter('lower') + '***' + getCharacter('lower'),
+        text: evaluateList.value[getRandomNumber(evaluateList.value.length - 1) || 0],
+        time: moment(getRandomTime()).format("YYYY-MM-DD HH:mm:ss")
+      });
+      scoreArrStart.push({
+        name: getCharacter('upper') + getCharacter('lower') + '***' + getCharacter('lower'),
+        text: evaluateList.value[getRandomNumber(evaluateList.value.length - 1) || 0],
+        time: moment(getRandomTime()).format("YYYY-MM-DD HH:mm:ss")
+      });
+      scoreArrStart.push({
+        name: getCharacter('upper') + getCharacter('lower') + '***' + getCharacter('lower'),
+        text: evaluateList.value[getRandomNumber(evaluateList.value.length - 1) || 0],
+        time: moment(getRandomTime()).format("YYYY-MM-DD HH:mm:ss")
+      });
+      scoreArr.value = scoreArrStart.sort(dateData('time', false));
+      //
+    } else {
+      productShowFlag.value = 'outage';
+    }
+  }).catch(() => {
+    productShowFlag.value = 'err';
+    // Toast.clear();
+  })
+}
+const crumbsAncestors = ref('' as string);
+const fnGetNavParentId = async (id) => {
+  if (!id) return;
+  getNavParentId(id).then(res => {
+    let ancestorsArr = (res?.data?.ancestors || '').split(",");
+    ancestorsArr = ancestorsArr.filter(item => item != '0');
+    // 数据顺序调整
+    if(ancestorsArr && ancestorsArr.length > 0 && ancestorsArr[0] == res?.data?.parentId) {
+      ancestorsArr.reverse();
+    }
+    ancestorsArr.push(id);
+    crumbsAncestors.value = ancestorsArr.join(',');
+  })
+}
+//property是你需要排序传入的key,bol为true时是升序，false为降序
+function dateData(property, bol) {
+  return function(a, b) {
+    var value1 = a[property];
+    var value2 = b[property];
+    if (bol) {
+      // 升序
+      return Date.parse(value1) - Date.parse(value2);
+    } else {
+      // 降序
+      return Date.parse(value2) - Date.parse(value1)
+    }
+  }
+}
+// 收藏
+const collectFlag = ref(false)
+const fnGetCollectProductInfo = async (id) => {
+  if (!id) return
+  await getCollectProductInfo({ productId: id }).then(res => {
+    if (res && res.data) {
+      collectFlag.value = true;
+    } else {
+      collectFlag.value = false;
+    }
+  })
+}
+const fnCollectFlagChange = async (id) => {
+  if (!id) return
+  Toast.loading({
+    className: 'hierarchy',
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  await changeCollectProduct({ productId: id }).then(res => {
+    Toast.clear();
+    if (res && res.data) {
+      collectFlag.value = res.data;
+    } else {
+      fnGetCollectProductInfo(routeQueryId.value);
+    }
+    userStore.fnCollectCount(); // 记录收藏数量
+  }).catch(() => {
+    Toast.clear();
+  })
+}
+// 选配
+const selectionArr = ref<Array<any>>([]);
+const moneyAll = ref(0 as any);
+watch(selectionArr, (val) => {
+  if(userStore?.token) {
+    // 获取单价随选配价格变化
+    let priceAll = 0;
+    val?.forEach((item) => {
+      priceAll += Number(item?.selectionDiscountPrice || 0)
+    });
+    moneyAll.value = priceAll;
+    fnGetProductPrice(stepNum.value);
+  }
+}, { deep: true })
+watch(() => userStore.token, (val) => {
+  selectionArr.value = [];
+}, { deep: true })
+// 步进器
+const stepNum = ref(1);
+const countMax = ref(9999999);
+const activityPriceTotal = ref(0);
+const savePriceTotal = ref(0);
+const fnGetProductPrice = (count: number) => {
+  if (!routeQueryId.value) return;
+  if (count > countMax.value) return;
+  let productSelectionIdsArr = [] as any;
+  selectionArr.value?.forEach((item: any) => {
+    if(item && item?.id) {
+      productSelectionIdsArr.push(item?.id)
+    }
+  });
+  getProductPrice({
+    productId: routeQueryId.value,
+    count: count || 1,
+    productSelectionIds: productSelectionIdsArr.join(',')
+  }).then(res => {
+    let data = res.data || {};
+    activityPriceTotal.value = data?.activityPriceTotal || data?.productPriceTotal;
+    savePriceTotal.value = data?.savePriceTotal;
+  })
+}
+watch(stepNum, (val) => {
+  fnGetProductPrice(val);
+})
+// 购物车
+const fnAddShopCart = () => {
+  if (!routeQueryId.value) return;
+  Toast.loading({
+    className: 'hierarchy',
+    duration: 0,
+    forbidClick: true,
+    // message: "loading...",
+  });
+  let productSelectionIdsArr = [] as any;
+  selectionArr.value?.forEach((item: any) => {
+    if(item && item?.id) {
+      productSelectionIdsArr.push(item?.id)
+    }
+  });
+  trackCartAddClick(parseFloat(routeQueryId.value + ''), '1', stepNum.value, productSelectionIdsArr.join(',')); // 埋点 - 加入购物车
+  changeShoppingCart({
+    productId: routeQueryId.value,
+    count: stepNum.value,
+    flag: '1',
+    productSelectionIds: productSelectionIdsArr.join(',')
+  }).then(() => {
+    Toast.clear();
+    Toast({
+      className: 'hierarchy',
+      type: 'success',
+      message: proxy?.$commonTitObj?.common?.successOperationText || ''
+    });
+    userStore.fnCartCount(); // 记录购物车数量
+  }).catch(() => {
+    Toast.clear();
+  })
+}
+// 结算
+const fnSettlement = (flag?: any) => {
+  if(flag == 'pointexchangeFlag') {
+    // 判断积分可有
+    let pointCount = (parseFloat(productDetailObj.value?.productPrice) / 5 * (stepNum.value || 1)).toFixed(0) as any;
+    if(!(userStore?.pointsCount >= pointCount)) {
+      Toast({
+        className: 'hierarchy',
+        message: 'Insufficient points!'
+      });
+      return;
+    }
+  }
+  if (!routeQueryId.value) return;
+  let productSelectionIdsArr = [] as any;
+  selectionArr.value?.forEach((item: any) => {
+    if(item && item?.id) {
+      productSelectionIdsArr.push(item?.id)
+    }
+  });
+  router.push({
+    path: '/settlement',
+    query: {
+      id: routeQueryId.value,
+      count: stepNum.value,
+      productSelectionIds: productSelectionIdsArr.join(','),
+      pointexchangeFlag: flag == 'pointexchangeFlag' ? '1' : ''
+    }
+  })
+}
+//
+watch(route, async (val: any) => {
+  if(val?.name?.split('-')[0] == 'productDetail') {
+    scoreActive.value = 0;
+    await fnGetSeoData(routeQueryId.value);
+    fnGetProductDetail(routeQueryId.value);
+    if(userStore?.token) {
+      fnGetCollectProductInfo(routeQueryId.value);
+      fnGetProductPrice(stepNum.value);
+    }
+  }
+}, { deep: true })
+//quotation
+const fnQuotation = (item: any) => {
+  dialogStore.openDialog({
+    title: proxy?.$commonTitObj?.quotationText,
+    class: "com-dialog-box com-dialog-title com-dialog-pull",
+    router: "quotationView",
+    width: "500px",
+    pares: item || {}
+  });
+};
+// 评分
+const scoreActive = ref(0);
+const rateAll = ref(5);
+const scoreArr = ref<scoreTypeObj[]>([]);
+// Tab 切换
+const tabActive = ref('desc');
+// FAQ 手风琴
+const faqActive = ref(0);
+const fnFaqToggle = (index: number) => {
+  faqActive.value = faqActive.value === index ? -1 : index;
+}
+const getCharacter = (flag) => { //返回一个大写或者小写字母的方法
+  var character = "";
+  if(flag === "lower"){
+      character = String.fromCharCode(Math.floor( Math.random() * 26) + "a".charCodeAt(0));
+  }
+  if(flag === "upper"){
+      character = String.fromCharCode(Math.floor( Math.random() * 26) + "A".charCodeAt(0));
+  }
+  return character;
+}
+
+const getRandomTime = () => {
+  // '2025-09-01T00:00:00'
+  var start = new Date(moment().subtract(30, 'days').format('YYYY-MM-DD HH:mm:ss')).getTime(); // 任意的开始日期
+  var end = new Date().getTime(); // 当前的日期和时间
+  var range = end - start; // 开始日期和当前日期的时间差
+  var rand = start + Math.random() * range; // 在这个范围内生成一个随机数
+  return new Date(rand); // 把随机数转换成日期格式
+}
+
+function getRandomNumber(num: any) {
+  if(num) {
+    return Math.floor(Math.random() * num); // 生成一个0到num之间的随机整数
+  } else {
+    return 0;
+  }
+}
+// 跳转
+const fnGoUrl = (url) => {
+  if (url) window.open(url, '_blank')
+}
+// FAQ
+const faqList = ref([
+  {
+    "name": "What international quality certifications do the medical devices on this platform hold?",
+    "text": "The medical equipment we provide meets international medical standards, including CE and ISO certifications. Depending on the specific product, FDA clearance, Mexico's COFEPRIS, and Colombia's INVIMA certifications are also available. Please refer to the 'Specifications' tab to view the exact certification details for this specific model."
+  },
+  {
+    "name": "What is the warranty period and after-sales support policy for this equipment?",
+    "text": "Yes, we provide a standard 12-18 month warranty for all main medical devices starting from the date of delivery. During this period, we offer free replacement parts for non-human damage. Lifetime online technical support and video troubleshooting guides are also provided."
+  },
+  {
+    "name": "Do you offer global shipping and assist with customs clearance for medical equipment?",
+    "text": "We support global shipping via sea freight, air freight, and international express (e.g., DHL, FedEx). Delivery times typically range from 7 to 30 days depending on the destination and shipping method. We provide all necessary commercial invoices, packing lists, and origin certificates to assist your local customs clearance process."
+  },
+  {
+    "name": "Is there a discount for bulk hospital procurement or B2B wholesale orders?",
+    "text": "Yes, we offer tiered pricing discounts for bulk hospital procurement and long-term distributor partnerships. For orders exceeding our standard MOQ (Minimum Order Quantity), please contact our sales team directly for a customized quotation and project support."
+  },
+  {
+    "name": "How do you handle the installation, training, and after-sales service for your medical equipment?",
+    "text": "For standard equipment, we provide detailed English user manuals and step-by-step installation videos. For complex systems (e.g., imaging or surgical equipment), we offer free live remote training sessions hosted by our technical engineers. If needed, you can schedule paid on-site services with our local engineers, as we have contracted after-sales professionals in over 150 countries. For specific large-scale hospital and smart operating room projects, we can also arrange for our Chinese engineers to provide on-site installation and training."
+  }
+] as any);
+//
+// seo
+const { meta } = useMeta({
+  title: 'Medwish.com',
+  meta: [
+    { name: 'keywords', content: '' },
+    { name: 'description', content: '' }
+  ],
+});
+const seoObj = ref({} as any);
+let schemaScript: HTMLScriptElement | null = null;
+const fnGetSeoData = async (id) => {
+  if(!id) return;
+  await getSeoProduct(id).then(async res => {
+    let detailData = await getProductDetail(id);
+    seoObj.value = {
+      ...res?.data,
+      pageTittle: res?.data?.pageTittle || '',
+      metaName: res?.data?.metaName || '',
+      metaDescription: res?.data?.metaDescription || '',
+      keyWords: res?.data?.keyWords || '',
+      faq: res?.data?.faq || ''
+    };
+    //
+    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle + ' | Medwish.com';
+    meta.meta = [
+      { name: 'keywords', content: seoObj.value?.keyWords },
+      { name: 'description', content: seoObj.value?.metaDescription }
+    ];
+    // FAQ
+    if(seoObj.value?.faq) {
+      let arrList = JSON.parse(seoObj.value?.faq);
+      arrList = arrList.map(item => {
+        return {
+          name: item?.attrKey || '',
+          text: item?.attrValue || ''
+        }
+      });
+      faqList.value = arrList;
+    }
+    let faqSchemaList = faqList.value?.map(item => {
+      return {
+        "@type": "Question",
+        "name": item?.name || '',
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item?.text || ''
+        }
+      }
+    });
+    // Schema
+    const dynamicSchema: Record<string, any> = {
+      "@context": "https://schema.org",
+      "@graph": [
+        // 医疗设备
+        {
+          "@type": "MedicalDevice",
+          "name": seoObj.value?.productName || '',
+          "url": window.location.href,
+          "image":seoObj.value?.mainImgUrl ? [ seoObj.value.mainImgUrl ] : [],
+          "manufacturer": {
+            "@type": "Organization",
+            "name": "MedWish"
+          },
+          "model": seoObj.value?.productModel || '',
+          "identifier": seoObj.value?.productModel || '',
+          "description": seoObj.value?.metaDescription || '',
+        },
+        // 产品
+        {
+          "@type": "Product",
+          "name": seoObj.value?.productName || '',
+          "url": window.location.href,
+          "image":seoObj.value?.mainImgUrl ? [ seoObj.value.mainImgUrl ] : [],
+          "sku": seoObj.value?.productModel || '',
+          "brand": {
+            "@type": "Brand",
+            "name": "MedWish"
+          },
+          "description": seoObj.value?.metaDescription || '',
+          "keywords": (seoObj.value?.keyWords || '')?.split(',')?.map(item => item.trim()).filter(item => item) || [],
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5",
+            "reviewCount": "3",
+            "ratingCount": "3"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": window.location.href,
+            "priceCurrency": "USD",
+            "price": ((parseFloat(detailData?.data?.productPrice) || 0) / 100).toFixed(2),
+            "availability": "https://schema.org/InStock",
+          },
+        },
+        // FAQ
+        {
+          "@type": "FAQPage",
+          "mainEntity": faqSchemaList || [],
+        },
+        // 企业组织
+        {
+          "@type": "Organization",
+          "name": "MedWish",
+          "url": "https://www.medwish.com",
+          "logo": "https://www.medwish.com/favicon.ico",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+86-13073336659",
+            "email": "info@medwish.com",
+            "availableLanguage": ["English", "Chinese", "Spanish"],
+            "contactType": "customer service"
+          },
+          "certification": ["CE","ISO 13485","FDA"],
+          "description": 'MedWish is a leading global B2B supplier of medical devices, providing hospitals worldwide with one-stop solutions that include hospital furniture and medical equipment supply, logistics, payment, financing, hospital construction, and after-sales services. The company holds CE, ISO, and FDA certifications.',
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Aoyang International Building",
+            "addressLocality": "Zhangjiagang",
+            "addressRegion": "Jiangsu",
+            "postalCode": "215600",
+            "addressCountry": "CN"
+          },
+          "sameAs": [
+            "https://www.facebook.com/medicalequipmentmarketplace",
+            "https://www.youtube.com/@medwishchina"
+          ],
+          "industry": "Medical Device Supply",
+          "foundingLocation": "Suzhou, China"
+        }
+      ],
+    };
+
+    // 手动触发插入Schema
+    schemaScript = document.createElement('script');
+    schemaScript.type = 'application/ld+json';
+    schemaScript.textContent = JSON.stringify(dynamicSchema);
+    document.head.appendChild(schemaScript);
+  })
+}
+// 秒杀活动
+const timeObj = reactive({
+  h: '00',
+  m: '00',
+  s: '00'
+})
+const status = ref('pre') // pre预热 / on抢购中 / sold售罄
+let timer = null as any;
+function calcTime() {
+  // 统一使用中国时间（UTC+8），避免用户本地时区影响
+  const now = moment().utcOffset(8)
+  const hour = now.hour()
+
+  // 抢购时段：00:00 - 03:00  或  15:00 - 24:00
+  const isOnSale = hour < 3 || hour >= 15
+
+  if (isOnSale) {
+    status.value = 'on'
+    timeObj.h = '00'
+    timeObj.m = '00'
+    timeObj.s = '00'
+    return
+  }
+
+  // 其余时间（03:00 - 15:00）为预热倒计时，倒计时到当天 15:00
+  status.value = 'pre'
+  const today15 = now.clone().hour(15).minute(0).second(0).millisecond(0)
+  const dur = moment.duration(today15.diff(now))
+
+  timeObj.h = String(Math.floor(dur.asHours())).padStart(2, '0')
+  timeObj.m = String(dur.minutes()).padStart(2, '0')
+  timeObj.s = String(dur.seconds()).padStart(2, '0')
+}
+//
+onMounted(async () => {
+  // 秒杀
+  calcTime();
+  timer = setInterval(calcTime, 1000);
+  //
+  await fnGetSeoData(routeQueryId.value);
+  //
+  if(route?.query?.pointexchangeFlag) userStore?.fnPointsCount();
+  //
+  fnGetProductDetail(routeQueryId.value);
+  if(userStore?.token) {
+    fnGetCollectProductInfo(routeQueryId.value);
+    fnGetProductPrice(stepNum.value);
+  }
+});
+onUnmounted(() => {
+  clearInterval(timer);
+  if (schemaScript) schemaScript.remove();
+});
+// token - 刷新
+watch(() => userStore.token, (val) => {
+  if(val) {
+    fnGetProductDetail(routeQueryId.value);
+    fnGetCollectProductInfo(routeQueryId.value);
+    fnGetProductPrice(stepNum.value);
+  }
+}, { deep: true });
 </script>
+
+<style lang="scss" scoped>
+//
+@media (max-width:900px){
+  // pdp-hero
+  .pdp-hero {
+    grid-template-columns:1fr;
+    padding:14px;
+  }
+  // tabs-card
+  .tabs-card {
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  // rec-section
+  .rec-section {
+    .rec-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  // main
+}
+@media (max-width:600px) {
+  // pdp-hero
+  .pdp-hero {
+    .hero-info {
+      h1 {
+        font-size: 17px;
+      }
+    }
+    .trust-strip {
+      gap: 6px;
+      .trust-item {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+    }
+    .key-attrs {
+      grid-template-columns: 1fr;
+    }
+    .docs-row {
+      flex-wrap: wrap;
+    }
+    .cta-row {
+      flex-direction: column;
+      .btn-wa {
+        flex: none;
+        height: 48px;
+        font-size: 20px;
+      }
+    }
+  }
+  // tabs-card
+  .tabs-card {
+    .tabs-nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 8px;
+      .tab-btn {
+        padding: 12px 14px;
+        font-size: 14px;
+        white-space: nowrap;
+        flex: none;
+      }
+    }
+    // 参数表/配置表：堆叠成卡片
+    .spec-table,
+    .config-table {
+      tr {
+        display: block;
+        margin-bottom: 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      td,
+      th {
+        display: block;
+        width: 100% !important;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 12px;
+      }
+      td:last-child {
+        border-bottom: none;
+      }
+    }
+    .config-table {
+      tr:first-child {
+        display: none;
+      }
+    }
+    .spec-table {
+      td.k {
+        background: var(--green-light);
+        font-weight: 700;
+      }
+    }
+    // 评价/案例
+    .review-summary {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+  // rec-section
+  .rec-section {
+    .rec-grid {
+      gap: 10px;
+    }
+    .rec-title {
+      font-size: 12px;
+    }
+  }
+  // main
+  .container {
+    padding:0 10px;
+  }
+}
+// pdp-hero
+.pdp-hero {
+  display:grid;
+  grid-template-columns:460px 1fr;
+  gap:24px;
+  padding:20px;
+  .hero-info {
+    h1 {
+      font-size: 20px;
+      line-height: 1.4;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-3);
+      font-size: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      .stars {
+        color: #f7a23b;
+        letter-spacing: 2px;
+      }
+      .link-green {
+        color: var(--green);
+      }
+      .meta-divider {
+        width: 1px;
+        height: 12px;
+        background: var(--border);
+      }
+    }
+  }
+  .price-box {
+    background: var(--orange-light);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .price-now {
+      color: var(--orange);
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .price-old {
+      color: var(--text-3);
+      text-decoration: line-through;
+      font-size: 14px;
+    }
+    .price-save {
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .tier-table {
+      margin-top: 10px;
+      display: flex;
+      gap: 0;
+      border: 1px solid #ffd9cb;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .tier {
+      flex: 1;
+      text-align: center;
+      padding: 6px 4px;
+      background: #fff;
+    }
+    .tier b {
+      display: block;
+      color: var(--orange);
+      font-size: 13px;
+    }
+    .tier span {
+      color: var(--text-3);
+    }
+  }
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid #c8e6c9;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .trust-item i {
+      font-style: normal;
+    }
+  }
+  .key-attrs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    font-size: 13px;
+    margin: 10px 0;
+    color: var(--text-2);
+    b {
+      color: var(--text);
+      font-weight: 600;
+    }
+  }
+  .docs-row {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+    .doc-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--green);
+      color: var(--green);
+      background: #fff;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .doc-btn:hover {
+      background: var(--green-light);
+    }
+  }
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    .btn {
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 0;
+      flex: 1;
+      cursor: pointer;
+    }
+    .btn-cart {
+      background: var(--orange);
+      color: #fff;
+    }
+    .btn-cart:hover {
+      background: #e4532c;
+    }
+    .btn-quote {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-quote:hover {
+      background: var(--green-dark);
+    }
+    .btn-wa {
+      flex: 0 0 56px;
+      background: #25d366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  }
+  .cta-note {
+    margin-top: 8px;
+    color: var(--text-3);
+    font-size: 12px;
+  }
+  .delivery-box {
+    margin-top: 12px;
+    background: var(--green-light);
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
+    padding: 10px 14px;
+    .delivery-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .delivery-sub {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+  }
+}
+// tabs-card
+.tabs-card {
+  margin-top: 16px;
+  .tabs-nav {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    gap: 4px;
+    flex-wrap: wrap;
+    .tab-btn {
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+  }
+  .tab-pane {
+    padding: 24px 20px;
+    display: none;
+    &.active {
+      display: block;
+    }
+  }
+  // 描述区：五幕式
+  .act-block {
+    margin-bottom: 26px;
+    h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      &::before {
+        content: "";
+        width: 4px;
+        height: 16px;
+        background: var(--green);
+        border-radius: 2px;
+      }
+    }
+    p {
+      color: var(--text-2);
+    }
+  }
+  .act-img {
+    background: linear-gradient(145deg, #eef4f8, #dfeaf2);
+    border-radius: 8px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+    margin-top: 10px;
+    font-size: 13px;
+    border: 1px dashed #c8d4e4;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+    .feature-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      b {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+      p {
+        font-size: 12px;
+        color: var(--text-2);
+      }
+    }
+  }
+  // 结构化参数表（优化点）
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    td {
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      &.k {
+        background: #fafbfc;
+        color: var(--text-2);
+        width: 180px;
+        font-weight: 600;
+      }
+    }
+  }
+  .spec-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  // 配置对比（优化点）
+  .config-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+    .tag-std {
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .tag-opt {
+      background: #fff7e6;
+      color: #b26a00;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+  }
+  // FAQ（优化点）
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #fff;
+    .faq-q {
+      padding: 13px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      padding: 0 14px 14px;
+      color: var(--text-2);
+      font-size: 13px;
+      display: none;
+    }
+    &.open {
+      border-color: var(--green);
+      .faq-a {
+        display: block;
+      }
+    }
+  }
+  // Reviews
+  .review-summary {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin-bottom: 18px;
+    .score-big {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .stars {
+      color: #f7a23b;
+      letter-spacing: 2px;
+    }
+  }
+  .review-item {
+    border-top: 1px solid var(--border);
+    padding: 14px 0;
+    .rhead {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-3);
+      margin-bottom: 6px;
+      .stars {
+        color: #f7a23b;
+        letter-spacing: 2px;
+      }
+    }
+    .badge-verified {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 1px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+  }
+}
+// 推荐区（优化点）
+.rec-section {
+  margin-top: 16px;
+  padding: 20px;
+  h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    &::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+  }
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .rec-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    cursor: pointer;
+    &:hover {
+      border-color: var(--green);
+      box-shadow: 0 2px 10px rgba(0, 128, 22, 0.08);
+    }
+  }
+  .rec-img {
+    height: 140px;
+    background: linear-gradient(145deg, #eef4f8, #dfeaf2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+    font-size: 12px;
+  }
+  .rec-body {
+    padding: 10px 12px;
+  }
+  .rec-title {
+    font-size: 13px;
+    height: 38px;
+    overflow: hidden;
+  }
+  .rec-price {
+    color: var(--orange);
+    font-weight: 800;
+    margin-top: 6px;
+    s {
+      color: var(--text-3);
+      font-weight: 400;
+      font-size: 12px;
+      margin-left: 6px;
+    }
+  }
+}
+// 优化点标注
+.anno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  margin-right: 6px;
+  vertical-align: 2px;
+  cursor: default;
+  box-shadow: 0 0 0 2px #fff3ef;
+}
+// main
+.product-detail-box {
+  background: #f4f8fb;
+}
+.container {
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 16px;
+}
+.card {
+  background:#fff;
+  border-radius:8px;
+  border:1px solid #e5e5e5;
+}
+</style>
