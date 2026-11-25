@@ -83,7 +83,11 @@
             :watchSlidesVisibility="true"
           >
             <swiper-slide v-for="(item, index) in bannerListNew" :key="item.id">
-              <div class="thumb-item" :class="{ 'active': swiperThumbsIndex === index }" :style="`height: ${Math.floor((swiperWidth - 58)/6)}px;`">
+              <div
+                class="thumb-item"
+                :class="{ 'active': swiperThumbsIndex === index }"
+                :style="`width: ${Math.floor((swiperWidth - 74)/6)}px; height: ${Math.floor((swiperWidth - 74)/6)}px;`"
+              >
                 <div class="thumb-video" v-if="item?.fileType == 'video' || item?.fileType == 'iframe'">
                   <van-icon name="play" />
                 </div>
@@ -234,7 +238,7 @@ export default {
       cursor: pointer;
       position: absolute;
       top: 0;
-      left: 5px;
+      left: 2px;
       width: 20px;
       height: 63px;
       margin: 4px 0;
@@ -246,7 +250,7 @@ export default {
       align-items: center;
       &.next {
         left: auto;
-        right: 5px;
+        right: 2px;
       }
       i {
         font-size: 24px;
@@ -263,7 +267,7 @@ export default {
   }
 }
 :deep.thumb-cont {
-  width: calc(96% - 40px);
+  width: calc(100% - 50px);
   margin: 0 auto;
   height: auto;
   box-sizing: border-box;
@@ -281,7 +285,7 @@ export default {
   height: 100%;
   overflow: visible;
   .swiper-slide {
-    height: 75px;
+    height: 68px;
     box-sizing: border-box;
     display: flex;
     justify-content: center;
@@ -298,9 +302,10 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 0 4px #ccc;
+    box-sizing: border-box;
+    border: 1px solid #F1F1F1;
     &.active {
-      box-shadow: 0 0 4px var(--theme-green);
+      border: 1px solid var(--theme-green);
     }
     img {
       width: 100%;
