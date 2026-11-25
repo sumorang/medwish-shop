@@ -191,7 +191,7 @@ export default {
       this.$nextTick(() => {
         const width = this.$refs.swiperAllBox?.offsetWidth;
         if (width) {
-          this.swiperWidth = width;
+          this.swiperWidth = Math.min(width, 520);
         }
       });
     },
@@ -231,6 +231,8 @@ export default {
   .swiper-detail-thumb-box {
     margin-top: 10px;
     width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
     height: auto;
     background-color: #fff;
     position: relative;
@@ -285,7 +287,7 @@ export default {
   height: 100%;
   overflow: visible;
   .swiper-slide {
-    height: 68px;
+    height: 75px;
     box-sizing: border-box;
     display: flex;
     justify-content: center;

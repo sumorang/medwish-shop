@@ -1442,6 +1442,7 @@ watch(() => userStore.token, (val) => {
 // main
 .product-detail-box {
   background: #f4f8fb;
+  padding-bottom: 30px;
 }
 .container {
   max-width:1200px;
@@ -1467,6 +1468,10 @@ watch(() => userStore.token, (val) => {
     padding:14px;
     > div {
       min-width: 0; // 允许收缩，使 SwiperDetail 能量到真实容器宽度
+    }
+    .hero-info {
+      max-width: calc(100% - 12px);
+      margin-top: 16px;
     }
   }
   // tabs-card
