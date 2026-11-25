@@ -216,7 +216,7 @@
           <div class="tab-pane" :class="{ active: tabActive == 'review' }" id="tab-review">
             <div class="review-summary">
               <div><span class="score-big">4.8</span><span class="stars" style="font-size:18px">★★★★★</span></div>
-              <div style="color:var(--text-2);font-size:13px">Based on 126 verified hospital &amp; clinic purchases<br/>96% would recommend to other facilities</div>
+              <div style="color:#4b5563;font-size:13px">Based on 126 verified hospital &amp; clinic purchases<br/>96% would recommend to other facilities</div>
             </div>
             <div class="review-item">
               <div class="rhead"><b>Biomedical Engineer</b> · Kenya <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span></div>
@@ -869,7 +869,7 @@ watch(() => userStore.token, (val) => {
       tr {
         display: block;
         margin-bottom: 8px;
-        border: 1px solid var(--border);
+        border: 1px solid #e5e5e5;
         border-radius: 6px;
         overflow: hidden;
       }
@@ -878,7 +878,7 @@ watch(() => userStore.token, (val) => {
         display: block;
         width: 100% !important;
         border: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid #e5e5e5;
         padding: 8px 12px;
       }
       td:last-child {
@@ -892,7 +892,7 @@ watch(() => userStore.token, (val) => {
     }
     .spec-table {
       td.k {
-        background: var(--green-light);
+        background: #e8f5e9;
         font-weight: 700;
       }
     }
@@ -934,7 +934,7 @@ watch(() => userStore.token, (val) => {
       display: flex;
       align-items: center;
       gap: 14px;
-      color: var(--text-3);
+      color: #909399;
       font-size: 12px;
       margin-bottom: 12px;
       flex-wrap: wrap;
@@ -943,17 +943,17 @@ watch(() => userStore.token, (val) => {
         letter-spacing: 2px;
       }
       .link-green {
-        color: var(--green);
+        color: #008016;
       }
       .meta-divider {
         width: 1px;
         height: 12px;
-        background: var(--border);
+        background: #e5e5e5;
       }
     }
   }
   .price-box {
-    background: var(--orange-light);
+    background: #fff3ef;
     border-radius: 8px;
     padding: 14px 16px;
     margin-bottom: 12px;
@@ -963,17 +963,17 @@ watch(() => userStore.token, (val) => {
       gap: 12px;
     }
     .price-now {
-      color: var(--orange);
+      color: #f86339;
       font-size: 30px;
       font-weight: 800;
     }
     .price-old {
-      color: var(--text-3);
+      color: #909399;
       text-decoration: line-through;
       font-size: 14px;
     }
     .price-save {
-      background: var(--orange);
+      background: #f86339;
       color: #fff;
       font-size: 11px;
       padding: 2px 8px;
@@ -996,11 +996,11 @@ watch(() => userStore.token, (val) => {
     }
     .tier b {
       display: block;
-      color: var(--orange);
+      color: #f86339;
       font-size: 13px;
     }
     .tier span {
-      color: var(--text-3);
+      color: #909399;
     }
   }
   .trust-strip {
@@ -1012,8 +1012,8 @@ watch(() => userStore.token, (val) => {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--green-light);
-      color: var(--green-dark);
+      background: #e8f5e9;
+      color: #006b12;
       border: 1px solid #c8e6c9;
       padding: 5px 10px;
       border-radius: 4px;
@@ -1030,9 +1030,9 @@ watch(() => userStore.token, (val) => {
     gap: 6px 20px;
     font-size: 13px;
     margin: 10px 0;
-    color: var(--text-2);
+    color: #4b5563;
     b {
-      color: var(--text);
+      color: #171819;
       font-weight: 600;
     }
   }
@@ -1044,8 +1044,8 @@ watch(() => userStore.token, (val) => {
       display: flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid var(--green);
-      color: var(--green);
+      border: 1px solid #008016;
+      color: #008016;
       background: #fff;
       padding: 7px 12px;
       border-radius: 6px;
@@ -1054,7 +1054,7 @@ watch(() => userStore.token, (val) => {
       cursor: pointer;
     }
     .doc-btn:hover {
-      background: var(--green-light);
+      background: #e8f5e9;
     }
   }
   .cta-row {
@@ -1071,18 +1071,18 @@ watch(() => userStore.token, (val) => {
       cursor: pointer;
     }
     .btn-cart {
-      background: var(--orange);
+      background: #f86339;
       color: #fff;
     }
     .btn-cart:hover {
       background: #e4532c;
     }
     .btn-quote {
-      background: var(--green);
+      background: #008016;
       color: #fff;
     }
     .btn-quote:hover {
-      background: var(--green-dark);
+      background: #006b12;
     }
     .btn-wa {
       flex: 0 0 56px;
@@ -1097,12 +1097,12 @@ watch(() => userStore.token, (val) => {
   }
   .cta-note {
     margin-top: 8px;
-    color: var(--text-3);
+    color: #909399;
     font-size: 12px;
   }
   .delivery-box {
     margin-top: 12px;
-    background: var(--green-light);
+    background: #e8f5e9;
     border: 1px solid #c8e6c9;
     border-radius: 8px;
     padding: 10px 14px;
@@ -1110,14 +1110,14 @@ watch(() => userStore.token, (val) => {
       display: flex;
       align-items: center;
       gap: 6px;
-      color: var(--green-dark);
+      color: #006b12;
       font-weight: 700;
       font-size: 13px;
     }
     .delivery-sub {
       margin-top: 5px;
       font-size: 12px;
-      color: var(--text-2);
+      color: #4b5563;
     }
   }
 }
@@ -1126,7 +1126,7 @@ watch(() => userStore.token, (val) => {
   margin-top: 16px;
   .tabs-nav {
     display: flex;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #e5e5e5;
     padding: 0 20px;
     gap: 4px;
     flex-wrap: wrap;
@@ -1134,7 +1134,7 @@ watch(() => userStore.token, (val) => {
       padding: 14px 18px;
       font-size: 15px;
       font-weight: 600;
-      color: var(--text-2);
+      color: #4b5563;
       cursor: pointer;
       border-bottom: 2px solid transparent;
       background: none;
@@ -1144,8 +1144,8 @@ watch(() => userStore.token, (val) => {
       font-family: inherit;
     }
     .tab-btn.active {
-      color: var(--green);
-      border-bottom-color: var(--green);
+      color: #008016;
+      border-bottom-color: #008016;
     }
   }
   .tab-pane {
@@ -1168,12 +1168,12 @@ watch(() => userStore.token, (val) => {
         content: "";
         width: 4px;
         height: 16px;
-        background: var(--green);
+        background: #008016;
         border-radius: 2px;
       }
     }
     p {
-      color: var(--text-2);
+      color: #4b5563;
     }
   }
   .act-img {
@@ -1183,7 +1183,7 @@ watch(() => userStore.token, (val) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-3);
+    color: #909399;
     margin-top: 10px;
     font-size: 13px;
     border: 1px dashed #c8d4e4;
@@ -1194,7 +1194,7 @@ watch(() => userStore.token, (val) => {
     gap: 14px;
     margin-top: 12px;
     .feature-item {
-      border: 1px solid var(--border);
+      border: 1px solid #e5e5e5;
       border-radius: 8px;
       padding: 14px;
       background: #fff;
@@ -1205,7 +1205,7 @@ watch(() => userStore.token, (val) => {
       }
       p {
         font-size: 12px;
-        color: var(--text-2);
+        color: #4b5563;
       }
     }
   }
@@ -1215,11 +1215,11 @@ watch(() => userStore.token, (val) => {
     border-collapse: collapse;
     font-size: 13px;
     td {
-      border: 1px solid var(--border);
+      border: 1px solid #e5e5e5;
       padding: 9px 14px;
       &.k {
         background: #fafbfc;
-        color: var(--text-2);
+        color: #4b5563;
         width: 180px;
         font-weight: 600;
       }
@@ -1228,7 +1228,7 @@ watch(() => userStore.token, (val) => {
   .spec-note {
     margin-top: 10px;
     font-size: 12px;
-    color: var(--text-3);
+    color: #909399;
   }
   // 配置对比（优化点）
   .config-table {
@@ -1237,17 +1237,17 @@ watch(() => userStore.token, (val) => {
     font-size: 13px;
     th,
     td {
-      border: 1px solid var(--border);
+      border: 1px solid #e5e5e5;
       padding: 10px 14px;
       text-align: left;
     }
     th {
-      background: var(--green-light);
-      color: var(--green-dark);
+      background: #e8f5e9;
+      color: #006b12;
     }
     .tag-std {
-      background: var(--green-light);
-      color: var(--green-dark);
+      background: #e8f5e9;
+      color: #006b12;
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 10px;
@@ -1264,7 +1264,7 @@ watch(() => userStore.token, (val) => {
   }
   // FAQ（优化点）
   .faq-item {
-    border: 1px solid var(--border);
+    border: 1px solid #e5e5e5;
     border-radius: 8px;
     margin-bottom: 10px;
     background: #fff;
@@ -1278,12 +1278,12 @@ watch(() => userStore.token, (val) => {
     }
     .faq-a {
       padding: 0 14px 14px;
-      color: var(--text-2);
+      color: #4b5563;
       font-size: 13px;
       display: none;
     }
     &.open {
-      border-color: var(--green);
+      border-color: #008016;
       .faq-a {
         display: block;
       }
@@ -1298,7 +1298,7 @@ watch(() => userStore.token, (val) => {
     .score-big {
       font-size: 40px;
       font-weight: 800;
-      color: var(--orange);
+      color: #f86339;
     }
     .stars {
       color: #f7a23b;
@@ -1306,14 +1306,14 @@ watch(() => userStore.token, (val) => {
     }
   }
   .review-item {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #e5e5e5;
     padding: 14px 0;
     .rhead {
       display: flex;
       gap: 10px;
       align-items: center;
       font-size: 12px;
-      color: var(--text-3);
+      color: #909399;
       margin-bottom: 6px;
       .stars {
         color: #f7a23b;
@@ -1321,8 +1321,8 @@ watch(() => userStore.token, (val) => {
       }
     }
     .badge-verified {
-      background: var(--green-light);
-      color: var(--green-dark);
+      background: #e8f5e9;
+      color: #006b12;
       padding: 1px 8px;
       border-radius: 10px;
       font-weight: 700;
@@ -1343,7 +1343,7 @@ watch(() => userStore.token, (val) => {
       content: "";
       width: 4px;
       height: 18px;
-      background: var(--green);
+      background: #008016;
       border-radius: 2px;
     }
   }
@@ -1353,13 +1353,13 @@ watch(() => userStore.token, (val) => {
     gap: 14px;
   }
   .rec-card {
-    border: 1px solid var(--border);
+    border: 1px solid #e5e5e5;
     border-radius: 8px;
     overflow: hidden;
     background: #fff;
     cursor: pointer;
     &:hover {
-      border-color: var(--green);
+      border-color: #008016;
       box-shadow: 0 2px 10px rgba(0, 128, 22, 0.08);
     }
   }
@@ -1369,7 +1369,7 @@ watch(() => userStore.token, (val) => {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-3);
+    color: #909399;
     font-size: 12px;
   }
   .rec-body {
@@ -1381,11 +1381,11 @@ watch(() => userStore.token, (val) => {
     overflow: hidden;
   }
   .rec-price {
-    color: var(--orange);
+    color: #f86339;
     font-weight: 800;
     margin-top: 6px;
     s {
-      color: var(--text-3);
+      color: #909399;
       font-weight: 400;
       font-size: 12px;
       margin-left: 6px;
@@ -1400,7 +1400,7 @@ watch(() => userStore.token, (val) => {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--orange);
+  background: #f86339;
   color: #fff;
   font-size: 11px;
   font-weight: 800;
