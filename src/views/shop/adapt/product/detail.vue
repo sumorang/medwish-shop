@@ -1465,6 +1465,9 @@ watch(() => userStore.token, (val) => {
   .pdp-hero {
     grid-template-columns:1fr;
     padding:14px;
+    > div {
+      min-width: 0; // 允许收缩，使 SwiperDetail 能量到真实容器宽度
+    }
   }
   // tabs-card
   .tabs-card {
