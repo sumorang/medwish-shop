@@ -8,11 +8,7 @@
         <div class="card pdp-hero" style="margin-top: 16px;">
           <!-- 左：图库 -->
           <div>
-            <SwiperDetail
-              :swiperWidth="appStore.winW > 1100 ? 460 : 460"
-              :outZoomer="appStore.winW > 1100"
-              :bannerList="productDetailObj?.productMediumInfoList"
-            ></SwiperDetail>
+            <SwiperDetail :outZoomer="appStore.winW > 1100" :bannerList="productDetailObj?.productMediumInfoList"></SwiperDetail>
           </div>
 
           <!-- 右：信息 -->
@@ -153,18 +149,79 @@
           <!-- 优化点⑤：结构化参数表 -->
           <div class="tab-pane" :class="{ active: tabActive == 'spec' }" id="tab-spec">
             <table class="spec-table">
-              <tr><td class="k"><span class="anno">5</span>Model</td><td>AG-BZ026</td><td class="k">Brand</td><td>AEGEA</td></tr>
-              <tr><td class="k">Country of Origin</td><td>China</td><td class="k">Certification</td><td>CE, ISO13485</td></tr>
-              <tr><td class="k">Display</td><td>12.1-inch high-brightness TFT LED (touch screen optional)</td><td class="k">Waveforms</td><td>9–12 waveforms, 7-channel ECG display</td></tr>
-              <tr><td class="k">Standard Parameters</td><td>3/5-lead ECG, NIBP, SpO2, Pulse Rate, Temperature, Respiration</td><td class="k">Optional Parameters</td><td>2-TEMP, 1/2 IBP, Mainstream EtCO2, Nellcor / Masimo SpO2</td></tr>
-              <tr><td class="k">Alarm</td><td>Three-level acousto-optic alarm, sensor-off alarm, alarm review &amp; pause</td><td class="k">Printer</td><td>Built-in 50mm high-speed thermal printer (SEIKO, Japan)</td></tr>
-              <tr><td class="k">Data Storage</td><td>2160h trend table/graph, 2h waveform, 2000 NIBP groups, 2000 alarm events</td><td class="k">Connectivity</td><td>Wired / wireless central monitoring station connection</td></tr>
-              <tr><td class="k">Product Size</td><td>26.2 × 30 × 14.5 cm</td><td class="k">Material</td><td>ABS</td></tr>
-              <tr><td class="k">Packing Size</td><td>36 × 26 × 36 cm</td><td class="k">Gross Weight</td><td>5.8 kg</td></tr>
-              <tr><td class="k">Warranty</td><td>18 months</td><td class="k">MOQ</td><td>1 set</td></tr>
-              <tr><td class="k">Lead Time</td><td>3–7 days</td><td class="k">Loading Port</td><td>Shanghai / Ningbo / Guangzhou</td></tr>
-              <tr><td class="k">Trade Terms</td><td>EXW / FOB / CIF / DDP / DAP</td><td class="k">Payment</td><td>T/T, Credit Card, PayPal, L/C (bulk orders)</td></tr>
-              <tr><td class="k"><span class="anno">6</span>What's in the Box</td><td colspan="3">Monitor Unit ×1 · ECG Cable &amp; Leads (5-lead set ×1) · SpO2 Probe (Adult ×1) · NIBP Cuff (Adult ×1 + tube) · TEMP Probe ×1 · Power Cable ×1 · Printer Paper (50mm ×1 roll) · User Manual (EN/ES/FR)</td></tr>
+              <tr>
+                <td class="k"><span class="anno">5</span>Model</td>
+                <td>AG-BZ026</td>
+                <td class="k">Brand</td>
+                <td>AEGEA</td>
+              </tr>
+              <tr>
+                <td class="k">Country of Origin</td>
+                <td>China</td>
+                <td class="k">Certification</td>
+                <td>CE, ISO13485</td>
+              </tr>
+              <tr>
+                <td class="k">Display</td>
+                <td>12.1-inch high-brightness TFT LED (touch screen optional)</td>
+                <td class="k">Waveforms</td>
+                <td>9–12 waveforms, 7-channel ECG display</td>
+              </tr>
+              <tr>
+                <td class="k">Standard Parameters</td>
+                <td>3/5-lead ECG, NIBP, SpO2, Pulse Rate, Temperature, Respiration</td>
+                <td class="k">Optional Parameters</td>
+                <td>2-TEMP, 1/2 IBP, Mainstream EtCO2, Nellcor / Masimo SpO2</td>
+              </tr>
+              <tr>
+                <td class="k">Alarm</td>
+                <td>Three-level acousto-optic alarm, sensor-off alarm, alarm review &amp; pause</td>
+                <td class="k">Printer</td>
+                <td>Built-in 50mm high-speed thermal printer (SEIKO, Japan)</td>
+              </tr>
+              <tr>
+                <td class="k">Data Storage</td>
+                <td>2160h trend table/graph, 2h waveform, 2000 NIBP groups, 2000 alarm events</td>
+                <td class="k">Connectivity</td>
+                <td>Wired / wireless central monitoring station connection</td>
+              </tr>
+              <tr>
+                <td class="k">Product Size</td>
+                <td>26.2 × 30 × 14.5 cm</td>
+                <td class="k">Material</td>
+                <td>ABS</td>
+              </tr>
+              <tr>
+                <td class="k">Packing Size</td>
+                <td>36 × 26 × 36 cm</td>
+                <td class="k">Gross Weight</td>
+                <td>5.8 kg</td>
+              </tr>
+              <tr>
+                <td class="k">Warranty</td>
+                <td>18 months</td>
+                <td class="k">MOQ</td>
+                <td>1 set</td>
+              </tr>
+              <tr>
+                <td class="k">Lead Time</td>
+                <td>3–7 days</td>
+                <td class="k">Loading Port</td>
+                <td>Shanghai / Ningbo / Guangzhou</td>
+              </tr>
+              <tr>
+                <td class="k">Trade Terms</td>
+                <td>EXW / FOB / CIF / DDP / DAP</td>
+                <td class="k">Payment</td>
+                <td>T/T, Credit Card, PayPal, L/C (bulk orders)</td>
+              </tr>
+              <tr>
+                <td class="k"><span class="anno">6</span>What's in the Box</td>
+                <td colspan="3">
+                  Monitor Unit ×1 · ECG Cable &amp; Leads (5-lead set ×1) · SpO2 Probe (Adult ×1) · NIBP Cuff (Adult ×1 + tube) · TEMP Probe ×1 ·
+                  Power Cable ×1 · Printer Paper (50mm ×1 roll) · User Manual (EN/ES/FR)
+                </td>
+              </tr>
             </table>
             <p class="spec-note">* 以上字段建议同步接入 Schema.org Product 结构化标记，供搜索引擎与 AI 引擎直接读取（GEO 优化）。</p>
           </div>
@@ -172,43 +229,100 @@
           <!-- 优化点⑦：配置对比表 -->
           <div class="tab-pane" :class="{ active: tabActive == 'config' }" id="tab-config">
             <table class="config-table">
-              <tr><th>Module</th><th>Standard Config <span class="tag-std">INCLUDED</span></th><th>Optional Config <span class="tag-opt">ADD-ON</span></th></tr>
-              <tr><td>Display</td><td>12.1" TFT LED</td><td>Touch screen</td></tr>
-              <tr><td>ECG</td><td>3/5-lead ECG</td><td>—</td></tr>
-              <tr><td>SpO2</td><td>Standard SpO2</td><td>Nellcor SpO2 / Masimo SpO2</td></tr>
-              <tr><td>Temperature</td><td>1-TEMP</td><td>2-TEMP</td></tr>
-              <tr><td>Blood Pressure</td><td>NIBP</td><td>1/2 IBP (invasive)</td></tr>
-              <tr><td>CO2</td><td>—</td><td>Mainstream EtCO2</td></tr>
-              <tr><td>Mounting</td><td>Desktop</td><td>Wall-mount / Trolley</td></tr>
-              <tr><td>Central Monitoring</td><td>Interface ready</td><td>Central Monitoring Station</td></tr>
+              <tr>
+                <th>Module</th>
+                <th>Standard Config <span class="tag-std">INCLUDED</span></th>
+                <th>Optional Config <span class="tag-opt">ADD-ON</span></th>
+              </tr>
+              <tr>
+                <td>Display</td>
+                <td>12.1" TFT LED</td>
+                <td>Touch screen</td>
+              </tr>
+              <tr>
+                <td>ECG</td>
+                <td>3/5-lead ECG</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>SpO2</td>
+                <td>Standard SpO2</td>
+                <td>Nellcor SpO2 / Masimo SpO2</td>
+              </tr>
+              <tr>
+                <td>Temperature</td>
+                <td>1-TEMP</td>
+                <td>2-TEMP</td>
+              </tr>
+              <tr>
+                <td>Blood Pressure</td>
+                <td>NIBP</td>
+                <td>1/2 IBP (invasive)</td>
+              </tr>
+              <tr>
+                <td>CO2</td>
+                <td>—</td>
+                <td>Mainstream EtCO2</td>
+              </tr>
+              <tr>
+                <td>Mounting</td>
+                <td>Desktop</td>
+                <td>Wall-mount / Trolley</td>
+              </tr>
+              <tr>
+                <td>Central Monitoring</td>
+                <td>Interface ready</td>
+                <td>Central Monitoring Station</td>
+              </tr>
             </table>
           </div>
 
           <!-- 优化点⑧：产品级 FAQ -->
           <div class="tab-pane" :class="{ active: tabActive == 'faq' }" id="tab-faq">
             <div class="faq-item" :class="{ open: faqActive === 0 }">
-              <div class="faq-q" @click="fnFaqToggle(0)"><span><span class="anno">8</span>Does the AG-BZ026 support EtCO2 monitoring?</span>＋</div>
-              <div class="faq-a">Yes. Mainstream EtCO2 is available as an optional module. Select it in the Optional Configuration when requesting a quote.</div>
+              <div class="faq-q" @click="fnFaqToggle(0)">
+                <span><span class="anno">8</span>Does the AG-BZ026 support EtCO2 monitoring?</span>＋
+              </div>
+              <div class="faq-a">
+                Yes. Mainstream EtCO2 is available as an optional module. Select it in the Optional Configuration when requesting a quote.
+              </div>
             </div>
             <div class="faq-item" :class="{ open: faqActive === 1 }">
               <div class="faq-q" @click="fnFaqToggle(1)">What certificates come with this monitor?＋</div>
-              <div class="faq-a">CE and ISO13485. You can download the certificate directly from the download buttons at the top of this page; test reports are available on request.</div>
+              <div class="faq-a">
+                CE and ISO13485. You can download the certificate directly from the download buttons at the top of this page; test reports are
+                available on request.
+              </div>
             </div>
             <div class="faq-item" :class="{ open: faqActive === 2 }">
-              <div class="faq-q" @click="fnFaqToggle(2)">What documents do you provide for customs clearance (e.g. Saudi Arabia, Nigeria, Mexico)?＋</div>
-              <div class="faq-a">We provide commercial invoice, packing list, certificate of origin, CE certificate and product registration support documents. Our team assists with SFDA / NAFDAC / COFEPRIS-related paperwork where applicable.</div>
+              <div class="faq-q" @click="fnFaqToggle(2)">
+                What documents do you provide for customs clearance (e.g. Saudi Arabia, Nigeria, Mexico)?＋
+              </div>
+              <div class="faq-a">
+                We provide commercial invoice, packing list, certificate of origin, CE certificate and product registration support documents. Our
+                team assists with SFDA / NAFDAC / COFEPRIS-related paperwork where applicable.
+              </div>
             </div>
             <div class="faq-item" :class="{ open: faqActive === 3 }">
               <div class="faq-q" @click="fnFaqToggle(3)">Is installation and training included?＋</div>
-              <div class="faq-a">The monitor is plug-and-play. We provide an English/Spanish operation manual, video-guided installation, and free online technical training for your biomedical team.</div>
+              <div class="faq-a">
+                The monitor is plug-and-play. We provide an English/Spanish operation manual, video-guided installation, and free online technical
+                training for your biomedical team.
+              </div>
             </div>
             <div class="faq-item" :class="{ open: faqActive === 4 }">
               <div class="faq-q" @click="fnFaqToggle(4)">What's the lead time for a 50-set hospital order?＋</div>
-              <div class="faq-a">Standard configuration ships in 3–7 days; bulk orders of 50+ sets ship within 15 days with dedicated QC inspection reports before shipment.</div>
+              <div class="faq-a">
+                Standard configuration ships in 3–7 days; bulk orders of 50+ sets ship within 15 days with dedicated QC inspection reports before
+                shipment.
+              </div>
             </div>
             <div class="faq-item" :class="{ open: faqActive === 5 }">
               <div class="faq-q" @click="fnFaqToggle(5)">Do you supply spare parts and probes after warranty?＋</div>
-              <div class="faq-a">Yes. All accessories and spare parts (probes, cuffs, ECG cables, printer paper) are stocked for long-term supply at distributor pricing.</div>
+              <div class="faq-a">
+                Yes. All accessories and spare parts (probes, cuffs, ECG cables, printer paper) are stocked for long-term supply at distributor
+                pricing.
+              </div>
             </div>
           </div>
 
@@ -216,18 +330,29 @@
           <div class="tab-pane" :class="{ active: tabActive == 'review' }" id="tab-review">
             <div class="review-summary">
               <div><span class="score-big">4.8</span><span class="stars" style="font-size:18px">★★★★★</span></div>
-              <div style="color:#4b5563;font-size:13px">Based on 126 verified hospital &amp; clinic purchases<br/>96% would recommend to other facilities</div>
+              <div style="color:#4b5563;font-size:13px">
+                Based on 126 verified hospital &amp; clinic purchases<br />96% would recommend to other facilities
+              </div>
             </div>
             <div class="review-item">
-              <div class="rhead"><b>Biomedical Engineer</b> · Kenya <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span></div>
-              <p>Installed 12 units in our ICU. Central monitoring connection worked out of the box. The 18-month warranty and spare parts availability were decisive for us.</p>
+              <div class="rhead">
+                <b>Biomedical Engineer</b> · Kenya <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
+              </div>
+              <p>
+                Installed 12 units in our ICU. Central monitoring connection worked out of the box. The 18-month warranty and spare parts availability
+                were decisive for us.
+              </p>
             </div>
             <div class="review-item">
-              <div class="rhead"><b>Procurement Manager</b> · Saudi Arabia <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span></div>
+              <div class="rhead">
+                <b>Procurement Manager</b> · Saudi Arabia <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
+              </div>
               <p>Customs clearance documents were prepared in advance — zero delays at Dammam port. Touch screen option worth adding.</p>
             </div>
             <div class="review-item">
-              <div class="rhead"><b>Clinic Owner</b> · Mexico <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★☆</span></div>
+              <div class="rhead">
+                <b>Clinic Owner</b> · Mexico <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★☆</span>
+              </div>
               <p>Ordered from local spot inventory in Mexico City, delivered in 3 days with payment in pesos. Spanish manual included.</p>
             </div>
           </div>
@@ -237,10 +362,34 @@
         <div class="card rec-section">
           <h2><span class="anno" style="vertical-align:0">9</span>Complete Your ICU — Frequently Purchased Together</h2>
           <div class="rec-grid">
-            <div class="rec-card"><div class="rec-img">[ECG Machine]</div><div class="rec-body"><div class="rec-title">Hospital 3 Channel 12 Lead ECG Machine AG-BZ010</div><div class="rec-price">$659.00<s>$694.00</s></div></div></div>
-            <div class="rec-card"><div class="rec-img">[Infusion Pump]</div><div class="rec-body"><div class="rec-title">Hospital Infusion Pump HF-710A</div><div class="rec-price">$328.00<s>$345.00</s></div></div></div>
-            <div class="rec-card"><div class="rec-img">[Hospital Bed]</div><div class="rec-body"><div class="rec-title">Fully Electric 5-Function Hospital Bed AG-BY003C</div><div class="rec-price">$901.00<s>$948.00</s></div></div></div>
-            <div class="rec-card"><div class="rec-img">[Monitor PM12B]</div><div class="rec-body"><div class="rec-title">Patient Monitor PM12B</div><div class="rec-price">$391.00<s>$412.00</s></div></div></div>
+            <div class="rec-card">
+              <div class="rec-img">[ECG Machine]</div>
+              <div class="rec-body">
+                <div class="rec-title">Hospital 3 Channel 12 Lead ECG Machine AG-BZ010</div>
+                <div class="rec-price">$659.00<s>$694.00</s></div>
+              </div>
+            </div>
+            <div class="rec-card">
+              <div class="rec-img">[Infusion Pump]</div>
+              <div class="rec-body">
+                <div class="rec-title">Hospital Infusion Pump HF-710A</div>
+                <div class="rec-price">$328.00<s>$345.00</s></div>
+              </div>
+            </div>
+            <div class="rec-card">
+              <div class="rec-img">[Hospital Bed]</div>
+              <div class="rec-body">
+                <div class="rec-title">Fully Electric 5-Function Hospital Bed AG-BY003C</div>
+                <div class="rec-price">$901.00<s>$948.00</s></div>
+              </div>
+            </div>
+            <div class="rec-card">
+              <div class="rec-img">[Monitor PM12B]</div>
+              <div class="rec-body">
+                <div class="rec-title">Patient Monitor PM12B</div>
+                <div class="rec-price">$391.00<s>$412.00</s></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -798,125 +947,6 @@ watch(() => userStore.token, (val) => {
 </script>
 
 <style lang="scss" scoped>
-//
-@media (max-width:900px){
-  // pdp-hero
-  .pdp-hero {
-    grid-template-columns:1fr;
-    padding:14px;
-  }
-  // tabs-card
-  .tabs-card {
-    .feature-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  // rec-section
-  .rec-section {
-    .rec-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  // main
-}
-@media (max-width:600px) {
-  // pdp-hero
-  .pdp-hero {
-    .hero-info {
-      h1 {
-        font-size: 17px;
-      }
-    }
-    .trust-strip {
-      gap: 6px;
-      .trust-item {
-        font-size: 11px;
-        padding: 4px 8px;
-      }
-    }
-    .key-attrs {
-      grid-template-columns: 1fr;
-    }
-    .docs-row {
-      flex-wrap: wrap;
-    }
-    .cta-row {
-      flex-direction: column;
-      .btn-wa {
-        flex: none;
-        height: 48px;
-        font-size: 20px;
-      }
-    }
-  }
-  // tabs-card
-  .tabs-card {
-    .tabs-nav {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 0 8px;
-      .tab-btn {
-        padding: 12px 14px;
-        font-size: 14px;
-        white-space: nowrap;
-        flex: none;
-      }
-    }
-    // 参数表/配置表：堆叠成卡片
-    .spec-table,
-    .config-table {
-      tr {
-        display: block;
-        margin-bottom: 8px;
-        border: 1px solid #e5e5e5;
-        border-radius: 6px;
-        overflow: hidden;
-      }
-      td,
-      th {
-        display: block;
-        width: 100% !important;
-        border: none;
-        border-bottom: 1px solid #e5e5e5;
-        padding: 8px 12px;
-      }
-      td:last-child {
-        border-bottom: none;
-      }
-    }
-    .config-table {
-      tr:first-child {
-        display: none;
-      }
-    }
-    .spec-table {
-      td.k {
-        background: #e8f5e9;
-        font-weight: 700;
-      }
-    }
-    // 评价/案例
-    .review-summary {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-  }
-  // rec-section
-  .rec-section {
-    .rec-grid {
-      gap: 10px;
-    }
-    .rec-title {
-      font-size: 12px;
-    }
-  }
-  // main
-  .container {
-    padding:0 10px;
-  }
-}
 // pdp-hero
 .pdp-hero {
   display:grid;
@@ -1422,5 +1452,132 @@ watch(() => userStore.token, (val) => {
   background:#fff;
   border-radius:8px;
   border:1px solid #e5e5e5;
+}
+@media (max-width:1100px) {
+  .pdp-hero {
+    grid-template-columns:360px 1fr;
+    gap:16px;
+    padding:14px;
+  }
+}
+@media (max-width:900px){
+  // pdp-hero
+  .pdp-hero {
+    grid-template-columns:1fr;
+    padding:14px;
+  }
+  // tabs-card
+  .tabs-card {
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  // rec-section
+  .rec-section {
+    .rec-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  // main
+}
+@media (max-width:600px) {
+  // pdp-hero
+  .pdp-hero {
+    grid-template-columns:1fr;
+    padding:14px;
+    .hero-info {
+      h1 {
+        font-size: 17px;
+      }
+    }
+    .trust-strip {
+      gap: 6px;
+      .trust-item {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+    }
+    .key-attrs {
+      grid-template-columns: 1fr;
+    }
+    .docs-row {
+      flex-wrap: wrap;
+    }
+    .cta-row {
+      flex-direction: column;
+      .btn-wa {
+        flex: none;
+        height: 48px;
+        font-size: 20px;
+      }
+    }
+  }
+  // tabs-card
+  .tabs-card {
+    .tabs-nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 8px;
+      .tab-btn {
+        padding: 12px 14px;
+        font-size: 14px;
+        white-space: nowrap;
+        flex: none;
+      }
+    }
+    // 参数表/配置表：堆叠成卡片
+    .spec-table,
+    .config-table {
+      tr {
+        display: block;
+        margin-bottom: 8px;
+        border: 1px solid #e5e5e5;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      td,
+      th {
+        display: block;
+        width: 100% !important;
+        border: none;
+        border-bottom: 1px solid #e5e5e5;
+        padding: 8px 12px;
+      }
+      td:last-child {
+        border-bottom: none;
+      }
+    }
+    .config-table {
+      tr:first-child {
+        display: none;
+      }
+    }
+    .spec-table {
+      td.k {
+        background: #e8f5e9;
+        font-weight: 700;
+      }
+    }
+    // 评价/案例
+    .review-summary {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+  // rec-section
+  .rec-section {
+    .rec-grid {
+      gap: 10px;
+    }
+    .rec-title {
+      font-size: 12px;
+    }
+  }
+  // main
+  .container {
+    padding:0 10px;
+  }
 }
 </style>

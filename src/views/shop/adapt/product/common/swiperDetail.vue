@@ -1,107 +1,109 @@
 <template>
-  <div class="swiper-thumbs-box" :key="swiperDetailKey" v-if="bannerListNew && bannerListNew.length > 0">
-    <div class="swiper-detail-box">
-      <vue-photo-zoom-pro
-        :disabled-event="!(bannerListNew[swiperThumbsIndex]?.fileUrl && bannerListNew[swiperThumbsIndex]?.fileType == 'image' )"
-        :scale="2"
-        :out-zoomer="outZoomer"
-        :width="swiperWidth ? Number(swiperWidth / 2) :  208"
-        :height="swiperWidth ? Number(swiperWidth / 2) :  208"
-        :high-url="bannerListNew[swiperThumbsIndex]?.watermarkUrl"
-      >
-        <swiper
-          @swiper="setSwiper"
-          :thumbs="{ swiper: thumbsSwiper }"
-          :modules="swiperDetailModules"
-          :slides-per-view="1"
-          :space-between="3"
-          :loop="false"
-          class="swiper-wrap swiperDetail"
-          :style="`width: ${ swiperWidth || 520 }px; height: ${ swiperWidth || 520 }px;`"
-          ref="swiperDetailRef"
-          :lazy="{
+  <div class="swiper-all-box" ref="swiperAllBox">
+    <div class="swiper-thumbs-box" :key="swiperDetailKey" v-if="bannerListNew && bannerListNew.length > 0">
+      <div class="swiper-detail-box">
+        <vue-photo-zoom-pro
+          :disabled-event="!(bannerListNew[swiperThumbsIndex]?.fileUrl && bannerListNew[swiperThumbsIndex]?.fileType == 'image' )"
+          :scale="2"
+          :out-zoomer="outZoomer"
+          :width="swiperWidth ? Number(swiperWidth / 2) :  208"
+          :height="swiperWidth ? Number(swiperWidth / 2) :  208"
+          :high-url="bannerListNew[swiperThumbsIndex]?.watermarkUrl"
+        >
+          <swiper
+            @swiper="setSwiper"
+            :thumbs="{ swiper: thumbsSwiper }"
+            :modules="swiperDetailModules"
+            :slides-per-view="1"
+            :space-between="3"
+            :loop="false"
+            class="swiper-wrap swiperDetail"
+            :style="`width: ${ swiperWidth || 520 }px; height: ${ swiperWidth || 520 }px;`"
+            ref="swiperDetailRef"
+            :lazy="{
             loadPrevNext: true,
             loadPrevNextAmount: 2,
             loadOnTransitionStart: true
           }"
-          :watchSlidesProgress="true"
-          :watchSlidesVisibility="true"
-        >
-          <swiper-slide v-for="(item, index) in bannerListNew" :key="item.id">
-            <div class="detail-item" :style="`height: ${ swiperWidth || 520 }px;`">
-              <iframe
-                :style="`height: ${ swiperWidth || 520 }px;`"
-                :src="item?.fileUrl"
-                allowfullscreen="1"
-                frameborder="0"
-                v-if="item?.fileType == 'video'"
-              ></iframe>
-              <iframe
-                :style="`height: ${ swiperWidth || 520 }px;`"
-                :src="item?.fileUrl"
-                allowfullscreen="1"
-                frameborder="0"
-                v-else-if="item?.fileType == 'iframe' && fnIsIframeLink(item?.fileUrl)"
-              ></iframe>
-              <imageCom
-                v-else
-                :src="item?.fileUrl"
-                :resizeFlag="[ 600 ]"
-                :srcList="[]"
-                fit="contain"
-                :lazy="!(index === 0)"
-                :watermarkFlag="true"
-                :swiperFlag="true"
-              />
-            </div>
-          </swiper-slide>
-        </swiper>
-      </vue-photo-zoom-pro>
-    </div>
-    <div class="swiper-detail-thumb-box">
-      <div class="thumb-btn prev" v-show="bannerListNew && bannerListNew.length > 6">
-        <van-icon name="arrow-left" />
-      </div>
-      <div class="thumb-cont" :class="{ 'thumb-center': bannerListNew && bannerListNew.length < 6 }">
-        <swiper
-          @swiper="setThumbsSwiper"
-          direction="horizontal"
-          :navigation="{ nextEl: '.thumb-btn.next',prevEl: '.thumb-btn.prev' }"
-          :modules="swiperDetailModules"
-          :slides-per-view="6"
-          :space-between="0"
-          :loop="false"
-          class="swiper-wrap swiperDetailthumb"
-          ref="swiperDetailthumbRef"
-          :lazy="{
-            loadPrevNext: true,
-            loadPrevNextAmount: 2,
-            loadOnTransitionStart: true
-          }"
-          :watchSlidesProgress="true"
-          :watchSlidesVisibility="true"
-        >
-          <swiper-slide v-for="(item, index) in bannerListNew" :key="item.id">
-            <div class="thumb-item" :class="{ 'active': swiperThumbsIndex === index }">
-              <div class="thumb-video" v-if="item?.fileType == 'video' || item?.fileType == 'iframe'">
-                <van-icon name="play" />
+            :watchSlidesProgress="true"
+            :watchSlidesVisibility="true"
+          >
+            <swiper-slide v-for="(item, index) in bannerListNew" :key="item.id">
+              <div class="detail-item" :style="`height: ${ swiperWidth || 520 }px;`">
+                <iframe
+                  :style="`height: ${ swiperWidth || 520 }px;`"
+                  :src="item?.fileUrl"
+                  allowfullscreen="1"
+                  frameborder="0"
+                  v-if="item?.fileType == 'video'"
+                ></iframe>
+                <iframe
+                  :style="`height: ${ swiperWidth || 520 }px;`"
+                  :src="item?.fileUrl"
+                  allowfullscreen="1"
+                  frameborder="0"
+                  v-else-if="item?.fileType == 'iframe' && fnIsIframeLink(item?.fileUrl)"
+                ></iframe>
+                <imageCom
+                  v-else
+                  :src="item?.fileUrl"
+                  :resizeFlag="[ 600 ]"
+                  :srcList="[]"
+                  fit="contain"
+                  :lazy="!(index === 0)"
+                  :watermarkFlag="true"
+                  :swiperFlag="true"
+                />
               </div>
-              <imageCom
-                v-else
-                :src="item?.fileUrl"
-                :resizeFlag="[ 600 ]"
-                :srcList="[]"
-                fit="contain"
-                :lazy="true"
-                :watermarkFlag="true"
-                :swiperFlag="true"
-              />
-            </div>
-          </swiper-slide>
-        </swiper>
+            </swiper-slide>
+          </swiper>
+        </vue-photo-zoom-pro>
       </div>
-      <div class="thumb-btn next" v-show="bannerListNew && bannerListNew.length > 6">
-        <van-icon name="arrow" />
+      <div class="swiper-detail-thumb-box">
+        <div class="thumb-btn prev" v-show="bannerListNew && bannerListNew.length > 6">
+          <van-icon name="arrow-left" />
+        </div>
+        <div class="thumb-cont" :class="{ 'thumb-center': bannerListNew && bannerListNew.length < 6 }">
+          <swiper
+            @swiper="setThumbsSwiper"
+            direction="horizontal"
+            :navigation="{ nextEl: '.thumb-btn.next',prevEl: '.thumb-btn.prev' }"
+            :modules="swiperDetailModules"
+            :slides-per-view="6"
+            :space-between="0"
+            :loop="false"
+            class="swiper-wrap swiperDetailthumb"
+            ref="swiperDetailthumbRef"
+            :lazy="{
+            loadPrevNext: true,
+            loadPrevNextAmount: 2,
+            loadOnTransitionStart: true
+          }"
+            :watchSlidesProgress="true"
+            :watchSlidesVisibility="true"
+          >
+            <swiper-slide v-for="(item, index) in bannerListNew" :key="item.id">
+              <div class="thumb-item" :class="{ 'active': swiperThumbsIndex === index }" :style="`height: ${Math.floor((swiperWidth - 58)/6)}px;`">
+                <div class="thumb-video" v-if="item?.fileType == 'video' || item?.fileType == 'iframe'">
+                  <van-icon name="play" />
+                </div>
+                <imageCom
+                  v-else
+                  :src="item?.fileUrl"
+                  :resizeFlag="[ 600 ]"
+                  :srcList="[]"
+                  fit="contain"
+                  :lazy="true"
+                  :watermarkFlag="true"
+                  :swiperFlag="true"
+                />
+              </div>
+            </swiper-slide>
+          </swiper>
+        </div>
+        <div class="thumb-btn next" v-show="bannerListNew && bannerListNew.length > 6">
+          <van-icon name="arrow" />
+        </div>
       </div>
     </div>
   </div>
@@ -132,10 +134,6 @@ export default {
       type: Object,
       default: () => []
     },
-    swiperWidth: {
-      type: Number,
-      default: 520
-    },
     outZoomer: {
       type: Boolean,
       default: true
@@ -160,8 +158,16 @@ export default {
       bigSwiper: null,
       thumbsSwiper: null,
       swiperThumbsIndex: 0,
+      swiperWidth: 520,
       //
     };
+  },
+  mounted() {
+    this.updateSwiperWidth();
+    window.addEventListener('resize', this.updateSwiperWidth);
+  },
+  beforeUnmount() {
+    window.removeEventListener('resize', this.updateSwiperWidth);
   },
   setup() {
     return {
@@ -177,6 +183,14 @@ export default {
     },
   },
   methods: {
+    updateSwiperWidth() {
+      this.$nextTick(() => {
+        const width = this.$refs.swiperAllBox?.offsetWidth;
+        if (width) {
+          this.swiperWidth = width;
+        }
+      });
+    },
     setThumbsSwiper(swiper) {
       this.thumbsSwiper = swiper;
       //
