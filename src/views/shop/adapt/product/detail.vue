@@ -3,6 +3,7 @@
     <div class="container">
       <!-- 面包屑内容 - 都是默认情况 -->
       <BreadcrumbView v-if="productDetailObj?.productTypes" pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
+
       <!-- 正常商品内容 -->
       <template v-if="productShowFlag == 'true'">
         <div>
@@ -42,7 +43,7 @@
             <!-- 右：信息 -->
             <div class="hero-info">
               <h1>
-                {{ productDetailObj?.productName }}
+                {{ productDetailObj?.productName }} {{ productDetailObj?.productModel }}
                 <!-- 业务内部产品标识 -->
                 <el-tag
                   v-if="productDetailObj?.isPrivate == '1'"
@@ -132,7 +133,9 @@
                   class="trust-item"
                   v-if="productDetailObj?.certCe == 'Y' || productDetailObj?.certFda == 'Y' || productDetailObj?.certIso13485 == 'Y'"
                 >
-                  ✔ CE · FDA Certified
+                  ✔
+                  {{ [productDetailObj?.certCe == 'Y' && 'CE', productDetailObj?.certFda == 'Y' && 'FDA', productDetailObj?.certIso13485 == 'Y' && 'ISO13485'].filter(Boolean).join(' · ') }}
+                  Certified
                 </span>
                 <span class="trust-item">✈ Worldwide Shipping</span>
                 <span class="trust-item">🛃 Customs Clearance Support</span>
@@ -141,33 +144,80 @@
               </div>
 
               <div class="key-attrs">
-                <div>Min. Order: <b>1 Set</b></div>
-                <div>Lead Time: <b>Ships in 3–7 days</b></div>
-                <div>Display: <b>12.1" TFT LED</b></div>
-                <div>Parameters: <b>ECG · NIBP · SpO2 · TEMP · RESP · PR</b></div>
+                <div>
+                  Min.Order: <b>{{ productDetailObj?.leastNum || 1 }} Set</b>
+                </div>
+                <div v-if="productDetailObj?.leadTime">
+                  Lead Time: <b>Ships in {{ productDetailObj?.leadTime }} days</b>
+                </div>
+                <!-- 技术参数 -->
+                <div v-for="item in productDetailObj?.productAttrTpInfoList || []" :key="item?.attrKey">
+                  {{ item?.attrKey }}: <b>{{ item?.attrValue }}</b>
+                </div>
+                <div v-if="productDetailObj?.packingSize">
+                  Parameters: <b>{{ productDetailObj?.packingSize }}</b>
+                </div>
               </div>
 
-              <!-- 优化点③：资料下载前置 -->
+              <!-- 注意：证书 -->
               <div class="docs-row">
-                <span class="doc-btn"><span class="anno">3</span>⬇ E-catalogue (PDF)</span>
+                <span class="doc-btn">⬇ E-catalogue (PDF)</span>
                 <span class="doc-btn">⬇ Operation Manual</span>
                 <span class="doc-btn">⬇ Certificate</span>
               </div>
 
-              <!-- 优化点②：双轨 CTA + WhatsApp -->
-              <div class="cta-row">
-                <button class="btn btn-quote"><span class="anno">2</span>Get Best Price / Request Quote</button>
+              <!-- 注意：按钮 - 外部产品没有按钮，替换成联系方式 -->
+              <div class="info-cont" v-if="productDetailObj?.isForeignBrand == 1">
+                <div class="article-tip">
+                  <div class="tip-li">
+                    <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+                    <span>High-resolution imaging technology for precise diagnosis.</span>
+                  </div>
+                  <div class="tip-li">
+                    <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+                    <span>Optimized workflow efficiency for high-volume clinics.</span>
+                  </div>
+                  <div class="tip-li">
+                    <img src="@/assets/images/wrap/img/icon_tip1.png" alt="" />
+                    <span>Comprehensive warranty and service support included.</span>
+                  </div>
+                </div>
+                <div class="consult-box">
+                  <div class="tit-text">Designated Assistance & Procurement</div>
+                  <div class="info-text">
+                    Need help purchasing this specific model? Our team provides dedicated assistance for verified procurement.
+                  </div>
+                  <button class="consult-btn-el" @click.stop="router.push('/contact-us')">
+                    <span style="font-size: 28px;">
+                      <van-icon name="phone-o" />
+                    </span>
+                    Consult Immediately
+                  </button>
+                </div>
+              </div>
+              <div class="cta-row" v-else>
+                <button class="btn btn-quote">Get Best Price / Request Quote</button>
                 <button class="btn btn-cart">Add to Cart</button>
                 <div class="btn-wa" title="WhatsApp">💬</div>
               </div>
+
               <div class="cta-note">⚡ Response within 12 hours · Bulk &amp; hospital project orders welcome</div>
-              <!-- 优化点⑩：配送承诺与买家保护前置（学 Mercado Libre 的确定性表达，主站通用） -->
               <div class="delivery-box">
-                <div class="delivery-main"><span class="anno">10</span>🚚 Ships in 3–7 days · Worldwide delivery to 150+ countries</div>
-                <div class="delivery-sub">
-                  EXW / FOB / CIF / DDP available · Damaged-on-arrival replacement &amp; not-as-described refund covered by <b>Buyer Protection</b>
+                <div class="delivery-main">
+                  {{ productDetailObj?.leadTime ? `🚚 Ships in ${productDetailObj?.leadTime} days · ` : '' }}Worldwide delivery to 150+ countries
                 </div>
-                <div class="delivery-sub">🛃 Customs clearance documents support for destination country</div>
+                <div class="delivery-sub">
+                  <template v-if="deliveryWayList && deliveryWayList?.length > 0">
+                    <template v-for="(item, index) in deliveryWayList || []" :key="item?.value">
+                      {{ index ? ' / ' : '' }}{{ item?.lable || '' }}
+                    </template>
+                    available ·
+                  </template>
+                  Damaged-on-arrival replacement &amp; not-as-described refund covered by
+                  <b>Buyer Protection</b>
+                </div>
+                <!-- 注意：换成支付方式 -->
+                <!-- <div class="delivery-sub">🛃 Customs clearance documents support for destination country</div> -->
               </div>
             </div>
           </div>
@@ -176,71 +226,85 @@
             <div class="tabs-nav">
               <button class="tab-btn" :class="{ active: tabActive == 'desc' }" @click="tabActive = 'desc'">Description</button>
               <button class="tab-btn" :class="{ active: tabActive == 'spec' }" @click="tabActive = 'spec'">Specifications</button>
-              <button class="tab-btn" :class="{ active: tabActive == 'config' }" @click="tabActive = 'config'">Configuration</button>
+              <!-- <button class="tab-btn" :class="{ active: tabActive == 'config' }" @click="tabActive = 'config'">Configuration</button> -->
               <button class="tab-btn" :class="{ active: tabActive == 'faq' }" @click="tabActive = 'faq'">FAQ</button>
-              <button class="tab-btn" :class="{ active: tabActive == 'review' }" @click="tabActive = 'review'">Reviews (126)</button>
+              <button class="tab-btn" :class="{ active: tabActive == 'review' }" @click="tabActive = 'review'">Reviews</button>
             </div>
-
+            <!-- Description -->
             <div class="tab-pane" :class="{ active: tabActive == 'desc' }" id="tab-desc">
               <div class="act-block">
-                <h3>Reliable Vital Signs Monitoring for ICU, OR &amp; General Wards</h3>
-                <p>
-                  The AG-BZ026 patient monitor takes and displays vital signs including heart rate, blood pressure, SpO2, temperature and respiration.
-                  Designed for adult, pediatric and neonatal intensive care, anesthesia and peri-operative care, OR and cardiac care environments.
-                </p>
-                <div class="act-img">📹 [首屏视频占位：设备在 ICU 病房真实使用场景，45s]</div>
+                <h3>{{ productDetailObj?.productName }}</h3>
+                <!-- 描述 -->
+                <div class="article-info">
+                  <!-- <div class="main-title">DESCRIPTION</div> -->
+                  <div class="com-editor-detail">
+                    <div class="ql-container ql-snow com-detail-box">
+                      <div class="ql-editor">
+                        <div v-html="productDetailObj?.productDescribe"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 外部产品 - 免责说明 -->
+                <div v-if="productDetailObj?.isForeignBrand == 1" class="liability-exemption-box" style="margin-top: 10px;">
+                  <p style="margin-bottom: 10px;">[Disclaimer]</p>
+                  <p>
+                    Disclaimer: All Product-Related Data In This Section Is Sourced From Publicly Available Information From The Brand Or Other
+                    Legally Disclosed Third-Party Information Channels. This Information Is For Reference Only. The brands and logos listed in this
+                    section belong to their respective owners and are for industry information reference only.
+                  </p>
+                </div>
               </div>
-              <div class="act-block">
+              <!-- 购买理由 -->
+              <div class="act-block" v-if="productDetailObj?.productAttrGmlyInfoList && productDetailObj?.productAttrGmlyInfoList?.length > 0">
                 <h3>Core Advantages</h3>
                 <div class="feature-grid">
-                  <div class="feature-item">
-                    <b>4× Faster Processing</b>
-                    <p>Advanced A9 mainboard with Linux OS, 4× faster than traditional products.</p>
-                  </div>
-                  <div class="feature-item">
-                    <b>2160h Trend Storage</b>
-                    <p>2160-hour trend table &amp; graph review, 2000 groups NIBP review, 2000 alarm events.</p>
-                  </div>
-                  <div class="feature-item">
-                    <b>Noiseless Design</b>
-                    <p>Fanless body with humanized handle — quiet, low consumption, easy to carry.</p>
-                  </div>
-                  <div class="feature-item">
-                    <b>Central Monitoring Ready</b>
-                    <p>Wired / wireless connection to central monitoring station.</p>
-                  </div>
-                  <div class="feature-item">
-                    <b>18 Types Arrhythmia Analysis</b>
-                    <p>Real-time S-T segment analysis and pacemaker detection.</p>
-                  </div>
-                  <div class="feature-item">
-                    <b>Multi-language UI</b>
-                    <p>Supports multi-language display and online software upgrading via net/USB.</p>
+                  <div class="feature-item" v-for="item in productDetailObj?.productAttrGmlyInfoList || []" :key="item?.attrKey">
+                    <b>{{ item?.attrKey }}</b>
+                    <p>{{ item?.attrValue }}</p>
                   </div>
                 </div>
               </div>
+              <!-- 证书 -->
               <div class="act-block">
                 <h3>Certified &amp; Trusted</h3>
                 <p>
-                  CE and ISO13485 certified. Test reports and certificates available for download above. Used in 4,500+ hospitals across Africa,
-                  Middle East, Southeast Asia and Latin America.
+                  <template v-if="productDetailObj?.certCe == 'Y' || productDetailObj?.certFda == 'Y' || productDetailObj?.certIso13485 == 'Y'">
+                    {{ [productDetailObj?.certCe == 'Y' && 'CE', productDetailObj?.certFda == 'Y' && 'FDA', productDetailObj?.certIso13485 == 'Y' && 'ISO13485'].filter(Boolean).join(' and ') }}
+                    certified.
+                  </template>
+                  <!-- 注意啊：点文件跳上去 -->
+                  <template v-if="true"> Test reports and certificates available for download above. </template>
+                  Used in 4,500+ hospitals across Africa, Middle East, Southeast Asia and Latin America.
                 </p>
-                <div class="act-img">🖼 [认证证书与检测报告图片区]</div>
               </div>
-              <div class="act-block">
+              <!-- 物流售后 -->
+              <div
+                class="act-block"
+                v-if="productDetailObj?.leadTime || (deliveryWayList && deliveryWayList?.length > 0) || productDetailObj?.warrantyPeriod"
+              >
                 <h3>Delivery &amp; After-sales</h3>
                 <p>
-                  Ships in 3–7 days. DDP / DAP / CIF trade terms supported. 18-month warranty with video-guided installation, online technical support
-                  and spare parts supply.
+                  <template v-if="productDetailObj?.leadTime">Ships in {{ productDetailObj?.leadTime }} days. </template>
+                  {{ productDetailObj?.leadTime ? `` : '' }}
+                  <template v-if="deliveryWayList && deliveryWayList?.length > 0">
+                    <template v-for="(item, index) in deliveryWayList || []" :key="item?.value">
+                      {{ index ? ' / ' : '' }}{{ item?.lable || '' }}
+                    </template>
+                    trade terms supported.
+                  </template>
+                  <template v-if="productDetailObj?.warrantyPeriod">
+                    {{ productDetailObj?.warrantyPeriod }}-month warranty with video-guided installation, online technical support and spare parts
+                    supply.
+                  </template>
                 </p>
               </div>
             </div>
-
-            <!-- 优化点⑤：结构化参数表 -->
+            <!-- Specifications -->
             <div class="tab-pane" :class="{ active: tabActive == 'spec' }" id="tab-spec">
               <table class="spec-table">
                 <tr>
-                  <td class="k"><span class="anno">5</span>Model</td>
+                  <td class="k">Model</td>
                   <td>AG-BZ026</td>
                   <td class="k">Brand</td>
                   <td>AEGEA</td>
@@ -301,7 +365,11 @@
                 </tr>
                 <tr>
                   <td class="k">Trade Terms</td>
-                  <td>EXW / FOB / CIF / DDP / DAP</td>
+                  <td>
+                    <template v-for="(item, index) in deliveryWayList || []" :key="item?.value">
+                      {{ index ? ' / ' : '' }}{{ item?.lable || '' }}
+                    </template>
+                  </td>
                   <td class="k">Payment</td>
                   <td>T/T, Credit Card, PayPal, L/C (bulk orders)</td>
                 </tr>
@@ -313,7 +381,6 @@
                   </td>
                 </tr>
               </table>
-              <p class="spec-note">* 以上字段建议同步接入 Schema.org Product 结构化标记，供搜索引擎与 AI 引擎直接读取（GEO 优化）。</p>
             </div>
 
             <!-- 优化点⑦：配置对比表 -->
@@ -507,12 +574,16 @@ import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectPr
 import BreadcrumbView from "@/views/shop/pc/product/common/breadcrumb.vue";
 import SwiperDetail from "@/views/shop/adapt/product/common/swiperDetail.vue";
 import ProductListView from "../../../index/listPc.vue";
+import { fnGetDeliveryWay } from '@/api/dict';
+const deliveryWayList = ref<Array<any>>([]);
+deliveryWayList.value = fnGetDeliveryWay();
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
 const appStore = useAppStore();
 const userStore = useUserStore();
 const dialogStore = useDialogStore();
+
 const route = useRoute();
 const router = useRouter();
 const productData = JSON.parse(JSON.stringify(productObj));
@@ -1108,6 +1179,75 @@ watch(() => userStore.token, (val) => {
 // 数字自动换行
 .num-auto {
   word-break: break-word;
+}
+// 外部商品
+.article-tip {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  .tip-li {
+    font-size: 14px;
+    color: #333333;
+    line-height: 26px;
+    display: flex;
+    align-items: center;
+    img {
+      width: auto;
+      height: 26px;
+      margin-right: 5px;
+    }
+  }
+}
+.consult-box {
+  background-color: #f0f9f0;
+  border: 1px solid #81c784;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 26px;
+    opacity: 0.1;
+    width: 80px;
+    height: 80px;
+    background: url(@/assets/icons/png/customer-service-line.png) center no-repeat;
+    background-size: contain;
+  }
+  .tit-text {
+    font-size: 22px;
+    color: #2e7d32;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    line-height: 1.3;
+  }
+  .info-text {
+    font-size: 16px;
+    color: #558b58;
+    margin: 0 0 24px 0;
+    line-height: 1.5;
+    max-width: 80%;
+  }
+  .consult-btn-el {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 48px;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+    transition: background-color 0.2s ease;
+    &:hover {
+      background-color: #388e3c;
+    }
+  }
 }
 </style>
 <style lang="scss" scoped>
