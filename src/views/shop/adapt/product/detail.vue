@@ -3,396 +3,493 @@
     <div class="container">
       <!-- 面包屑内容 - 都是默认情况 -->
       <BreadcrumbView v-if="productDetailObj?.productTypes" pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
-      <!-- 内容 -->
-      <div>
-        <div class="card pdp-hero" style="margin-top: 16px;">
-          <!-- 左：图库 -->
-          <div>
-            <SwiperDetail :outZoomer="appStore.winW > 1100" :bannerList="productDetailObj?.productMediumInfoList"></SwiperDetail>
+      <!-- 正常商品内容 -->
+      <template v-if="productShowFlag == 'true'">
+        <div>
+          <div class="card pdp-hero" style="margin-top: 16px;">
+            <!-- 左：图库 -->
+            <div>
+              <SwiperDetail :outZoomer="appStore.winW > 1100" :bannerList="productDetailObj?.productMediumInfoList"></SwiperDetail>
+              <!-- 分享 -->
+              <div class="collect-info-box" style="margin-top: 12px;text-align: center;">
+                <div
+                  class="cursor share-info-item"
+                  :class="{ 'active' : collectFlag }"
+                  v-if="userStore?.token"
+                  @click="fnCollectFlagChange(routeQueryId)"
+                >
+                  <van-icon :name="collectFlag ? 'like' : 'like-o'" />
+                  <sapn>Favorites</sapn>
+                </div>
+                <div class="share-info-item">
+                  <el-icon><Share /></el-icon>
+                  <span>Share to</span>
+                  <div class="clearfix social-box">
+                    <div class="social-btn" @click="fnGoUrl(proxy?.comLinkOutObj[2]?.dictValue)">
+                      <i class="icon-shop icon-shop-bot-f"></i>
+                    </div>
+                    <div class="social-btn" @click="fnGoUrl(proxy?.comLinkOutObj[4]?.dictValue)">
+                      <i class="icon-shop icon-shop-bot-x"></i>
+                    </div>
+                    <div class="social-btn" @click="fnGoUrl(proxy?.comLinkOutObj[5]?.dictValue)">
+                      <i class="icon-shop icon-shop-bot-in"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右：信息 -->
+            <div class="hero-info">
+              <h1>
+                {{ productDetailObj?.productName }}
+                <!-- 业务内部产品标识 -->
+                <el-tag
+                  v-if="productDetailObj?.isPrivate == '1'"
+                  type="success"
+                  effect="dark"
+                  size="small"
+                  round
+                  style="margin-left: 3px;transform: translateY(-5px);"
+                >
+                  private
+                </el-tag>
+              </h1>
+
+              <div class="hero-meta">
+                <span class="stars">★★★★★</span><span>5.0</span>
+                <span class="meta-divider"></span>
+                <span><b class="link-green">Reviews</b></span>
+                <span class="meta-divider"></span>
+                <span>
+                  Model: <b>{{ productDetailObj?.productModel }}</b>
+                </span>
+                <!-- 外部产品 - 没有品牌 -->
+                <template v-if="!(productDetailObj?.isForeignBrand == 1)">
+                  <span class="meta-divider"></span>
+                  <span>
+                    Brand: <b>{{ productDetailObj?.brand }}</b>
+                  </span>
+                </template>
+              </div>
+
+              <div class="price-box">
+                <!-- 积分 - 钱 -->
+                <div class="price-row num-auto" v-if="route?.query?.pointexchangeFlag">
+                  <span class="price-now">
+                    <b style="font-size: 12px;">POINTS</b>
+                    {{ 
+                        proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(5).format({ 
+                          symbol: '', // 不显示单位
+                          precision: 0, // 保留两位小数
+                          formatWithSymbol: false, // 不显示货币符号
+                          decimal: '.', // 小数点
+                          thousand: ',' // 千位分隔符
+                        })
+                    }}
+                  </span>
+                </div>
+                <div class="price-row num-auto" v-else>
+                  <span class="price-now">
+                    {{ proxy?.fnComPrice((Number(productDetailObj?.activityPrice) || 0) + (Number(moneyAll) || 0)) }}
+                  </span>
+                  <template v-if="productDetailObj?.savePrice">
+                    <span class="price-old">
+                      {{ proxy?.fnComPrice((Number(productDetailObj?.productPrice) || 0) + (Number(moneyAll) || 0)) }}
+                    </span>
+                    <span class="price-save">SAVE {{ proxy?.fnComPrice(productDetailObj?.savePrice || 0) }}</span>
+                  </template>
+                </div>
+                <!-- 阶梯价 -->
+                <div
+                  class="tier-table"
+                  v-if="productDetailObj?.productQuantityPriceVoList && productDetailObj?.productQuantityPriceVoList.length > 0"
+                >
+                  <template v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
+                    <div class="tier" v-if="item?.discountUnitPrice">
+                      <!-- 积分 - 钱 -->
+                      <b class="num-auto" v-if="route?.query?.pointexchangeFlag">
+                        {{ 
+                          proxy?.fnComCurrency(item?.discountUnitPrice).divide(5).format({ 
+                            symbol: '', // 不显示单位
+                            precision: 0, // 保留两位小数
+                            formatWithSymbol: false, // 不显示货币符号
+                            decimal: '.', // 小数点
+                            thousand: ',' // 千位分隔符
+                          })
+                        }}
+                      </b>
+                      <b class="num-auto" v-else>{{ proxy?.fnComPrice(item?.discountUnitPrice || 0) }}</b>
+                      <span class="num-auto">{{ item?.quantity }}+</span>
+                    </div>
+                  </template>
+                </div>
+              </div>
+
+              <div class="trust-strip">
+                <span class="trust-item" v-if="productDetailObj?.warrantyPeriod">🛡 {{ productDetailObj?.warrantyPeriod }} Months Warranty</span>
+                <span
+                  class="trust-item"
+                  v-if="productDetailObj?.certCe == 'Y' || productDetailObj?.certFda == 'Y' || productDetailObj?.certIso13485 == 'Y'"
+                >
+                  ✔ CE · FDA Certified
+                </span>
+                <span class="trust-item">✈ Worldwide Shipping</span>
+                <span class="trust-item">🛃 Customs Clearance Support</span>
+                <span class="trust-item">🔒 Secure Payment</span>
+                <span class="trust-item">✅ Buyer Protection</span>
+              </div>
+
+              <div class="key-attrs">
+                <div>Min. Order: <b>1 Set</b></div>
+                <div>Lead Time: <b>Ships in 3–7 days</b></div>
+                <div>Display: <b>12.1" TFT LED</b></div>
+                <div>Parameters: <b>ECG · NIBP · SpO2 · TEMP · RESP · PR</b></div>
+              </div>
+
+              <!-- 优化点③：资料下载前置 -->
+              <div class="docs-row">
+                <span class="doc-btn"><span class="anno">3</span>⬇ E-catalogue (PDF)</span>
+                <span class="doc-btn">⬇ Operation Manual</span>
+                <span class="doc-btn">⬇ Certificate</span>
+              </div>
+
+              <!-- 优化点②：双轨 CTA + WhatsApp -->
+              <div class="cta-row">
+                <button class="btn btn-quote"><span class="anno">2</span>Get Best Price / Request Quote</button>
+                <button class="btn btn-cart">Add to Cart</button>
+                <div class="btn-wa" title="WhatsApp">💬</div>
+              </div>
+              <div class="cta-note">⚡ Response within 12 hours · Bulk &amp; hospital project orders welcome</div>
+              <!-- 优化点⑩：配送承诺与买家保护前置（学 Mercado Libre 的确定性表达，主站通用） -->
+              <div class="delivery-box">
+                <div class="delivery-main"><span class="anno">10</span>🚚 Ships in 3–7 days · Worldwide delivery to 150+ countries</div>
+                <div class="delivery-sub">
+                  EXW / FOB / CIF / DDP available · Damaged-on-arrival replacement &amp; not-as-described refund covered by <b>Buyer Protection</b>
+                </div>
+                <div class="delivery-sub">🛃 Customs clearance documents support for destination country</div>
+              </div>
+            </div>
           </div>
 
-          <!-- 右：信息 -->
-          <div class="hero-info">
-            <h1>12.1-Inch Multi-Parameter ICU Hospital Patient Monitor AG-BZ026</h1>
-
-            <div class="hero-meta">
-              <span class="stars">★★★★★</span><span>4.8</span>
-              <span class="meta-divider"></span>
-              <span><b class="link-green">126 Reviews</b></span>
-              <span class="meta-divider"></span>
-              <span>Model: <b>AG-BZ026</b></span>
-              <span class="meta-divider"></span>
-              <span>Brand: <b>AEGEA</b></span>
+          <div class="card tabs-card">
+            <div class="tabs-nav">
+              <button class="tab-btn" :class="{ active: tabActive == 'desc' }" @click="tabActive = 'desc'">Description</button>
+              <button class="tab-btn" :class="{ active: tabActive == 'spec' }" @click="tabActive = 'spec'">Specifications</button>
+              <button class="tab-btn" :class="{ active: tabActive == 'config' }" @click="tabActive = 'config'">Configuration</button>
+              <button class="tab-btn" :class="{ active: tabActive == 'faq' }" @click="tabActive = 'faq'">FAQ</button>
+              <button class="tab-btn" :class="{ active: tabActive == 'review' }" @click="tabActive = 'review'">Reviews (126)</button>
             </div>
 
-            <div class="price-box">
-              <div class="price-row">
-                <span class="price-now">$469.00</span>
-                <span class="price-old">$493.85</span>
-                <span class="price-save">SAVE 5%</span>
+            <div class="tab-pane" :class="{ active: tabActive == 'desc' }" id="tab-desc">
+              <div class="act-block">
+                <h3>Reliable Vital Signs Monitoring for ICU, OR &amp; General Wards</h3>
+                <p>
+                  The AG-BZ026 patient monitor takes and displays vital signs including heart rate, blood pressure, SpO2, temperature and respiration.
+                  Designed for adult, pediatric and neonatal intensive care, anesthesia and peri-operative care, OR and cardiac care environments.
+                </p>
+                <div class="act-img">📹 [首屏视频占位：设备在 ICU 病房真实使用场景，45s]</div>
               </div>
-              <!-- 优化点④：阶梯价 -->
-              <div class="tier-table">
-                <div class="tier"><span class="anno">4</span><b>$469</b><span>1–4 sets</span></div>
-                <div class="tier"><b>$449</b><span>5–19 sets</span></div>
-                <div class="tier"><b>$429</b><span>20–99 sets</span></div>
-                <div class="tier"><b>Get Quote</b><span>100+ sets</span></div>
+              <div class="act-block">
+                <h3>Core Advantages</h3>
+                <div class="feature-grid">
+                  <div class="feature-item">
+                    <b>4× Faster Processing</b>
+                    <p>Advanced A9 mainboard with Linux OS, 4× faster than traditional products.</p>
+                  </div>
+                  <div class="feature-item">
+                    <b>2160h Trend Storage</b>
+                    <p>2160-hour trend table &amp; graph review, 2000 groups NIBP review, 2000 alarm events.</p>
+                  </div>
+                  <div class="feature-item">
+                    <b>Noiseless Design</b>
+                    <p>Fanless body with humanized handle — quiet, low consumption, easy to carry.</p>
+                  </div>
+                  <div class="feature-item">
+                    <b>Central Monitoring Ready</b>
+                    <p>Wired / wireless connection to central monitoring station.</p>
+                  </div>
+                  <div class="feature-item">
+                    <b>18 Types Arrhythmia Analysis</b>
+                    <p>Real-time S-T segment analysis and pacemaker detection.</p>
+                  </div>
+                  <div class="feature-item">
+                    <b>Multi-language UI</b>
+                    <p>Supports multi-language display and online software upgrading via net/USB.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="act-block">
+                <h3>Certified &amp; Trusted</h3>
+                <p>
+                  CE and ISO13485 certified. Test reports and certificates available for download above. Used in 4,500+ hospitals across Africa,
+                  Middle East, Southeast Asia and Latin America.
+                </p>
+                <div class="act-img">🖼 [认证证书与检测报告图片区]</div>
+              </div>
+              <div class="act-block">
+                <h3>Delivery &amp; After-sales</h3>
+                <p>
+                  Ships in 3–7 days. DDP / DAP / CIF trade terms supported. 18-month warranty with video-guided installation, online technical support
+                  and spare parts supply.
+                </p>
               </div>
             </div>
 
-            <!-- 优化点①：信任标签条（含买家保护总承诺，学 Mercado Libre Compra Protegida） -->
-            <div class="trust-strip">
-              <span class="trust-item"><span class="anno">1</span>🛡 18 Months Warranty</span>
-              <span class="trust-item">✔ CE · FDA Certified</span>
-              <span class="trust-item">✈ Worldwide Shipping</span>
-              <span class="trust-item">🛃 Customs Clearance Support</span>
-              <span class="trust-item">🔒 Secure Payment</span>
-              <span class="trust-item">✅ Buyer Protection</span>
+            <!-- 优化点⑤：结构化参数表 -->
+            <div class="tab-pane" :class="{ active: tabActive == 'spec' }" id="tab-spec">
+              <table class="spec-table">
+                <tr>
+                  <td class="k"><span class="anno">5</span>Model</td>
+                  <td>AG-BZ026</td>
+                  <td class="k">Brand</td>
+                  <td>AEGEA</td>
+                </tr>
+                <tr>
+                  <td class="k">Country of Origin</td>
+                  <td>China</td>
+                  <td class="k">Certification</td>
+                  <td>CE, ISO13485</td>
+                </tr>
+                <tr>
+                  <td class="k">Display</td>
+                  <td>12.1-inch high-brightness TFT LED (touch screen optional)</td>
+                  <td class="k">Waveforms</td>
+                  <td>9–12 waveforms, 7-channel ECG display</td>
+                </tr>
+                <tr>
+                  <td class="k">Standard Parameters</td>
+                  <td>3/5-lead ECG, NIBP, SpO2, Pulse Rate, Temperature, Respiration</td>
+                  <td class="k">Optional Parameters</td>
+                  <td>2-TEMP, 1/2 IBP, Mainstream EtCO2, Nellcor / Masimo SpO2</td>
+                </tr>
+                <tr>
+                  <td class="k">Alarm</td>
+                  <td>Three-level acousto-optic alarm, sensor-off alarm, alarm review &amp; pause</td>
+                  <td class="k">Printer</td>
+                  <td>Built-in 50mm high-speed thermal printer (SEIKO, Japan)</td>
+                </tr>
+                <tr>
+                  <td class="k">Data Storage</td>
+                  <td>2160h trend table/graph, 2h waveform, 2000 NIBP groups, 2000 alarm events</td>
+                  <td class="k">Connectivity</td>
+                  <td>Wired / wireless central monitoring station connection</td>
+                </tr>
+                <tr>
+                  <td class="k">Product Size</td>
+                  <td>26.2 × 30 × 14.5 cm</td>
+                  <td class="k">Material</td>
+                  <td>ABS</td>
+                </tr>
+                <tr>
+                  <td class="k">Packing Size</td>
+                  <td>36 × 26 × 36 cm</td>
+                  <td class="k">Gross Weight</td>
+                  <td>5.8 kg</td>
+                </tr>
+                <tr>
+                  <td class="k">Warranty</td>
+                  <td>18 months</td>
+                  <td class="k">MOQ</td>
+                  <td>1 set</td>
+                </tr>
+                <tr>
+                  <td class="k">Lead Time</td>
+                  <td>3–7 days</td>
+                  <td class="k">Loading Port</td>
+                  <td>Shanghai / Ningbo / Guangzhou</td>
+                </tr>
+                <tr>
+                  <td class="k">Trade Terms</td>
+                  <td>EXW / FOB / CIF / DDP / DAP</td>
+                  <td class="k">Payment</td>
+                  <td>T/T, Credit Card, PayPal, L/C (bulk orders)</td>
+                </tr>
+                <tr>
+                  <td class="k"><span class="anno">6</span>What's in the Box</td>
+                  <td colspan="3">
+                    Monitor Unit ×1 · ECG Cable &amp; Leads (5-lead set ×1) · SpO2 Probe (Adult ×1) · NIBP Cuff (Adult ×1 + tube) · TEMP Probe ×1 ·
+                    Power Cable ×1 · Printer Paper (50mm ×1 roll) · User Manual (EN/ES/FR)
+                  </td>
+                </tr>
+              </table>
+              <p class="spec-note">* 以上字段建议同步接入 Schema.org Product 结构化标记，供搜索引擎与 AI 引擎直接读取（GEO 优化）。</p>
             </div>
 
-            <div class="key-attrs">
-              <div>Min. Order: <b>1 Set</b></div>
-              <div>Lead Time: <b>Ships in 3–7 days</b></div>
-              <div>Display: <b>12.1" TFT LED</b></div>
-              <div>Parameters: <b>ECG · NIBP · SpO2 · TEMP · RESP · PR</b></div>
+            <!-- 优化点⑦：配置对比表 -->
+            <div class="tab-pane" :class="{ active: tabActive == 'config' }" id="tab-config">
+              <table class="config-table">
+                <tr>
+                  <th>Module</th>
+                  <th>Standard Config <span class="tag-std">INCLUDED</span></th>
+                  <th>Optional Config <span class="tag-opt">ADD-ON</span></th>
+                </tr>
+                <tr>
+                  <td>Display</td>
+                  <td>12.1" TFT LED</td>
+                  <td>Touch screen</td>
+                </tr>
+                <tr>
+                  <td>ECG</td>
+                  <td>3/5-lead ECG</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>SpO2</td>
+                  <td>Standard SpO2</td>
+                  <td>Nellcor SpO2 / Masimo SpO2</td>
+                </tr>
+                <tr>
+                  <td>Temperature</td>
+                  <td>1-TEMP</td>
+                  <td>2-TEMP</td>
+                </tr>
+                <tr>
+                  <td>Blood Pressure</td>
+                  <td>NIBP</td>
+                  <td>1/2 IBP (invasive)</td>
+                </tr>
+                <tr>
+                  <td>CO2</td>
+                  <td>—</td>
+                  <td>Mainstream EtCO2</td>
+                </tr>
+                <tr>
+                  <td>Mounting</td>
+                  <td>Desktop</td>
+                  <td>Wall-mount / Trolley</td>
+                </tr>
+                <tr>
+                  <td>Central Monitoring</td>
+                  <td>Interface ready</td>
+                  <td>Central Monitoring Station</td>
+                </tr>
+              </table>
             </div>
 
-            <!-- 优化点③：资料下载前置 -->
-            <div class="docs-row">
-              <span class="doc-btn"><span class="anno">3</span>⬇ E-catalogue (PDF)</span>
-              <span class="doc-btn">⬇ Operation Manual</span>
-              <span class="doc-btn">⬇ Certificate</span>
-            </div>
-
-            <!-- 优化点②：双轨 CTA + WhatsApp -->
-            <div class="cta-row">
-              <button class="btn btn-quote"><span class="anno">2</span>Get Best Price / Request Quote</button>
-              <button class="btn btn-cart">Add to Cart</button>
-              <div class="btn-wa" title="WhatsApp">💬</div>
-            </div>
-            <div class="cta-note">⚡ Response within 12 hours · Bulk &amp; hospital project orders welcome</div>
-            <!-- 优化点⑩：配送承诺与买家保护前置（学 Mercado Libre 的确定性表达，主站通用） -->
-            <div class="delivery-box">
-              <div class="delivery-main"><span class="anno">10</span>🚚 Ships in 3–7 days · Worldwide delivery to 150+ countries</div>
-              <div class="delivery-sub">
-                EXW / FOB / CIF / DDP available · Damaged-on-arrival replacement &amp; not-as-described refund covered by <b>Buyer Protection</b>
+            <!-- 优化点⑧：产品级 FAQ -->
+            <div class="tab-pane" :class="{ active: tabActive == 'faq' }" id="tab-faq">
+              <div class="faq-item" :class="{ open: faqActive === 0 }">
+                <div class="faq-q" @click="fnFaqToggle(0)">
+                  <span><span class="anno">8</span>Does the AG-BZ026 support EtCO2 monitoring?</span>＋
+                </div>
+                <div class="faq-a">
+                  Yes. Mainstream EtCO2 is available as an optional module. Select it in the Optional Configuration when requesting a quote.
+                </div>
               </div>
-              <div class="delivery-sub">🛃 Customs clearance documents support for destination country</div>
+              <div class="faq-item" :class="{ open: faqActive === 1 }">
+                <div class="faq-q" @click="fnFaqToggle(1)">What certificates come with this monitor?＋</div>
+                <div class="faq-a">
+                  CE and ISO13485. You can download the certificate directly from the download buttons at the top of this page; test reports are
+                  available on request.
+                </div>
+              </div>
+              <div class="faq-item" :class="{ open: faqActive === 2 }">
+                <div class="faq-q" @click="fnFaqToggle(2)">
+                  What documents do you provide for customs clearance (e.g. Saudi Arabia, Nigeria, Mexico)?＋
+                </div>
+                <div class="faq-a">
+                  We provide commercial invoice, packing list, certificate of origin, CE certificate and product registration support documents. Our
+                  team assists with SFDA / NAFDAC / COFEPRIS-related paperwork where applicable.
+                </div>
+              </div>
+              <div class="faq-item" :class="{ open: faqActive === 3 }">
+                <div class="faq-q" @click="fnFaqToggle(3)">Is installation and training included?＋</div>
+                <div class="faq-a">
+                  The monitor is plug-and-play. We provide an English/Spanish operation manual, video-guided installation, and free online technical
+                  training for your biomedical team.
+                </div>
+              </div>
+              <div class="faq-item" :class="{ open: faqActive === 4 }">
+                <div class="faq-q" @click="fnFaqToggle(4)">What's the lead time for a 50-set hospital order?＋</div>
+                <div class="faq-a">
+                  Standard configuration ships in 3–7 days; bulk orders of 50+ sets ship within 15 days with dedicated QC inspection reports before
+                  shipment.
+                </div>
+              </div>
+              <div class="faq-item" :class="{ open: faqActive === 5 }">
+                <div class="faq-q" @click="fnFaqToggle(5)">Do you supply spare parts and probes after warranty?＋</div>
+                <div class="faq-a">
+                  Yes. All accessories and spare parts (probes, cuffs, ECG cables, printer paper) are stocked for long-term supply at distributor
+                  pricing.
+                </div>
+              </div>
+            </div>
+
+            <!-- Reviews -->
+            <div class="tab-pane" :class="{ active: tabActive == 'review' }" id="tab-review">
+              <div class="review-summary">
+                <div><span class="score-big">4.8</span><span class="stars" style="font-size:18px">★★★★★</span></div>
+                <div style="color:#4b5563;font-size:13px">
+                  Based on 126 verified hospital &amp; clinic purchases<br />96% would recommend to other facilities
+                </div>
+              </div>
+              <div class="review-item">
+                <div class="rhead">
+                  <b>Biomedical Engineer</b> · Kenya <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
+                </div>
+                <p>
+                  Installed 12 units in our ICU. Central monitoring connection worked out of the box. The 18-month warranty and spare parts
+                  availability were decisive for us.
+                </p>
+              </div>
+              <div class="review-item">
+                <div class="rhead">
+                  <b>Procurement Manager</b> · Saudi Arabia <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
+                </div>
+                <p>Customs clearance documents were prepared in advance — zero delays at Dammam port. Touch screen option worth adding.</p>
+              </div>
+              <div class="review-item">
+                <div class="rhead">
+                  <b>Clinic Owner</b> · Mexico <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★☆</span>
+                </div>
+                <p>Ordered from local spot inventory in Mexico City, delivered in 3 days with payment in pesos. Spanish manual included.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 推荐产品 -->
+          <div class="card rec-section">
+            <h2><span class="anno" style="vertical-align:0">9</span>Complete Your ICU — Frequently Purchased Together</h2>
+            <div class="rec-grid">
+              <div class="rec-card">
+                <div class="rec-img">[ECG Machine]</div>
+                <div class="rec-body">
+                  <div class="rec-title">Hospital 3 Channel 12 Lead ECG Machine AG-BZ010</div>
+                  <div class="rec-price">$659.00<s>$694.00</s></div>
+                </div>
+              </div>
+              <div class="rec-card">
+                <div class="rec-img">[Infusion Pump]</div>
+                <div class="rec-body">
+                  <div class="rec-title">Hospital Infusion Pump HF-710A</div>
+                  <div class="rec-price">$328.00<s>$345.00</s></div>
+                </div>
+              </div>
+              <div class="rec-card">
+                <div class="rec-img">[Hospital Bed]</div>
+                <div class="rec-body">
+                  <div class="rec-title">Fully Electric 5-Function Hospital Bed AG-BY003C</div>
+                  <div class="rec-price">$901.00<s>$948.00</s></div>
+                </div>
+              </div>
+              <div class="rec-card">
+                <div class="rec-img">[Monitor PM12B]</div>
+                <div class="rec-body">
+                  <div class="rec-title">Patient Monitor PM12B</div>
+                  <div class="rec-price">$391.00<s>$412.00</s></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="card tabs-card">
-          <div class="tabs-nav">
-            <button class="tab-btn" :class="{ active: tabActive == 'desc' }" @click="tabActive = 'desc'">Description</button>
-            <button class="tab-btn" :class="{ active: tabActive == 'spec' }" @click="tabActive = 'spec'">Specifications</button>
-            <button class="tab-btn" :class="{ active: tabActive == 'config' }" @click="tabActive = 'config'">Configuration</button>
-            <button class="tab-btn" :class="{ active: tabActive == 'faq' }" @click="tabActive = 'faq'">FAQ</button>
-            <button class="tab-btn" :class="{ active: tabActive == 'review' }" @click="tabActive = 'review'">Reviews (126)</button>
-          </div>
-
-          <div class="tab-pane" :class="{ active: tabActive == 'desc' }" id="tab-desc">
-            <div class="act-block">
-              <h3>Reliable Vital Signs Monitoring for ICU, OR &amp; General Wards</h3>
-              <p>
-                The AG-BZ026 patient monitor takes and displays vital signs including heart rate, blood pressure, SpO2, temperature and respiration.
-                Designed for adult, pediatric and neonatal intensive care, anesthesia and peri-operative care, OR and cardiac care environments.
-              </p>
-              <div class="act-img">📹 [首屏视频占位：设备在 ICU 病房真实使用场景，45s]</div>
-            </div>
-            <div class="act-block">
-              <h3>Core Advantages</h3>
-              <div class="feature-grid">
-                <div class="feature-item">
-                  <b>4× Faster Processing</b>
-                  <p>Advanced A9 mainboard with Linux OS, 4× faster than traditional products.</p>
-                </div>
-                <div class="feature-item">
-                  <b>2160h Trend Storage</b>
-                  <p>2160-hour trend table &amp; graph review, 2000 groups NIBP review, 2000 alarm events.</p>
-                </div>
-                <div class="feature-item">
-                  <b>Noiseless Design</b>
-                  <p>Fanless body with humanized handle — quiet, low consumption, easy to carry.</p>
-                </div>
-                <div class="feature-item">
-                  <b>Central Monitoring Ready</b>
-                  <p>Wired / wireless connection to central monitoring station.</p>
-                </div>
-                <div class="feature-item">
-                  <b>18 Types Arrhythmia Analysis</b>
-                  <p>Real-time S-T segment analysis and pacemaker detection.</p>
-                </div>
-                <div class="feature-item">
-                  <b>Multi-language UI</b>
-                  <p>Supports multi-language display and online software upgrading via net/USB.</p>
-                </div>
-              </div>
-            </div>
-            <div class="act-block">
-              <h3>Certified &amp; Trusted</h3>
-              <p>
-                CE and ISO13485 certified. Test reports and certificates available for download above. Used in 4,500+ hospitals across Africa, Middle
-                East, Southeast Asia and Latin America.
-              </p>
-              <div class="act-img">🖼 [认证证书与检测报告图片区]</div>
-            </div>
-            <div class="act-block">
-              <h3>Delivery &amp; After-sales</h3>
-              <p>
-                Ships in 3–7 days. DDP / DAP / CIF trade terms supported. 18-month warranty with video-guided installation, online technical support
-                and spare parts supply.
-              </p>
-            </div>
-          </div>
-
-          <!-- 优化点⑤：结构化参数表 -->
-          <div class="tab-pane" :class="{ active: tabActive == 'spec' }" id="tab-spec">
-            <table class="spec-table">
-              <tr>
-                <td class="k"><span class="anno">5</span>Model</td>
-                <td>AG-BZ026</td>
-                <td class="k">Brand</td>
-                <td>AEGEA</td>
-              </tr>
-              <tr>
-                <td class="k">Country of Origin</td>
-                <td>China</td>
-                <td class="k">Certification</td>
-                <td>CE, ISO13485</td>
-              </tr>
-              <tr>
-                <td class="k">Display</td>
-                <td>12.1-inch high-brightness TFT LED (touch screen optional)</td>
-                <td class="k">Waveforms</td>
-                <td>9–12 waveforms, 7-channel ECG display</td>
-              </tr>
-              <tr>
-                <td class="k">Standard Parameters</td>
-                <td>3/5-lead ECG, NIBP, SpO2, Pulse Rate, Temperature, Respiration</td>
-                <td class="k">Optional Parameters</td>
-                <td>2-TEMP, 1/2 IBP, Mainstream EtCO2, Nellcor / Masimo SpO2</td>
-              </tr>
-              <tr>
-                <td class="k">Alarm</td>
-                <td>Three-level acousto-optic alarm, sensor-off alarm, alarm review &amp; pause</td>
-                <td class="k">Printer</td>
-                <td>Built-in 50mm high-speed thermal printer (SEIKO, Japan)</td>
-              </tr>
-              <tr>
-                <td class="k">Data Storage</td>
-                <td>2160h trend table/graph, 2h waveform, 2000 NIBP groups, 2000 alarm events</td>
-                <td class="k">Connectivity</td>
-                <td>Wired / wireless central monitoring station connection</td>
-              </tr>
-              <tr>
-                <td class="k">Product Size</td>
-                <td>26.2 × 30 × 14.5 cm</td>
-                <td class="k">Material</td>
-                <td>ABS</td>
-              </tr>
-              <tr>
-                <td class="k">Packing Size</td>
-                <td>36 × 26 × 36 cm</td>
-                <td class="k">Gross Weight</td>
-                <td>5.8 kg</td>
-              </tr>
-              <tr>
-                <td class="k">Warranty</td>
-                <td>18 months</td>
-                <td class="k">MOQ</td>
-                <td>1 set</td>
-              </tr>
-              <tr>
-                <td class="k">Lead Time</td>
-                <td>3–7 days</td>
-                <td class="k">Loading Port</td>
-                <td>Shanghai / Ningbo / Guangzhou</td>
-              </tr>
-              <tr>
-                <td class="k">Trade Terms</td>
-                <td>EXW / FOB / CIF / DDP / DAP</td>
-                <td class="k">Payment</td>
-                <td>T/T, Credit Card, PayPal, L/C (bulk orders)</td>
-              </tr>
-              <tr>
-                <td class="k"><span class="anno">6</span>What's in the Box</td>
-                <td colspan="3">
-                  Monitor Unit ×1 · ECG Cable &amp; Leads (5-lead set ×1) · SpO2 Probe (Adult ×1) · NIBP Cuff (Adult ×1 + tube) · TEMP Probe ×1 ·
-                  Power Cable ×1 · Printer Paper (50mm ×1 roll) · User Manual (EN/ES/FR)
-                </td>
-              </tr>
-            </table>
-            <p class="spec-note">* 以上字段建议同步接入 Schema.org Product 结构化标记，供搜索引擎与 AI 引擎直接读取（GEO 优化）。</p>
-          </div>
-
-          <!-- 优化点⑦：配置对比表 -->
-          <div class="tab-pane" :class="{ active: tabActive == 'config' }" id="tab-config">
-            <table class="config-table">
-              <tr>
-                <th>Module</th>
-                <th>Standard Config <span class="tag-std">INCLUDED</span></th>
-                <th>Optional Config <span class="tag-opt">ADD-ON</span></th>
-              </tr>
-              <tr>
-                <td>Display</td>
-                <td>12.1" TFT LED</td>
-                <td>Touch screen</td>
-              </tr>
-              <tr>
-                <td>ECG</td>
-                <td>3/5-lead ECG</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td>SpO2</td>
-                <td>Standard SpO2</td>
-                <td>Nellcor SpO2 / Masimo SpO2</td>
-              </tr>
-              <tr>
-                <td>Temperature</td>
-                <td>1-TEMP</td>
-                <td>2-TEMP</td>
-              </tr>
-              <tr>
-                <td>Blood Pressure</td>
-                <td>NIBP</td>
-                <td>1/2 IBP (invasive)</td>
-              </tr>
-              <tr>
-                <td>CO2</td>
-                <td>—</td>
-                <td>Mainstream EtCO2</td>
-              </tr>
-              <tr>
-                <td>Mounting</td>
-                <td>Desktop</td>
-                <td>Wall-mount / Trolley</td>
-              </tr>
-              <tr>
-                <td>Central Monitoring</td>
-                <td>Interface ready</td>
-                <td>Central Monitoring Station</td>
-              </tr>
-            </table>
-          </div>
-
-          <!-- 优化点⑧：产品级 FAQ -->
-          <div class="tab-pane" :class="{ active: tabActive == 'faq' }" id="tab-faq">
-            <div class="faq-item" :class="{ open: faqActive === 0 }">
-              <div class="faq-q" @click="fnFaqToggle(0)">
-                <span><span class="anno">8</span>Does the AG-BZ026 support EtCO2 monitoring?</span>＋
-              </div>
-              <div class="faq-a">
-                Yes. Mainstream EtCO2 is available as an optional module. Select it in the Optional Configuration when requesting a quote.
-              </div>
-            </div>
-            <div class="faq-item" :class="{ open: faqActive === 1 }">
-              <div class="faq-q" @click="fnFaqToggle(1)">What certificates come with this monitor?＋</div>
-              <div class="faq-a">
-                CE and ISO13485. You can download the certificate directly from the download buttons at the top of this page; test reports are
-                available on request.
-              </div>
-            </div>
-            <div class="faq-item" :class="{ open: faqActive === 2 }">
-              <div class="faq-q" @click="fnFaqToggle(2)">
-                What documents do you provide for customs clearance (e.g. Saudi Arabia, Nigeria, Mexico)?＋
-              </div>
-              <div class="faq-a">
-                We provide commercial invoice, packing list, certificate of origin, CE certificate and product registration support documents. Our
-                team assists with SFDA / NAFDAC / COFEPRIS-related paperwork where applicable.
-              </div>
-            </div>
-            <div class="faq-item" :class="{ open: faqActive === 3 }">
-              <div class="faq-q" @click="fnFaqToggle(3)">Is installation and training included?＋</div>
-              <div class="faq-a">
-                The monitor is plug-and-play. We provide an English/Spanish operation manual, video-guided installation, and free online technical
-                training for your biomedical team.
-              </div>
-            </div>
-            <div class="faq-item" :class="{ open: faqActive === 4 }">
-              <div class="faq-q" @click="fnFaqToggle(4)">What's the lead time for a 50-set hospital order?＋</div>
-              <div class="faq-a">
-                Standard configuration ships in 3–7 days; bulk orders of 50+ sets ship within 15 days with dedicated QC inspection reports before
-                shipment.
-              </div>
-            </div>
-            <div class="faq-item" :class="{ open: faqActive === 5 }">
-              <div class="faq-q" @click="fnFaqToggle(5)">Do you supply spare parts and probes after warranty?＋</div>
-              <div class="faq-a">
-                Yes. All accessories and spare parts (probes, cuffs, ECG cables, printer paper) are stocked for long-term supply at distributor
-                pricing.
-              </div>
-            </div>
-          </div>
-
-          <!-- Reviews -->
-          <div class="tab-pane" :class="{ active: tabActive == 'review' }" id="tab-review">
-            <div class="review-summary">
-              <div><span class="score-big">4.8</span><span class="stars" style="font-size:18px">★★★★★</span></div>
-              <div style="color:#4b5563;font-size:13px">
-                Based on 126 verified hospital &amp; clinic purchases<br />96% would recommend to other facilities
-              </div>
-            </div>
-            <div class="review-item">
-              <div class="rhead">
-                <b>Biomedical Engineer</b> · Kenya <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
-              </div>
-              <p>
-                Installed 12 units in our ICU. Central monitoring connection worked out of the box. The 18-month warranty and spare parts availability
-                were decisive for us.
-              </p>
-            </div>
-            <div class="review-item">
-              <div class="rhead">
-                <b>Procurement Manager</b> · Saudi Arabia <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
-              </div>
-              <p>Customs clearance documents were prepared in advance — zero delays at Dammam port. Touch screen option worth adding.</p>
-            </div>
-            <div class="review-item">
-              <div class="rhead">
-                <b>Clinic Owner</b> · Mexico <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★☆</span>
-              </div>
-              <p>Ordered from local spot inventory in Mexico City, delivered in 3 days with payment in pesos. Spanish manual included.</p>
-            </div>
-          </div>
+      </template>
+      <!-- 商品下架|商品错误 -->
+      <template v-else>
+        <div>
+          <el-empty description="Item unavailable. Contact support for details." />
         </div>
-
-        <!-- 优化点⑨：关联推荐 + 科室方案交叉销售 -->
-        <div class="card rec-section">
-          <h2><span class="anno" style="vertical-align:0">9</span>Complete Your ICU — Frequently Purchased Together</h2>
-          <div class="rec-grid">
-            <div class="rec-card">
-              <div class="rec-img">[ECG Machine]</div>
-              <div class="rec-body">
-                <div class="rec-title">Hospital 3 Channel 12 Lead ECG Machine AG-BZ010</div>
-                <div class="rec-price">$659.00<s>$694.00</s></div>
-              </div>
-            </div>
-            <div class="rec-card">
-              <div class="rec-img">[Infusion Pump]</div>
-              <div class="rec-body">
-                <div class="rec-title">Hospital Infusion Pump HF-710A</div>
-                <div class="rec-price">$328.00<s>$345.00</s></div>
-              </div>
-            </div>
-            <div class="rec-card">
-              <div class="rec-img">[Hospital Bed]</div>
-              <div class="rec-body">
-                <div class="rec-title">Fully Electric 5-Function Hospital Bed AG-BY003C</div>
-                <div class="rec-price">$901.00<s>$948.00</s></div>
-              </div>
-            </div>
-            <div class="rec-card">
-              <div class="rec-img">[Monitor PM12B]</div>
-              <div class="rec-body">
-                <div class="rec-title">Patient Monitor PM12B</div>
-                <div class="rec-price">$391.00<s>$412.00</s></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      </template>
     </div>
   </div>
 </template>
@@ -946,6 +1043,73 @@ watch(() => userStore.token, (val) => {
 }, { deep: true });
 </script>
 
+<style lang="scss" scoped>
+// 分享样式
+.share-info-item {
+  padding: 0 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  line-height: 24px;
+  color: #555555;
+  border-right: 1px solid #ccc;
+  i {
+    margin-right: 5px;
+    font-size: 16px;
+    color: #555555;
+  }
+  &:last-child {
+    border: 0;
+  }
+  &.active {
+    color: #ff2d04;
+    i {
+      color: #ff2d04;
+    }
+  }
+  .social-box {
+    margin-left: 5px;
+    padding: 0 !important;
+    .social-btn {
+      margin-bottom: 0 !important;
+      margin-right: 6px !important;
+      i {
+        font-size: 16px !important;
+        margin: 0 !important;
+      }
+    }
+  }
+}
+.social-box {
+  padding-bottom: 20px;
+  .social-btn {
+    cursor: pointer;
+    float: left;
+    width: 24px;
+    height: 24px;
+    background: #1890FF;
+    overflow: hidden;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    i {
+      font-size: 18px;
+      color: #fff;
+    }
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+// 数字自动换行
+.num-auto {
+  word-break: break-word;
+}
+</style>
 <style lang="scss" scoped>
 // pdp-hero
 .pdp-hero {
