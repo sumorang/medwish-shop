@@ -160,7 +160,7 @@
 
               <!-- 注意：证书 -->
               <div class="docs-row">
-                <span class="doc-btn">⬇ E-catalogue (PDF)</span>
+                <span class="doc-btn">⬇ E-catalogue</span>
                 <span class="doc-btn">⬇ Operation Manual</span>
                 <span class="doc-btn">⬇ Certificate</span>
               </div>
