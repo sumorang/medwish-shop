@@ -160,6 +160,7 @@
 
               <!-- 产品文件：彩页/资料/证书 -->
               <div
+                ref="docsRowRef"
                 class="docs-row"
                 v-if="(productDetailObj?.colorPages && productDetailObj?.colorPages.length > 0) || (productDetailObj?.brochure && productDetailObj?.brochure.length > 0) || (productDetailObj?.certificate && productDetailObj?.certificate.length > 0)"
               >
@@ -293,8 +294,12 @@
                     {{ [productDetailObj?.certCe == 'Y' && 'CE', productDetailObj?.certFda == 'Y' && 'FDA', productDetailObj?.certIso13485 == 'Y' && 'ISO13485'].filter(Boolean).join(' and ') }}
                     certified.
                   </template>
-                  <!-- 注意啊：点文件跳上去 -->
-                  <template v-if="true"> Test reports and certificates available for download above. </template>
+                  <!-- 点击滚动到上方文件下载区 -->
+                  <template
+                    v-if="(productDetailObj?.colorPages && productDetailObj?.colorPages.length > 0) || (productDetailObj?.brochure && productDetailObj?.brochure.length > 0) || (productDetailObj?.certificate && productDetailObj?.certificate.length > 0)"
+                  >
+                    <span class="link-docs" @click="fnScrollToDocs">Test reports and certificates available for download above.</span>
+                  </template>
                   Used in 4,500+ hospitals across Africa, Middle East, Southeast Asia and Latin America.
                 </p>
               </div>
@@ -808,6 +813,10 @@ const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
 }
 // 产品文件弹框：彩页(colorPages)/资料(brochure)/证书(certificate)
+const docsRowRef = ref(null as any);
+const fnScrollToDocs = () => {
+  docsRowRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 const docsDialogVisible = ref(false);
 const docsDialogType = ref('' as string);
 const docsTypeNameObj = {
@@ -1483,6 +1492,12 @@ watch(() => userStore.token, (val) => {
     }
     p {
       color: #4b5563;
+    }
+    .link-docs {
+      cursor: pointer;
+      &:hover {
+        color: #008016;
+      }
     }
   }
   .act-img {
