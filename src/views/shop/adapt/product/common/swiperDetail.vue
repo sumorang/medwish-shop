@@ -97,7 +97,7 @@
                   :resizeFlag="[ 600 ]"
                   :srcList="[]"
                   fit="contain"
-                  :lazy="true"
+                  :lazy="false"
                   :watermarkFlag="true"
                   :swiperFlag="true"
                 />
