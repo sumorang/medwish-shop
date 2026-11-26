@@ -150,12 +150,11 @@
                 <div v-if="productDetailObj?.leadTime">
                   Lead Time: <b>Ships in {{ productDetailObj?.leadTime }} days</b>
                 </div>
-                <!-- 技术参数 -->
-                <div v-for="item in productDetailObj?.productAttrTpInfoList || []" :key="item?.attrKey">
-                  {{ item?.attrKey }}: <b>{{ item?.attrValue }}</b>
-                </div>
                 <div v-if="productDetailObj?.packingSize">
-                  Parameters: <b>{{ productDetailObj?.packingSize }}</b>
+                  Packing Size: <b>{{ productDetailObj?.packingSize }}</b>
+                </div>
+                <div v-if="productDetailObj?.size">
+                  Product Size: <b>{{ productDetailObj?.size }}</b>
                 </div>
               </div>
 
@@ -216,8 +215,8 @@
                   Damaged-on-arrival replacement &amp; not-as-described refund covered by
                   <b>Buyer Protection</b>
                 </div>
-                <!-- 注意：换成支付方式 -->
-                <!-- <div class="delivery-sub">🛃 Customs clearance documents support for destination country</div> -->
+                <div class="delivery-sub" v-if="productDetailObj?.samplePolicy">🛃 {{ productDetailObj?.samplePolicy }}</div>
+                <!-- 注意：加支付方式 -->
               </div>
             </div>
           </div>
@@ -303,87 +302,15 @@
             <!-- Specifications -->
             <div class="tab-pane" :class="{ active: tabActive == 'spec' }" id="tab-spec">
               <table class="spec-table">
-                <tr>
-                  <td class="k">Model</td>
-                  <td>AG-BZ026</td>
-                  <td class="k">Brand</td>
-                  <td>AEGEA</td>
-                </tr>
-                <tr>
-                  <td class="k">Country of Origin</td>
-                  <td>China</td>
-                  <td class="k">Certification</td>
-                  <td>CE, ISO13485</td>
-                </tr>
-                <tr>
-                  <td class="k">Display</td>
-                  <td>12.1-inch high-brightness TFT LED (touch screen optional)</td>
-                  <td class="k">Waveforms</td>
-                  <td>9–12 waveforms, 7-channel ECG display</td>
-                </tr>
-                <tr>
-                  <td class="k">Standard Parameters</td>
-                  <td>3/5-lead ECG, NIBP, SpO2, Pulse Rate, Temperature, Respiration</td>
-                  <td class="k">Optional Parameters</td>
-                  <td>2-TEMP, 1/2 IBP, Mainstream EtCO2, Nellcor / Masimo SpO2</td>
-                </tr>
-                <tr>
-                  <td class="k">Alarm</td>
-                  <td>Three-level acousto-optic alarm, sensor-off alarm, alarm review &amp; pause</td>
-                  <td class="k">Printer</td>
-                  <td>Built-in 50mm high-speed thermal printer (SEIKO, Japan)</td>
-                </tr>
-                <tr>
-                  <td class="k">Data Storage</td>
-                  <td>2160h trend table/graph, 2h waveform, 2000 NIBP groups, 2000 alarm events</td>
-                  <td class="k">Connectivity</td>
-                  <td>Wired / wireless central monitoring station connection</td>
-                </tr>
-                <tr>
-                  <td class="k">Product Size</td>
-                  <td>26.2 × 30 × 14.5 cm</td>
-                  <td class="k">Material</td>
-                  <td>ABS</td>
-                </tr>
-                <tr>
-                  <td class="k">Packing Size</td>
-                  <td>36 × 26 × 36 cm</td>
-                  <td class="k">Gross Weight</td>
-                  <td>5.8 kg</td>
-                </tr>
-                <tr>
-                  <td class="k">Warranty</td>
-                  <td>18 months</td>
-                  <td class="k">MOQ</td>
-                  <td>1 set</td>
-                </tr>
-                <tr>
-                  <td class="k">Lead Time</td>
-                  <td>3–7 days</td>
-                  <td class="k">Loading Port</td>
-                  <td>Shanghai / Ningbo / Guangzhou</td>
-                </tr>
-                <tr>
-                  <td class="k">Trade Terms</td>
-                  <td>
-                    <template v-for="(item, index) in deliveryWayList || []" :key="item?.value">
-                      {{ index ? ' / ' : '' }}{{ item?.lable || '' }}
-                    </template>
-                  </td>
-                  <td class="k">Payment</td>
-                  <td>T/T, Credit Card, PayPal, L/C (bulk orders)</td>
-                </tr>
-                <tr>
-                  <td class="k"><span class="anno">6</span>What's in the Box</td>
-                  <td colspan="3">
-                    Monitor Unit ×1 · ECG Cable &amp; Leads (5-lead set ×1) · SpO2 Probe (Adult ×1) · NIBP Cuff (Adult ×1 + tube) · TEMP Probe ×1 ·
-                    Power Cable ×1 · Printer Paper (50mm ×1 roll) · User Manual (EN/ES/FR)
-                  </td>
+                <tr v-for="(row, rowIndex) in specRows" :key="rowIndex">
+                  <template v-for="cell in row" :key="cell.label">
+                    <td class="k">{{ cell.label }}</td>
+                    <td :colspan="row.length === 1 ? 3 : 1">{{ cell.value }}</td>
+                  </template>
                 </tr>
               </table>
             </div>
-
-            <!-- 优化点⑦：配置对比表 -->
+            <!-- Configuration -->
             <div class="tab-pane" :class="{ active: tabActive == 'config' }" id="tab-config">
               <table class="config-table">
                 <tr>
@@ -433,84 +360,30 @@
                 </tr>
               </table>
             </div>
-
-            <!-- 优化点⑧：产品级 FAQ -->
+            <!-- FAQ -->
             <div class="tab-pane" :class="{ active: tabActive == 'faq' }" id="tab-faq">
-              <div class="faq-item" :class="{ open: faqActive === 0 }">
-                <div class="faq-q" @click="fnFaqToggle(0)">
-                  <span><span class="anno">8</span>Does the AG-BZ026 support EtCO2 monitoring?</span>＋
+              <div v-for="(item, index) in faqList" :key="index" class="faq-item" :class="{ open: faqActive === Number(index) }">
+                <div class="faq-q" @click="fnFaqToggle(Number(index))">
+                  <span>{{ item?.name }}</span>
                 </div>
                 <div class="faq-a">
-                  Yes. Mainstream EtCO2 is available as an optional module. Select it in the Optional Configuration when requesting a quote.
-                </div>
-              </div>
-              <div class="faq-item" :class="{ open: faqActive === 1 }">
-                <div class="faq-q" @click="fnFaqToggle(1)">What certificates come with this monitor?＋</div>
-                <div class="faq-a">
-                  CE and ISO13485. You can download the certificate directly from the download buttons at the top of this page; test reports are
-                  available on request.
-                </div>
-              </div>
-              <div class="faq-item" :class="{ open: faqActive === 2 }">
-                <div class="faq-q" @click="fnFaqToggle(2)">
-                  What documents do you provide for customs clearance (e.g. Saudi Arabia, Nigeria, Mexico)?＋
-                </div>
-                <div class="faq-a">
-                  We provide commercial invoice, packing list, certificate of origin, CE certificate and product registration support documents. Our
-                  team assists with SFDA / NAFDAC / COFEPRIS-related paperwork where applicable.
-                </div>
-              </div>
-              <div class="faq-item" :class="{ open: faqActive === 3 }">
-                <div class="faq-q" @click="fnFaqToggle(3)">Is installation and training included?＋</div>
-                <div class="faq-a">
-                  The monitor is plug-and-play. We provide an English/Spanish operation manual, video-guided installation, and free online technical
-                  training for your biomedical team.
-                </div>
-              </div>
-              <div class="faq-item" :class="{ open: faqActive === 4 }">
-                <div class="faq-q" @click="fnFaqToggle(4)">What's the lead time for a 50-set hospital order?＋</div>
-                <div class="faq-a">
-                  Standard configuration ships in 3–7 days; bulk orders of 50+ sets ship within 15 days with dedicated QC inspection reports before
-                  shipment.
-                </div>
-              </div>
-              <div class="faq-item" :class="{ open: faqActive === 5 }">
-                <div class="faq-q" @click="fnFaqToggle(5)">Do you supply spare parts and probes after warranty?＋</div>
-                <div class="faq-a">
-                  Yes. All accessories and spare parts (probes, cuffs, ECG cables, printer paper) are stocked for long-term supply at distributor
-                  pricing.
+                  {{ item?.text || '' }}
                 </div>
               </div>
             </div>
-
             <!-- Reviews -->
             <div class="tab-pane" :class="{ active: tabActive == 'review' }" id="tab-review">
               <div class="review-summary">
-                <div><span class="score-big">4.8</span><span class="stars" style="font-size:18px">★★★★★</span></div>
-                <div style="color:#4b5563;font-size:13px">
-                  Based on 126 verified hospital &amp; clinic purchases<br />96% would recommend to other facilities
-                </div>
+                <div><span class="score-big">5.0</span><span class="stars" style="font-size:18px">★★★★★</span></div>
               </div>
-              <div class="review-item">
+              <div class="review-item" v-for="(item, index) in scoreArr" :key="index">
                 <div class="rhead">
-                  <b>Biomedical Engineer</b> · Kenya <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
+                  <b>{{ item?.name || '' }}</b> · {{ item?.time || '' }} <span class="badge-verified">✔ Verified Purchase</span>
+                  <span class="stars">★★★★★</span>
                 </div>
                 <p>
-                  Installed 12 units in our ICU. Central monitoring connection worked out of the box. The 18-month warranty and spare parts
-                  availability were decisive for us.
+                  {{ item?.text || '' }}
                 </p>
-              </div>
-              <div class="review-item">
-                <div class="rhead">
-                  <b>Procurement Manager</b> · Saudi Arabia <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★★</span>
-                </div>
-                <p>Customs clearance documents were prepared in advance — zero delays at Dammam port. Touch screen option worth adding.</p>
-              </div>
-              <div class="review-item">
-                <div class="rhead">
-                  <b>Clinic Owner</b> · Mexico <span class="badge-verified">✔ Verified Purchase</span> <span class="stars">★★★★☆</span>
-                </div>
-                <p>Ordered from local spot inventory in Mexico City, delivered in 3 days with payment in pesos. Spanish manual included.</p>
               </div>
             </div>
           </div>
@@ -888,6 +761,42 @@ function getRandomNumber(num: any) {
 const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
 }
+// Specifications规格表数据
+const specRows = computed(() => {
+  const d = productDetailObj.value || {};
+  const list: Array<{ label: string; value: string }> = [];
+  const push = (label: any, value: any) => {
+    if (label && value !== null && value !== undefined && String(value).trim() !== '') {
+      list.push({ label: String(label), value: String(value) });
+    }
+  };
+  if(d?.productModel) push('Model', d?.productModel);
+  if(d?.brand) push('Brand', d?.brand);
+  if(d?.countryOfOrigin) push('Country of Origin', d?.countryOfOrigin);
+  // 证书
+  const certText = [d?.certCe == 'Y' && 'CE', d?.certFda == 'Y' && 'FDA', d?.certIso13485 == 'Y' && 'ISO13485'].filter(Boolean).join(', ');
+  if(certText) push('Certification', certText);
+  // 技术参数
+  (d?.productAttrTpInfoList || []).forEach((item: any) => push(item?.attrKey, item?.attrValue));
+  if(d?.size) push('Product Size', d?.size);
+  if(d?.packingWay) push('Packaging Method', d?.packingWay);
+  if(d?.jz) push('Net Weight', d?.jz);
+  if(d?.material) push('Material', d?.material);
+  if(d?.packingSize) push('Packing Size', d?.packingSize);
+  // if(d?.mz) push('Gross Weight', d?.mz);
+  if(d?.warrantyPeriod) push('Warranty', d?.warrantyPeriod ? `${d.warrantyPeriod} months;${d.warrantyPeriodRemark}` : '');
+  if(d?.leastNum) push('MOQ', d?.leastNum ? `${d.leastNum} set` : '');
+  if(d?.leadTime) push('Lead Time', d?.leadTime ? `Ships in ${d.leadTime} days` : '');
+  if(d?.port) push('Loading Port', d?.port);
+  if(deliveryWayList.value && deliveryWayList.value?.length > 0) push('Trade Terms', (deliveryWayList.value || []).map((item: any) => item?.lable).filter(Boolean).join(' / '));
+  if(d?.boxItems) push("What's in the Box", d?.boxItems);
+  // 包装说明
+  // (d?.productAttrPiInfoList || []).forEach((item: any) => push(item?.attrKey, item?.attrValue));
+  //
+  const rows: Array<Array<{ label: string; value: string }>> = [];
+  for (let i = 0; i < list.length; i += 2) rows.push(list.slice(i, i + 2));
+  return rows;
+});
 // FAQ
 const faqList = ref([
   {
