@@ -158,11 +158,32 @@
                 </div>
               </div>
 
-              <!-- 注意：证书 -->
-              <div class="docs-row">
-                <span class="doc-btn">⬇ E-catalogue</span>
-                <span class="doc-btn">⬇ Operation Manual</span>
-                <span class="doc-btn">⬇ Certificate</span>
+              <!-- 产品文件：彩页/资料/证书 -->
+              <div
+                class="docs-row"
+                v-if="(productDetailObj?.colorPages && productDetailObj?.colorPages.length > 0) || (productDetailObj?.brochure && productDetailObj?.brochure.length > 0) || (productDetailObj?.certificate && productDetailObj?.certificate.length > 0)"
+              >
+                <span
+                  class="doc-btn"
+                  v-if="productDetailObj?.colorPages && productDetailObj?.colorPages.length > 0"
+                  @click="fnOpenDocsDialog('colorPages')"
+                >
+                  ⬇ E-catalogue
+                </span>
+                <span
+                  class="doc-btn"
+                  v-if="productDetailObj?.brochure && productDetailObj?.brochure.length > 0"
+                  @click="fnOpenDocsDialog('brochure')"
+                >
+                  ⬇ Operation Manual
+                </span>
+                <span
+                  class="doc-btn"
+                  v-if="productDetailObj?.certificate && productDetailObj?.certificate.length > 0"
+                  @click="fnOpenDocsDialog('certificate')"
+                >
+                  ⬇ Certificate
+                </span>
               </div>
 
               <!-- 注意：按钮 - 外部产品没有按钮，替换成联系方式 -->
@@ -431,6 +452,31 @@
         </div>
       </template>
     </div>
+
+    <!-- 产品文件列表弹框 -->
+    <el-dialog
+      v-model="docsDialogVisible"
+      :title="docsTypeNameObj[docsDialogType] || 'Files'"
+      :close-on-click-modal="true"
+      :width="appStore?.winW > proxy?.$winW ? '360px' : '90%'"
+      class="docs-dialog"
+      append-to-body
+    >
+      <div class="file-info-item">
+        <div
+          class="file-item"
+          v-for="(item, index) in docsDialogList || []"
+          :key="index"
+          @click="() => {
+            trackProductUploadClick(productDetailObj?.id || '', 'colorPages', item?.fileUrl || item?.url || ''); // 埋点 - 产品详情中的文件点击
+            fnGoUrl(item?.fileUrl || item?.url);
+          }"
+        >
+          <i class="icon-shop icon-shop-certificate"></i>
+          {{ docsTypeNameObj[docsDialogType] + (index ? ('-' + index) : '') }}
+        </div>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -761,6 +807,25 @@ function getRandomNumber(num: any) {
 const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
 }
+// 产品文件弹框：彩页(colorPages)/资料(brochure)/证书(certificate)
+const docsDialogVisible = ref(false);
+const docsDialogType = ref('' as string);
+const docsTypeNameObj = {
+  colorPages: 'E-catalogue',
+  brochure: 'Operation Manual',
+  certificate: 'Certificate'
+} as any;
+const docsDialogList = computed(() => (docsDialogType.value && productDetailObj.value?.[docsDialogType.value]) || []);
+const fnOpenDocsDialog = (type: string) => {
+  docsDialogType.value = type;
+  docsDialogVisible.value = true;
+}
+// 点击下载文件
+const fnDownloadFile = (item: any) => {
+  const url = item?.fileUrl || item?.url || '';
+  trackProductUploadClick(productDetailObj.value?.id || '', docsDialogType.value, url); // 埋点 - 产品详情中的文件点击
+  fnGoUrl(url);
+}
 // Specifications规格表数据
 const specRows = computed(() => {
   const d = productDetailObj.value || {};
@@ -791,7 +856,7 @@ const specRows = computed(() => {
   if(deliveryWayList.value && deliveryWayList.value?.length > 0) push('Trade Terms', (deliveryWayList.value || []).map((item: any) => item?.lable).filter(Boolean).join(' / '));
   if(d?.boxItems) push("What's in the Box", d?.boxItems);
   // 包装说明
-  // (d?.productAttrPiInfoList || []).forEach((item: any) => push(item?.attrKey, item?.attrValue));
+  (d?.productAttrPiInfoList || []).forEach((item: any) => push(item?.attrKey, item?.attrValue));
   //
   const rows: Array<Array<{ label: string; value: string }>> = [];
   for (let i = 0; i < list.length; i += 2) rows.push(list.slice(i, i + 2));
