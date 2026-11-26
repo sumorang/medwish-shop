@@ -468,7 +468,7 @@
           v-for="(item, index) in docsDialogList || []"
           :key="index"
           @click="() => {
-            trackProductUploadClick(productDetailObj?.id || '', 'colorPages', item?.fileUrl || item?.url || ''); // 埋点 - 产品详情中的文件点击
+            trackProductUploadClick(productDetailObj?.id || '', docsDialogType, item?.fileUrl || item?.url || ''); // 埋点 - 产品详情中的文件点击
             fnGoUrl(item?.fileUrl || item?.url);
           }"
         >
@@ -817,14 +817,15 @@ const docsTypeNameObj = {
 } as any;
 const docsDialogList = computed(() => (docsDialogType.value && productDetailObj.value?.[docsDialogType.value]) || []);
 const fnOpenDocsDialog = (type: string) => {
+  const list = productDetailObj.value?.[type] || [];
+  // 单个文件直接下载，多个文件打开弹框
+  if (list.length <= 1) {
+    trackProductUploadClick(productDetailObj.value?.id || '', type, list[0]?.fileUrl || list[0]?.url || ''); // 埋点 - 产品详情中的文件点击
+    fnGoUrl(list[0]?.fileUrl || list[0]?.url);
+    return;
+  }
   docsDialogType.value = type;
   docsDialogVisible.value = true;
-}
-// 点击下载文件
-const fnDownloadFile = (item: any) => {
-  const url = item?.fileUrl || item?.url || '';
-  trackProductUploadClick(productDetailObj.value?.id || '', docsDialogType.value, url); // 埋点 - 产品详情中的文件点击
-  fnGoUrl(url);
 }
 // Specifications规格表数据
 const specRows = computed(() => {
