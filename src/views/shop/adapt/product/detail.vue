@@ -779,7 +779,7 @@ const tabActive = ref('desc');
 const tabsCardRef = ref(null as any);
 const fnScrollToTab = (tab: string) => {
   if (tab) tabActive.value = tab;
-  tabsCardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  tabsCardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 // FAQ 手风琴
 const faqActive = ref(0);
@@ -1453,6 +1453,7 @@ watch(() => userStore.token, (val) => {
 // tabs-card
 .tabs-card {
   margin-top: 16px;
+  scroll-margin-top: 130px;
   .tabs-nav {
     display: flex;
     border-bottom: 1px solid #e5e5e5;
