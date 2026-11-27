@@ -314,7 +314,19 @@
                     fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue);
                   }"
                 >
-                  💬
+                  <svg class="cs-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- 气泡 -->
+                    <circle cx="12" cy="10.5" r="10.2" />
+                    <path d="M6.4 18.8l-3.4 4 6.8-2.2z" />
+                    <!-- 耳麦 -->
+                    <g fill="#25d366" transform="translate(12 10.8) scale(0.82) translate(-12 -12.8)">
+                      <path d="M12 5a6 6 0 0 1 6 6v2.8h-1.8V11a4.2 4.2 0 0 0-8.4 0v2.8H6V11a6 6 0 0 1 6-6z" />
+                      <rect x="5.2" y="11.8" width="2.6" height="4.6" rx="1.3" />
+                      <rect x="16.2" y="11.8" width="2.6" height="4.6" rx="1.3" />
+                      <path d="M17.5 16.4c0 1.6-2 2.6-4.3 2.6" fill="none" stroke="#25d366" stroke-width="1.6" stroke-linecap="round" />
+                      <circle cx="13" cy="19" r="1.05" />
+                    </g>
+                  </svg>
                 </div>
               </div>
 
@@ -516,6 +528,7 @@
               <h2>Complete Your ICU — Frequently Purchased Together</h2>
               <a
                 class="rec-more"
+                v-if="recommendProductsList[0]?.solutionId"
                 @click="router.push({ path: '/product', query: { pageFlag: 'solution', id: recommendProductsList[0]?.solutionId, titleName: recommendProductsList[0]?.solutionName, solutionFlag: 1 } })"
               >
                 More
@@ -1585,6 +1598,10 @@ watch(() => userStore.token, (val) => {
       justify-content: center;
       border-radius: 6px;
       cursor: pointer;
+      .cs-icon {
+        width: 24px;
+        height: 24px;
+      }
     }
   }
   .cta-note {
