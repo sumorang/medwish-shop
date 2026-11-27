@@ -130,19 +130,38 @@
               </div>
 
               <div class="trust-strip">
-                <span class="trust-item" v-if="productDetailObj?.warrantyPeriod">🛡 {{ productDetailObj?.warrantyPeriod }} Months Warranty</span>
+                <span class="trust-item" v-if="productDetailObj?.warrantyPeriod">
+                  <el-icon><Medal /></el-icon>{{ productDetailObj?.warrantyPeriod }} Months Warranty
+                </span>
                 <span
                   class="trust-item"
                   v-if="productDetailObj?.certCe == 'Y' || productDetailObj?.certFda == 'Y' || productDetailObj?.certIso13485 == 'Y'"
                 >
-                  ✔
+                  <el-icon><CircleCheck /></el-icon>
                   {{ [productDetailObj?.certCe == 'Y' && 'CE', productDetailObj?.certFda == 'Y' && 'FDA', productDetailObj?.certIso13485 == 'Y' && 'ISO13485'].filter(Boolean).join(' · ') }}
                   Certified
                 </span>
-                <span class="trust-item">✈ Worldwide Shipping</span>
-                <span class="trust-item">🛃 Customs Clearance Support</span>
-                <span class="trust-item">🔒 Secure Payment</span>
-                <span class="trust-item">✅ Buyer Protection</span>
+                <span class="trust-item">
+                  <svg class="freighter-icon" viewBox="0 0 64 48" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M6 33h52l-7 11H13L6 33z" />
+                    <rect x="11" y="24" width="9" height="7" />
+                    <rect x="22" y="24" width="9" height="7" />
+                    <rect x="33" y="24" width="9" height="7" />
+                    <rect x="45" y="13" width="10" height="18" />
+                    <rect x="47" y="7" width="3" height="6" />
+                    <rect x="51" y="7" width="3" height="6" />
+                  </svg>
+                  Worldwide Shipping
+                </span>
+                <span class="trust-item"
+                  ><el-icon><Stamp /></el-icon>Customs Clearance Support</span
+                >
+                <span class="trust-item"
+                  ><el-icon><Lock /></el-icon>Secure Payment</span
+                >
+                <span class="trust-item"
+                  ><el-icon><CircleCheckFilled /></el-icon>Buyer Protection</span
+                >
               </div>
 
               <div class="key-attrs">
@@ -495,9 +514,10 @@
           <div class="card rec-section" v-if="recommendProductsList && recommendProductsList?.length > 0">
             <div class="rec-head">
               <h2>Complete Your ICU — Frequently Purchased Together</h2>
-              <!-- 注意：没写完 -->
-              <!-- @click="router.push({ path: '/product', query: { pageFlag: 'solution', id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1 } })" -->
-              <a class="rec-more">
+              <a
+                class="rec-more"
+                @click="router.push({ path: '/product', query: { pageFlag: 'solution', id: recommendProductsList[0]?.solutionId, titleName: recommendProductsList[0]?.solutionName, solutionFlag: 1 } })"
+              >
                 More
                 <svg
                   class="rec-more-arrow"
@@ -1486,6 +1506,14 @@ watch(() => userStore.token, (val) => {
     }
     .trust-item i {
       font-style: normal;
+    }
+    .trust-item .el-icon {
+      font-size: 1.15em;
+    }
+    .trust-item .freighter-icon {
+      width: 1.4em;
+      height: 1.05em;
+      flex-shrink: 0;
     }
   }
   .key-attrs {
