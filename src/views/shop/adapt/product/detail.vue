@@ -863,7 +863,7 @@ const specRows = computed(() => {
   if(d?.jz) push('Net Weight', d?.jz);
   if(d?.material) push('Material', d?.material);
   if(d?.packingSize) push('Packing Size', d?.packingSize);
-  // if(d?.mz) push('Gross Weight', d?.mz);
+  if(d?.mz) push('Gross Weight', d?.mz);
   if(d?.warrantyPeriod) push('Warranty', d?.warrantyPeriod ? `${d.warrantyPeriod} months;${d.warrantyPeriodRemark}` : '');
   if(d?.leastNum) push('MOQ', d?.leastNum ? `${d.leastNum} set` : '');
   if(d?.leadTime) push('Lead Time', d?.leadTime ? `Ships in ${d.leadTime} days` : '');
