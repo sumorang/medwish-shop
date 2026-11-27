@@ -490,10 +490,10 @@
           </div>
 
           <!-- 推荐产品 -->
-          <div class="card rec-section">
+          <div class="card rec-section" v-if="recommendProductsList && recommendProductsList?.length > 0">
             <h2>Complete Your ICU — Frequently Purchased Together</h2>
             <div class="rec-grid">
-              <ProductListingView></ProductListingView>
+              <ProductListingView :listArr="recommendProductsList"></ProductListingView>
             </div>
           </div>
         </div>
@@ -542,7 +542,7 @@ import { fnGetEvaluateList } from '@/api/dict';
 import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
 import { scoreTypeObj } from '@/api/types';
-import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId } from '@/api/shop/common';
+import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId, getProductDetailList } from '@/api/shop/common';
 import BreadcrumbView from "@/views/shop/pc/product/common/breadcrumb.vue";
 import SwiperDetail from "@/views/shop/adapt/product/common/swiperDetail.vue";
 import ProductListView from "../../../index/listPc.vue";
@@ -927,6 +927,18 @@ const specRows = computed(() => {
   for (let i = 0; i < list.length; i += 2) rows.push(list.slice(i, i + 2));
   return rows;
 });
+// 推荐产品
+const recommendProductsList = ref([] as any);
+const fnGetRecommendProductsList = async (id: string) => {
+  await getProductDetailList({
+    pageNum: 1,
+    pageSize: 4,
+    userId: userStore?.userInfo?.userId || '',
+    id: id || ''
+  }).then((res) => {
+    recommendProductsList.value = res.rows || [];
+  })
+}
 /* 新版本新增 - 结束 */
 // FAQ
 const faqList = ref([
