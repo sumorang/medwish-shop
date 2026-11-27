@@ -76,10 +76,10 @@
                 </template>
               </div>
 
-              <div class="price-box">
+              <div class="price-box" v-if="productDetailObj?.activityPrice">
                 <!-- 积分 - 钱 -->
                 <div class="price-row num-auto" v-if="route?.query?.pointexchangeFlag">
-                  <span class="price-now">
+                  <span class="price-now notranslate">
                     <b style="font-size: 12px;">POINTS</b>
                     {{ 
                         proxy?.fnComCurrency(productDetailObj?.activityPrice).divide(5).format({ 
@@ -93,14 +93,14 @@
                   </span>
                 </div>
                 <div class="price-row num-auto" v-else>
-                  <span class="price-now">
+                  <span class="price-now notranslate">
                     {{ proxy?.fnComPrice((Number(productDetailObj?.activityPrice) || 0) + (Number(moneyAll) || 0)) }}
                   </span>
                   <template v-if="productDetailObj?.savePrice">
-                    <span class="price-old">
+                    <span class="price-old notranslate">
                       {{ proxy?.fnComPrice((Number(productDetailObj?.productPrice) || 0) + (Number(moneyAll) || 0)) }}
                     </span>
-                    <span class="price-save">SAVE {{ proxy?.fnComPrice(productDetailObj?.savePrice || 0) }}</span>
+                    <span class="price-save notranslate">SAVE {{ proxy?.fnComPrice(productDetailObj?.savePrice || 0) }}</span>
                   </template>
                 </div>
                 <!-- 阶梯价 -->
@@ -111,7 +111,7 @@
                   <template v-for="item in productDetailObj?.productQuantityPriceVoList || []" :key="item?.id">
                     <div class="tier" v-if="item?.discountUnitPrice">
                       <!-- 积分 - 钱 -->
-                      <b class="num-auto" v-if="route?.query?.pointexchangeFlag">
+                      <b class="num-auto notranslate" v-if="route?.query?.pointexchangeFlag">
                         {{ 
                           proxy?.fnComCurrency(item?.discountUnitPrice).divide(5).format({ 
                             symbol: '', // 不显示单位
@@ -122,8 +122,8 @@
                           })
                         }}
                       </b>
-                      <b class="num-auto" v-else>{{ proxy?.fnComPrice(item?.discountUnitPrice || 0) }}</b>
-                      <span class="num-auto">{{ item?.quantity }}+</span>
+                      <b class="num-auto notranslate" v-else>{{ proxy?.fnComPrice(item?.discountUnitPrice || 0) }}</b>
+                      <span class="num-auto notranslate">{{ item?.quantity }}+</span>
                     </div>
                   </template>
                 </div>
@@ -172,7 +172,7 @@
                   Lead Time: <b>Ships in {{ productDetailObj?.leadTime }} days</b>
                 </div>
                 <div v-if="productDetailObj?.packingSize">
-                  Packing Size: <b>{{ productDetailObj?.packingSize }}</b>
+                  Packing Size: <b>{{ productDetailObj?.packingSize }}{{ productDetailObj?.mz }}</b>
                 </div>
                 <div v-if="productDetailObj?.size">
                   Product Size: <b>{{ productDetailObj?.size }}</b>
@@ -286,21 +286,24 @@
               <div class="cta-row" v-else>
                 <button @click.stop="fnQuotation(productDetailObj)" class="btn btn-quote">Get Best Price / Request Quote</button>
                 <template v-if="userStore?.token">
-                  <!-- 积分兑换 -->
-                  <template v-if="route?.query?.pointexchangeFlag">
-                    <button @click="fnSettlement('pointexchangeFlag')" class="btn btn-cart">Check Out</button>
-                  </template>
-                  <!-- 秒杀产品 -->
-                  <template v-else-if="productDetailObj?.activityVo?.activityAttr == 4">
-                    <button v-if="status === 'plan'" class="btn btn-cart" style="cursor: no-drop;">Wait a moment</button>
-                    <button v-else-if="status === 'pre'" class="btn btn-cart" style="cursor: no-drop;">
-                      Countdown: {{ timeObj.h }}:{{ timeObj.m }}:{{ timeObj.s }}
-                    </button>
-                    <button v-else-if="status === 'on'" @click="fnSettlement" class="btn btn-cart">Check Out</button>
-                    <button v-else class="btn btn-cart" style="opacity: 0.6;cursor: no-drop;">Sold out</button>
-                  </template>
-                  <template v-else>
-                    <button @click="fnAddShopCart" class="btn btn-cart">Add to Cart</button>
+                  <template v-if="productDetailObj?.activityPrice">
+                    <!-- 积分兑换 -->
+                    <template v-if="route?.query?.pointexchangeFlag">
+                      <button @click="fnSettlement('pointexchangeFlag')" class="btn btn-cart">Check Out</button>
+                    </template>
+                    <!-- 秒杀产品 -->
+                    <template v-else-if="productDetailObj?.activityVo?.activityAttr == 4">
+                      <button v-if="status === 'plan'" class="btn btn-cart" style="cursor: no-drop;">Wait a moment</button>
+                      <button v-else-if="status === 'pre'" class="btn btn-cart" style="cursor: no-drop;">
+                        Countdown: {{ timeObj.h }}:{{ timeObj.m }}:{{ timeObj.s }}
+                      </button>
+                      <button v-else-if="status === 'on'" @click="fnSettlement" class="btn btn-cart">Check Out</button>
+                      <button v-else class="btn btn-cart" style="opacity: 0.6;cursor: no-drop;">Sold out</button>
+                    </template>
+                    <!-- 正常 - 加入购物车 -->
+                    <template v-else>
+                      <button @click="fnAddShopCart" class="btn btn-cart">Add to Cart</button>
+                    </template>
                   </template>
                 </template>
                 <template v-else>
@@ -544,7 +547,7 @@
           <!-- 推荐产品 -->
           <div class="card rec-section" v-if="recommendProductsList && recommendProductsList?.length > 0">
             <div class="rec-head">
-              <h2>Complete Your ICU — Frequently Purchased Together</h2>
+              <h2>{{ recommendProductsList[0]?.solutionName || 'Complete Your Hospital — Frequently Purchased Together' }}</h2>
               <a
                 class="rec-more"
                 v-if="recommendProductsList[0]?.solutionId"
