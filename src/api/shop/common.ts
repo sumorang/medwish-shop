@@ -387,6 +387,21 @@ export function getProductDetail(id) {
   });
 }
 
+// 推荐商品列表 - 新 - 用于新版商品详情
+export function getProductDetailListNew(data) {
+  return request({
+    url: '/shop/pm/hospitalSolution/product/recommendations',
+    headers: {
+      isToken: false
+    },
+    method: 'post',
+    data: {
+      ...(data || {}),
+      exNation: String(site.id) // city国家站点
+    }
+  });
+}
+
 // 推荐商品列表 - 多语言1
 export function getProductDetailList(data) {
   return request({

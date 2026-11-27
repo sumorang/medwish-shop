@@ -542,7 +542,7 @@ import { fnGetEvaluateList } from '@/api/dict';
 import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
 import { scoreTypeObj } from '@/api/types';
-import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId, getProductDetailList } from '@/api/shop/common';
+import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId, getProductDetailListNew } from '@/api/shop/common';
 import BreadcrumbView from "@/views/shop/pc/product/common/breadcrumb.vue";
 import SwiperDetail from "@/views/shop/adapt/product/common/swiperDetail.vue";
 import ProductListView from "../../../index/listPc.vue";
@@ -629,6 +629,7 @@ const fnGetProductDetail = async (id) => {
     productShowFlag.value = 'err';
     // Toast.clear();
   })
+  fnGetRecommendProductsList(id);
 }
 const crumbsAncestors = ref('' as string);
 const fnGetNavParentId = async (id) => {
@@ -931,11 +932,10 @@ const specRows = computed(() => {
 const recommendProductsList = ref([] as any);
 const fnGetRecommendProductsList = async (id: string) => {
   if(!id) return;
-  await getProductDetailList({
+  await getProductDetailListNew({
     pageNum: 1,
     pageSize: 4,
-    userId: userStore?.userInfo?.userId || '',
-    id: id || ''
+    productId: id || ''
   }).then((res) => {
     recommendProductsList.value = res.rows || [];
   })

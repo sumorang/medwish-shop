@@ -1,20 +1,32 @@
 <template>
-  <div class="rec-card">
-    <div class="rec-img">[ECG Machine]</div>
+  <div class="rec-card" v-for="(item, index) in listArr || []" :key="index + '-' + item?.productId + item?.id" @click="fnProductDetailClick(item)">
+    <div class="rec-img">
+      <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 280 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
+    </div>
     <div class="rec-body">
-      <div class="rec-title">Hospital 3 Channel 12 Lead ECG Machine AG-BZ010</div>
-      <div class="rec-price">$659.00<s>$694.00</s></div>
+      <div class="rec-title text-uniline-two">{{ item?.productName }}</div>
+      <div class="rec-price text-uniline">
+        {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
+      </div>
+      <s class="rec-price-gray text-uniline">
+        {{ proxy?.fnComPrice(item.productPrice || 0) }}
+      </s>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 const props = defineProps({
   listArr: {
     type: Object,
     default: () => []
   }
 })
+
+const instance = getCurrentInstance() as ComponentInternalInstance;
+const proxy = instance.proxy as any;
 </script>
 
 <style lang="scss" scoped>
@@ -31,7 +43,7 @@ const props = defineProps({
 }
 .rec-img {
   height: 140px;
-  background: linear-gradient(145deg, #eef4f8, #dfeaf2);
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,18 +55,19 @@ const props = defineProps({
 }
 .rec-title {
   font-size: 13px;
-  height: 38px;
+  line-height: 16px;
+  height: 32px;
   overflow: hidden;
 }
 .rec-price {
   color: #f86339;
   font-weight: 800;
+  font-size: 12px;
   margin-top: 6px;
-  s {
-    color: #909399;
-    font-weight: 400;
-    font-size: 12px;
-    margin-left: 6px;
-  }
+}
+.rec-price-gray {
+  color: #909399;
+  font-weight: 400;
+  font-size: 10px;
 }
 </style>
