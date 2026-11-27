@@ -1,13 +1,15 @@
 <template>
   <div class="product-detail-box">
     <div class="container">
-      <!-- 面包屑内容 - 都是默认情况 -->
-      <BreadcrumbView v-if="productDetailObj?.productTypes" pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
+      <div :style="appStore?.winW > proxy?.$winW ? 'margin-bottom: 16px;' : 'padding-top: 16px;'">
+        <!-- 面包屑内容 - 都是默认情况 -->
+        <BreadcrumbView v-if="productDetailObj?.productTypes" pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
+      </div>
 
       <!-- 正常商品内容 -->
       <template v-if="productShowFlag == 'true'">
         <div>
-          <div class="card pdp-hero" style="margin-top: 16px;">
+          <div class="card pdp-hero">
             <!-- 左：图库 -->
             <div>
               <SwiperDetail :outZoomer="appStore.winW > 1100" :bannerList="productDetailObj?.productMediumInfoList"></SwiperDetail>
@@ -491,7 +493,27 @@
 
           <!-- 推荐产品 -->
           <div class="card rec-section" v-if="recommendProductsList && recommendProductsList?.length > 0">
-            <h2>Complete Your ICU — Frequently Purchased Together</h2>
+            <div class="rec-head">
+              <h2>Complete Your ICU — Frequently Purchased Together</h2>
+              <!-- 注意：没写完 -->
+              <!-- @click="router.push({ path: '/product', query: { pageFlag: 'solution', id: item?.solutionId, titleName: item?.solutionName, solutionFlag: 1 } })" -->
+              <a class="rec-more">
+                More
+                <svg
+                  class="rec-more-arrow"
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
             <div class="rec-grid">
               <ProductListingView :listArr="recommendProductsList"></ProductListingView>
             </div>
@@ -1782,6 +1804,16 @@ watch(() => userStore.token, (val) => {
 .rec-section {
   margin-top: 16px;
   padding: 20px;
+  .rec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    h2 {
+      margin-bottom: 0;
+    }
+  }
   h2 {
     font-size: 18px;
     margin-bottom: 14px;
@@ -1794,6 +1826,34 @@ watch(() => userStore.token, (val) => {
       height: 18px;
       background: #008016;
       border-radius: 2px;
+    }
+  }
+  .rec-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #008016;
+    background: rgba(0, 128, 22, 0.08);
+    border: 1px solid rgba(0, 128, 22, 0.25);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+    .rec-more-arrow {
+      transition: transform 0.25s ease;
+    }
+    &:hover {
+      color: #fff;
+      background: #008016;
+      border-color: #008016;
+      box-shadow: 0 4px 10px rgba(0, 128, 22, 0.3);
+      .rec-more-arrow {
+        transform: translateX(3px);
+      }
     }
   }
   .rec-grid {
