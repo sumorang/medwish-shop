@@ -930,6 +930,7 @@ const specRows = computed(() => {
 // 推荐产品
 const recommendProductsList = ref([] as any);
 const fnGetRecommendProductsList = async (id: string) => {
+  if(!id) return;
   await getProductDetailList({
     pageNum: 1,
     pageSize: 4,
