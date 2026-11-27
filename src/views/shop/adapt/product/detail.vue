@@ -187,7 +187,7 @@
                 </span>
               </div>
 
-              <!-- 注意：按钮 - 外部产品没有按钮，替换成联系方式 -->
+              <!-- 按钮 - 外部产品没有按钮，替换成联系方式 -->
               <div class="info-cont" v-if="productDetailObj?.isForeignBrand == 1">
                 <div class="article-tip">
                   <div class="tip-li">
@@ -217,8 +217,28 @@
                 </div>
               </div>
               <div class="cta-row" v-else>
-                <button class="btn btn-quote">Get Best Price / Request Quote</button>
-                <button class="btn btn-cart">Add to Cart</button>
+                <button @click.stop="fnQuotation(productDetailObj)" class="btn btn-quote">Get Best Price / Request Quote</button>
+                <template v-if="userStore?.token">
+                  <!-- 积分兑换 -->
+                  <template v-if="route?.query?.pointexchangeFlag">
+                    <button @click="fnSettlement('pointexchangeFlag')" class="btn btn-cart">Check Out</button>
+                  </template>
+                  <!-- 秒杀产品 -->
+                  <template v-else-if="productDetailObj?.activityVo?.activityAttr == 4">
+                    <button v-if="status === 'plan'" class="btn btn-cart" style="cursor: no-drop;">Wait a moment</button>
+                    <button v-else-if="status === 'pre'" class="btn btn-cart" style="cursor: no-drop;">
+                      Countdown: {{ timeObj.h }}:{{ timeObj.m }}:{{ timeObj.s }}
+                    </button>
+                    <button v-else-if="status === 'on'" @click="fnSettlement" class="btn btn-cart">Check Out</button>
+                    <button v-else class="btn btn-cart" style="opacity: 0.6;cursor: no-drop;">Sold out</button>
+                  </template>
+                  <template v-else>
+                    <button @click="fnAddShopCart" class="btn btn-cart">Add to Cart</button>
+                  </template>
+                </template>
+                <template v-else>
+                  <button @click="dialogStore.fnDialogLogin" class="btn btn-cart">Sign In</button>
+                </template>
                 <div class="btn-wa" title="WhatsApp">💬</div>
               </div>
 
