@@ -187,6 +187,52 @@
                 </span>
               </div>
 
+              <!-- 加减+选配 -->
+              <div class="space-between-two-box">
+                <div class="space-between-two-item" v-if="userStore?.token && productDetailObj?.productPrice">
+                  <span class="item-lable">Quantity:</span>
+                  <van-stepper v-model="stepNum" autosize input-width="150px" integer :min="productDetailObj?.leastNum || 1" :max="countMax" />
+                </div>
+                <!-- 选配 -->
+                <div class="space-between-two-item" v-for="(item, index) in productDetailObj?.productSelectionKeyVOList || []" :key="index">
+                  <span class="item-lable">{{ item?.selectionKey }}</span>
+                  <el-select
+                    v-model="selectionArr[index]"
+                    :empty-values="undefined"
+                    :value-on-clear="undefined"
+                    value-key="id"
+                    :placeholder="item?.selectionKey"
+                    :clearable="false"
+                    style="width: 100%"
+                  >
+                    <el-option label="Without" :value="undefined">Without</el-option>
+                    <!-- 积分 - 钱 -->
+                    <el-option
+                      v-for="itemTwo in item?.productSelectionVoList || []"
+                      :key="itemTwo.id"
+                      :label="itemTwo.selectionValue"
+                      :value="itemTwo"
+                    >
+                      {{ itemTwo?.selectionValue}}
+                      <template v-if="route?.query?.pointexchangeFlag && userStore?.token && itemTwo?.selectionDiscountPrice">
+                        {{
+                          proxy?.fnComCurrency(itemTwo?.selectionDiscountPrice).divide(5).format({ 
+                            symbol: '', // 不显示单位
+                            precision: 0, // 保留两位小数
+                            formatWithSymbol: false, // 不显示货币符号
+                            decimal: '.', // 小数点
+                            thousand: ',' // 千位分隔符
+                          })
+                        }}
+                      </template>
+                      <template v-if="!route?.query?.pointexchangeFlag">
+                        {{ (userStore?.token && itemTwo?.selectionDiscountPrice) ? `(${ proxy?.fnComPrice(itemTwo?.selectionDiscountPrice) })` : '' }}
+                      </template>
+                    </el-option>
+                  </el-select>
+                </div>
+              </div>
+
               <!-- 按钮 - 外部产品没有按钮，替换成联系方式 -->
               <div class="info-cont" v-if="productDetailObj?.isForeignBrand == 1">
                 <div class="article-tip">
@@ -239,7 +285,16 @@
                 <template v-else>
                   <button @click="dialogStore.fnDialogLogin" class="btn btn-cart">Sign In</button>
                 </template>
-                <div class="btn-wa" title="WhatsApp">💬</div>
+                <div
+                  class="btn-wa"
+                  title="WhatsApp"
+                  @click="() => {
+                    trackWhatsAppClick(); // 埋点 - WhatsApp点击
+                    fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue);
+                  }"
+                >
+                  💬
+                </div>
               </div>
 
               <div class="cta-note">⚡ Response within 12 hours · Bulk &amp; hospital project orders welcome</div>
@@ -471,7 +526,7 @@
         </div>
       </template>
       <!-- 商品下架|商品错误 -->
-      <template v-else>
+      <template v-else-if="productShowFlag == 'outage' || productShowFlag == 'err'">
         <div>
           <el-empty description="Item unavailable. Contact support for details." />
         </div>
@@ -509,7 +564,7 @@
 import moment from "moment";
 import { Toast } from "vant";
 import { useMeta } from 'vue-meta';
-import { trackProductUploadClick, trackCartAddClick } from '@/utils/track';
+import { trackProductUploadClick, trackCartAddClick, trackWhatsAppClick } from '@/utils/track';
 import { fnGetEvaluateList } from '@/api/dict';
 import { removeEmptyValues } from '@/utils/index';
 import productObj from "@/api/product.json";
@@ -1188,6 +1243,55 @@ watch(() => userStore.token, (val) => {
 // 数字自动换行
 .num-auto {
   word-break: break-word;
+}
+// 选配
+.space-between-two-box {
+  width: 100%;
+  margin-left: 0;
+  font-size: 16px;
+  line-height: 32px;
+  color: #000;
+  text-align: left;
+  .space-between-two-item {
+    display: inline-flex;
+    vertical-align: top;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+    .item-lable {
+      margin-right: 13px;
+      // min-width: 65px;
+      white-space: nowrap;
+    }
+  }
+  &.space-between-box {
+    width: 100%;
+    margin-left: 0;
+    .space-between-two-item {
+      width: 100%;
+    }
+  }
+}
+@media (max-width: $winW) {
+  .space-between-two-box {
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: 0;
+    .space-between-two-item {
+      width: 100%;
+      margin: 0;
+      padding: 4px;
+    }
+    &.space-between-box {
+      width: 100%;
+      margin-left: 0;
+      .space-between-two-item {
+        width: 100%;
+      }
+    }
+  }
 }
 // 外部商品
 .article-tip {
