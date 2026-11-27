@@ -11,7 +11,7 @@
     "serve": "vite serve --mode development",
     "serve:mx": "vite serve --mode development.mx",
     "build": "vite build --mode development",
-    "build:mx": "vite build --mode production.mx",
+    "build:mx": "vite build --mode development.mx",
     "build:prod": "vite build --mode production &&vue-tsc --noEmit",
     "build:prod:mx": "vite build --mode production.mx",
     "preview": "vite preview",
