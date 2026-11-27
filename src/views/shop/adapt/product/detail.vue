@@ -346,7 +346,26 @@
                   <b>Buyer Protection</b>
                 </div>
                 <div class="delivery-sub" v-if="productDetailObj?.samplePolicy">🛃 {{ productDetailObj?.samplePolicy }}</div>
-                <!-- 注意：加支付方式 -->
+                <!-- 支付方式 -->
+                <div class="payment-box">
+                  <span class="payment-label">We Accept</span>
+                  <div class="payment-list">
+                    <span class="pay-badge" title="Mastercard">
+                      <svg class="pay-svg" viewBox="0 0 36 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="13" cy="11" r="8" fill="#eb001b" />
+                        <circle cx="23" cy="11" r="8" fill="#f79e1b" fill-opacity="0.85" />
+                      </svg>
+                    </span>
+                    <span class="pay-badge pay-visa" title="VISA">VISA</span>
+                    <span class="pay-badge pay-amex" title="American Express">AMEX</span>
+                    <!-- <span class="pay-badge pay-wu" title="Western Union">WU</span> -->
+                    <span class="pay-badge pay-paypal" title="PayPal">PayPal</span>
+                    <span class="pay-badge pay-mg" title="MoneyGram">MoneyGram</span>
+                    <span class="pay-badge pay-bank" title="Letter of Credit">L/C</span>
+                    <span class="pay-badge pay-bank" title="Telegraphic Transfer">T/T</span>
+                    <span class="pay-badge pay-local" title="Local Currency">Local Currency</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1627,6 +1646,78 @@ watch(() => userStore.token, (val) => {
       margin-top: 5px;
       font-size: 12px;
       color: #4b5563;
+    }
+    // 支付方式
+    .payment-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #c8e6c9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      .payment-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #006b12;
+        white-space: nowrap;
+      }
+      .payment-list {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .pay-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 22px;
+        min-width: 36px;
+        padding: 0 6px;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1;
+        color: #333;
+        box-sizing: border-box;
+        .pay-svg {
+          width: 26px;
+          height: 16px;
+        }
+      }
+      .pay-visa {
+        color: #1a1f71;
+        font-style: italic;
+        letter-spacing: 0.5px;
+      }
+      .pay-amex {
+        color: #fff;
+        background: #2e77bc;
+        border-color: #2e77bc;
+      }
+      .pay-wu {
+        color: #000;
+        background: #ffdd00;
+        border-color: #ffdd00;
+      }
+      .pay-paypal {
+        color: #003087;
+        font-style: italic;
+      }
+      .pay-mg {
+        color: #e1251b;
+      }
+      .pay-bank {
+        color: #1f3a5f;
+      }
+      .pay-local {
+        color: #fff;
+        background: #008016;
+        border-color: #008016;
+      }
     }
   }
 }
