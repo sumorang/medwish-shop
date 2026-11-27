@@ -823,18 +823,6 @@ const fnQuotation = (item: any) => {
 const scoreActive = ref(0);
 const rateAll = ref(5);
 const scoreArr = ref<scoreTypeObj[]>([]);
-// Tab 切换
-const tabActive = ref('desc');
-const tabsCardRef = ref(null as any);
-const fnScrollToTab = (tab: string) => {
-  if (tab) tabActive.value = tab;
-  tabsCardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-// FAQ 手风琴
-const faqActive = ref(0);
-const fnFaqToggle = (index: number) => {
-  faqActive.value = faqActive.value === index ? -1 : index;
-}
 const getCharacter = (flag) => { //返回一个大写或者小写字母的方法
   var character = "";
   if(flag === "lower"){
@@ -865,6 +853,19 @@ function getRandomNumber(num: any) {
 // 跳转
 const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
+}
+/* 新版本新增 - 开始 */
+// Tab 切换
+const tabActive = ref('desc');
+const tabsCardRef = ref(null as any);
+const fnScrollToTab = (tab: string) => {
+  if (tab) tabActive.value = tab;
+  tabsCardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// FAQ 手风琴
+const faqActive = ref(0);
+const fnFaqToggle = (index: number) => {
+  faqActive.value = faqActive.value === index ? -1 : index;
 }
 // 产品文件弹框：彩页(colorPages)/资料(brochure)/证书(certificate)
 const docsRowRef = ref(null as any);
@@ -926,6 +927,7 @@ const specRows = computed(() => {
   for (let i = 0; i < list.length; i += 2) rows.push(list.slice(i, i + 2));
   return rows;
 });
+/* 新版本新增 - 结束 */
 // FAQ
 const faqList = ref([
   {
