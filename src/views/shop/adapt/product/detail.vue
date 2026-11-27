@@ -60,7 +60,7 @@
               <div class="hero-meta">
                 <span class="stars">★★★★★</span><span>5.0</span>
                 <span class="meta-divider"></span>
-                <span><b class="link-green">Reviews</b></span>
+                <span><b class="link-green link-review" @click="fnScrollToTab('review')">Reviews</b></span>
                 <span class="meta-divider"></span>
                 <span>
                   Model: <b>{{ productDetailObj?.productModel }}</b>
@@ -243,7 +243,7 @@
             </div>
           </div>
 
-          <div class="card tabs-card">
+          <div class="card tabs-card" ref="tabsCardRef">
             <div class="tabs-nav">
               <button class="tab-btn" :class="{ active: tabActive == 'desc' }" @click="tabActive = 'desc'">Description</button>
               <button class="tab-btn" :class="{ active: tabActive == 'spec' }" @click="tabActive = 'spec'">Specifications</button>
@@ -776,6 +776,11 @@ const rateAll = ref(5);
 const scoreArr = ref<scoreTypeObj[]>([]);
 // Tab 切换
 const tabActive = ref('desc');
+const tabsCardRef = ref(null as any);
+const fnScrollToTab = (tab: string) => {
+  if (tab) tabActive.value = tab;
+  tabsCardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 // FAQ 手风琴
 const faqActive = ref(0);
 const fnFaqToggle = (index: number) => {
@@ -1262,6 +1267,12 @@ watch(() => userStore.token, (val) => {
       }
       .link-green {
         color: #008016;
+        &.link-review {
+          cursor: pointer;
+          &:hover {
+            text-decoration: underline;
+          }
+        }
       }
       .meta-divider {
         width: 1px;
