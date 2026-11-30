@@ -13,6 +13,8 @@ import ProductList from '@/views/shop/adapt/product/index.vue';
 import ProductDetail from '@/views/shop/adapt/product/detail.vue';
 import productListObj from "@/api/productList.json";
 const productListData = JSON.parse(JSON.stringify(productListObj));
+import productObj from "@/api/product.json";
+const productData = JSON.parse(JSON.stringify(productObj));
 
 const route = useRoute();
 
@@ -54,8 +56,10 @@ const fnResolve = async () => {
   }
   // 判断是否为详情页面
   const detailRes = await getNavUrlDetail({ model: segments[segments.length - 1] });
-  if(detailRes?.data?.id) {
-    detailObj.value = detailRes?.data || {};
+  // 兼容旧版固定路由：接口未匹配到时，用写死的 产品slug -> 产品id 映射兜底
+  let id = detailRes?.data?.id || productData[segments[segments.length - 1] || ''] || '';
+  if(id) {
+    detailObj.value = { ...(detailRes?.data || {}), id };
     pageType.value = 'detail';
     initedFlag.value = true;
     return;
