@@ -322,7 +322,7 @@
                 </template>
                 <div
                   class="btn-wa"
-                  title="WhatsApp"
+                  title="Chat With Us"
                   @click="() => {
                     trackWhatsAppClick(); // 埋点 - WhatsApp点击
                     fnGoUrl(proxy?.comLinkOutObj[0]?.dictValue);
@@ -341,6 +341,7 @@
                       <circle cx="13" cy="19" r="1.05" />
                     </g>
                   </svg>
+                  {{ appStore?.winW > proxy?.$winW ? '' : ' Chat With Us' }}
                 </div>
               </div>
 
@@ -1625,6 +1626,8 @@ watch(() => userStore.token, (val) => {
     .btn-wa {
       flex: 0 0 56px;
       background: #25d366;
+      font-size: 15px;
+      font-weight: 700;
       color: #fff;
       display: flex;
       align-items: center;
@@ -2106,7 +2109,6 @@ watch(() => userStore.token, (val) => {
       .btn-wa {
         flex: none;
         height: 48px;
-        font-size: 20px;
       }
     }
   }
