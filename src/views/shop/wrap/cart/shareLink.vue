@@ -24,7 +24,7 @@
                         />
                       </div>
                       <div class="info">
-                        <div class="main-title">{{ itemTwo.productName }}</div>
+                        <div class="main-title">{{ itemTwo.productName }} {{ itemTwo?.productModel }}</div>
                         <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
                       </div>
                     </div>

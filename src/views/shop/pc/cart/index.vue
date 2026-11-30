@@ -73,7 +73,7 @@
                             />
                           </div>
                           <div class="info">
-                            <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
+                            <div class="text-uniline-two main-title">{{ itemTwo.productName }} {{ itemTwo?.productModel }}</div>
                             <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
                             <div class="text-uniline price notranslate">
                               {{ proxy?.fnComPrice(itemTwo.priceFee || 0) }}
@@ -215,7 +215,7 @@
                         />
                       </div>
                       <div class="info">
-                        <div class="text-uniline-two main-title">{{ itemTwo.productName }}</div>
+                        <div class="text-uniline-two main-title">{{ itemTwo.productName }} {{ itemTwo?.productModel }}</div>
                         <div class="text-uniline sub-title">{{ itemTwo.productModel }}</div>
                         <!-- 选配 -->
                         <div

@@ -40,7 +40,7 @@
             <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
           </div>
           <div class="text-box">
-            <h3 class="text-uniline">{{ item.productName }}</h3>
+            <h3 class="text-uniline">{{ item.productName }} {{ item?.productModel }}</h3>
             <p class="text-uniline">{{ item.productCode }}</p>
           </div>
         </div>

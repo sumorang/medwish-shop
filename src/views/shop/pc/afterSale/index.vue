@@ -85,7 +85,7 @@
                           <imageCom :src="itemTwo?.pic" :resizeFlag="[ 120 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                         </div>
                         <div class="text-info-box">
-                          <h3 class="text-uniline">{{ itemTwo?.productName || '' }}</h3>
+                          <h3 class="text-uniline">{{ itemTwo?.productName || '' }} {{ itemTwo?.productModel }}</h3>
                           <p>
                             {{ itemTwo?.productModel || '' }} <span>QTY: {{ itemTwo?.count || '' }}</span>
                           </p>

@@ -18,7 +18,7 @@
                 <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 160 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="text-box">
-                <h3 class="text-uniline-two">{{ item.productName }}</h3>
+                <h3 class="text-uniline-two">{{ item.productName }} {{ item?.productModel }}</h3>
                 <!-- 注意409价格 -->
                 <div class="money-cont" v-if="item?.productPrice">
                   <div class="money-text">

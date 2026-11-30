@@ -12,7 +12,7 @@
     <template v-if="productShowFlag == 'true'">
       <div class="detail-item-box detail-img-box">
         <div class="title-box" v-if="!(productDetailObj?.isForeignBrand == 1)">
-          {{ productDetailObj?.productName }}
+          {{ productDetailObj?.productName }} {{ productDetailObj?.productModel }}
           <el-tag
             v-if="productDetailObj?.isPrivate == '1'"
             type="success"

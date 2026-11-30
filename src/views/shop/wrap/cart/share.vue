@@ -22,7 +22,9 @@
                       />
                     </div>
                     <div class="info">
-                      <div class="main-title" style="font-size: 0.3rem;line-height: 1.3;padding-top: 0.2rem;">{{ itemTwo.productName }}</div>
+                      <div class="main-title" style="font-size: 0.3rem;line-height: 1.3;padding-top: 0.2rem;">
+                        {{ itemTwo.productName }} {{ itemTwo?.productModel }}
+                      </div>
                       <div class="text-uniline sub-title" style="font-size: 0.26rem;line-height: 1.3;">{{ itemTwo.productModel }}</div>
                     </div>
                   </div>

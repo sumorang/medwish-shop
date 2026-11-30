@@ -129,7 +129,7 @@
                     <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 110 ]" :srcList="[]" fit="contain" :lazy="true" />
                   </div>
                   <div class="text-box" :class="{ 'hasToken': userStore?.token }">
-                    <h3 class="text-uniline-two">{{ item?.productName }}</h3>
+                    <h3 class="text-uniline-two">{{ item?.productName }} {{ item?.productModel }}</h3>
                     <p class="text-uniline">{{ item?.productModel }}</p>
                   </div>
                   <div class="btn-box" v-if="userStore?.token">

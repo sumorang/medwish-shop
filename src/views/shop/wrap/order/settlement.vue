@@ -116,7 +116,7 @@
                       />
                     </div>
                     <div class="info info-box">
-                      <div class="main-title">{{ element.productName }}</div>
+                      <div class="main-title">{{ element.productName }} {{ element?.productModel }}</div>
                       <div
                         class="text-uniline sub-title"
                         :style="(element?.productSelectionVoList && element?.productSelectionVoList.length > 0) ? 'margin-top: 0' : ''"

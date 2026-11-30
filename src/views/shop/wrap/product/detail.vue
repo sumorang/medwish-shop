@@ -4,7 +4,7 @@
       <div style="padding: 0 0.42rem;">
         <SwiperImg :bannerList="productDetailObj?.productMediumInfoList"></SwiperImg>
         <div class="article-desc">
-          {{ productDetailObj?.productName }}
+          {{ productDetailObj?.productName }} {{ productDetailObj?.productModel }}
           <el-tag v-if="productDetailObj?.isPrivate == '1'" type="success" effect="dark" size="small" round style="margin-left: 3px;">
             private
           </el-tag>

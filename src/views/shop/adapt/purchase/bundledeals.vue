@@ -23,7 +23,7 @@
             </div>
             <div class="b-body">
               <h3 class="text-uniline">{{ item?.productModel || '' }}</h3>
-              <p class="text-uniline-two b-scene">{{ item?.productName || '' }}</p>
+              <p class="text-uniline-two b-scene">{{ item?.productName || '' }} {{ item?.productModel }}</p>
               <div class="b-items" v-for="(itemTwo, indexTwo) in item?.tcDec?.split('&')" :key="indexTwo">
                 <div class="text-uniline b-item" v-if="parseFloat(itemTwo + '') < 4"><span class="sq">×1</span>{{ item || '' }}</div>
               </div>

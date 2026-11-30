@@ -24,7 +24,7 @@
             </div>
             <div class="right-box">
               <h3 class="text-uniline">
-                {{ item?.productName || '' }}
+                {{ item?.productName || '' }} {{ item?.productModel }}
                 <span class="icon-box-right" @click.stop="item.unfoldFlag = !item.unfoldFlag;">
                   <el-icon v-show="item?.unfoldFlag"><ArrowDown /></el-icon>
                   <el-icon v-show="!item?.unfoldFlag"><ArrowRight /></el-icon>
@@ -71,7 +71,7 @@
                     <imageCom :src="itemTwo?.mainImgUrl" :resizeFlag="[ 200 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                   </div>
                   <div class="text-box">
-                    <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
+                    <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }} {{ itemTwo?.productModel }}</h4>
                     <p>{{ itemTwo?.productModel || '' }}</p>
                   </div>
                 </div>
@@ -115,7 +115,7 @@
                         <imageCom :src="itemTwo?.mainImgUrl" :resizeFlag="[ 200 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                       </div>
                       <div class="text-box">
-                        <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
+                        <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }} {{ itemTwo?.productModel }}</h4>
                         <p>{{ itemTwo?.productModel || '' }}</p>
                       </div>
                     </div>

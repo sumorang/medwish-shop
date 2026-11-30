@@ -25,7 +25,7 @@
                   </template>
                 </div>
                 <div class="right-box">
-                  <h3 class="text-uniline">{{ item?.productName || '' }}</h3>
+                  <h3 class="text-uniline">{{ item?.productName || '' }} {{ item?.productModel }}</h3>
                   <p>
                     <template v-if="item?.resultList && item?.resultList?.length > 0">
                       <span v-if="(checkRecordObj[item?.sequenceNo] && checkRecordObj[item?.sequenceNo]?.length > 0)" style="color: #16a34a;">
@@ -76,7 +76,9 @@
                       <el-col :span="5">
                         <div class="bg-blue-50/40 border border-blue-100 title-bottom-box" style="border-radius: 8px;">
                           <div class="text-[10px] text-gray-500 mb-0.5">Product Name</div>
-                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">{{ item?.productName || '-' }}</div>
+                          <div class="text-[14px] font-medium text-gray-800 line-clamp-1">
+                            {{ item?.productName || '-' }} {{ item?.productModel }}
+                          </div>
                         </div>
                       </el-col>
                       <el-col :span="5">
@@ -132,7 +134,7 @@
                             />
                           </div>
                           <div class="text-box">
-                            <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
+                            <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }} {{ item?.productModel }}</h4>
                             <p>{{ itemTwo?.productModel || '' }}</p>
                           </div>
                         </div>
@@ -189,7 +191,7 @@
                                 />
                               </div>
                               <div class="text-box">
-                                <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }}</h4>
+                                <h4 class="text-uniline-two">{{ itemTwo?.productName || '' }} {{ item?.productModel }}</h4>
                                 <p>{{ itemTwo?.productModel || '' }}</p>
                               </div>
                             </div>

@@ -189,7 +189,7 @@
                 <imageCom :src="item?.pic" :resizeFlag="[ 170 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
               </div>
               <div class="info info-box">
-                <div class="main-title">{{ item?.productName }}</div>
+                <div class="main-title">{{ item?.productName }} {{ item?.productModel }}</div>
                 <div class="text-uniline sub-title">
                   {{ item?.productModel }}
                   <span class="split"></span>

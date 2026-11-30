@@ -103,7 +103,7 @@
                 </div>
                 <span class="flash-badge">FLASH</span>
               </div>
-              <h3 class="text-uniline-two name">{{ item?.productName || '' }}</h3>
+              <h3 class="text-uniline-two name">{{ item?.productName || '' }} {{ item?.productModel }}</h3>
               <span class="ship-note2">📦 Ships with your order</span>
               <div class="text-uniline price-line">
                 <span class="text-uniline now">
@@ -177,7 +177,7 @@
               </div>
             </div>
             <div class="body">
-              <h3 class="text-uniline-two name">{{ item?.productName || '' }}</h3>
+              <h3 class="text-uniline-two name">{{ item?.productName || '' }} {{ item?.productModel }}</h3>
               <div class="meta">★★★★★ 5.0 · {{ item?.productModel || '' }}</div>
               <div class="text-uniline price-row">
                 <span class="text-uniline price-now">
@@ -276,7 +276,7 @@
             </div>
           </div>
           <div class="body">
-            <h3 class="text-uniline-two name">{{ item?.productName || '' }}</h3>
+            <h3 class="text-uniline-two name">{{ item?.productName || '' }} {{ item?.productModel }}</h3>
             <div class="meta">★★★★★ 5.0 · {{ item?.productModel || '' }}</div>
             <div class="text-uniline price-row">
               <span class="text-uniline price-now">

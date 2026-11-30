@@ -4,7 +4,7 @@
       <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 280 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
     </div>
     <div class="rec-body">
-      <div class="rec-title text-uniline-two">{{ item?.productName }}{{ item?.productModel }}</div>
+      <div class="rec-title text-uniline-two">{{ item?.productName }} {{ item?.productModel }}</div>
       <div class="rec-price text-uniline notranslate">
         {{ proxy?.fnComPrice(item.activityPrice || item.productPrice || 0) }}
       </div>

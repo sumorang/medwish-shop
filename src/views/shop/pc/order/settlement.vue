@@ -53,7 +53,7 @@
                     />
                   </div>
                   <div class="info info-box">
-                    <div class="text-uniline-two main-title">{{ element.productName }}</div>
+                    <div class="text-uniline-two main-title">{{ element.productName }} {{ element?.productModel }}</div>
                     <div class="text-uniline sub-title">{{ element?.productModel }}<span class="split"></span> QTY:{{ element.count || '' }}</div>
                     <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                       <span v-for="itemThree in element?.productSelectionVoList || []" :key="itemThree?.id">

@@ -27,7 +27,7 @@
               <div class="bot-img">
                 <imageCom :src="itemTwo?.mainImgUrl" :resizeFlag="[ 80 ]" :srcList="[]" fit="cover" :lazy="true" />
               </div>
-              <div class="text-uniline-two bot-text">{{ itemTwo?.productName }}</div>
+              <div class="text-uniline-two bot-text">{{ itemTwo?.productName }} {{ itemTwo?.productModel }}</div>
             </div>
           </div>
         </div>

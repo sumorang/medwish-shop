@@ -84,7 +84,7 @@
                   <imageCom :src="itemTwo?.pic" :resizeFlag="[ 120 ]" :srcList="[]" fit="contain" :lazy="true" :watermarkFlag="true" />
                 </div>
                 <div class="info">
-                  <div class="text-uniline-two main-title">{{ itemTwo?.productName || '' }}</div>
+                  <div class="text-uniline-two main-title">{{ itemTwo?.productName || '' }} {{ itemTwo?.productModel }}</div>
                   <div class="text-uniline sub-title">{{ itemTwo?.productModel || '' }}</div>
                   <div class="text-uniline selection-detail notranslate" style="margin-top: 5px;">
                     <span v-for="itemThree in itemTwo?.productSelectionVoList || []" :key="itemThree?.id">
