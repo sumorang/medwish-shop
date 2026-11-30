@@ -3,7 +3,13 @@
     <div class="container">
       <div :style="appStore?.winW > proxy?.$winW ? 'margin-bottom: 16px;' : 'padding-top: 16px;'">
         <!-- 面包屑内容 - 都是默认情况 -->
-        <BreadcrumbView v-if="productDetailObj?.productTypes" pageFlag="" :categoryId="productDetailObj?.productTypes"></BreadcrumbView>
+        <BreadcrumbView
+          v-if="productDetailObj?.productTypes"
+          pageType="productDetail"
+          pageFlag=""
+          :categoryId="productDetailObj?.productTypes"
+          :productModel="productDetailObj?.productModel"
+        ></BreadcrumbView>
       </div>
 
       <!-- 正常商品内容 -->
@@ -386,13 +392,15 @@
           </div>
 
           <div class="card tabs-card" ref="tabsCardRef">
-            <div class="tabs-nav">
-              <button class="tab-btn" :class="{ active: tabActive == 'desc' }" @click="tabActive = 'desc'">Description</button>
-              <button class="tab-btn" :class="{ active: tabActive == 'spec' }" @click="tabActive = 'spec'">Specifications</button>
-              <!-- <button class="tab-btn" :class="{ active: tabActive == 'config' }" @click="tabActive = 'config'">Configuration</button> -->
-              <button class="tab-btn" :class="{ active: tabActive == 'faq' }" @click="tabActive = 'faq'">FAQ</button>
-              <button class="tab-btn" :class="{ active: tabActive == 'review' }" @click="tabActive = 'review'">Reviews</button>
-            </div>
+            <el-affix target=".content-box" :offset="appStore?.winW > proxy?.$winW ? 'none' : 42">
+              <div class="tabs-nav">
+                <button class="tab-btn" :class="{ active: tabActive == 'desc' }" @click="tabActive = 'desc'">Description</button>
+                <button class="tab-btn" :class="{ active: tabActive == 'spec' }" @click="tabActive = 'spec'">Specifications</button>
+                <!-- <button class="tab-btn" :class="{ active: tabActive == 'config' }" @click="tabActive = 'config'">Configuration</button> -->
+                <button class="tab-btn" :class="{ active: tabActive == 'faq' }" @click="tabActive = 'faq'">FAQ</button>
+                <button class="tab-btn" :class="{ active: tabActive == 'review' }" @click="tabActive = 'review'">Reviews</button>
+              </div>
+            </el-affix>
             <!-- Description -->
             <div class="tab-pane" :class="{ active: tabActive == 'desc' }" id="tab-desc">
               <div class="act-block">
@@ -1748,6 +1756,7 @@ watch(() => userStore.token, (val) => {
     padding: 0 20px;
     gap: 4px;
     flex-wrap: wrap;
+    background: #fff;
     .tab-btn {
       padding: 14px 18px;
       font-size: 15px;

@@ -63,12 +63,15 @@
             <div class="link-box" @click="router.push('/index')">Home</div>
           </el-breadcrumb-item>
           <el-breadcrumb-item v-for="(item, index) in categoryIdArr || []" :key="index">
-            <div class="link-box link-look" v-if="index == categoryIdArr.length - 1">
+            <div class="link-box link-look" v-if="index == categoryIdArr.length - 1 && pageType != 'productDetail'">
               {{ appStore.navTreeObjId[item]?.label || '' }}
             </div>
             <div class="link-box" v-else @click="fnCategoryClick(appStore.navTreeObjId[item] || { id: item })">
               {{ appStore.navTreeObjId[item]?.label || '' }}
             </div>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item v-if="pageType == 'productDetail'">
+            <div class="link-box link-look">{{ productModel || 'medwish' }}</div>
           </el-breadcrumb-item>
         </el-breadcrumb>
       </div>
@@ -84,8 +87,9 @@ const { fnCategoryClick } = useCategoryClick();
 const route = useRoute();
 const router = useRouter();
 const props = defineProps({
+  pageType: null, // 页面类型 - 默认产品列表 - productDetail - 产品详情
   /*
-   * pageFlag: 页面标识，用于区分不同页面类型
+   * pageFlag: 页面标识，用于区分不同页面类型 - 产品列表页需用
    * 1. 分类 - 默认 - 不固定 - 层级
    * 2. 所有产品(allproduct) - 无面包屑
    * 3. 首页(index) - 不固定(路由带值breadcrumbStr)
@@ -95,6 +99,7 @@ const props = defineProps({
    */
   pageFlag: null,
   categoryId: null,
+  productModel: null, // 产品型号 - pageType为productDetail时需传
 });
 
 // 获取关联的分类 - 多个
