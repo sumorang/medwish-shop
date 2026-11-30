@@ -307,7 +307,18 @@
                   </template>
                 </template>
                 <template v-else>
-                  <button @click="dialogStore.fnDialogLogin" class="btn btn-cart">Sign In</button>
+                  <button
+                    @click="() => {
+                      if(appStore?.winW > proxy?.$winW) {
+                        dialogStore.fnDialogLogin();
+                      } else {
+                        router.push('/login')
+                      }
+                    }"
+                    class="btn btn-cart"
+                  >
+                    Sign In
+                  </button>
                 </template>
                 <div
                   class="btn-wa"
