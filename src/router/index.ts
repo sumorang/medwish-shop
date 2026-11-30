@@ -537,76 +537,11 @@ export const constantRoutes: RouteOption[] = [
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Invite For Rewards', layoutBg: 'layout-grey' }
           },
           // 文章
+          // 文章（/blog 及 /blog/:category 动态路由，分类与 id 映射见 news 页面 navLeftObj）
           {
-            path: '/blog',
+            path: '/blog/:category(buying-guide|hospital-projects|blog-news|blog-news-article|blog-news-video|medwish-curated-selection)?',
             component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-alias-blog',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
-          {
-            path: '/blog/buying-guide',
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-alias-blog-buying-guide',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
-          {
-            path: '/blog/hospital-projects',
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-alias-blog-hospital-projects',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
-          {
-            path: '/blog/blog-news',
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-alias-blog-blog-news',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
-          {
-            path: '/blog/blog-news-article',
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-alias-blog-blog-news-article',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
-          {
-            path: '/blog/blog-news-video',
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-alias-blog-blog-news-video',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
-          {
-            path: '/blog/medwish-curated-selection',
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-medwish-curated-selection',
+            name: 'news-blog',
             meta: {
               title: 'Medwish.com',
               icon: 'dashboard',
