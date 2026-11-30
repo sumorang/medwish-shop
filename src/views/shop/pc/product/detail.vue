@@ -634,7 +634,6 @@ import { useMeta } from 'vue-meta';
 import { trackProductUploadClick, trackCartAddClick } from '@/utils/track';
 import { fnGetEvaluateList } from '@/api/dict';
 import { removeEmptyValues } from '@/utils/index';
-import productObj from "@/api/product.json";
 import { scoreTypeObj } from '@/api/types';
 import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId } from '@/api/shop/common';
 import BreadcrumbView from "./common/breadcrumb.vue";
@@ -648,7 +647,6 @@ const userStore = useUserStore();
 const dialogStore = useDialogStore();
 const route = useRoute();
 const router = useRouter();
-const productData = JSON.parse(JSON.stringify(productObj));
 const evaluateList = ref(fnGetEvaluateList() as any);
 const props = defineProps({
   detailObj: {
@@ -661,13 +659,7 @@ const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
 // 备用路由
 const routeQueryId = computed(() => {
-  // 老数据
-  let routeStr = route?.path?.split('/') as any;
-  routeStr = removeEmptyValues(routeStr);
-  routeStr = routeStr.pop();
-  let id = productData[routeStr] || '';
-  //
-  return route?.query?.id || props?.detailObj?.id || id + '' || '';
+  return route?.query?.id || props?.detailObj?.id || '';
 })
 // 详情
 const batchPriceShow = ref(true);
