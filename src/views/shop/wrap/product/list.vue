@@ -80,7 +80,6 @@ import { trackCartAddClick } from '@/utils/track';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
-import productListObj from "@/api/productList.json";
 import { useCategoryClick } from '@/composables/useProductPageturns';
 import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
 export default {
@@ -109,7 +108,6 @@ export default {
         pageSize: 20, // 以图搜图没有分页 - 后端说最高20条
       },
       total: 0,
-      productListData: JSON.parse(JSON.stringify(productListObj)),
     };
   },
   setup() {
@@ -131,7 +129,7 @@ export default {
   },
   computed: {
     routeQueryId() {
-      let routeItem = this.appStore.navTreeObjId[this?.listObj?.typeId || (this.productListData[this.$route?.path || '']) || ''] || {};
+      let routeItem = this.appStore.navTreeObjId[this?.listObj?.typeId || ''] || {};
       //
       let ids = '';
       if(routeItem?.id) ids = this.fnArrDispose(routeItem?.children, routeItem?.id);

@@ -199,8 +199,6 @@ import useUserStore from '@/store/modules/user';
 const userStore = useUserStore();
 import useDialogStore from '@/store/modules/dialog';
 const dialogStore = useDialogStore();
-import productListObj from "@/api/productList.json";
-const productListData = JSON.parse(JSON.stringify(productListObj));
 import { useCategoryClick } from '@/composables/useProductPageturns';
 const { fnArrDispose, fnCategoryClick } = useCategoryClick();
 import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
@@ -231,7 +229,7 @@ const idCategory = computed(() => {
 // 备用路由
 const navItemObj = ref({} as any);
 const routeQueryId = computed(() => {
-  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || productListData[route?.path || ''] || ''] || {};
+  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
   //
   let ids = '';
   if(routeItem?.id) ids = fnArrDispose(routeItem?.children, routeItem?.id);
@@ -253,7 +251,7 @@ const routeQueryId = computed(() => {
   return route?.query?.id || ids + '' || specialId || '' as any;
 });
 const routeQueryTitleName = computed(() => {
-  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || productListData[route?.path || ''] || ''] || {};
+  let routeItem = appStore.navTreeObjId[props?.listObj?.typeId || ''] || {};
   //
   let specialStr = '';
   if(route?.path === '/fda-product') {
