@@ -11,6 +11,8 @@ import { getNavUrl, getNavUrlDetail } from '@/api/shop/common';
 import { removeEmptyValues, fnGetSlug } from '@/utils/index';
 import ProductList from '@/views/shop/adapt/product/index.vue';
 import ProductDetail from '@/views/shop/adapt/product/detail.vue';
+import productListObj from "@/api/productList.json";
+const productListData = JSON.parse(JSON.stringify(productListObj));
 
 const route = useRoute();
 
@@ -41,8 +43,10 @@ const fnResolve = async () => {
   }
   // 判断是否为列表页面
   const listRes = await getNavUrl({ langCode: segments[segments.length - 1] });
-  if(listRes?.data?.typeId) {
-    listObj.value = listRes?.data || {};
+  // 兼容旧版固定路由：接口未匹配到时，用写死的 路由path -> 分类id 映射兜底
+  let typeId = listRes?.data?.typeId || productListData[route?.path || ''] || '';
+  if(typeId) {
+    listObj.value = { ...(listRes?.data || {}), typeId };
     proxy.mittBus.emit('fnNavOneAct', listObj.value); // 传值给导航高亮
     pageType.value = 'list';
     initedFlag.value = true;
