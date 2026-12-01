@@ -52,8 +52,9 @@ const whiteList = [
   '/purchase-discount'
 ];
 const whiteListName = [
-  'news',
-  'newsDetail',
+  'news-pageResolver',
+  'news-blog',
+  'news-blog-detail',
   'hospitalProjectsRegister',
   'product-pageResolver',
   'product',

@@ -537,21 +537,8 @@ export const constantRoutes: RouteOption[] = [
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Invite For Rewards', layoutBg: 'layout-grey' }
           },
           /* 文章 */
-          // 动态路由 - 文章列表页、产品详情页
           {
-            path: '/blog/:pathMatch(.*)*',
-            component: () => import('@/views/pageBlogResolver.vue'),
-            name: 'news-pageResolver',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
-          // 文章（/blog 及 /blog/:category 动态路由，分类与 id 映射见 news 页面 navLeftObj）
-          {
-            path: '/blog/:category(buying-guide|hospital-projects|blog-news|blog-news-article|blog-news-video|medwish-curated-selection)?',
+            path: '/blog',
             component: () => import('@/views/shop/adapt/news/index.vue'),
             name: 'news-blog',
             meta: {
@@ -559,59 +546,19 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard',
               crumbsTit: 'Classification',
               headWrapNavBarStr: 'news'
-            }
-          },
-          {
-            path: '/news',
-            redirect: (to) => {
-              const newsCategoryMap: Record<string, string> = {
-                '1': 'buying-guide',
-                '2': 'hospital-projects',
-                '4': 'blog-news',
-                '41': 'blog-news-article',
-                '42': 'blog-news-video',
-                '5': 'medwish-curated-selection'
-              };
-              const category = newsCategoryMap[to?.query?.id as string];
-              return { path: category ? `/blog/${category}` : '/blog', query: {} };
             },
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
+            alias: ['/news']
           },
           {
             path: '/blog-detail',
-            alias: ['/blog/:path(.*)', '/blog/buying-guide/:path(.*)', '/blog/hospital-projects/:path(.*)', '/blog/blog-news/:path(.*)'],
             component: () => import('@/views/shop/adapt/news/detail.vue'),
-            name: 'newsDetail-alias',
+            name: 'news-blog-detail',
             meta: {
               title: 'Medwish.com',
               icon: 'dashboard',
               headWrapNavBarStr: 'news information'
-            }
-          },
-          {
-            path: '/news-detail',
-            redirect: (to) => {
-              // 如果json数据里面有则重定向，没有就不
-              if (blogToObj && blogToObj[to?.query?.id]) {
-                return { path: blogToObj[to?.query?.id], query: {} };
-              } else {
-                return { path: '/blog-detail', query: { ...to?.query } };
-              }
             },
-            component: () => import('@/views/shop/adapt/news/detail.vue'),
-            name: 'newsDetail',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              headWrapNavBarStr: 'news information'
-            }
+            alias: ['/news-detail']
           },
           {
             path: '/hospital-projects-register',
@@ -633,6 +580,18 @@ export const constantRoutes: RouteOption[] = [
               title: 'Hospital Project Specialist | Medwish.com',
               icon: 'dashboard',
               headWrapNavBarStr: 'Hospital Projects Register'
+            }
+          },
+          // 动态路由 - 文章列表页、产品详情页
+          {
+            path: '/blog/:pathMatch(.*)*',
+            component: () => import('@/views/pageBlogResolver.vue'),
+            name: 'news-pageResolver',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              crumbsTit: 'Classification',
+              headWrapNavBarStr: 'news'
             }
           },
           {
