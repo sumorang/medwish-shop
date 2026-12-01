@@ -44,7 +44,6 @@
 </template>
 
 <script setup lang="ts">
-import { removeEmptyValues } from '@/utils/index';
 import { getCategorynewsList } from '@/api/shop/common';
 import { useMeta } from 'vue-meta';
 import NewsList from './list.vue';
@@ -56,6 +55,12 @@ import { useNewsListClick } from "@/composables/useNewPageturns";
 const { fnNewsListClick } = useNewsListClick();
 const route = useRoute();
 const router = useRouter();
+const props = defineProps({
+  listObj: {
+    type: Object,
+    default: () => {}
+  },
+})
 //
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
@@ -68,29 +73,15 @@ const fnGetCategorynewsList = () => {
 }
 // fnGetCategorynewsList();
 // 备用路由
-const navLeftObj = ref({
-  'buying-guide': 1,
-  'hospital-projects': 2,
-  'blog-news': 4,
-  'blog-news-article': 41,
-  'blog-news-video': 42,
-  'medwish-curated-selection': 5
-} as any);
 const routeQueryId = computed(() => {
-  let routeStrArr = route?.path?.split('/') as any;
-  routeStrArr = removeEmptyValues(routeStrArr);
-  let routeStr = routeStrArr.pop();
-  if(routeStr && routeStr.indexOf('page') !== -1) {
-    routeStr = routeStrArr.pop();
-  }
-  let id = navLeftObj.value[routeStr] || '';
-  id = route?.query?.id || id + '' || '';
-  //
+  let id = route?.query?.id || props?.listObj?.id || '';
+  // 导航图更新
   let navItemObj = categorynewsList.value?.find(item => item?.id == id) || {};
   let imgSrc = route?.query?.imgSrc || navItemObj?.remark || '';
   appStore.changeNavImgObj({
     imgSrc: imgSrc
   });
+  //
   return id;
 });
 // 跳转
