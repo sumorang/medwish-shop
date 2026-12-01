@@ -1,5 +1,5 @@
 /*
- * 文章列表页面跳转 - /blog-detail或者newsPageResolver
+ * 文章列表页面跳转 - /blog或者newsPageResolver
  */
 
 import { removeEmptyValues, fnGetSlug } from '@/utils/index';
@@ -15,7 +15,7 @@ export function useNewsListClick() {
     // 跳转
     if (url) router.push({ path: '/blog/' + url });
   };
-  // 按 id 拼接路径跳转 - 第一个为主id - name:news
+  // 按 id 拼接路径跳转 - 第一个为主id - name:newsBlog
   const fnIdUrl = (item: any) => {
     if (item?.id == 3) {
       router.push('/blog/hospital-projects-register');
