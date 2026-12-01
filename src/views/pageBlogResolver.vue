@@ -7,14 +7,12 @@
 </template>
 
 <script setup lang="ts">
-import { getCategorynewsList, getNavUrlDetail } from '@/api/shop/common';
+import { getCategorynewsList } from '@/api/shop/common';
 import { removeEmptyValues, fnGetSlug } from '@/utils/index';
 import NewsList from '@/views/shop/adapt/news/index.vue';
 import NewsDetail from '@/views/shop/adapt/news/detail.vue';
-import productListObj from "@/api/productList.json";
-const productListData = JSON.parse(JSON.stringify(productListObj));
-import productObj from "@/api/product.json";
-const productData = JSON.parse(JSON.stringify(productObj));
+import blogObj from "@/api/blog.json";
+const blogData = JSON.parse(JSON.stringify(blogObj));
 
 const route = useRoute();
 
@@ -43,24 +41,32 @@ const fnResolve = async () => {
     initedFlag.value = true;
     return;
   }
-  // 判断是否为列表页面
+  /* 判断是否为列表页面 */
   const listRes = await getCategorynewsList();
-
-  // 兼容旧版固定路由：接口未匹配到时，用写死的 路由path -> 分类id 映射兜底
-  let typeId = listRes?.data?.typeId || productListData[route?.path || ''] || '';
-  if(typeId) {
-    listObj.value = { ...(listRes?.data || {}), typeId };
-    proxy.mittBus.emit('fnNavOneAct', listObj.value); // 传值给导航高亮
+  // 根据 url 最后一段匹配分类（含二级 children）：若等于某一级的 langCode，则取该级数据
+  let matchedCategory: any = null;
+  for (const item of listRes?.data || []) {
+    if (item?.langCode === segments[segments.length - 1]) {
+      matchedCategory = item;
+      break;
+    }
+    const child = (item?.children || []).find((c: any) => c?.langCode === segments[segments.length - 1]);
+    if (child) {
+      matchedCategory = child;
+      break;
+    }
+  }
+  if(matchedCategory?.id) {
+    listObj.value = { ...(matchedCategory || {}) };
     pageType.value = 'list';
     initedFlag.value = true;
     return;
   }
-  // 判断是否为详情页面
-  const detailRes = await getNavUrlDetail({ model: segments[segments.length - 1] });
+  /* 判断是否为详情页面 */
   // 兼容旧版固定路由：接口未匹配到时，用写死的 文章slug -> 文章id 映射兜底
-  let id = detailRes?.data?.id || productData[segments[segments.length - 1] || ''] || '';
+  let id = blogData[segments[segments.length - 1] || ''] || '';
   if(id) {
-    detailObj.value = { ...(detailRes?.data || {}), id };
+    detailObj.value = { id };
     pageType.value = 'detail';
     initedFlag.value = true;
     return;

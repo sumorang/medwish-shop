@@ -43,7 +43,7 @@ const fnResolve = async () => {
     initedFlag.value = true;
     return;
   }
-  // 判断是否为列表页面
+  /* 判断是否为列表页面 */
   const listRes = await getNavUrl({ langCode: segments[segments.length - 1] });
   // 兼容旧版固定路由：接口未匹配到时，用写死的 路由path -> 分类id 映射兜底
   let typeId = listRes?.data?.typeId || productListData[route?.path || ''] || '';
@@ -54,7 +54,7 @@ const fnResolve = async () => {
     initedFlag.value = true;
     return;
   }
-  // 判断是否为详情页面
+  /* 判断是否为详情页面 */
   const detailRes = await getNavUrlDetail({ model: segments[segments.length - 1] });
   // 兼容旧版固定路由：接口未匹配到时，用写死的 产品slug -> 产品id 映射兜底
   let id = detailRes?.data?.id || productData[segments[segments.length - 1] || ''] || '';
