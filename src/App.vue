@@ -90,6 +90,7 @@ import useSettingsStore from '@/store/modules/settings';
 import { handleThemeStyle } from '@/utils/theme';
 import { getCurrentInstance } from 'vue';
 import { trackSource } from '@/utils/track';
+import { pcNoList } from '@/permission';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
 import useDialogStore from '@/store/modules/dialog';
@@ -114,7 +115,6 @@ const fnGoUrl = (url) => {
   if (url) window.open(url, '_blank')
 }
 
-const pcNoList = ['/search', '/Search', '/login', '/forgot', '/my-info', '/confirm', '/settings', '/after-sale-detail', '/product-solution', '/withdraw-list', '/share'];
 const fnWinWChange = () => {
   dialogStore?.closeDialog();
   dialogComStore?.closeDialog();
