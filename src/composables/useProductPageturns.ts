@@ -1,6 +1,6 @@
 /*
- * 产品列表页面跳转 - /product或者product-pageResolver
- * 1. 分类点击(默认) - url/id - url跳转的是product-pageResolver这个页面
+ * 产品列表页面跳转 - /product或者productPageResolver
+ * 1. 分类点击(默认) - url/id - url跳转的是productPageResolver这个页面
  * 2. 所有产品(allproduct) - 展示所有产品
  * 3. 首页(index)
  * 4. 搜索触达(search)
@@ -16,7 +16,7 @@ export function useCategoryClick() {
   const router = useRouter();
   const appStore = useAppStore();
 
-  // 按 langCode 拼接路径跳转 - name:product-pageResolver
+  // 按 langCode 拼接路径跳转 - name:productPageResolver
   const fnLangCodeUrl = (item: any) => {
     let strArr = [] as any; // url拼接数组 - 分类
     if (item?.id) {

@@ -1,6 +1,6 @@
 /*
- * 产品详情页面跳转 - /product-detail或者product-pageResolver
- * 1. 产品点击(默认) - url/id - url跳转的是product-pageResolver这个页面
+ * 产品详情页面跳转 - /product-detail或者productPageResolver
+ * 1. 产品点击(默认) - url/id - url跳转的是productPageResolver这个页面
  * 2. 积分兑换产品(pointexchangeFlag)
  * 3. 新窗口打开产品详情(blank)
  */
@@ -11,7 +11,7 @@ import useAppStore from '@/store/modules/app';
 export function useProductDetailClick() {
   const router = useRouter();
 
-  // 按 langCode 拼接路径跳转 - name:product-pageResolver
+  // 按 langCode 拼接路径跳转 - name:productPageResolver
   const fnLangCodeUrl = (item: any, blank: any = false, pointexchangeFlag: any = '') => {
     let strArr = [] as any; // url拼接数组 - 分类
     if (item?.productTypes) {

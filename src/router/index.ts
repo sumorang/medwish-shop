@@ -591,7 +591,7 @@ export const constantRoutes: RouteOption[] = [
           {
             path: '/blog',
             component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-blog',
+            name: 'newsBlog',
             meta: {
               title: 'Medwish.com',
               icon: 'dashboard',
@@ -603,7 +603,7 @@ export const constantRoutes: RouteOption[] = [
           {
             path: '/blog-detail',
             component: () => import('@/views/shop/adapt/news/detail.vue'),
-            name: 'news-blog-detail',
+            name: 'newsBlogDetail',
             meta: {
               title: 'Medwish.com',
               icon: 'dashboard',
@@ -637,7 +637,7 @@ export const constantRoutes: RouteOption[] = [
           {
             path: '/blog/:pathMatch(.*)*',
             component: () => import('@/views/pageBlogResolver.vue'),
-            name: 'news-pageResolver',
+            name: 'newsPageResolver',
             meta: {
               title: 'Medwish.com',
               icon: 'dashboard',
@@ -721,7 +721,7 @@ export const constantRoutes: RouteOption[] = [
           {
             path: '/:pathMatch(.*)*',
             component: () => import('@/views/pageResolver.vue'),
-            name: 'product-pageResolver',
+            name: 'productPageResolver',
             hidden: true,
             meta: {
               title: 'Medwish.com',

@@ -636,12 +636,10 @@ import { Toast } from "vant";
 import { useMeta } from 'vue-meta';
 import { trackProductUploadClick, trackCartAddClick, trackWhatsAppClick } from '@/utils/track';
 import { fnGetEvaluateList } from '@/api/dict';
-import { removeEmptyValues } from '@/utils/index';
 import { scoreTypeObj } from '@/api/types';
 import { getSeoProduct, getProductDetail, getCollectProductInfo, changeCollectProduct, changeShoppingCart, getProductPrice, getNavParentId, getProductDetailListNew } from '@/api/shop/common';
 import BreadcrumbView from "@/views/shop/pc/product/common/breadcrumb.vue";
 import SwiperDetail from "@/views/shop/adapt/product/common/swiperDetail.vue";
-import ProductListView from "../../../index/listPc.vue";
 import ProductListingView from "@/views/productCom/listing.vue"
 import { fnGetDeliveryWay } from '@/api/dict';
 const deliveryWayList = ref<Array<any>>([]);

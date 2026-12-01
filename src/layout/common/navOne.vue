@@ -72,7 +72,7 @@ export default {
         }else {
           id = 'all';
         }
-      } else if(this.$route.name === 'product-pageResolver') {
+      } else if(this.$route.name === 'productPageResolver') {
         if(this.listObj?.typeId) {
           id = this.listObj?.typeId + '';
         } else {
