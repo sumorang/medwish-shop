@@ -21,18 +21,18 @@
 <script setup lang="ts">
 import moment from "moment";
 import { useMeta } from 'vue-meta';
-import { removeEmptyValues } from '@/utils/index';
-import blogObj from "@/api/blog.json";
 import { getNewsDetail } from '@/api/shop/common';
 const route = useRoute();
-const blogData = JSON.parse(JSON.stringify(blogObj));
+const props = defineProps({
+  detailObj: {
+    type: Object,
+    default: () => {}
+  },
+})
+
 // 备用路由
 const routeQueryId = computed(() => {
-  let routeStr = route?.path?.split('/') as any;
-  routeStr = removeEmptyValues(routeStr);
-  routeStr = routeStr.pop();
-  let id = blogData[routeStr] || '';
-  return route?.query?.id || id + '' || '';
+  return route?.query?.id || props?.detailObj?.id || '';
 })
 //
 const newsDetail = ref({} as any);
