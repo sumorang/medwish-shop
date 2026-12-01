@@ -88,6 +88,23 @@
               fit="contain"
             />
           </div>
+          <!-- FAQ -->
+          <div class="sort-box" style="margin-top: 8px;display: block;">
+            <div class="faq-collapse-box">
+              <el-collapse style="width: 100%;">
+                <el-collapse-item name="FAQ" title="FAQ">
+                  <div v-for="(item, index) in faqList" :key="index" class="faq-item" :class="{ open: faqActive === Number(index) }">
+                    <div class="faq-q" @click="fnFaqToggle(Number(index))">
+                      <span>{{ item?.name }}</span>
+                    </div>
+                    <div class="faq-a">
+                      {{ item?.text || '' }}
+                    </div>
+                  </div>
+                </el-collapse-item>
+              </el-collapse>
+            </div>
+          </div>
           <!-- 排序 -->
           <template v-if="!(routeQuerySearchVal == 'picSearch' && route?.query?.picSearchVal == 'picSearch')">
             <div class="sort-box" style="margin-top: 20px;">
@@ -563,6 +580,11 @@ const fnInit = () => {
     fnRefresh();
   }
 }
+// FAQ 手风琴
+const faqActive = ref();
+const fnFaqToggle = (index: number) => {
+  faqActive.value = faqActive.value === index ? -1 : index;
+}
 // FAQ
 const faqList = ref([] as any);
 // seo
@@ -880,6 +902,55 @@ watch(() => routeQueryId.value, async (val) => {
 @media (max-width: 1200px) {
   .product-item .img {
     height: 4.9rem;
+  }
+}
+// FAQ（优化点）
+:deep.faq-collapse-box {
+  margin-top: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  .el-collapse {
+    border: 0 !important;
+  }
+  .el-collapse-item__header {
+    box-sizing: border-box;
+    padding-left: 15px;
+    padding-right: 10px;
+  }
+  .el-collapse-item__arrow.is-active {
+    color: var(--theme-green) !important;
+  }
+  .el-collapse-item__content {
+    background-color: #f8fbf8;
+    box-sizing: border-box;
+    padding: 10px 20px 15px;
+  }
+}
+.faq-item {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: #fff;
+  .faq-q {
+    padding: 13px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-a {
+    padding: 0 14px 14px;
+    color: #4b5563;
+    font-size: 13px;
+    display: none;
+  }
+  &.open {
+    border-color: #008016;
+    .faq-a {
+      display: block;
+    }
   }
 }
 </style>

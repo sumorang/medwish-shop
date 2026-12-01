@@ -404,7 +404,7 @@
             <!-- Description -->
             <div class="tab-pane" :class="{ active: tabActive == 'desc' }" id="tab-desc">
               <div class="act-block">
-                <h3>{{ productDetailObj?.productName }}</h3>
+                <!-- <h3>{{ productDetailObj?.productName }}</h3> -->
                 <!-- 描述 -->
                 <div class="article-info">
                   <!-- <div class="main-title">DESCRIPTION</div> -->
