@@ -2,8 +2,7 @@
  * 文章列表页面跳转 - /blog或者newsPageResolver
  */
 
-import { removeEmptyValues, fnGetSlug } from '@/utils/index';
-import useAppStore from '@/store/modules/app';
+import { fnGetSlug } from '@/utils/index';
 
 // 文章列表跳转通用逻辑
 export function useNewsListClick() {
