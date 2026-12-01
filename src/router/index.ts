@@ -552,22 +552,16 @@ export const constantRoutes: RouteOption[] = [
           {
             path: '/news',
             redirect: (to) => {
-              let timestamp = new Date().getTime();
-              if (to?.query?.id == 1) {
-                return { path: '/blog/buying-guide', query: {} };
-              } else if (to?.query?.id == 2) {
-                return { path: '/blog/hospital-projects', query: {} };
-              } else if (to?.query?.id == 4) {
-                return { path: '/blog/blog-news', query: {} };
-              } else if (to?.query?.id == 41) {
-                return { path: '/blog/blog-news-article', query: {} };
-              } else if (to?.query?.id == 42) {
-                return { path: '/blog/blog-news-video', query: {} };
-              } else if (to?.query?.id == 5) {
-                return { path: '/blog/medwish-curated-selection', query: {} };
-              } else {
-                return { path: '/blog', query: {} };
-              }
+              const newsCategoryMap: Record<string, string> = {
+                '1': 'buying-guide',
+                '2': 'hospital-projects',
+                '4': 'blog-news',
+                '41': 'blog-news-article',
+                '42': 'blog-news-video',
+                '5': 'medwish-curated-selection'
+              };
+              const category = newsCategoryMap[to?.query?.id as string];
+              return { path: category ? `/blog/${category}` : '/blog', query: {} };
             },
             component: () => import('@/views/shop/adapt/news/index.vue'),
             name: 'news',
