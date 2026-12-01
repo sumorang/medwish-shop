@@ -1,18 +1,7 @@
 <template>
   <!-- 文章 - pc -->
   <div class="com-list-pc" :class="{ 'news-cont-two': articleType == '1' }" v-if="listArr && listArr.length > 0">
-    <div
-      class="news-item"
-      v-for="(item, index) in listArr"
-      :key="item?.articleId"
-      @click="() => {
-        if(item?.webUrl) {
-          fnGoUrl(item?.webUrl);
-        } else {
-          router.push({ path: '/news-detail', query: { id: item?.articleId } })
-        }
-      }"
-    >
+    <div class="news-item" v-for="(item, index) in listArr" :key="item?.articleId" @click="fnNewsDetailClick(item)">
       <div class="flex-center img" v-if="articleType == '1' && index == 0">
         <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 660 ]" :srcList="[]" fit="cover" :lazy="true" />
       </div>
@@ -31,6 +20,8 @@
 
 <script setup lang="ts">
 import { getNewsList } from '@/api/shop/common';
+import { useNewsDetailClick } from '@/composables/useNewDetailPageturns';
+const { fnNewsDetailClick } = useNewsDetailClick();
 const router = useRouter();
 const props = defineProps({
   articleType: {
@@ -38,10 +29,6 @@ const props = defineProps({
     default: ''
   }
 })
-// 跳转
-const fnGoUrl = (url) => {
-  if (url) window.open(url, '_blank')
-}
 //
 const listArr = ref([] as any);
 const total = ref(0);

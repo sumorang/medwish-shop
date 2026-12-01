@@ -11,18 +11,7 @@
         :offset="10"
         :immediate-check="false"
       >
-        <div
-          class="news-list-item"
-          v-for="item in listArr"
-          :key="item?.articleId"
-          @click="() => {
-            if(item?.webUrl) {
-              fnGoUrl(item?.webUrl);
-            } else {
-              $router.push({ path: '/news-detail', query: { id: item?.articleId } })
-            }
-          }"
-        >
+        <div class="news-list-item" v-for="item in listArr" :key="item?.articleId" @click="fnNewsDetailClick(item)">
           <div class="flex-center img">
             <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 680 ]" :srcList="[]" fit="cover" :lazy="true" />
           </div>
@@ -49,6 +38,7 @@ import moment from "moment";
 import { getNewsList } from '@/api/shop/common';
 import useAppStore from '@/store/modules/app';
 import useUserStore from '@/store/modules/user';
+import { useNewsDetailClick } from '@/composables/useNewDetailPageturns';
 export default {
   props: {
     articleType: {
@@ -73,11 +63,13 @@ export default {
   setup() {
     const appStore = useAppStore();
     const userStore = useUserStore();
+    const { fnNewsDetailClick } = useNewsDetailClick();
     const instance = getCurrentInstance();
     const proxy = instance.proxy;
     return {
       appStore,
       userStore,
+      fnNewsDetailClick,
       proxy,
     };
   },

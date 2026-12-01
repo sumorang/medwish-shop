@@ -54,18 +54,7 @@
         </div>
         <!-- right -->
         <div class="clearfix" v-if="listArr && listArr.length > 0">
-          <div
-            class="news-list-item"
-            v-for="item in listArr"
-            :key="item?.articleId"
-            @click="() => {
-              if(item?.webUrl) {
-                fnGoUrl(item?.webUrl);
-              } else {
-                router.push({ path: '/news-detail', query: { id: item?.articleId } })
-              }
-            }"
-          >
+          <div class="news-list-item" v-for="item in listArr" :key="item?.articleId" @click="fnNewsDetailClick(item)">
             <div class="flex-center img">
               <imageCom :src="item?.mainImgUrl" :resizeFlag="[ 450 ]" :srcList="[]" fit="cover" :lazy="true" />
             </div>
@@ -107,6 +96,8 @@ import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
 import { useNewsListClick } from "@/composables/useNewPageturns";
 const { fnNewsListClick } = useNewsListClick();
+import { useNewsDetailClick } from '@/composables/useNewDetailPageturns';
+const { fnNewsDetailClick } = useNewsDetailClick();
 const route = useRoute();
 const router = useRouter();
 const props = defineProps({

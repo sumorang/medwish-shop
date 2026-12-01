@@ -17,17 +17,7 @@
       :watchSlidesProgress="true"
       :watchSlidesVisibility="true"
     >
-      <swiper-slide
-        v-for="(item, index) in bannerList"
-        :key="item?.articleId"
-        @click="() => {
-          if(item?.webUrl) {
-            fnGoUrl(item?.webUrl);
-          } else {
-            $router.push({ path: '/news-detail', query: { id: item?.articleId } })
-          }
-        }"
-      >
+      <swiper-slide v-for="(item, index) in bannerList" :key="item?.articleId" @click="fnNewsDetailClick(item)">
         <div class="news-item">
           <div class="flex-center img">
             <imageCom
@@ -62,6 +52,7 @@ import 'swiper/css/scrollbar';
 import 'swiper/css/lazy';
 import 'swiper/css/grid';
 // import 'swiper/css/Direction';
+import { useNewsDetailClick } from '@/composables/useNewDetailPageturns';
 
 export default {
   components: {
@@ -76,8 +67,10 @@ export default {
     };
   },
   setup() {
+    const { fnNewsDetailClick } = useNewsDetailClick();
     return {
       newsModules: [Lazy, Navigation, Pagination, Scrollbar, A11y, Grid],
+      fnNewsDetailClick,
     };
   },
   watch: {
