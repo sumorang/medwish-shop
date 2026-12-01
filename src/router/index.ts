@@ -167,7 +167,14 @@ export const constantRoutes: RouteOption[] = [
               bubbleFlag: true
             }
           },
-          // 2026.9 - 采购节活动
+          /* 2025.11 - set meal 套餐 */
+          {
+            path: '/set-meal',
+            component: () => import('@/views/shop/adapt/setmeal/index.vue'),
+            name: 'setmeal',
+            meta: { title: 'Medwish.com', icon: 'dashboard' }
+          },
+          /* 2026.9 - 采购节活动 */
           {
             path: '/purchase',
             component: () => import('@/views/shop/adapt/purchase/index.vue'),
@@ -204,6 +211,7 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard'
             }
           },
+          /* 公共导航配置 */
           {
             path: '/search',
             component: () => import('@/views/shop/wrap/searchView.vue'),
@@ -213,98 +221,29 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard'
             }
           },
-          // 动态路由 - 产品列表页、产品详情页
           {
-            path: '/:pathMatch(.*)*',
-            component: () => import('@/views/pageResolver.vue'),
-            name: 'product-pageResolver',
-            hidden: true,
+            // list匹配
+            path: '/matching',
+            component: () => import('@/views/shop/adapt/matching/index.vue'),
+            name: 'matching',
             meta: {
               title: 'Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: true,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              }
+              icon: 'dashboard'
             }
           },
-          // 产品列表公共页面
+          /* 首页配置 */
           {
-            path: '/product',
-            component: () => import('@/views/shop/adapt/product/index.vue'),
-            name: 'product',
+            // 品牌
+            path: '/brand',
+            component: () => import('@/views/shop/adapt/brand/index.vue'),
+            name: 'brand',
             meta: {
-              title: 'Full Categories Of Hospital Solution | Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: true,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              }
-            }
-          },
-          // FDA/CE 活动页（URL 保持不变，与 /product 同组件）
-          {
-            path: '/fda-product',
-            component: () => import('@/views/shop/adapt/product/index.vue'),
-            name: 'fdaProduct',
-            meta: {
-              title: 'FDA Products | Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: true,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              }
+              title: 'Medwish.com',
+              icon: 'dashboard'
             }
           },
           {
-            path: '/ce-product',
-            component: () => import('@/views/shop/adapt/product/index.vue'),
-            name: 'ceProduct',
-            meta: {
-              title: 'CE Products | Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: true,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              }
-            }
-          },
-          {
-            path: '/product-detail',
-            component: () => import('@/views/shop/adapt/product/detail.vue'),
-            name: 'productDetail',
-            meta: {
-              title: 'Product Detail | Medwish.com',
-              icon: 'dashboard',
-              headWrap: true,
-              headWrapObj: {
-                headWrapPerch: false,
-                backBtnShow: true,
-                navStairShow: true,
-                wathsappBtnShow: false,
-                navBtnShow: false
-              },
-              scrollTop: true, // 回到顶部按钮样式
-              bubbleFlag: true
-            }
-          },
-          {
+            // 解决方案
             path: '/solution',
             alias: ['/hospital-solution', '/hospital-solution/:path(.*)', '/hospital-solution-stg-9', '/hospital-solution-stg-9a'],
             component: () => import('@/views/shop/adapt/solution.vue'),
@@ -339,8 +278,27 @@ export const constantRoutes: RouteOption[] = [
               }
             }
           },
+          /* 个人中心 */
           {
-            // 购物车
+            path: '/my',
+            component: () => import('@/views/shop/adapt/my/index.vue'),
+            name: 'my',
+            meta: { title: 'My Account | Medwish.com', icon: 'dashboard', crumbsTit: 'My Favourite', layoutBg: 'layout-grey' }
+          },
+          {
+            path: '/my-info',
+            component: () => import('@/views/shop/wrap/my/myInfo.vue'),
+            name: 'myInfo',
+            meta: { title: 'My Account | Medwish.com', icon: 'dashboard' }
+          },
+          {
+            path: '/my-info-edit',
+            component: () => import('@/views/shop/adapt/my/edit.vue'),
+            name: 'myInfoEdit',
+            meta: { title: 'My Account | Medwish.com', icon: 'dashboard', crumbsTit: 'Base Information', layoutBg: 'layout-grey' }
+          },
+          /* 购物车 */
+          {
             path: '/cart',
             component: () => import('@/views/shop/adapt/cart/index.vue'),
             name: 'cart',
@@ -351,7 +309,7 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
-            // 购物车分享 - 移动
+            // 购物车分享 - h5
             path: '/share',
             component: () => import('@/views/shop/wrap/cart/share.vue'),
             name: 'sharecart',
@@ -370,47 +328,8 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard'
             }
           },
+          /* 订单 */
           {
-            // list匹配
-            path: '/matching',
-            component: () => import('@/views/shop/adapt/matching/index.vue'),
-            name: 'matching',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard'
-            }
-          },
-          {
-            // brand
-            path: '/brand',
-            component: () => import('@/views/shop/adapt/brand/index.vue'),
-            name: 'brand',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard'
-            }
-          },
-          {
-            // 个人中心
-            path: '/my',
-            component: () => import('@/views/shop/adapt/my/index.vue'),
-            name: 'my',
-            meta: { title: 'My Account | Medwish.com', icon: 'dashboard', crumbsTit: 'My Favourite', layoutBg: 'layout-grey' }
-          },
-          {
-            path: '/my-info',
-            component: () => import('@/views/shop/wrap/my/myInfo.vue'),
-            name: 'myInfo',
-            meta: { title: 'My Account | Medwish.com', icon: 'dashboard' }
-          },
-          {
-            path: '/my-info-edit',
-            component: () => import('@/views/shop/adapt/my/edit.vue'),
-            name: 'myInfoEdit',
-            meta: { title: 'My Account | Medwish.com', icon: 'dashboard', crumbsTit: 'Base Information', layoutBg: 'layout-grey' }
-          },
-          {
-            // 订单
             path: '/order',
             component: () => import('@/views/shop/adapt/order/index.vue'),
             name: 'order',
@@ -454,8 +373,8 @@ export const constantRoutes: RouteOption[] = [
             name: 'addressEdit',
             meta: { title: 'Edit Shipping Address | Medwish.com', icon: 'dashboard', crumbsTit: 'Address Management', layoutBg: 'layout-grey' }
           },
-          // 售后
           {
+            // 售后
             path: '/after-sale',
             component: () => import('@/views/shop/adapt/afterSale/index.vue'),
             name: 'afterSale',
@@ -467,133 +386,78 @@ export const constantRoutes: RouteOption[] = [
             name: 'afterSaleDetail',
             meta: { title: 'Medwish.com', icon: 'dashboard' }
           },
-          // set meal 套餐
+          /* 会员 */
           {
-            path: '/set-meal',
-            component: () => import('@/views/shop/adapt/setmeal/index.vue'),
-            name: 'setmeal',
-            meta: { title: 'Medwish.com', icon: 'dashboard' }
-          },
-          // 优惠券
-          {
+            // 优惠券
             path: '/coupon',
             component: () => import('@/views/shop/adapt/coupon/index.vue'),
             name: 'couponIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'My Coupons', layoutBg: 'layout-grey' }
           },
-          // 会员等级
           {
+            // 会员等级
             path: '/grade',
             component: () => import('@/views/shop/adapt/grade/index.vue'),
             name: 'gradeIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Membership Level', layoutBg: 'layout-grey' }
           },
           {
+            // 每日签到
             path: '/daily-check-in',
             component: () => import('@/views/shop/adapt/dailyCheckIn/index.vue'),
             name: 'dailyCheckInIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Daily Check-in', layoutBg: 'layout-grey' }
           },
           {
+            // 积分提现
             path: '/withdraw-cash',
             component: () => import('@/views/shop/adapt/withdrawCash/index.vue'),
             name: 'withdrawCashIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Points Withdrawal', layoutBg: 'layout-grey' }
           },
           {
+            // 积分提现记录 - h5
             path: '/withdraw-list',
             component: () => import('@/views/shop/wrap/withdrawCash/list.vue'),
             name: 'withdrawListIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard' }
           },
           {
-            path: '/faq-issue',
-            component: () => import('@/views/shop/adapt/faq/index.vue'),
-            name: 'faqissueIndex',
-            meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'FAQ', layoutBg: 'layout-grey' }
-          },
-          {
-            path: '/suggestions',
-            component: () => import('@/views/shop/adapt/suggestions/index.vue'),
-            name: 'suggestionsIndex',
-            meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Feedback & Suggestions', layoutBg: 'layout-grey' }
-          },
-          {
+            // 积分兑换
             path: '/pointexchange',
             component: () => import('@/views/shop/adapt/pointExchange/index.vue'),
             name: 'pointExchangeIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Points Exchange Center', layoutBg: 'layout-grey' }
           },
           {
+            // 积分详情
             path: '/pointsdetails',
             component: () => import('@/views/shop/adapt/pointsDetails/index.vue'),
             name: 'pointsDetailsIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Points Details', layoutBg: 'layout-grey' }
           },
           {
+            // 邀请人员
             path: '/invite-for-rewards',
             component: () => import('@/views/shop/adapt/inviteForRewards/index.vue'),
             name: 'inviteForRewardsIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Invite For Rewards', layoutBg: 'layout-grey' }
           },
-          /* 文章 */
           {
-            path: '/blog',
-            component: () => import('@/views/shop/adapt/news/index.vue'),
-            name: 'news-blog',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            },
-            alias: ['/news']
+            //faq
+            path: '/faq-issue',
+            component: () => import('@/views/shop/adapt/faq/index.vue'),
+            name: 'faqissueIndex',
+            meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'FAQ', layoutBg: 'layout-grey' }
           },
           {
-            path: '/blog-detail',
-            component: () => import('@/views/shop/adapt/news/detail.vue'),
-            name: 'news-blog-detail',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              headWrapNavBarStr: 'news information'
-            },
-            alias: ['/news-detail']
+            // 反馈
+            path: '/suggestions',
+            component: () => import('@/views/shop/adapt/suggestions/index.vue'),
+            name: 'suggestionsIndex',
+            meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Feedback & Suggestions', layoutBg: 'layout-grey' }
           },
-          {
-            path: '/hospital-projects-register',
-            alias: ['/blog/hospital-projects-register'],
-            component: () => import('@/views/shop/static/hospitalProjectsRegister.vue'),
-            name: 'hospitalProjectsRegister',
-            meta: {
-              title: 'Hospital Project Specialist | Medwish.com',
-              icon: 'dashboard',
-              headWrapNavBarStr: 'Hospital Projects Register'
-            }
-          },
-          {
-            path: '/hospital-projects-register-form',
-            alias: ['/blog/hospital-projects-register-form'],
-            component: () => import('@/views/shop/static/hospitalProjectsRegisterForm.vue'),
-            name: 'hospitalProjectsRegisterForm',
-            meta: {
-              title: 'Hospital Project Specialist | Medwish.com',
-              icon: 'dashboard',
-              headWrapNavBarStr: 'Hospital Projects Register'
-            }
-          },
-          // 动态路由 - 文章列表页、产品详情页
-          {
-            path: '/blog/:pathMatch(.*)*',
-            component: () => import('@/views/pageBlogResolver.vue'),
-            name: 'news-pageResolver',
-            meta: {
-              title: 'Medwish.com',
-              icon: 'dashboard',
-              crumbsTit: 'Classification',
-              headWrapNavBarStr: 'news'
-            }
-          },
+          /* 静态页 */
           {
             // 设置 - 静态页面
             path: '/settings',
@@ -707,6 +571,7 @@ export const constantRoutes: RouteOption[] = [
               headWrapNavBarStr: 'Logistics Terms'
             }
           },
+          /* 基础配置 */
           {
             path: '/401',
             component: () => import('@/views/error/noInternet.vue'),
@@ -717,6 +582,155 @@ export const constantRoutes: RouteOption[] = [
               headWrap: true,
               headWrapObj: {
                 headWrapPerch: false,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              }
+            }
+          },
+          /* 文章 */
+          {
+            path: '/blog',
+            component: () => import('@/views/shop/adapt/news/index.vue'),
+            name: 'news-blog',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              crumbsTit: 'Classification',
+              headWrapNavBarStr: 'news'
+            },
+            alias: ['/news']
+          },
+          {
+            path: '/blog-detail',
+            component: () => import('@/views/shop/adapt/news/detail.vue'),
+            name: 'news-blog-detail',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              headWrapNavBarStr: 'news information'
+            },
+            alias: ['/news-detail']
+          },
+          {
+            path: '/hospital-projects-register',
+            alias: ['/blog/hospital-projects-register'],
+            component: () => import('@/views/shop/static/hospitalProjectsRegister.vue'),
+            name: 'hospitalProjectsRegister',
+            meta: {
+              title: 'Hospital Project Specialist | Medwish.com',
+              icon: 'dashboard',
+              headWrapNavBarStr: 'Hospital Projects Register'
+            }
+          },
+          {
+            path: '/hospital-projects-register-form',
+            alias: ['/blog/hospital-projects-register-form'],
+            component: () => import('@/views/shop/static/hospitalProjectsRegisterForm.vue'),
+            name: 'hospitalProjectsRegisterForm',
+            meta: {
+              title: 'Hospital Project Specialist | Medwish.com',
+              icon: 'dashboard',
+              headWrapNavBarStr: 'Hospital Projects Register'
+            }
+          },
+          // 动态路由 - 文章列表页、产品详情页
+          {
+            path: '/blog/:pathMatch(.*)*',
+            component: () => import('@/views/pageBlogResolver.vue'),
+            name: 'news-pageResolver',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              crumbsTit: 'Classification',
+              headWrapNavBarStr: 'news'
+            }
+          },
+          /* 产品 */
+          {
+            path: '/product',
+            component: () => import('@/views/shop/adapt/product/index.vue'),
+            name: 'product',
+            meta: {
+              title: 'Full Categories Of Hospital Solution | Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: true,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              }
+            }
+          },
+          // FDA/CE 活动页（URL 保持不变，与 /product 同组件）
+          {
+            path: '/fda-product',
+            component: () => import('@/views/shop/adapt/product/index.vue'),
+            name: 'fdaProduct',
+            meta: {
+              title: 'FDA Products | Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: true,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              }
+            }
+          },
+          {
+            path: '/ce-product',
+            component: () => import('@/views/shop/adapt/product/index.vue'),
+            name: 'ceProduct',
+            meta: {
+              title: 'CE Products | Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: true,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              }
+            }
+          },
+          {
+            path: '/product-detail',
+            component: () => import('@/views/shop/adapt/product/detail.vue'),
+            name: 'productDetail',
+            meta: {
+              title: 'Product Detail | Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: false,
+                backBtnShow: true,
+                navStairShow: true,
+                wathsappBtnShow: false,
+                navBtnShow: false
+              },
+              scrollTop: true, // 回到顶部按钮样式
+              bubbleFlag: true
+            }
+          },
+          // 动态路由 - 产品列表页、产品详情页
+          {
+            path: '/:pathMatch(.*)*',
+            component: () => import('@/views/pageResolver.vue'),
+            name: 'product-pageResolver',
+            hidden: true,
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              headWrap: true,
+              headWrapObj: {
+                headWrapPerch: true,
                 backBtnShow: true,
                 navStairShow: true,
                 wathsappBtnShow: false,
