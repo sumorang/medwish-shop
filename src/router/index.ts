@@ -536,7 +536,19 @@ export const constantRoutes: RouteOption[] = [
             name: 'inviteForRewardsIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Invite For Rewards', layoutBg: 'layout-grey' }
           },
-          // 文章
+          /* 文章 */
+          // 动态路由 - 文章列表页、产品详情页
+          {
+            path: '/blog/:pathMatch(.*)*',
+            component: () => import('@/views/pageBlogResolver.vue'),
+            name: 'news-pageResolver',
+            meta: {
+              title: 'Medwish.com',
+              icon: 'dashboard',
+              crumbsTit: 'Classification',
+              headWrapNavBarStr: 'news'
+            }
+          },
           // 文章（/blog 及 /blog/:category 动态路由，分类与 id 映射见 news 页面 navLeftObj）
           {
             path: '/blog/:category(buying-guide|hospital-projects|blog-news|blog-news-article|blog-news-video|medwish-curated-selection)?',
@@ -586,12 +598,11 @@ export const constantRoutes: RouteOption[] = [
           {
             path: '/news-detail',
             redirect: (to) => {
-              let timestamp = new Date().getTime();
               // 如果json数据里面有则重定向，没有就不
               if (blogToObj && blogToObj[to?.query?.id]) {
                 return { path: blogToObj[to?.query?.id], query: {} };
               } else {
-                return { path: '/blog-detail', query: { ...to?.query, v: timestamp } };
+                return { path: '/blog-detail', query: { ...to?.query } };
               }
             },
             component: () => import('@/views/shop/adapt/news/detail.vue'),
@@ -615,6 +626,7 @@ export const constantRoutes: RouteOption[] = [
           },
           {
             path: '/hospital-projects-register-form',
+            alias: ['/blog/hospital-projects-register-form'],
             component: () => import('@/views/shop/static/hospitalProjectsRegisterForm.vue'),
             name: 'hospitalProjectsRegisterForm',
             meta: {
