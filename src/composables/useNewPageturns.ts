@@ -1,5 +1,5 @@
 /*
- * 文章列表页面跳转 - /product-detail或者product-pageResolver
+ * 文章列表页面跳转 - /blog-detail或者newsPageResolver
  */
 
 import { removeEmptyValues, fnGetSlug } from '@/utils/index';
@@ -9,7 +9,7 @@ import useAppStore from '@/store/modules/app';
 export function useNewsListClick() {
   const router = useRouter();
 
-  // 按 langCode 拼接路径跳转 - name:news-pageResolver
+  // 按 langCode 拼接路径跳转 - name:newsPageResolver
   const fnLangCodeUrl = (item: any) => {
     let url = fnGetSlug(item?.langCode);
     // 跳转

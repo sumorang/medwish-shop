@@ -110,6 +110,12 @@ import { useNewsListClick } from "@/composables/useNewPageturns";
 const { fnNewsListClick } = useNewsListClick();
 const route = useRoute();
 const router = useRouter();
+const props = defineProps({
+  listObj: {
+    type: Object,
+    default: () => {}
+  },
+})
 //
 const instance = getCurrentInstance() as ComponentInternalInstance;
 const proxy = instance.proxy as any;
