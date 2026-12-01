@@ -1,8 +1,6 @@
 import { createWebHistory, createRouter, RouteOption } from 'vue-router';
 import useAppStore from '@/store/modules/app';
 import { comWinW } from '@/utils/rem';
-import blogToObj from '@/api/blogTo.json';
-const blogToData = JSON.parse(JSON.stringify(blogToObj));
 /* Layout */
 import Layout from '@/layout/index.vue';
 import LayoutAll from '@/layout/indexAll.vue';
@@ -63,7 +61,7 @@ export const constantRoutes: RouteOption[] = [
         component: () => import('@/layout/components/SocialCallback/index.vue')
       },
       {
-        path: '/login',
+        path: '/login', // h5端
         component: () => import('@/views/login.vue'),
         meta: {
           title: 'Login | Medwish.com',
@@ -112,7 +110,7 @@ export const constantRoutes: RouteOption[] = [
       //   alias: ['/profiles-add']
       // },
       {
-        path: '/forgot',
+        path: '/forgot', // h5端
         component: () => import('@/views/forgot.vue'),
         meta: {
           title: 'Change Pass | Medwish.com',
@@ -213,7 +211,7 @@ export const constantRoutes: RouteOption[] = [
           },
           /* 公共导航配置 */
           {
-            path: '/search',
+            path: '/search', // h5端
             component: () => import('@/views/shop/wrap/searchView.vue'),
             name: 'search',
             meta: {
@@ -231,7 +229,7 @@ export const constantRoutes: RouteOption[] = [
               icon: 'dashboard'
             }
           },
-          /* 首页配置 */
+          /* 首页配置 - whiteListName */
           {
             // 品牌
             path: '/brand',
@@ -286,7 +284,7 @@ export const constantRoutes: RouteOption[] = [
             meta: { title: 'My Account | Medwish.com', icon: 'dashboard', crumbsTit: 'My Favourite', layoutBg: 'layout-grey' }
           },
           {
-            path: '/my-info',
+            path: '/my-info', // h5端
             component: () => import('@/views/shop/wrap/my/myInfo.vue'),
             name: 'myInfo',
             meta: { title: 'My Account | Medwish.com', icon: 'dashboard' }
@@ -309,8 +307,8 @@ export const constantRoutes: RouteOption[] = [
             }
           },
           {
-            // 购物车分享 - h5
-            path: '/share',
+            // 购物车分享
+            path: '/share', // h5端
             component: () => import('@/views/shop/wrap/cart/share.vue'),
             name: 'sharecart',
             meta: {
@@ -349,7 +347,7 @@ export const constantRoutes: RouteOption[] = [
             meta: { title: 'Checkout | Medwish.com', icon: 'dashboard' }
           },
           {
-            path: '/confirm',
+            path: '/confirm', // h5端
             component: () => import('@/views/shop/wrap/order/confirm.vue'),
             name: 'confirm',
             meta: { title: 'Order Details | Medwish.com', icon: 'dashboard' }
@@ -381,7 +379,7 @@ export const constantRoutes: RouteOption[] = [
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'After Sales', layoutBg: 'layout-grey' }
           },
           {
-            path: '/after-sale-detail',
+            path: '/after-sale-detail', // h5端
             component: () => import('@/views/shop/wrap/afterSale/detail.vue'),
             name: 'afterSaleDetail',
             meta: { title: 'Medwish.com', icon: 'dashboard' }
@@ -416,8 +414,8 @@ export const constantRoutes: RouteOption[] = [
             meta: { title: 'Medwish.com', icon: 'dashboard', crumbsTit: 'Points Withdrawal', layoutBg: 'layout-grey' }
           },
           {
-            // 积分提现记录 - h5
-            path: '/withdraw-list',
+            // 积分提现记录
+            path: '/withdraw-list', // h5端
             component: () => import('@/views/shop/wrap/withdrawCash/list.vue'),
             name: 'withdrawListIndex',
             meta: { title: 'Medwish.com', icon: 'dashboard' }
@@ -459,8 +457,8 @@ export const constantRoutes: RouteOption[] = [
           },
           /* 静态页 */
           {
-            // 设置 - 静态页面
-            path: '/settings',
+            // 设置
+            path: '/settings', // h5端
             component: () => import('@/views/shop/wrap/setOther/index.vue'),
             name: 'setOther',
             meta: { title: 'Settings | Medwish.com', icon: 'dashboard' }
@@ -589,7 +587,7 @@ export const constantRoutes: RouteOption[] = [
               }
             }
           },
-          /* 文章 */
+          /* 文章 - whiteListName */
           {
             path: '/blog',
             component: () => import('@/views/shop/adapt/news/index.vue'),
@@ -647,7 +645,7 @@ export const constantRoutes: RouteOption[] = [
               headWrapNavBarStr: 'news'
             }
           },
-          /* 产品 */
+          /* 产品 - whiteListName */
           {
             path: '/product',
             component: () => import('@/views/shop/adapt/product/index.vue'),

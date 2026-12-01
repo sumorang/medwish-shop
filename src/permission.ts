@@ -11,25 +11,17 @@ import { comWinW } from '@/utils/rem';
 //首屏加载动画
 NProgress.configure({ showSpinner: false });
 const whiteList = [
+  '/mx',
+  '/social-callback',
   '/login',
   '/login-other',
-  '/profiles-add',
   '/register',
+  '/profiles-add',
   '/forgot',
-  '/social-callback',
   '/index',
   '/search',
-  '/product',
-  '/product-solution',
-  '/product-detail',
-  '/solution',
   '/my',
-  '/news',
-  '/news-detail',
-  '/hospital-projects-register',
-  '/hospital-projects-register-form',
   '/settings',
-  '/financing-services-form',
   '/city-partner',
   '/about-medwish',
   '/contact-us',
@@ -41,39 +33,40 @@ const whiteList = [
   '/terms-and-conditions',
   '/pntellectual-property-policy',
   '/logistics-terms',
-  '/ar',
-  '/tribute-announcement',
   '/401',
   '/404',
+  '/ar',
   '/start',
+  // 活动
   '/purchase',
   '/purchase-freeshipping',
   '/purchase-bundledeals',
   '/purchase-discount'
 ];
 const whiteListName = [
+  'solution',
+  'productSolution',
   'news-pageResolver',
   'news-blog',
   'news-blog-detail',
   'hospitalProjectsRegister',
   'product-pageResolver',
   'product',
-  'productDetail',
-  'solution',
-  'productSolution'
+  'fdaProduct',
+  'ceProduct',
+  'productDetail'
 ];
-const pcNoList = [
-  '/search',
-  '/Search',
+export const pcNoList = [
   '/login',
   '/forgot',
-  '/my-info',
-  '/confirm',
-  '/settings',
-  '/after-sale-detail',
+  '/search',
   '/product-solution',
+  '/my-info',
+  '/share',
+  '/confirm',
+  '/after-sale-detail',
   '/withdraw-list',
-  '/share'
+  '/settings'
 ];
 
 let count = 0; // 记录进入系统跳转次数
