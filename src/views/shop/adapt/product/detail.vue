@@ -369,8 +369,17 @@
                 <div class="delivery-sub" v-if="productDetailObj?.samplePolicy">🛃 {{ productDetailObj?.samplePolicy }}</div>
                 <!-- 支付方式 -->
                 <div class="payment-box">
-                  <span class="payment-label">We Accept</span>
-                  <div class="payment-list">
+                  <span class="payment-label">Buy Now</span>
+                  <div
+                    class="payment-list"
+                    style="cursor: pointer;"
+                    @click="() => {
+                      // 必须登录，必须有价格 - 不能为外部产品也不能为秒杀产品
+                      if(userStore?.token && productDetailObj?.activityPrice && !(productDetailObj?.isForeignBrand == 1 || productDetailObj?.activityVo?.activityAttr == 4)) {
+                        fnSettlement(route?.query?.pointexchangeFlag ? 'pointexchangeFlag' : '');
+                      }
+                    }"
+                  >
                     <span class="pay-badge" title="Mastercard">
                       <svg class="pay-svg" viewBox="0 0 36 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="13" cy="11" r="8" fill="#eb001b" />
