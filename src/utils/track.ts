@@ -69,9 +69,7 @@ export type TrackEventPageCode = keyof typeof TrackEventEnumPage;
 
 type TrackEventPageValue = (typeof TrackEventEnumPage)[TrackEventPageCode];
 
-/*
- * 路由name -> 页面类型映射（name 取自 src/router/index.ts）
- */
+// 路由name -> 页面类型映射
 export const PAGE_NAME_TYPE_MAP: Record<string, TrackEventPageValue> = {
   mx: TrackEventEnumPage.INDEX_PAGE, // 首页跳转
   Index: TrackEventEnumPage.INDEX_PAGE, // 首页
