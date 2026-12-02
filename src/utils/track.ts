@@ -1,6 +1,9 @@
 import { trackEvent, TrackEventData } from '@/api/track';
 import { Search } from 'vant';
 
+/*
+ * 点击事件枚举值
+ */
 export const TrackEventEnum = {
   QUOTATION_CLICK: 'product_quotation', // quotation
   WHATSAPP_CLICK: 'whatsapp', // WhatsApp调取
@@ -15,18 +18,16 @@ export const TrackEventEnum = {
 export type TrackEventCode = keyof typeof TrackEventEnum;
 
 /*
- * /mx
- * /redirect    /redirect/:path(.*)
- * /social-callback
+ * 页面类型枚举值
  */
 export const TrackEventEnumPage = {
-  LOGIN_PAGE: 'login_page', // 登录页 - 含有login的所有页面 - /login、/login-other
+  LOGIN_PAGE: 'login_page', // 登录页 - /login、/login-other
   REGISTER_PAGE: 'register_page', // 注册页 - /register、/profiles-add、/signin
   FORGOT_PAGE: 'forgot_page', // 忘记密码页 - /forgot
   INDEX_PAGE: 'index_page', // 首页 - /mx、/、/index
   SEARCH_PAGE: 'search_page', // 搜索页 - /search、/matching
   BRAND_PAGE: 'brand_page', // 品牌页 - /brand
-  SOLUTION_PAGE: 'solution_page', // 解决方案页 - 含有hospital-solution的所有页面 - /solution、/product-solution、/hospital-solution', '/hospital-solution-stg-9', '/hospital-solution-stg-9a'
+  SOLUTION_PAGE: 'solution_page', // 解决方案页 - /solution、/product-solution、/hospital-solution、/hospital-solution-stg-9、/hospital-solution-stg-9a
   MYINFO_PAGE: 'myinfo_page', // 个人中心 - /my、/my-info、/my-info-edit
   CART_PAGE: 'cart_page', // 购物车页 - /cart、/share、/cartshare
   ORDER_PAGE: 'order_page', // 订单页 - /order、/confirm、/pay
@@ -56,15 +57,96 @@ export const TrackEventEnumPage = {
   PNTELLECTUALPROPERTYPOLICY_PAGE: 'pntellectualpropertypolicy_page', // 知识产权保护政策页 - /pntellectual-property-policy
   LOGISTICSTERMS_PAGE: 'logisticsterms_page', // 物流条款协议页 - /logistics-terms
   AR_PAGE: 'ar_page', // AR页 - /ar
-  BLOG_PAGE: 'blog_page', // 文章页 - 含有blog、blogs、news的所有页面 - /blog、/blogs、/news、/hospital-projects-register、/hospital-projects-register-form
+  BLOG_PAGE: 'blog_page', // 文章页 - 含有/blog/、/blogs/的所有页面 - /blog、/blogs、/news、/hospital-projects-register、/hospital-projects-register-form
   PRODUCTLIST_PAGE: 'product_list_page', // 产品列表页 - /product、/fda-product、/ce-product
   PRODUCTDETAIL_PAGE: 'product_detail_page', // 产品详情页 - /product-detail
   SETMEAL_PAGE: 'setmeal_page', // 202511套餐活动页面 - /set-meal
   PURCHASE_PAGE: 'purchase_page', // 202609采购节活动页面 - /purchase、/purchase-freeshipping、/purchase-bundledeals、/purchase-discount
-  OTHERS_PAGE: 'others_page' // 其他页面 - /redirect(/*)、/social-callback、/401、/404、/start
+  OTHERS_PAGE: 'others_page' // 其他页面 - 含有/redirect/的所有页面 - /redirect(/*)、/social-callback、/401、/404、/start
 } as const;
 
 export type TrackEventPageCode = keyof typeof TrackEventEnumPage;
+
+type TrackEventPageValue = (typeof TrackEventEnumPage)[TrackEventPageCode];
+
+// 根据页面路径匹配页面类型（规则见 TrackEventEnumPage 注释）
+export function getPageType(page?: string, pageName?: string): string {
+  const path = page || '';
+  if (!path) return '';
+  // 首页 - /mx、/、/index
+  if (path === '/' || path === '/mx' || path === '/index' || path === '/registration-promotion' || path === '/returns')
+    return TrackEventEnumPage.INDEX_PAGE;
+  /* 含有特殊值的页面 */
+  // 文章页 - 含有/blog/、/blogs/的所有页面
+  if (path.indexOf('/blog/') !== -1 || path.indexOf('/blog/') !== -1) {
+    return TrackEventEnumPage.BLOG_PAGE;
+  }
+  // 其他页面 - 含有/redirect/的所有页面
+  if (path.indexOf('/redirect/') !== -1) {
+    return TrackEventEnumPage.OTHERS_PAGE;
+  }
+  /* 看name的页面 */
+
+  // 前缀匹配规则
+  const rules: Array<[string[], TrackEventPageValue]> = [
+    [['/login', '/login-other'], TrackEventEnumPage.LOGIN_PAGE],
+    [['/register', '/profiles-add', '/signin'], TrackEventEnumPage.REGISTER_PAGE],
+    [['/forgot'], TrackEventEnumPage.FORGOT_PAGE],
+    [['/search', '/matching'], TrackEventEnumPage.SEARCH_PAGE],
+    [['/brand'], TrackEventEnumPage.BRAND_PAGE],
+    [
+      ['/solution', '/product-solution', '/hospital-solution', '/hospital-solution-stg-9', '/hospital-solution-stg-9a'],
+      TrackEventEnumPage.SOLUTION_PAGE
+    ],
+    [['/my', '/my-info', '/my-info-edit'], TrackEventEnumPage.MYINFO_PAGE],
+    [['/cart', '/share', '/cartshare'], TrackEventEnumPage.CART_PAGE],
+    [['/order', '/confirm', '/pay'], TrackEventEnumPage.ORDER_PAGE],
+    [['/track'], TrackEventEnumPage.TRACK_PAGE],
+    [['/settlement'], TrackEventEnumPage.SETTLEMENT_PAGE],
+    [['/address', '/address-edit'], TrackEventEnumPage.ADDRESS_PAGE],
+    [['/after-sale', '/after-sale-detail'], TrackEventEnumPage.AFTERSALE_PAGE],
+    [['/coupon'], TrackEventEnumPage.COUPON_PAGE],
+    [['/grade', '/daily-check-in', '/pointsdetails'], TrackEventEnumPage.GRADE_PAGE],
+    [['/withdraw-cash', '/withdraw-list'], TrackEventEnumPage.WITHDRAWCASH_PAGE],
+    [['/pointexchange'], TrackEventEnumPage.POINTEXCHANGE_PAGE],
+    [['/invite-for-rewards'], TrackEventEnumPage.INVITEFORREWARDS_PAGE],
+    [['/faq-issue'], TrackEventEnumPage.FAQ_PAGE],
+    [['/suggestions'], TrackEventEnumPage.SUGGESTIONS_PAGE],
+    [['/settings'], TrackEventEnumPage.SETTINGS_PAGE],
+    [['/level-rules'], TrackEventEnumPage.LEVELRULES_PAGE],
+    [['/financing-services', '/financing-services-form', '/financing-application'], TrackEventEnumPage.FINANCINGSERVICES_PAGE],
+    [['/city-partner'], TrackEventEnumPage.CITYPARTNER_PAGE],
+    [['/about-medwish'], TrackEventEnumPage.ABOUTMEDWISH_PAGE],
+    [['/contact-us'], TrackEventEnumPage.CONTACTUS_PAGE],
+    [['/return-and-refund-policy'], TrackEventEnumPage.RETURNANDREFUND_PAGE],
+    [['/privacy-policy'], TrackEventEnumPage.PRIVACYPOLICY_PAGE],
+    [['/transaction-rules'], TrackEventEnumPage.TRANSACTIONRULES_PAGE],
+    [['/certifications'], TrackEventEnumPage.CERTIFICATIONS_PAGE],
+    [['/shipping-policy'], TrackEventEnumPage.SHIPPINGPOLICY_PAGE],
+    [['/terms-and-conditions'], TrackEventEnumPage.TERMSANDCONDITIONS_PAGE],
+    [['/pntellectual-property-policy'], TrackEventEnumPage.PNTELLECTUALPROPERTYPOLICY_PAGE],
+    [['/logistics-terms'], TrackEventEnumPage.LOGISTICSTERMS_PAGE],
+    [['/ar'], TrackEventEnumPage.AR_PAGE],
+    [
+      ['/blog', '/blogs', '/blog-alias', '/news', '/news-alias', '/news-detail', '/hospital-projects-register', '/hospital-projects-register-form'],
+      TrackEventEnumPage.BLOG_PAGE
+    ],
+    [['/product', '/product-alias', '/fda-product', '/ce-product'], TrackEventEnumPage.PRODUCTLIST_PAGE],
+    [['/product-detail', '/product-detail-alias'], TrackEventEnumPage.PRODUCTDETAIL_PAGE],
+    [['/set-meal'], TrackEventEnumPage.SETMEAL_PAGE],
+    [['/purchase', '/purchase-freeshipping', '/purchase-bundledeals', '/purchase-discount'], TrackEventEnumPage.PURCHASE_PAGE],
+    [['/redirect', '/social-callback', '/401', '/404', '/start'], TrackEventEnumPage.OTHERS_PAGE]
+  ];
+  for (const [prefixes, type] of rules) {
+    if (prefixes.some((p) => path.indexOf(p) === 0)) return type;
+  }
+  // 未匹配到的归为其他页面
+  return TrackEventEnumPage.OTHERS_PAGE;
+}
+
+/*
+ * 公共方法
+ */
 
 function genId() {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -116,11 +198,13 @@ export function trackClick(elementId: string, extra: object = {}) {
  * 上报页面来源事件
  */
 export function trackSource(page?: string, utmObj: any = {}, extra: object = {}) {
+  const currentPage = page || getBaseData().page || '';
   const payload: TrackEventData = {
     eventType: 'source',
     ...getBaseData(),
-    page: page || getBaseData().page || '',
-    // 注意pageType
+    page: currentPage,
+    // 页面类型，如 login_page，后端据此翻译成具体页面名称
+    pageType: getPageType(currentPage),
     utmSource: utmObj?.utmSource || '',
     utmMedium: utmObj?.utmMedium || '',
     utmCampaign: utmObj?.utmCampaign || '',

@@ -145,7 +145,7 @@ export const constantRoutes: RouteOption[] = [
         children: [
           {
             path: '/index',
-            alias: ['/registration-promotion', '/registration-promotion/:path(.*)', '/returns'],
+            alias: ['/registration-promotion', '/returns'],
             component: () => import('@/views/index.vue'),
             name: 'Index',
             meta: {
@@ -243,7 +243,7 @@ export const constantRoutes: RouteOption[] = [
           {
             // 解决方案
             path: '/solution',
-            alias: ['/hospital-solution', '/hospital-solution/:path(.*)', '/hospital-solution-stg-9', '/hospital-solution-stg-9a'],
+            alias: ['/hospital-solution', '/hospital-solution-stg-9', '/hospital-solution-stg-9a'],
             component: () => import('@/views/shop/adapt/solution.vue'),
             name: 'solution',
             meta: {
