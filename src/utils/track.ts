@@ -296,12 +296,12 @@ export function trackSource(page?: string, pageName?: string, utmObj: any = {}, 
 /**
  * 上报页面浏览事件
  */
-export function trackPage(page?: string, extra: any = {}) {
+export function trackPage(page?: string, pageName?: string, extra: any = {}) {
   const payload: TrackEventData = {
     eventType: 'page',
     ...getBaseData(),
     page: page || getBaseData().page || '',
-    // 注意pageType
+    pageType: getPageType(page || getBaseData().page || '', pageName),
     extraObj: {
       ...(extra || {}),
       bizType: page?.indexOf('product-detail') !== -1 ? 'productId' : '',
@@ -314,12 +314,12 @@ export function trackPage(page?: string, extra: any = {}) {
 /**
  * 上报离开页面事件
  */
-export function trackLeave(page: string, durationMs: number, extra: any = {}) {
+export function trackLeave(page: string, pageName?: string, durationMs?: number, extra: any = {}) {
   const payload: TrackEventData = {
     eventType: 'leave',
     ...getBaseData(),
     page,
-    // 注意pageType
+    pageType: getPageType(page, pageName),
     durationMs,
     extraObj: {
       ...(extra || {}),

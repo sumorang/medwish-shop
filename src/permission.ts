@@ -89,13 +89,13 @@ router.beforeEach((to: any, from: any, next: any) => {
   // 页面计入存进入时间
   useAppStore()?.setTimeObj(Date.now() || 0, to.path);
   // 页面进入埋点
-  trackPage(from.path, from?.query || {});
+  trackPage(from.path, from?.name ? String(from.name) : '', from?.query || {});
   // 页面停留时长埋点
   if (from?.path && from.path !== '/' && pageEnterTimeMap.has(from.path)) {
     const enterTime = pageEnterTimeMap.get(from.path) || Date.now();
     const durationMs = Date.now() - enterTime;
     if (durationMs > 0) {
-      trackLeave(from.path, durationMs, from?.query || {});
+      trackLeave(from.path, from?.name ? String(from.name) : '', durationMs, from?.query || {});
     }
   }
   //
