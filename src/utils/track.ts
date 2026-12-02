@@ -69,8 +69,91 @@ export type TrackEventPageCode = keyof typeof TrackEventEnumPage;
 
 type TrackEventPageValue = (typeof TrackEventEnumPage)[TrackEventPageCode];
 
+/*
+ * 路由name -> 页面类型映射（name 取自 src/router/index.ts）
+ */
+export const PAGE_NAME_TYPE_MAP: Record<string, TrackEventPageValue> = {
+  mx: TrackEventEnumPage.INDEX_PAGE, // 首页跳转
+  Index: TrackEventEnumPage.INDEX_PAGE, // 首页
+  login: TrackEventEnumPage.LOGIN_PAGE, // 登录页
+  loginOther: TrackEventEnumPage.LOGIN_PAGE,
+  register: TrackEventEnumPage.REGISTER_PAGE, // 注册页
+  forgot: TrackEventEnumPage.FORGOT_PAGE, // 忘记密码页
+  search: TrackEventEnumPage.SEARCH_PAGE, // 搜索页
+  matching: TrackEventEnumPage.SEARCH_PAGE,
+  brand: TrackEventEnumPage.BRAND_PAGE, // 品牌页
+  solution: TrackEventEnumPage.SOLUTION_PAGE, // 解决方案页
+  productSolution: TrackEventEnumPage.SOLUTION_PAGE,
+  my: TrackEventEnumPage.MYINFO_PAGE, // 个人中心
+  myInfo: TrackEventEnumPage.MYINFO_PAGE,
+  myInfoEdit: TrackEventEnumPage.MYINFO_PAGE,
+  cart: TrackEventEnumPage.CART_PAGE, // 购物车页
+  sharecart: TrackEventEnumPage.CART_PAGE,
+  cartshare: TrackEventEnumPage.CART_PAGE,
+  order: TrackEventEnumPage.ORDER_PAGE, // 订单页
+  confirm: TrackEventEnumPage.ORDER_PAGE, // 订单页 - /confirm
+  payRes: TrackEventEnumPage.ORDER_PAGE, // 订单页 - /pay
+  trackOrder: TrackEventEnumPage.TRACK_PAGE, // 物流追踪页
+  settlement: TrackEventEnumPage.SETTLEMENT_PAGE, // 结算页
+  address: TrackEventEnumPage.ADDRESS_PAGE, // 地址页
+  addressEdit: TrackEventEnumPage.ADDRESS_PAGE,
+  afterSale: TrackEventEnumPage.AFTERSALE_PAGE, // 售后页
+  afterSaleDetail: TrackEventEnumPage.AFTERSALE_PAGE,
+  couponIndex: TrackEventEnumPage.COUPON_PAGE, // 优惠券页
+  gradeIndex: TrackEventEnumPage.GRADE_PAGE, // 会员等级
+  dailyCheckInIndex: TrackEventEnumPage.GRADE_PAGE,
+  pointsDetailsIndex: TrackEventEnumPage.GRADE_PAGE,
+  withdrawCashIndex: TrackEventEnumPage.WITHDRAWCASH_PAGE, // 积分提现页
+  withdrawListIndex: TrackEventEnumPage.WITHDRAWCASH_PAGE,
+  pointExchangeIndex: TrackEventEnumPage.POINTEXCHANGE_PAGE, // 积分兑换页
+  inviteForRewardsIndex: TrackEventEnumPage.INVITEFORREWARDS_PAGE, // 邀请人员页
+  faqissueIndex: TrackEventEnumPage.FAQ_PAGE, // FAQ页
+  suggestionsIndex: TrackEventEnumPage.SUGGESTIONS_PAGE, // 反馈页
+  setOther: TrackEventEnumPage.SETTINGS_PAGE, // 设置页
+  levelRules: TrackEventEnumPage.LEVELRULES_PAGE, // 会员规则页
+  financingServices: TrackEventEnumPage.FINANCINGSERVICES_PAGE, // 金融服务页
+  financingServicesForm: TrackEventEnumPage.FINANCINGSERVICES_PAGE,
+  cityPartner: TrackEventEnumPage.CITYPARTNER_PAGE, // 城市合作伙伴页
+  aboutMedwish: TrackEventEnumPage.ABOUTMEDWISH_PAGE, // 平台介绍页
+  contactUs: TrackEventEnumPage.CONTACTUS_PAGE, // 联系我们页
+  ReturnAndRefundPolicy: TrackEventEnumPage.RETURNANDREFUND_PAGE, // 退货及退款政策页
+  privacyPolicy: TrackEventEnumPage.PRIVACYPOLICY_PAGE, // 隐私政策页
+  transactionRules: TrackEventEnumPage.TRANSACTIONRULES_PAGE, // 交易规则页
+  certifications: TrackEventEnumPage.CERTIFICATIONS_PAGE, // 认证页
+  shippingPolicy: TrackEventEnumPage.SHIPPINGPOLICY_PAGE, // 运输政策页
+  termsConditions: TrackEventEnumPage.TERMSANDCONDITIONS_PAGE, // 条款与条件页
+  pntellectualPropertyPolicy: TrackEventEnumPage.PNTELLECTUALPROPERTYPOLICY_PAGE, // 知识产权保护政策页
+  logisticsTerms: TrackEventEnumPage.LOGISTICSTERMS_PAGE, // 物流条款协议页
+  ar: TrackEventEnumPage.AR_PAGE, // AR页
+  newsBlog: TrackEventEnumPage.BLOG_PAGE, // 文章页
+  newsBlogDetail: TrackEventEnumPage.BLOG_PAGE,
+  hospitalProjectsRegister: TrackEventEnumPage.BLOG_PAGE,
+  hospitalProjectsRegisterForm: TrackEventEnumPage.BLOG_PAGE,
+  newsPageResolver: TrackEventEnumPage.BLOG_PAGE,
+  product: TrackEventEnumPage.PRODUCTLIST_PAGE, // 产品列表页
+  fdaProduct: TrackEventEnumPage.PRODUCTLIST_PAGE,
+  ceProduct: TrackEventEnumPage.PRODUCTLIST_PAGE,
+  productDetail: TrackEventEnumPage.PRODUCTDETAIL_PAGE, // 产品详情页
+  productPageResolver: TrackEventEnumPage.PRODUCTDETAIL_PAGE,
+  setmeal: TrackEventEnumPage.SETMEAL_PAGE, // 套餐活动页
+  purchase: TrackEventEnumPage.PURCHASE_PAGE, // 采购节活动页
+  purchaseFreeshipping: TrackEventEnumPage.PURCHASE_PAGE,
+  purchaseBundledeals: TrackEventEnumPage.PURCHASE_PAGE,
+  purchaseDiscount: TrackEventEnumPage.PURCHASE_PAGE,
+  redirectPage: TrackEventEnumPage.OTHERS_PAGE, // 其他页面
+  socialCallback: TrackEventEnumPage.OTHERS_PAGE,
+  401: TrackEventEnumPage.OTHERS_PAGE,
+  start: TrackEventEnumPage.OTHERS_PAGE
+};
+
 // 根据页面路径匹配页面类型（规则见 TrackEventEnumPage 注释）
 export function getPageType(page?: string, pageName?: string): string {
+  // 根据路由name匹配页面类型（name 见 src/router/index.ts）
+  if (pageName && PAGE_NAME_TYPE_MAP[pageName]) {
+    return PAGE_NAME_TYPE_MAP[pageName];
+  }
+
+  // 根据路径匹配页面类型（规则见 TrackEventEnumPage 注释）
   const path = page || '';
   if (!path) return '';
   // 首页 - /mx、/、/index
@@ -85,7 +168,6 @@ export function getPageType(page?: string, pageName?: string): string {
   if (path.indexOf('/redirect/') !== -1) {
     return TrackEventEnumPage.OTHERS_PAGE;
   }
-  /* 看name的页面 */
 
   // 前缀匹配规则
   const rules: Array<[string[], TrackEventPageValue]> = [
@@ -197,14 +279,13 @@ export function trackClick(elementId: string, extra: object = {}) {
 /**
  * 上报页面来源事件
  */
-export function trackSource(page?: string, utmObj: any = {}, extra: object = {}) {
+export function trackSource(page?: string, pageName?: string, utmObj: any = {}, extra: object = {}) {
   const currentPage = page || getBaseData().page || '';
   const payload: TrackEventData = {
     eventType: 'source',
     ...getBaseData(),
     page: currentPage,
-    // 页面类型，如 login_page，后端据此翻译成具体页面名称
-    pageType: getPageType(currentPage),
+    pageType: getPageType(currentPage, pageName),
     utmSource: utmObj?.utmSource || '',
     utmMedium: utmObj?.utmMedium || '',
     utmCampaign: utmObj?.utmCampaign || '',

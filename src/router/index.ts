@@ -32,12 +32,14 @@ import LayoutShop from '@/layout/indexShop.vue';
 export const constantRoutes: RouteOption[] = [
   {
     path: '',
+    name: 'layoutAll',
     component: LayoutAll,
     redirect: '/index',
     hidden: true,
     children: [
       {
         path: '/mx',
+        name: 'mx',
         hidden: true,
         redirect: () => {
           window.location.href = 'https://www.medwish.com/mx/index';
@@ -46,22 +48,26 @@ export const constantRoutes: RouteOption[] = [
       },
       {
         path: '/redirect',
+        name: 'redirect',
         component: Layout,
         hidden: true,
         children: [
           {
             path: '/redirect/:path(.*)',
+            name: 'redirectPage',
             component: () => import('@/views/redirect/index.vue')
           }
         ]
       },
       {
         path: '/social-callback',
+        name: 'socialCallback',
         hidden: true,
         component: () => import('@/layout/components/SocialCallback/index.vue')
       },
       {
         path: '/login', // h5端
+        name: 'login',
         component: () => import('@/views/login.vue'),
         meta: {
           title: 'Login | Medwish.com',
@@ -72,6 +78,7 @@ export const constantRoutes: RouteOption[] = [
       {
         // 第三方登录结果 - 暂时没用
         path: '/login-other',
+        name: 'loginOther',
         component: () => import('@/views/loginOther.vue'),
         meta: {
           title: 'Login | Medwish.com',
@@ -81,6 +88,7 @@ export const constantRoutes: RouteOption[] = [
       },
       {
         path: '/register',
+        name: 'register',
         components: {
           default: () => import('@/views/register.vue'),
           // 公共弹框
@@ -111,6 +119,7 @@ export const constantRoutes: RouteOption[] = [
       // },
       {
         path: '/forgot', // h5端
+        name: 'forgot',
         component: () => import('@/views/forgot.vue'),
         meta: {
           title: 'Change Pass | Medwish.com',
@@ -121,6 +130,7 @@ export const constantRoutes: RouteOption[] = [
       // 商城内容页面开始
       {
         path: '/',
+        name: 'layoutShop',
         components: {
           default: LayoutShop,
           // 公共弹框
@@ -337,7 +347,7 @@ export const constantRoutes: RouteOption[] = [
             // 订单物流
             path: '/track',
             component: () => import('@/views/shop/adapt/track/index.vue'),
-            name: 'track order',
+            name: 'trackOrder',
             meta: { title: 'Track Order | Medwish.com', icon: 'dashboard', bgColor: '#f4f7f4' }
           },
           {
@@ -572,6 +582,7 @@ export const constantRoutes: RouteOption[] = [
           /* 基础配置 */
           {
             path: '/401',
+            name: '401',
             component: () => import('@/views/error/noInternet.vue'),
             hidden: true,
             meta: {
