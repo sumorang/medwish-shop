@@ -58,6 +58,7 @@ export const TrackEventEnumPage = {
   LOGISTICSTERMS_PAGE: 'logisticsterms_page', // 物流条款协议页 - /logistics-terms
   AR_PAGE: 'ar_page', // AR页 - /ar
   BLOG_PAGE: 'blog_page', // 文章页 - 含有/blog/、/blogs/的所有页面 - /blog、/blogs、/news、/hospital-projects-register、/hospital-projects-register-form
+  PRODUCT_PAGE: 'product_page', // 产品页
   PRODUCTLIST_PAGE: 'product_list_page', // 产品列表页 - /product、/fda-product、/ce-product
   PRODUCTDETAIL_PAGE: 'product_detail_page', // 产品详情页 - /product-detail
   SETMEAL_PAGE: 'setmeal_page', // 202511套餐活动页面 - /set-meal
@@ -132,7 +133,7 @@ export const PAGE_NAME_TYPE_MAP: Record<string, TrackEventPageValue> = {
   fdaProduct: TrackEventEnumPage.PRODUCTLIST_PAGE,
   ceProduct: TrackEventEnumPage.PRODUCTLIST_PAGE,
   productDetail: TrackEventEnumPage.PRODUCTDETAIL_PAGE, // 产品详情页
-  productPageResolver: TrackEventEnumPage.PRODUCTDETAIL_PAGE,
+  productPageResolver: TrackEventEnumPage.PRODUCT_PAGE, // 产品页
   setmeal: TrackEventEnumPage.SETMEAL_PAGE, // 套餐活动页
   purchase: TrackEventEnumPage.PURCHASE_PAGE, // 采购节活动页
   purchaseFreeshipping: TrackEventEnumPage.PURCHASE_PAGE,
