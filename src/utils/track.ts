@@ -20,16 +20,48 @@ export type TrackEventCode = keyof typeof TrackEventEnum;
  * /social-callback
  */
 export const TrackEventEnumPage = {
-  INDEX_PAGE: 'index_page', // 首页
-  LOGIN_PAGE: 'login_page', // 登录页
-  REGISTER_PAGE: 'register_page', // 注册页
-  FORGOT_PAGE: 'forgot_page', // 忘记密码页
-  SEARCH_PAGE: 'search_page', // 搜索页
-  PRODUCTLIST_PAGE: 'product_list_page', // 产品列表页
-  PRODUCTDETAIL_PAGE: 'product_detail_page', // 产品详情页
-  SOLUTION_PAGE: 'solution_page', // 解决方案页
-  CART_PAGE: 'cart_page', // 购物车页
-  PURCHASE_PAGE: 'purchase_page' // 采购节页面
+  LOGIN_PAGE: 'login_page', // 登录页 - 含有login的所有页面 - /login、/login-other
+  REGISTER_PAGE: 'register_page', // 注册页 - /register、/profiles-add、/signin
+  FORGOT_PAGE: 'forgot_page', // 忘记密码页 - /forgot
+  INDEX_PAGE: 'index_page', // 首页 - /mx、/、/index
+  SEARCH_PAGE: 'search_page', // 搜索页 - /search、/matching
+  BRAND_PAGE: 'brand_page', // 品牌页 - /brand
+  SOLUTION_PAGE: 'solution_page', // 解决方案页 - 含有hospital-solution的所有页面 - /solution、/product-solution、/hospital-solution', '/hospital-solution-stg-9', '/hospital-solution-stg-9a'
+  MYINFO_PAGE: 'myinfo_page', // 个人中心 - /my、/my-info、/my-info-edit
+  CART_PAGE: 'cart_page', // 购物车页 - /cart、/share、/cartshare
+  ORDER_PAGE: 'order_page', // 订单页 - /order、/confirm、/pay
+  TRACK_PAGE: 'track_page', // 物流追踪页 - /track
+  SETTLEMENT_PAGE: 'settlement_page', // 结算页 - /settlement
+  ADDRESS_PAGE: 'address_page', // 地址页 - /address、/address-edit
+  AFTERSALE_PAGE: 'aftersale_page', // 售后页 - /after-sale、/after-sale-detail
+  COUPON_PAGE: 'coupon_page', // 优惠券页 - /coupon
+  GRADE_PAGE: 'grade_page', // 会员等级 - /grade、/daily-check-in、/pointsdetails
+  WITHDRAWCASH_PAGE: 'withdrawcash_page', // 积分提现页 - /withdraw-cash、/withdraw-list
+  POINTEXCHANGE_PAGE: 'pointexchange_page', // 积分兑换页 - /pointexchange
+  INVITEFORREWARDS_PAGE: 'inviteforrewards_page', // 邀请人员页 - /invite-for-rewards
+  FAQ_PAGE: 'faq_page', // FAQ页 - /faq-issue
+  SUGGESTIONS_PAGE: 'suggestions_page', // 反馈页 - /suggestions
+  SETTINGS_PAGE: 'settings_page', // 设置页 - /settings
+  LEVELRULES_PAGE: 'levelrules_page', // 会员规则页 - /level-rules
+  FINANCINGSERVICES_PAGE: 'financingservices_page', // 金融服务页 - /financing-services、/financing-services-form
+  CITYPARTNER_PAGE: 'citypartner_page', // 城市合作伙伴页 - /city-partner
+  ABOUTMEDWISH_PAGE: 'aboutmedwish_page', // 平台介绍页 - /about-medwish
+  CONTACTUS_PAGE: 'contactus_page', // 联系我们页 - /contact-us
+  RETURNANDREFUND_PAGE: 'returnandrefund_page', // 退货及退款政策页 - /return-and-refund-policy
+  PRIVACYPOLICY_PAGE: 'privacypolicy_page', // 隐私政策页 - /privacy-policy
+  TRANSACTIONRULES_PAGE: 'transactionrules_page', // 交易规则页 - /transaction-rules
+  CERTIFICATIONS_PAGE: 'certifications_page', // 认证页 - /certifications
+  SHIPPINGPOLICY_PAGE: 'shippingpolicy_page', // 运输政策页 - /shipping-policy
+  TERMSANDCONDITIONS_PAGE: 'termsandconditions_page', // 条款与条件页 - /terms-and-conditions
+  PNTELLECTUALPROPERTYPOLICY_PAGE: 'pntellectualpropertypolicy_page', // 知识产权保护政策页 - /pntellectual-property-policy
+  LOGISTICSTERMS_PAGE: 'logisticsterms_page', // 物流条款协议页 - /logistics-terms
+  AR_PAGE: 'ar_page', // AR页 - /ar
+  BLOG_PAGE: 'blog_page', // 文章页 - 含有blog、blogs、news的所有页面 - /blog、/blogs、/news、/hospital-projects-register、/hospital-projects-register-form
+  PRODUCTLIST_PAGE: 'product_list_page', // 产品列表页 - /product、/fda-product、/ce-product
+  PRODUCTDETAIL_PAGE: 'product_detail_page', // 产品详情页 - /product-detail
+  SETMEAL_PAGE: 'setmeal_page', // 202511套餐活动页面 - /set-meal
+  PURCHASE_PAGE: 'purchase_page', // 202609采购节活动页面 - /purchase、/purchase-freeshipping、/purchase-bundledeals、/purchase-discount
+  OTHERS_PAGE: 'others_page' // 其他页面 - /redirect(/*)、/social-callback、/401、/404、/start
 } as const;
 
 export type TrackEventPageCode = keyof typeof TrackEventEnumPage;
@@ -88,6 +120,7 @@ export function trackSource(page?: string, utmObj: any = {}, extra: object = {})
     eventType: 'source',
     ...getBaseData(),
     page: page || getBaseData().page || '',
+    // 注意pageType
     utmSource: utmObj?.utmSource || '',
     utmMedium: utmObj?.utmMedium || '',
     utmCampaign: utmObj?.utmCampaign || '',
@@ -104,6 +137,7 @@ export function trackPage(page?: string, extra: any = {}) {
     eventType: 'page',
     ...getBaseData(),
     page: page || getBaseData().page || '',
+    // 注意pageType
     extraObj: {
       ...(extra || {}),
       bizType: page?.indexOf('product-detail') !== -1 ? 'productId' : '',
@@ -121,6 +155,7 @@ export function trackLeave(page: string, durationMs: number, extra: any = {}) {
     eventType: 'leave',
     ...getBaseData(),
     page,
+    // 注意pageType
     durationMs,
     extraObj: {
       ...(extra || {}),

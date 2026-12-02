@@ -12,6 +12,8 @@ export interface TrackEventData {
   extraObj?: any;
   /** 页面路径 */
   page?: string;
+  /** 页面路径的类型 */
+  pageType?: string;
   /** 来源地址 */
   referrer?: string;
   /** 设备类型 */
