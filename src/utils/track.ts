@@ -22,7 +22,7 @@ export type TrackEventCode = keyof typeof TrackEventEnum;
  */
 export const TrackEventEnumPage = {
   LOGIN_PAGE: 'login_page', // 登录页 - /login、/login-other
-  REGISTER_PAGE: 'register_page', // 注册页 - /register、/profiles-add、/signin
+  REGISTER_PAGE: 'register_page', // 注册页 - /register、/profiles-add
   FORGOT_PAGE: 'forgot_page', // 忘记密码页 - /forgot
   INDEX_PAGE: 'index_page', // 首页 - /mx、/、/index
   SEARCH_PAGE: 'search_page', // 搜索页 - /search、/matching
@@ -171,7 +171,7 @@ export function getPageType(page?: string, pageName?: string): string {
   // 前缀匹配规则
   const rules: Array<[string[], TrackEventPageValue]> = [
     [['/login', '/login-other'], TrackEventEnumPage.LOGIN_PAGE],
-    [['/register', '/profiles-add', '/signin'], TrackEventEnumPage.REGISTER_PAGE],
+    [['/register', '/profiles-add'], TrackEventEnumPage.REGISTER_PAGE],
     [['/forgot'], TrackEventEnumPage.FORGOT_PAGE],
     [['/search', '/matching'], TrackEventEnumPage.SEARCH_PAGE],
     [['/brand'], TrackEventEnumPage.BRAND_PAGE],

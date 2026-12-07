@@ -102,21 +102,6 @@ export const constantRoutes: RouteOption[] = [
         hidden: true,
         alias: ['/profiles-add']
       },
-      // {
-      //   path: '/signin',
-      //   components: {
-      //     default: () => import('@/views/signin.vue'),
-      //     // 公共弹框
-      //     termsConditionsView: () => import('@/views/shop/static/termsConditions.vue'), // 规则
-      //     privacyPolicyView: () => import('@/views/shop/static/privacyPolicy.vue') // 规则
-      //   },
-      //   meta: {
-      //     title: 'Register | Medwish.com',
-      //     icon: 'dashboard'
-      //   },
-      //   hidden: true,
-      //   alias: ['/profiles-add']
-      // },
       {
         path: '/forgot', // h5端
         name: 'forgot',
