@@ -95,3 +95,12 @@ export interface scoreTypeObj {
   text: string;
   time: string;
 }
+
+/**
+ * 用户信息
+ */
+export interface UserInfo {
+  user: any;
+  roles: string[];
+  permissions: string[];
+}
