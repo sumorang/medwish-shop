@@ -87,14 +87,14 @@
     ></div>
     <!-- 采购节 - 主站活动 -->
     <!-- city国家站点 -->
-    <template v-if="site.id == 0">
+    <!-- <template v-if="site.id == 0">
       <template v-if="route?.name != 'purchase' && appStore.winW > proxy?.$winW">
         <div class="top-fixed-cont-left" v-if="cgjFlag">
           <el-icon @click.stop="cgjFlag = false" class="transition-3 close-btn"><CloseBold /></el-icon>
           <img @click.stop="router.push('/purchase')" src="@/assets/images/cgj.png" />
         </div>
       </template>
-    </template>
+    </template> -->
   </div>
 </template>
 

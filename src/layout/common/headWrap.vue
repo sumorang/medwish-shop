@@ -139,7 +139,7 @@
   <div class="scroll-top-box">
     <!-- 采购节 - 主站活动 -->
     <!-- city国家站点 -->
-    <template v-if="site.id == 0">
+    <!-- <template v-if="site.id == 0">
       <template v-if="route?.name != 'purchase'">
         <div
           class="cursor scroll-top"
@@ -150,7 +150,7 @@
           <img @click.stop="router.push('/purchase')" style="width: 100%;" src="@/assets/images/cgj.png" />
         </div>
       </template>
-    </template>
+    </template> -->
     <!-- <div class="cursor scroll-top" style="margin-bottom: 8px;" v-if="canInstall" @click="install">
       <el-icon><Menu /></el-icon>
     </div> -->
