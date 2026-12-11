@@ -65,7 +65,7 @@ const fnResolve = async () => {
   /* 判断是否为详情页面 */
   const detailRes = await getNewsUrlDetail({ langCode: segments[segments.length - 1] });
   // 兼容旧版固定路由：接口未匹配到时，用写死的 文章slug -> 文章id 映射兜底
-  let id = detailRes?.data?.id || blogData[segments[segments.length - 1] || ''] || '';
+  let id = detailRes?.data?.articleId || detailRes?.data?.id || blogData[segments[segments.length - 1] || ''] || '';
   if(id) {
     detailObj.value = { ...(detailRes?.data || {}), id };
     pageType.value = 'detail';
