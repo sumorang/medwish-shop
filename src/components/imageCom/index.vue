@@ -140,7 +140,7 @@ const fnImgDispose = (src?: any, widthNum?: any) => {
       src += '/watermark,image_MjAyNi8wMy8yMy9jMGEyMDYxNzFlYTg0OGVhOGQyZjY2Nzc1MzA5ODQ5Ni5wbmc_eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsUF8zMA,g_se,t_15,x_10,y_15';
     }
     // wepd
-    src += '/format,webp';
+    src += '/format,webp/quality,Q_90';
     return src || '';
   }
   return '';

@@ -36,10 +36,26 @@ export function getNavUrl(data: any = {}) {
   });
 }
 
-// 详情 - url
+// 详情 - 产品 - url
 export function getNavUrlDetail(data: any = {}) {
   return request({
     url: '/shop/pm/product/getDetailByModel',
+    headers: {
+      isToken: false,
+      haveToken: true
+    },
+    method: 'get',
+    params: {
+      ...(data || {}),
+      exNation: String(site.id) // city国家站点
+    }
+  });
+}
+
+// 详情 - 文章 - url
+export function getNewsUrlDetail(data: any = {}) {
+  return request({
+    url: '/shop/pm/article/getDetailByModel',
     headers: {
       isToken: false,
       haveToken: true
