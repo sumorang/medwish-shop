@@ -1,127 +1,108 @@
 <template>
   <div class="com-static-box">
     <NavBarView title="Certifications"></NavBarView>
-    <div class="com-pages-about">
-      <div>
-        <p><strong>Certifications</strong></p>
-        <p>
-          The certificates are divided into two categories, one is the medical products we support to sell these certificates, and the other is the
-          customs clearance certificates that customers need to handle.
-        </p>
-        <p>
-          <strong>1. Product medical industry certificate</strong><br />CE, ISO, FDA, KFDA, PMDA, ANVISA, CMDCAS, TFDA, GMP, CFS, TGA, and BSCI are
-          all certificates required by the medical industry. If necessary, you can filter the certificate yourself.
-        </p>
-        <p>
-          <strong>1）CE certification</strong><br />CE certification that is, only the product does not endanger the basic safety requirements of
-          human, animal and goods safety, rather than the general quality requirements. The coordination directive only specifies the main
-          requirements, and the general instruction requirements are standard tasks. Therefore, the exact meaning is that the CE mark is a safety pass
-          mark and not a quality pass mark. It is the "main requirement" that constitutes the core of the European Directive.
-        </p>
-        <p>
-          <strong>2）ISO Certificate&nbsp;</strong><br />The full name of ISO is International Organization for Standardization, translated into
-          English is the "International Organization for Standardization.
-        </p>
-        <p>
-          <strong>3）FDA Certificate</strong><br />The FDA is one of the executive agencies established by the US government in the Department of
-          Health and Human Services (DHHS) and the Department of Public Health (PHS). As a scientific regulatory agency, FDA's role is to ensure the
-          safety of food, cosmetics, pharmaceuticals, biologics, medical devices, and radioactive products produced or imported in the United States.
-          It was one of the first federal agencies to protect consumers as its primary function.
-        </p>
-        <p>
-          <strong>4）KFDA Certificate</strong><br />certification refers to the domestic product production and sales license issued by the Korea Food
-          and Drug Administration (KFDA)
-        </p>
-        <p>
-          <strong>5）PMDA Certificate</strong><br />PMDA is an independent administrative agency in Japan. Its main responsibility is to assist the
-          Japanese Ministry of Health, Labour and Welfare (Health Bureau) in ensuring the safety, efficacy and treatment of pharmaceuticals and
-          medical equipment.
-        </p>
-        <p>
-          <strong>6）ANVISA Certificate</strong><br />ANVISA, part of the Brazilian Ministry of Health, is responsible for pre-market approval and
-          post-marketing supervision of all medical devices, in vitro diagnostic products and other health-related products.
-        </p>
-        <p>
-          <strong>7）CMDCAS Certificate</strong><br />CMDCAS is a Canadian-approved third-party organization and all medical devices that enter the
-          Canadian market are subject to approval by Health Canada.
-        </p>
-        <p><strong>8）TFDA Certificate</strong><br />TFDA is accredited by accredited laboratories.</p>
-        <p>
-          <strong>9）GMP Certificate</strong><br />GMP is the abbreviation of English GOOD MANUFACTURING PRACTICE, meaning "good manufacturing
-          practice". The World Health Organization defines GMP as a regulation that governs the production and quality management of food, medicine,
-          and medical products.
-        </p>
-        <p>
-          <strong>10）CFS Certificate</strong><br />The Certificate of Free Sale refers to a document issued by the competent authority of an EU
-          country that certifies that a medical product can be sold freely in a specific area, referred to as CFS.
-        </p>
-        <p>
-          <strong>11）TGA Certificate</strong><br />Administration (TGA) is the federal drug authority affiliated with the Australian Ministry of
-          Health.
-        </p>
-        <p>
-          <strong>12）BSCI Certificate </strong><br />BSCI (Commercial Social Standards Certification) - The full name of Business Social Compliance
-          Initiative, BSCI is the initiative of the Business Compliance Social Responsibility Organization. The Business Compliance Organization
-          ("BSCI") aims to implement a unified set of procedures to monitor and control through continuous improvement of development policies. And
-          the social responsibility performance of companies that promote the production of related products.
-        </p>
-        <p><strong>2. Customs clearance certificate required by the customer</strong></p>
-        <p>
-          <strong>1）CO certificate</strong><br />General Certificate of Origin, referred to as CO certificate. The certificate is based on the
-          "Regulations on the Origin of Import and Export Goods. Certificate of Origin issued for export goods.
-        </p>
-        <p>
-          <strong>2）FORM A certificate</strong><br />There are 39 countries that have given GSP treatment: Britain, France, Germany, Italy,
-          Netherlands, Luxembourg, Belgium, Ireland, Denmark, Greece, Spain, Portugal, Austria, Sweden, Finland, Poland, Hungary, Czech Republic,
-          Slovakia, Slovenia, Estonia, Latvia, Lithuania, Cyprus, Malta, Bulgaria, Romania, Switzerland, Liechtenstein, Norway, Russia, Belarus,
-          Ukraine, Kazakhstan, Japan, Australia, New Zealand, Canada, Turkey, United States (except the United States, others 39 countries have given
-          GSP treatment)
-        </p>
-        <p>
-          <strong>3）FORM B certificate</strong><br />The members of the Asia-Pacific Trade Agreement are: Bangladesh, India, Laos, South Korea and
-          Sri Lanka.
-        </p>
-        <p>
-          <strong>4）FORM E certificate</strong><br />ASEAN member countries are: Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines,
-          Singapore, Thailand, Vietnam.
-        </p>
-        <p>
-          <strong>5）FORM P certificate</strong><br />The Pakistan Free Trade Area Certificate of Origin is a legally binding official documentary
-          evidence of the reciprocal reduction of tariffs for specific products between the member states of the Agreement, as required by the
-          Agreement on the Early Harvest Program of the Pakistan Free Trade Agreement. The visa is based on the Pakistan Free Trade Zone Rules of
-          Origin and its Visa Operating Procedures.
-        </p>
-        <p>
-          <strong>6）FORM F certificate</strong><br />The Chile Free Trade Zone Certificate of Origin is a legally binding official document issued by
-          the Chile Free Trade Agreement that enjoys reciprocal tariff reductions for specific products between the member states of the agreement.
-          The visa is based on&nbsp;Chile Free Trade Zone Rules of Origin and its Visa Operating Procedures.
-        </p>
-        <p>
-          <strong>7）FORM N certificate&nbsp;</strong><br />On April 7, 2008, the "Free Trade Agreement between the Government of the&nbsp;New Zealand
-          Government" was officially signed under the witness of the two prime ministers. This is the first free trade agreement signed between&nbsp;
-          developed countries. Since October 1, 2008, various entry-exit inspection and quarantine agencies have issued certificates of preferential
-          origin of the New Zealand Free Trade Zone.
-        </p>
-        <p>
-          <strong>8）FORM X certificate&nbsp;</strong><br />Since January 1, 2009, various entry-exit inspection and quarantine agencies have begun to
-          issue Singapore Free Trade Zone preferential certificate of origin.
-        </p>
-        <p>
-          <strong>9）Form S certificate</strong><br />Swiss Free Trade Agreement Certificate of Origin (Form S). The Free Trade Agreement
-          between&nbsp;the Swiss Confederation was implemented on July 1, 2014.
-        </p>
-        <p>
-          <strong>10）Free Trade Agreement</strong><br />The FTA is a free trade agreement between Australia that is under negotiation. Referred to as
-          the Australia Free Trade Agreement.
-        </p>
-        <p>
-          <strong>11）Free Trade Agreement</strong><br />On December 9, 2015, Vice Foreign Minister Wang Shouwen exchanged a diplomatic note with
-          South Korean Ambassador to&nbsp;South Korea jointly confirmed that the Free Trade Agreement between&nbsp; the Republic of Korea will come
-          into effect on December 20, 2015. The first tax reduction, the second tax reduction on January 1, 2016. The South Korea Free Trade Agreement
-          has finally taken root.
-        </p>
+    <!-- <div class="com-pages-about"> -->
+      <div class="body-div">
+        <div class="page-header">
+          <h1>Certifications</h1>
+          <p>MedWish.com -- Your One-Stop Platform for Medical Devices</p>
+        </div>
+
+        <div class="container">
+
+          <div class="intro">
+            Medical devices are regulated products — and for good reason. This page explains the certifications behind MedWish products, the documents we provide with each order, and how we support your local registration and import compliance.
+          </div>
+
+          <!-- 1 -->
+          <section class="policy">
+            <h2><span class="section-num">1</span>Our Quality Commitment</h2>
+            <ul>
+              <li>Products on MedWish are sourced from qualified manufacturers and undergo pre-shipment inspection before dispatch.</li>
+              <li>We work with manufacturers whose quality systems and product certifications meet the requirements of the destination market.</li>
+              <li>Certificates and test reports are traceable to the specific product and batch supplied.</li>
+            </ul>
+          </section>
+
+          <!-- 2 -->
+          <section class="policy">
+            <h2><span class="section-num">2</span>Key Certifications &amp; Standards</h2>
+            <p>Depending on the product, MedWish products carry the following certifications and comply with the corresponding standards:</p>
+            <div class="cert-grid">
+              <div class="cert-card">
+                <h3>CE Marking (MDR)</h3>
+                <p>Conformity with the European Medical Device Regulation for products destined for the EU market, issued by notified bodies where required.</p>
+              </div>
+              <div class="cert-card">
+                <h3>ISO 13485</h3>
+                <p>Quality management system certification for medical device design and manufacturing, held by our partner manufacturers.</p>
+              </div>
+              <div class="cert-card">
+                <h3>ISO 9001</h3>
+                <p>General quality management system certification covering manufacturing and service processes.</p>
+              </div>
+              <div class="cert-card">
+                <h3>Country-Specific Registrations</h3>
+                <p>Product registrations or listings required by destination markets (e.g., SFDA, ANVISA, COFEPRIS) are supported where applicable.</p>
+              </div>
+            </div>
+            <div class="note-box">
+              Certifications vary by product model and manufacturer. The certification status of the exact item you order is stated in your quotation, and the corresponding certificates are available upon request — please confirm certification requirements for your market before ordering.
+            </div>
+          </section>
+
+          <!-- 3 -->
+          <section class="policy">
+            <h2><span class="section-num">3</span>Documentation Provided With Orders</h2>
+            <p>MedWish provides the following compliance documents with your shipment, as applicable to the product:</p>
+            <ul>
+              <li>CE certificate and Declaration of Conformity</li>
+              <li>Free Sale Certificate (FSC)</li>
+              <li>ISO 13485 / ISO 9001 certificates of the manufacturer</li>
+              <li>Test reports and technical documentation where required</li>
+              <li>Certificate of origin, commercial invoice, and packing list (see Logistics Terms)</li>
+              <li>User manuals and labeling in English; other languages available upon request</li>
+            </ul>
+          </section>
+
+          <!-- 4 -->
+          <section class="policy">
+            <h2><span class="section-num">4</span>Certificate Verification</h2>
+            <ul>
+              <li>All certificates provided by MedWish are authentic and issued by the relevant certification bodies; copies are verifiable with the issuing body.</li>
+              <li>If your local authority or tender process requires verification, legalized/apostilled copies can be arranged — lead time and fees are confirmed per order.</li>
+              <li>To verify a certificate you received from us, email <a href="mailto:info@medwish.com" style="color:#008016;font-weight:600;">info@medwish.com</a> with the certificate number and your order reference.</li>
+            </ul>
+          </section>
+
+          <!-- 5 -->
+          <section class="policy">
+            <h2><span class="section-num">5</span>Local Registration Support</h2>
+            <ul>
+              <li>Medical device registration requirements differ by country. MedWish supports your local registration by providing product dossiers, technical files, and certificates available for the ordered items.</li>
+              <li>The buyer remains responsible for holding the import license and completing registration in the destination country, as stated in our Terms of Service.</li>
+              <li>For tender projects and hospital turnkey packages, your account manager can coordinate the full documentation package required for submission.</li>
+            </ul>
+          </section>
+
+          <!-- 6 -->
+          <section class="policy">
+            <h2><span class="section-num">6</span>Contact Us</h2>
+            <p>For certificate copies, verification requests, or registration documentation support:</p>
+            <div class="contact-box">
+              <p><strong>Email:</strong> <a href="mailto:info@medwish.com">info@medwish.com</a></p>
+              <p style="margin-top:6px;"><strong>Website:</strong> <a href="https://www.medwish.com/index" target="_blank">medwish.com</a></p>
+              <p style="margin-top:6px; color:#666;">Please include your order number or product model so we can provide the matching documents.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="page-footer">
+          &copy; MedWish. All rights reserved. | This page may be updated from time to time; the version displayed on this page prevails.
+        </div>
       </div>
-    </div>
+    <!-- </div> -->
   </div>
 </template>
 
@@ -216,3 +197,130 @@ onUnmounted(() => {
   if (schemaScript) schemaScript.remove();
 });
 </script>
+
+<style lang="scss" scoped>
+.body-div {
+  color: #333;
+  background: #f7f9fb;
+  line-height: 1.7;
+  font-size: 16px;
+}
+.page-header {
+  background: linear-gradient(135deg, #008016 0%, #005e10 100%);
+  color: #fff;
+  padding: 56px 24px 44px;
+  text-align: center;
+}
+.page-header h1 { font-size: 32px; font-weight: 700; letter-spacing: 0.5px; }
+.page-header p { margin-top: 10px; font-size: 15px; opacity: 0.9; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.intro {
+  background: #e6f4e8;
+  border-left: 4px solid #00a61e;
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: -28px auto 40px;
+  font-size: 15px;
+  color: #1f4e26;
+}
+section.policy {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+section.policy h2 {
+  color: #008016;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e6f4e8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #00a61e;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+section.policy p, section.policy li { color: #666; }
+section.policy ul { padding-left: 22px; margin: 8px 0; }
+section.policy li { margin-bottom: 6px; }
+strong { color: #333; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+th {
+  background: #008016;
+  color: #fff;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 600;
+}
+th:first-child { border-radius: 8px 0 0 0; }
+th:last-child { border-radius: 0 8px 0 0; }
+td { padding: 12px 14px; border-bottom: 1px solid #e5e7eb; color: #666; }
+tr:nth-child(even) td { background: #fafcf9; }
+.note-box {
+  background: #fff8e6;
+  border: 1px solid #f2d98c;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: #7a5b12;
+}
+.contact-box {
+  background: #e6f4e8;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-top: 14px;
+}
+.contact-box a { color: #008016; font-weight: 600; text-decoration: none; }
+.contact-box a:hover { text-decoration: underline; }
+/* Cert cards */
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+.cert-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: #fbfdfb;
+}
+.cert-card h3 {
+  color: #008016;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.cert-card p { font-size: 14px; color: #666; }
+.page-footer {
+  text-align: center;
+  padding: 36px 24px 48px;
+  color: #999;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .page-header h1 { font-size: 24px; }
+  section.policy { padding: 22px 20px; }
+  section.policy h2 { font-size: 18px; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+</style>

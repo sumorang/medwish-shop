@@ -1,163 +1,120 @@
 <template>
   <div class="com-static-box">
     <NavBarView v-if="!dialogComStore?.dialogPares?.dialogFlag" title="Terms & Conditions"></NavBarView>
-    <div class="com-pages-about">
-      <div>
-        <h3 class="text-center">General rules of the Medwish.com platform</h3>
-        <p><strong>1. Overview&nbsp;</strong></p>
-        <p>
-          <span style="letter-spacing: 0.007px;"
-            >1.1. This rule applies to Medwish.com platform merchants, merchants can sell goods or provide services to consumers through the
-            Medwish.com platform.&nbsp;</span
-          >
-        </p>
-        <p>
-          <span style="letter-spacing: 0.007px;"
-            >1.2. In order to promote the construction of an equal, open and transparent platform ecology, safeguard the legitimate rights and
-            interests of Medwish.com platform merchants, create and maintain a harmonious business environment, and formulate these rules.&nbsp;</span
-          >
-        </p>
-        <p>
-          1.3. The General Principles of the Medwish.com Platform is a clause that adds basic obligations to the platform merchant or regulates the
-          basic rights of the merchant.&nbsp;
-        </p>
-        <p>
-          <span style="letter-spacing: 0.007px;"
-            >1.4. The identification and handling of violations, Medwish.com will make judgments based on the provisions of laws and regulations, the
-            agreement of the agreement, the evidence materials provided by consumers and merchants, and the relevant information recorded by the
-            platform, and strictly enforce them in accordance with relevant rules. Platform merchants are equal in the applicable rules.&nbsp;</span
-          >
-        </p>
-        <p>
-          1.5. Merchants should abide by the national laws, administrative regulations, departmental rules and other regulatory documents. For any act
-          suspected of violating national laws, administrative regulations, departmental rules and other normative documents, these rules have been
-          stipulated, and these rules are applicable; if there are no provisions in these rules, Medwish.com has the right to deal with them according
-          to the corresponding rules, but Medwish.com is for merchants. The handling of the business does not exempt the merchant from legal liability
-          for violations of the law, breach of contract, etc.&nbsp;
-        </p>
-        <p>1.6. Any behavior of the merchant on the platform shall comply with the agreements signed with Medwish.com.&nbsp;</p>
-        <p>
-          1.7. If the merchant disagrees with these rules and/or its updated version, it shall immediately stop using the service; if the merchant
-          actually uses the Medwish.com platform service, it shall indicate that the rules are approved and accepted.&nbsp;
-        </p>
-        <p><strong>2. Registration&nbsp;</strong></p>
-        <p>
-          2.1. Merchants should strictly follow the registration process of the Medwish.com platform to complete the registration and strictly abide
-          by the provisions of the Merchant Registration Agreement.
-        </p>
-        <p>2.2. Merchants should register their Medwish.com platform account in their own name and must not:&nbsp;</p>
-        <p>2.2.1. Forgery or alteration of business license to register an account.&nbsp;</p>
-        <p>2.2.2. Borrowing and renting another business license to register an account;&nbsp;</p>
-        <p>2.2.3. Renting, lending, and other business licenses to others to register the account number;&nbsp;</p>
-        <p><span style="letter-spacing: 0.007px;">2.2.4. Use the name of another person to register an account;&nbsp;</span></p>
-        <p>
-          2.3. The merchant shall not include relevant information in violation of national laws and regulations, suspected of infringing on the
-          rights of others or interfere with the normal operation order of the Medwish.com platform, in accordance with the merchant account
-          information.&nbsp;
-        </p>
-        <p>
-          2.4. Merchants should maintain strict confidentiality and keep their accounts and passwords in a safe place, and should manage and regulate
-          the behavior of account operators.&nbsp;
-        </p>
-        <p>
-          2.5. The Merchant expressly agrees that any operation performed through its platform account and password shall be deemed to be a merchant's
-          conduct and its legal consequences shall be borne by the Merchant.&nbsp;
-        </p>
-        <p>
-          2.6. The services purchased under the merchant account are for their own use and may not be licensed for use by others; the merchant may not
-          transfer the service in whole or in part to others.&nbsp;
-        </p>
-        <p>
-          2.7. In order to protect the legitimate rights and interests of merchants, Medwish.com once discovered (or has reason to suspect) data
-          anomalies or potential risks of account behavior (including but not limited to IP address anomalies, information disclosure, information
-          capture, illegal use of information, etc. Medwish.com reserves the right to take various protection, restrictions, or penalties for the
-          relevant merchant account at any time, which may jeopardize the interests of the merchant or platform.&nbsp;
-        </p>
-        <p><strong>3. Product information release&nbsp;</strong></p>
-        <p>
-          3.1. The information published by the merchant on the Medwish.com platform shall be in accordance with the basic principles of legality,
-          truthfulness, accuracy, validity and integrity, and shall not contain relevant content that violates national laws and regulations or
-          suspected infringement of the intellectual property rights of others. See the Product Listing Agreement and the Intellectual Property
-          Protection Policy for details.&nbsp;
-        </p>
-        <p>
-          3.2. The information published by the merchant shall conform to the general norms and requirements of the e-commerce English website, and
-          shall not be indiscriminate, misplaced, or duplicated.&nbsp;
-        </p>
-        <p><strong>4. Trading rules&nbsp;</strong></p>
-        <p>
-          4.1. Merchants should abide by the principle of good faith transactions, perform relevant transactions according to the agreement of both
-          parties, and conduct real and effective trading activities according to the agreed time, place, delivery method, payment method, and goods
-          acceptance method.&nbsp;
-        </p>
-        <p>
-          4.2. This rule applies only to cross-border goods transactions (referred to as transactions) related to the Medwish.com platform merchants
-          (as buyers and sellers).&nbsp;
-        </p>
-        <p>
-          4.3. Merchants of the Medwish.com Platform who use Platform Services (including but not limited to Trading Services) in transactions shall
-          comply with all applicable laws and regulations, these Rules, and other rules published from time to time on the Medwish.com Platform. See
-          "Transaction Guarantee Policy" and "Order Trading Rules" for details.&nbsp;
-        </p>
-        <p><strong>5.Pay&nbsp;</strong></p>
-        <p>
-          5.1. After confirming the contract, the buyer and the seller shall pay for the transaction in accordance with the Medwish.com Payment
-          Service Agreement. See the Payment Service Agreement for details.&nbsp;
-        </p>
-        <p>
-          5.2. Unless otherwise agreed, in general, the additional costs incurred by the transaction (such as fees charged by banks and third parties)
-          shall be borne by the user of the product or service; the buyer and the seller shall bear the risk of exchange rate changes during the
-          transaction.&nbsp;
-        </p>
-        <p><strong>6. Violation and handling&nbsp;</strong></p>
-        <p>
-          6.1. The merchant publishes information that violates the information publishing rules. Medwish.com reserves the right to return/delete the
-          violation information and take corresponding penalties, including but not limited to cumulative penalty violations, denial of merchant
-          participation or use of various activities or services of the Medwish.com platform, Restrict account permissions, close accounts, etc.
-          Specific rules include but are not limited to the following:&nbsp;
-        </p>
-        <p>6.1.1. Merchants should learn more about product release rules. See the Product Launch Agreement for details.&nbsp;</p>
-        <p>
-          6.1.2. Merchants publish information containing the intellectual property rights of others, and Medwish.com has the right to impose
-          penalties for violations in accordance with the Intellectual Property Protection Policy.&nbsp;
-        </p>
-        <p>
-          6.2. If the merchant has an improper profit, whether or not the profit is obtained, Medwish.com has the right to immediately close the
-          platform account of the merchant. include:&nbsp;
-        </p>
-        <p>6.2.1. Seek profit&nbsp;through other improper means;&nbsp;</p>
-        <p>
-          <span style="letter-spacing: 0.007px;"
-            >6.2.2. Provide financial, consumer, loan or business opportunities to Medwish.com platform staff and/or their affiliates;&nbsp;</span
-          >
-        </p>
-        <p>
-          6.3. Merchants do not abide by the principle of good faith, using fraud, false propaganda, malicious misleading, fraud, malicious default,
-          unfair competition, fraud, coercion, violation of laws and regulations, etc., to obtain profit&nbsp;or fight against competitors by
-          dishonest means. Medwish.com reserves the right to take warnings, delete information, limit rights, block search, suspend and/or terminate
-          services in accordance with its violations. It also has the right to close the platform account of the merchant, and all losses caused by
-          the merchant are borne by the merchant.&nbsp;
-        </p>
-        <p><strong>7. Supplementary&nbsp;</strong></p>
-        <p>
-          7.1. Medwish.com may adjust this management rule at any time according to the operation of the platform and publicize it to the merchant in
-          the form of an announcement.&nbsp;
-        </p>
-        <p>
-          7.2. Merchants should abide by the national laws, administrative regulations, departmental rules and other regulatory documents. Any act
-          suspected of violating national laws, administrative regulations, departmental rules and other normative documents, as provided for in these
-          Rules, shall apply to these Rules. If there are no provisions in this rule, Medwish.com has the discretion to deal with it. However,
-          Medwish.com's handling of the business is inevitably subject to its legal responsibility. Any business at Medwish.com should comply with all
-          agreements with Medwish.com and its affiliates.
-        </p>
-        <p><br /></p>
-        <p>
-          These Terms of Service and any separate agreements whereby we provide you Services shall be governed by and construed in accordance with the
-          laws of Cyprus.
-        </p>
-        <p><br /></p>
+    <!-- <div class="com-pages-about"> -->
+      <div class="body-div">
+        <div class="page-header">
+          <h1>Terms of Service</h1>
+          <p>MedWish.com -- Your One-Stop Platform for Medical Devices</p>
+        </div>
+
+        <div class="container">
+
+          <div class="intro">
+            Welcome to MedWish. By accessing or using medwish.com and purchasing products through our platform, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please do not use our website or services.
+          </div>
+
+          <!-- 1 -->
+          <section class="policy">
+            <h2><span class="section-num">1</span>About MedWish</h2>
+            <p>MedWish is a B2B cross-border platform supplying medical equipment, devices, consumables, and turnkey hospital department solutions to hospitals, clinics, and healthcare distributors worldwide. These terms apply to all visitors, registered users, and business customers of medwish.com.</p>
+          </section>
+
+          <!-- 2 -->
+          <section class="policy">
+            <h2><span class="section-num">2</span>Accounts &amp; Eligibility</h2>
+            <ul>
+              <li>MedWish serves <strong>business and institutional buyers</strong>. By registering, you confirm that you are authorized to act on behalf of your organization.</li>
+              <li>You are responsible for keeping your account credentials confidential and for all activities under your account.</li>
+              <li>We may suspend or terminate accounts that provide false information, misuse the platform, or violate these terms.</li>
+            </ul>
+          </section>
+
+          <!-- 3 -->
+          <section class="policy">
+            <h2><span class="section-num">3</span>Products, Orders &amp; Quotations</h2>
+            <ul>
+              <li>Product descriptions, images, and specifications are provided in good faith; for configured or made-to-order equipment, the confirmed quotation and sales contract prevail.</li>
+              <li>An order is binding only after MedWish confirms acceptance and payment terms in writing. We reserve the right to decline orders (e.g., restricted destinations, regulatory constraints, or pricing errors), in which case any payment received will be refunded.</li>
+              <li>Availability, lead times, shipping, returns, and cancellation are governed by our <strong>Shipping &amp; Delivery Policy</strong> and <strong>Return &amp; Refund Policy</strong>, which form part of these terms.</li>
+            </ul>
+          </section>
+
+          <!-- 4 -->
+          <section class="policy">
+            <h2><span class="section-num">4</span>Pricing &amp; Payment</h2>
+            <ul>
+              <li>Prices are quoted in the currency stated in your quotation or on the product page, and are subject to change until an order is confirmed.</li>
+              <li>Payment methods and terms (e.g., bank transfer, letter of credit, or other agreed channels) are defined in your sales contract.</li>
+              <li>Applicable customs duties and import taxes are allocated according to the agreed Incoterm (EXW / FOB / CIF / DDP).</li>
+            </ul>
+          </section>
+
+          <!-- 5 -->
+          <section class="policy">
+            <h2><span class="section-num">5</span>Regulatory Compliance</h2>
+            <div class="note-box">
+              Medical device regulations vary by country. The buyer is responsible for ensuring that the products ordered comply with local import, registration, and usage requirements in the destination country. MedWish provides available compliance documentation (e.g., CE certificates) to support your registration process.
+            </div>
+          </section>
+
+          <!-- 6 -->
+          <section class="policy">
+            <h2><span class="section-num">6</span>Acceptable Use</h2>
+            <p>You agree not to:</p>
+            <ul>
+              <li>Use the website for any unlawful purpose or to violate export control and sanctions regulations</li>
+              <li>Scrape, copy, or reproduce site content, pricing, or product data for competing commercial purposes without written consent</li>
+              <li>Interfere with the website's security or attempt unauthorized access to other accounts</li>
+              <li>Submit false, misleading, or fraudulent information or orders</li>
+            </ul>
+          </section>
+
+          <!-- 7 -->
+          <section class="policy">
+            <h2><span class="section-num">7</span>Intellectual Property</h2>
+            <p>All content on medwish.com — including text, images, logos, product data, and design — is the property of MedWish or its licensors and is protected by intellectual property laws. You may not use our trademarks or content without prior written permission.</p>
+          </section>
+
+          <!-- 8 -->
+          <section class="policy">
+            <h2><span class="section-num">8</span>Disclaimers &amp; Limitation of Liability</h2>
+            <ul>
+              <li>The website and its content are provided "as is" without warranties of any kind, except as expressly stated in your sales contract or required by law.</li>
+              <li>Product information is for procurement reference only and does not constitute medical advice.</li>
+              <li>To the maximum extent permitted by law, MedWish's aggregate liability arising from or related to these terms shall not exceed the amount paid by you for the products giving rise to the claim.</li>
+              <li>MedWish is not liable for indirect, incidental, or consequential damages, including lost profits, except where such limitation is prohibited by law.</li>
+            </ul>
+          </section>
+
+          <!-- 9 -->
+          <section class="policy">
+            <h2><span class="section-num">9</span>Governing Law &amp; Disputes</h2>
+            <ul>
+              <li>These terms are governed by the laws applicable to the contracting entity stated in your sales contract.</li>
+              <li>We encourage resolving disputes through good-faith negotiation first; unresolved disputes shall be submitted to the forum or arbitration body agreed in the sales contract.</li>
+            </ul>
+          </section>
+
+          <!-- 10 -->
+          <section class="policy">
+            <h2><span class="section-num">10</span>Changes to These Terms &amp; Contact</h2>
+            <ul>
+              <li>We may update these terms from time to time. The version published on this page prevails, and continued use of the website constitutes acceptance of the updated terms.</li>
+            </ul>
+            <div class="contact-box">
+              <p><strong>Email:</strong> <a href="mailto:info@medwish.com">info@medwish.com</a></p>
+              <p style="margin-top:6px;"><strong>Website:</strong> <a href="https://www.medwish.com/index" target="_blank">medwish.com</a></p>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="page-footer">
+          &copy; MedWish. All rights reserved. | This policy may be updated from time to time; the version displayed on this page prevails.
+        </div>
       </div>
-    </div>
+    <!-- </div> -->
   </div>
 </template>
 
@@ -254,3 +211,93 @@ onUnmounted(() => {
   if (schemaScript) schemaScript.remove();
 });
 </script>
+
+<style lang="scss" scoped>
+.body-div  {
+  color: #333;
+  background: #f7f9fb;
+  line-height: 1.7;
+  font-size: 16px;
+}
+.page-header {
+  background: linear-gradient(135deg, #008016 0%, #005e10 100%);
+  color: #fff;
+  padding: 56px 24px 44px;
+  text-align: center;
+}
+.page-header h1 { font-size: 32px; font-weight: 700; letter-spacing: 0.5px; }
+.page-header p { margin-top: 10px; font-size: 15px; opacity: 0.9; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.intro {
+  background: #e6f4e8;
+  border-left: 4px solid #00a61e;
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: -28px auto 40px;
+  font-size: 15px;
+  color: #1f4e26;
+}
+section.policy {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+section.policy h2 {
+  color: #008016;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e6f4e8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #00a61e;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+section.policy p, section.policy li { color: #666; }
+section.policy ul { padding-left: 22px; margin: 8px 0; }
+section.policy li { margin-bottom: 6px; }
+strong { color: #333; }
+.note-box {
+  background: #fff8e6;
+  border: 1px solid #f2d98c;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: #7a5b12;
+}
+.contact-box {
+  background: #e6f4e8;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-top: 14px;
+}
+.contact-box a { color: #008016; font-weight: 600; text-decoration: none; }
+.contact-box a:hover { text-decoration: underline; }
+.page-footer {
+  text-align: center;
+  padding: 36px 24px 48px;
+  color: #999;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .page-header h1 { font-size: 24px; }
+  section.policy { padding: 22px 20px; }
+  section.policy h2 { font-size: 18px; }
+}
+</style>

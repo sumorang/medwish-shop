@@ -1,139 +1,129 @@
 <template>
   <div class="com-static-box">
     <NavBarView title="Transaction Rules"></NavBarView>
-    <div class="com-pages-about">
-      <div>
-        <p class="text-center"><strong>Transaction&nbsp;</strong><strong>R</strong><strong>ules</strong></p>
-        <p>
-          <strong>1.&nbsp;</strong
-          ><strong
-            >You are obligated to comply with the following terms of the transaction while accepting the order and delivery of the goods.</strong
-          >&nbsp;<strong
-            >Before you place an order on the Medwish.com platform or accept delivery on the Medwish.com platform, please read the following terms
-            carefully:</strong
-          >
-        </p>
-        <p>1.1.&nbsp;The ordered product price is based on the online price of Medwish.com when you place your order.</p>
-        <p>
-          1.2.&nbsp;Please fill in your real name, delivery address and contact information clearly and accurately. Medwish.com will not be
-          responsible for delays in orders or delivery due to the following circumstances:
-        </p>
-        <p>1.2.1.&nbsp;You provide an error message and an undetailed address;</p>
-        <p>1.2.2.&nbsp;Costs and related consequences of duplicate shipments resulting from the unsigned delivery of the goods;</p>
-        <p>1.2.3.&nbsp;Force majeure, such as: natural disasters, traffic martial law, sudden war, etc.</p>
-        <p><strong>2.&nbsp;</strong><strong>Security</strong></p>
-        <p>
-          2.1.&nbsp;Whether you are ordering goods over the phone or ordering goods online, we guarantee the security of your transaction information
-          and your orders are handled by Medwish.com authorized employees.
-        </p>
-        <p><strong>3.&nbsp;</strong><strong>Privacy</strong></p>
-        <p>
-          3.1. Medwish.com respects your privacy and under no circumstances will we sell or disclose your personal and order information to any third
-          party (Except as required by national judicial authorities or as required by laws and regulations). All customer information we get from the
-          website or phone is only used to process your related orders.
-        </p>
-        <p><strong>4.&nbsp;</strong><strong>Disclaimer</strong></p>
-        <p>
-          4.1.&nbsp;As a result of force majeure or other causes beyond the control （Including but not limited to computer viruses or hacking, system
-          instability, your location, user shutdown, mobile network, internet, communication lines, page browser reasons, etc., causing service
-          interruption or failure to meet your requirements）to&nbsp;the Medwish.com sales system crash or not work properly, resulting in online
-          transactions can not be completed or missing relevant information and records. Medwish.com will assist as much as possible in dealing with
-          the aftermath and strive to protect customers from economic losses.
-        </p>
-        <p><strong>5. </strong><strong>Customer supervision</strong></p>
-        <p>
-          5.1.&nbsp;Medwish.com hopes to provide its customers with the best service through unremitting efforts. The supervision you receive when
-          Medwish.com provides services to you.
-        </p>
-        <p><strong>6. </strong><strong>Dispute Resolution</strong></p>
-        <p>
-          6.1. If there is any dispute between you and Medwish.com, it may be resolved in accordance with the agreement and relevant laws as
-          determined by both parties at the time.
-        </p>
-        <p><strong>7. </strong><strong>Payment instructions</strong></p>
-        <p>
-          7.1. Buyers can pay for orders through their own bank account, or allow others to participate in payment. If the buyer entrusts another
-          person to make a payment, he/she must take care of the payment receipt.
-        </p>
-        <p><strong>8.&nbsp;</strong><strong>Settlement currency</strong></p>
-        <p>
-          8.1. Online orders must be settled in U.S. dollars. The technical service fees mentioned here will be calculated in US dollars, paid and
-          collected.
-        </p>
-        <p><strong>9. </strong><strong>Technical service fee</strong></p>
-        <p>
-          9.1. The cost of the technical service for secure payment shall be borne by the seller (automatically calculated and included in the payment
-          of the online order). Medwish.com reserves the right to adjust technical service fees and how to collect them.
-        </p>
-        <p><strong>10. </strong><strong>Bank charges</strong></p>
-        <p>
-          10.1. Bank charges refer to fees charged by banks or third-party financial institutions when they pay and collect transactions. These fees
-          will be borne by the payee. Both buyers and sellers should bear the risk of exchange rate fluctuations.
-        </p>
-        <p><strong>11. </strong><strong>Order time limit</strong></p>
-        <p>
-          11.1. The Medwish.com online trading system sets a certain operating time limit for both buyers and sellers on online orders. Both parties
-          should respond in a timely manner.
-        </p>
-        <p><strong>12. </strong><strong>Logistics</strong></p>
-        <p>12.1. Buyers and sellers can choose the logistics channel for delivery through negotiation. This should be truly traceable.</p>
-        <p><strong>13. </strong><strong>Transaction payments</strong></p>
-        <p>
-          13.1.&nbsp;If the buyer pays the advance payment and no longer pays the later payment, the advance payment will not be refunded.&nbsp;The
-          seller can recover the final payment from the buyer, and Medwish.com is not responsible.
-        </p>
-        <p><strong>14. </strong><strong>Other instructions</strong></p>
-        <p>
-          14.1. Medwish.com serves customers as individuals, companies, institutions, and other social groups that use end-user goods, excluding the
-          seller. Found the seller shopping, Medwish.com will refuse their services. All the consequences arising therefrom shall be borne by the
-          dealer.
-        </p>
-        <p>
-          14.2. When placing an order on this website, you should have the ability and ability to purchase the relevant merchandise. By placing an
-          order, you are deemed to satisfy the above conditions and are responsible for the authenticity of all the information you provide in your
-          order.
-        </p>
-        <p>
-          14.3.&nbsp;When you place an order, please carefully confirm the name, price, quantity, model, specification, size, contact address,
-          telephone, and consignee of the purchased product. If the consignee is inconsistent with you, the consignee’s actions and intentions are
-          deemed to be your actions and intentions and you should be jointly and severally liable for the consignee’s actions and the legal
-          consequences of their intention.
-        </p>
-        <p>
-          14.4. You understand and agree that the information such as the goods and prices displayed by the seller on this website is only an offer
-          invitation. When you place an order, you must fill out the quantity, price and payment method of the goods you wish to purchase, the
-          consignee, contact information, and receipt. The address of the goods (the place where the contract is performed) and the way in which the
-          contract is performed. The system-generated order information is the data automatically generated by the computer information system based
-          on the content you filled in. It is only the contract offer you made to the seller. After the seller receives your order information, it
-          will only be considered as actual between you and the seller when the seller physically sends the goods you order in the order from the
-          warehouse directly to you The contractual relationship is established directly with the goods you send out. If you order multiple items in
-          one order and the seller only sends you some of the goods, you and the seller only have a contractual relationship with the item actually
-          sent directly to you. Only when the seller actually directly sends you the other goods ordered in the order, you and the seller will
-          establish a contractual relationship between the other goods in the order that have actually been sent directly to you.
-        </p>
-        <p>
-          14.5.&nbsp;Despite the seller's utmost efforts, due to changes in the market and various factors that are difficult to control with
-          reasonable commercial efforts, this website cannot avoid the situation of out-of-stock items in the order information you submit. If you
-          place an order for goods purchased out of stock, you have the right to cancel the order, the seller also has the right to cancel the order
-          on your own, if you have paid, then you will be refunded.
-        </p>
-        <p><strong>15. </strong><strong>Changes and acceptance of rules</strong></p>
-        <p>
-          15.1. You acknowledge and agree that this website has the right to modify the terms and related rules from time to time and the revised
-          content will become effective once it is published on the website and replace the previous relevant content.
-        </p>
-        <p>
-          15.2. Any user who does not agree to an updated version of this Rule or Rule shall immediately terminate the use of the Order Transaction
-          Rule. By ordering and executing online orders or using order trading rules, users will be deemed to have accepted and agreed to these rules.
-        </p>
-        <br />
-        <p>
-          This Terms of Service shall be governed by and construed in accordance with the **law of Hong Kong Special Administrative Region**, without
-          regard to conflict of law principles. Any dispute arising out of or relating to this Agreement shall be subject to the exclusive
-          jurisdiction of the courts of Hong Kong.
-        </p>
+    <!-- <div class="com-pages-about"> -->
+      <div class="body-div">
+        <div class="page-header">
+          <h1>Transaction Rules</h1>
+          <p>MedWish.com -- Your One-Stop Platform for Medical Devices</p>
+        </div>
+
+        <div class="container">
+
+          <div class="intro">
+            These Transaction Rules govern how orders are placed, confirmed, paid, and completed on medwish.com. They apply together with our Terms of Service, Shipping &amp; Delivery Policy, and Return &amp; Refund Policy, and are designed to keep every transaction transparent, secure, and compliant.
+          </div>
+
+          <!-- 1 -->
+          <section class="policy">
+            <h2><span class="section-num">1</span>How a Transaction Works</h2>
+            <div class="steps">
+              <div class="step">
+                <div class="step-badge">1</div>
+                <div class="step-body"><strong>Inquiry / Order</strong>Browse products and submit an order or quotation request through the website or your account manager.</div>
+              </div>
+              <div class="step">
+                <div class="step-badge">2</div>
+                <div class="step-body"><strong>Confirmation</strong>MedWish confirms product availability, specifications, price, shipping method, and Incoterm in a written quotation or sales contract.</div>
+              </div>
+              <div class="step">
+                <div class="step-badge">3</div>
+                <div class="step-body"><strong>Payment</strong>You pay according to the agreed payment terms. Production and dispatch begin only after payment is confirmed (or as agreed in the contract).</div>
+              </div>
+              <div class="step">
+                <div class="step-badge">4</div>
+                <div class="step-body"><strong>Delivery</strong>Goods are shipped per the Shipping &amp; Delivery Policy, with tracking or freight documents provided.</div>
+              </div>
+              <div class="step">
+                <div class="step-badge">5</div>
+                <div class="step-body"><strong>Acceptance &amp; After-Sales</strong>You inspect the goods within 7 days of delivery; warranty and after-sales support follow the applicable policies.</div>
+              </div>
+            </div>
+            <div class="note-box">
+              An order becomes binding only upon MedWish's written confirmation. Until then, displayed prices and stock status are indicative and may change.
+            </div>
+          </section>
+
+          <!-- 2 -->
+          <section class="policy">
+            <h2><span class="section-num">2</span>Payment Methods</h2>
+            <ul>
+              <li>We support payment channels appropriate for international B2B trade, such as <strong>bank wire transfer (T/T)</strong> and other methods confirmed in your sales contract.</li>
+              <li>Payment instructions (beneficiary name, bank account) are provided only through official MedWish channels — your sales contract and email from <strong>@medwish.com</strong>.</li>
+              <li>Payments must be made by the buyer entity named in the order. Third-party payments require prior written approval.</li>
+            </ul>
+            <div class="note-box">
+              <strong>Anti-fraud notice:</strong> MedWish will never ask you to change the beneficiary bank account via informal channels (e.g., instant messaging or unofficial email). If you receive such a request, verify with your account manager by phone before paying, and report it to <a href="mailto:info@medwish.com" style="color:#7a5b12;font-weight:600;">info@medwish.com</a> immediately.
+            </div>
+          </section>
+
+          <!-- 3 -->
+          <section class="policy">
+            <h2><span class="section-num">3</span>Pricing, Currency &amp; Quote Validity</h2>
+            <ul>
+              <li>Prices are quoted in the currency stated in your quotation (typically USD) and may be adjusted for confirmed orders only as stated in the sales contract.</li>
+              <li>Written quotations are valid for the period stated on them; after expiry, prices and lead times must be re-confirmed.</li>
+              <li>Prices exclude or include duties and taxes according to the agreed Incoterm (EXW / FOB / CIF / DDP).</li>
+            </ul>
+          </section>
+
+          <!-- 4 -->
+          <section class="policy">
+            <h2><span class="section-num">4</span>Order Modification &amp; Cancellation</h2>
+            <ul>
+              <li>Changes to confirmed orders (specification, quantity, delivery details) require written confirmation from MedWish and may affect price and lead time.</li>
+              <li>Once an order has been dispatched, it can no longer be cancelled or modified; the Return &amp; Refund Policy applies.</li>
+              <li>Custom-configured / made-to-order equipment cannot be cancelled once production has started.</li>
+            </ul>
+          </section>
+
+          <!-- 5 -->
+          <section class="policy">
+            <h2><span class="section-num">5</span>Compliance &amp; Restricted Transactions</h2>
+            <ul>
+              <li>All transactions are subject to applicable export control, sanctions, and medical device regulations. MedWish may decline or cancel transactions involving restricted destinations, entities, or end uses, and will refund any payment received for such orders.</li>
+              <li>Buyers must provide truthful end-use and end-user information when requested, and must not re-export products in violation of applicable laws.</li>
+              <li>MedWish reserves the right to refuse transactions that appear fraudulent, inconsistent with normal business purposes, or connected to money laundering risks.</li>
+            </ul>
+          </section>
+
+          <!-- 6 -->
+          <section class="policy">
+            <h2><span class="section-num">6</span>Transaction Records &amp; Communication</h2>
+            <ul>
+              <li>Order confirmations, payment notices, shipping documents, and after-sales resolutions are communicated via email from <strong>@medwish.com</strong> addresses. Please keep these records for your accounting and customs purposes.</li>
+              <li>Only communications from official MedWish channels are valid; MedWish is not responsible for losses arising from communications through unofficial channels.</li>
+            </ul>
+          </section>
+
+          <!-- 7 -->
+          <section class="policy">
+            <h2><span class="section-num">7</span>Transaction Disputes</h2>
+            <ul>
+              <li>If you have any concern about an order or payment, contact your account manager or email <a href="mailto:info@medwish.com" style="color:#008016;font-weight:600;">info@medwish.com</a> as early as possible — most issues are resolved faster this way.</li>
+              <li>For payment disputes, please provide your order number and payment proof so we can trace the transaction promptly.</li>
+              <li>Disputes that cannot be resolved through negotiation are handled per the dispute resolution terms in your sales contract and our Terms of Service.</li>
+            </ul>
+          </section>
+
+          <!-- 8 -->
+          <section class="policy">
+            <h2><span class="section-num">8</span>Contact Us</h2>
+            <p>For questions about orders, payments, or these Transaction Rules:</p>
+            <div class="contact-box">
+              <p><strong>Email:</strong> <a href="mailto:info@medwish.com">info@medwish.com</a></p>
+              <p style="margin-top:6px;"><strong>Website:</strong> <a href="https://www.medwish.com/index" target="_blank">medwish.com</a></p>
+              <p style="margin-top:6px; color:#666;">Your dedicated MedWish account manager is also available for order-specific inquiries.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <div class="page-footer">
+          &copy; MedWish. All rights reserved. | This policy may be updated from time to time; the version displayed on this page prevails.
+        </div>
       </div>
-    </div>
+    <!-- </div> -->
   </div>
 </template>
 
@@ -230,3 +220,133 @@ onUnmounted(() => {
   if (schemaScript) schemaScript.remove();
 });
 </script>
+
+<style lang="scss" scoped>
+.body-div {
+  color: #333;
+  background: #f7f9fb;
+  line-height: 1.7;
+  font-size: 16px;
+}
+.page-header {
+  background: linear-gradient(135deg, #008016 0%, #005e10 100%);
+  color: #fff;
+  padding: 56px 24px 44px;
+  text-align: center;
+}
+.page-header h1 { font-size: 32px; font-weight: 700; letter-spacing: 0.5px; }
+.page-header p { margin-top: 10px; font-size: 15px; opacity: 0.9; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.intro {
+  background: #e6f4e8;
+  border-left: 4px solid #00a61e;
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: -28px auto 40px;
+  font-size: 15px;
+  color: #1f4e26;
+}
+section.policy {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+section.policy h2 {
+  color: #008016;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e6f4e8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #00a61e;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+section.policy p, section.policy li { color: #666; }
+section.policy ul { padding-left: 22px; margin: 8px 0; }
+section.policy ol { padding-left: 22px; margin: 8px 0; }
+section.policy li { margin-bottom: 6px; }
+strong { color: #333; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+th {
+  background: #008016;
+  color: #fff;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 600;
+}
+th:first-child { border-radius: 8px 0 0 0; }
+th:last-child { border-radius: 0 8px 0 0; }
+td { padding: 12px 14px; border-bottom: 1px solid #e5e7eb; color: #666; }
+tr:nth-child(even) td { background: #fafcf9; }
+.note-box {
+  background: #fff8e6;
+  border: 1px solid #f2d98c;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: #7a5b12;
+}
+.contact-box {
+  background: #e6f4e8;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-top: 14px;
+}
+.contact-box a { color: #008016; font-weight: 600; text-decoration: none; }
+.contact-box a:hover { text-decoration: underline; }
+/* Steps */
+.steps { margin-top: 12px; }
+.step {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+.step-badge {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #e6f4e8;
+  color: #008016;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cdebd3;
+}
+.step-body strong { display: block; margin-bottom: 2px; }
+.page-footer {
+  text-align: center;
+  padding: 36px 24px 48px;
+  color: #999;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .page-header h1 { font-size: 24px; }
+  section.policy { padding: 22px 20px; }
+  section.policy h2 { font-size: 18px; }
+}
+</style>
