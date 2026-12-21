@@ -625,10 +625,10 @@ const fnGetSeoData = async () => {
     //
     seoObj.value = {
       ...res?.data,
-      pageTittle: '',
-      metaName: res?.data?.typeName || '',
+      pageTittle: res?.data?.pageTitle || '',
+      metaName: res?.data?.metaName || res?.data?.typeName || '',
       metaDescription: res?.data?.description || '',
-      keyWords: res?.data?.typeName || '',
+      keyWords: res?.data?.metaKeywords || res?.data?.typeName || '',
       faq: res?.data?.faq || ''
     };
   }
