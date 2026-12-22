@@ -630,7 +630,6 @@
 <script setup lang="ts">
 import moment from "moment";
 import { Toast } from "vant";
-import { useMeta } from 'vue-meta';
 import { trackProductUploadClick, trackCartAddClick } from '@/utils/track';
 import { fnGetEvaluateList } from '@/api/dict';
 import { removeEmptyValues } from '@/utils/index';
@@ -960,15 +959,19 @@ const faqList = ref([
 ] as any);
 //
 // seo
-const { meta } = useMeta({
-  title: 'Medwish.com',
-  meta: [
-    { name: 'keywords', content: '' },
-    { name: 'description', content: '' }
-  ],
-});
 const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
+let keywordsMeta: HTMLMetaElement | null = null;
+let descriptionMeta: HTMLMetaElement | null = null;
+// 手动在 <title> 后插入/更新 meta 标签（vue-meta 生成的标签只能追加到 head 末尾）
+const fnUpsertMeta = (name: string, content: string) => {
+  const el = document.createElement('meta');
+  el.name = name;
+  el.content = content || '';
+  const titleEl = document.head.querySelector('title');
+  document.head.insertBefore(el, titleEl ? titleEl.nextSibling : document.head.firstChild);
+  return el;
+};
 const fnGetSeoData = async (id) => {
   if(!id) return;
   await getSeoProduct(id).then(async res => {
@@ -982,11 +985,12 @@ const fnGetSeoData = async (id) => {
       faq: res?.data?.faq || ''
     };
     //
-    if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle + ' | Medwish.com';
-    meta.meta = [
-      { name: 'keywords', content: seoObj.value?.keyWords },
-      { name: 'description', content: seoObj.value?.metaDescription }
-    ];
+    if(seoObj.value?.pageTittle) document.title = seoObj.value?.pageTittle + ' | Medwish.com';
+    // keywords/description 手动插入到 <title> 后面，保证在 head 中位置靠前
+    keywordsMeta?.remove();
+    descriptionMeta?.remove();
+    descriptionMeta = fnUpsertMeta('description', seoObj.value?.metaDescription);
+    keywordsMeta = fnUpsertMeta('keywords', seoObj.value?.keyWords);
     // FAQ
     if(seoObj.value?.faq) {
       let arrList = JSON.parse(seoObj.value?.faq);
@@ -1091,11 +1095,12 @@ const fnGetSeoData = async (id) => {
       ],
     };
 
-    // 手动触发插入Schema
+    // 手动触发插入Schema，放在 description meta 后面
+    schemaScript?.remove();
     schemaScript = document.createElement('script');
     schemaScript.type = 'application/ld+json';
     schemaScript.textContent = JSON.stringify(dynamicSchema);
-    document.head.appendChild(schemaScript);
+    document.head.insertBefore(schemaScript, descriptionMeta ? descriptionMeta.nextSibling : null);
   })
 }
 // 秒杀活动
@@ -1149,7 +1154,12 @@ onMounted(async () => {
 });
 onUnmounted(() => {
   clearInterval(timer);
-  if (schemaScript) schemaScript.remove();
+  keywordsMeta?.remove();
+  descriptionMeta?.remove();
+  schemaScript?.remove();
+  keywordsMeta = null;
+  descriptionMeta = null;
+  schemaScript = null;
 });
 // token - 刷新
 watch(() => userStore.token, (val) => {

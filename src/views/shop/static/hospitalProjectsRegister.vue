@@ -227,7 +227,6 @@
 </template>
 
 <script setup lang="ts">
-import { useMeta } from 'vue-meta';
 import HospitalProjectsRegisterSwiper from "./components/hospitalProjectsRegisterSwiper.vue";
 import useAppStore from '@/store/modules/app';
 const appStore = useAppStore();
@@ -273,15 +272,19 @@ const faqList = ref([
   },
 ] as any);
 // seo
-const { meta } = useMeta({
-  title: 'Hospital Projects Register | Medwish.com',
-  meta: [
-    { name: 'keywords', content: '' },
-    { name: 'description', content: '' }
-  ],
-});
 const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
+let keywordsMeta: HTMLMetaElement | null = null;
+let descriptionMeta: HTMLMetaElement | null = null;
+// 手动在 <title> 后插入/更新 meta 标签（vue-meta 生成的标签只能追加到 head 末尾）
+const fnUpsertMeta = (name: string, content: string) => {
+  const el = document.createElement('meta');
+  el.name = name;
+  el.content = content || '';
+  const titleEl = document.head.querySelector('title');
+  document.head.insertBefore(el, titleEl ? titleEl.nextSibling : document.head.firstChild);
+  return el;
+};
 const fnGetSeoData = async () => {
   seoObj.value = {
     pageTittle: 'How to Build a Hospital Project | How to Set Up a Hospital & Medical Furniture for Hospital',
@@ -290,11 +293,12 @@ const fnGetSeoData = async () => {
     keyWords: 'how to build a hospital project, how to set up a hospital, medical furniture for hospital',
   };
   //
-  if(seoObj.value?.pageTittle) meta.title = seoObj.value?.pageTittle;
-  meta.meta = [
-    { name: 'keywords', content: seoObj.value?.keyWords },
-    { name: 'description', content: seoObj.value?.metaDescription }
-  ];
+  if(seoObj.value?.pageTittle) document.title = seoObj.value?.pageTittle;
+  // keywords/description 手动插入到 <title> 后面，保证在 head 中位置靠前
+  keywordsMeta?.remove();
+  descriptionMeta?.remove();
+  descriptionMeta = fnUpsertMeta('description', seoObj.value?.metaDescription);
+  keywordsMeta = fnUpsertMeta('keywords', seoObj.value?.keyWords);
   // FAQ
   let faqSchemaList = faqList.value?.map(item => {
     return {
@@ -360,15 +364,25 @@ const fnGetSeoData = async () => {
     ],
   };
 
-  // 手动触发插入Schema
+  // 手动触发插入Schema，放在 description meta 后面
+  schemaScript?.remove();
   schemaScript = document.createElement('script');
   schemaScript.type = 'application/ld+json';
   schemaScript.textContent = JSON.stringify(dynamicSchema);
-  document.head.appendChild(schemaScript);
+  document.head.insertBefore(schemaScript, descriptionMeta ? descriptionMeta.nextSibling : null);
 }
 
 onMounted(async () => {
   await fnGetSeoData();
+});
+// 离开页面时移除手动插入的 seo 标签，避免残留到其他页面
+onUnmounted(() => {
+  keywordsMeta?.remove();
+  descriptionMeta?.remove();
+  schemaScript?.remove();
+  keywordsMeta = null;
+  descriptionMeta = null;
+  schemaScript = null;
 });
 </script>
 
