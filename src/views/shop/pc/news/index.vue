@@ -188,6 +188,8 @@ const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
 let keywordsMeta: HTMLMetaElement | null = null;
 let descriptionMeta: HTMLMetaElement | null = null;
+// 组件存活标识，卸载后不再向 head 插入标签
+let seoAliveFlag = true;
 // 手动在 <title> 后插入/更新 meta 标签（vue-meta 生成的标签只能追加到 head 末尾）
 const fnUpsertMeta = (name: string, content: string) => {
   // 先清理 head 中已存在的同名 meta（含其他页面泄漏的），保证全局只有一份
@@ -202,6 +204,8 @@ const fnUpsertMeta = (name: string, content: string) => {
 };
 const fnGetSeoData = async () => {
   await getCategorynewsList().then(res => {
+    // 接口返回前组件可能已卸载，卸载后不再操作 head，避免标签泄漏到其他页面
+    if(!seoAliveFlag) return;
     categorynewsList.value = res?.data || [];
     //
     let navItemObj = categorynewsList.value?.find((item: any) => route?.path?.indexOf(item?.langCode));
@@ -303,6 +307,7 @@ onMounted(async () => {
   await fnGetSeoData();
 });
 onUnmounted(() => {
+  seoAliveFlag = false;
   keywordsMeta?.remove();
   descriptionMeta?.remove();
   schemaScript?.remove();
