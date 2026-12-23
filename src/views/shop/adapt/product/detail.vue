@@ -1065,10 +1065,15 @@ const seoObj = ref({} as any);
 let schemaScript: HTMLScriptElement | null = null;
 let keywordsMeta: HTMLMetaElement | null = null;
 let descriptionMeta: HTMLMetaElement | null = null;
+// 组件存活标识，卸载后不再向 head 插入标签
+let seoAliveFlag = true;
 // 手动在 <title> 后插入/更新 meta 标签（vue-meta 生成的标签只能追加到 head 末尾）
 const fnUpsertMeta = (name: string, content: string) => {
+  // 先清理 head 中已存在的同名 meta（含其他页面泄漏的），保证全局只有一份
+  document.head.querySelectorAll(`meta[name="${name}"]`).forEach((item) => item.remove());
   const el = document.createElement('meta');
   el.name = name;
+  el.setAttribute('data-seo-manual', '1');
   el.content = content || '';
   const titleEl = document.head.querySelector('title');
   document.head.insertBefore(el, titleEl ? titleEl.nextSibling : document.head.firstChild);
@@ -1078,6 +1083,8 @@ const fnGetSeoData = async (id) => {
   if(!id) return;
   await getSeoProduct(id).then(async res => {
     let detailData = await getProductDetail(id);
+    // 接口返回前组件可能已卸载，卸载后不再操作 head，避免标签泄漏到其他页面
+    if(!seoAliveFlag) return;
     seoObj.value = {
       ...res?.data,
       pageTittle: res?.data?.pageTittle || '',
@@ -1088,6 +1095,7 @@ const fnGetSeoData = async (id) => {
     };
     //
     if(seoObj.value?.pageTittle) document.title = seoObj.value?.pageTittle + ' | Medwish.com';
+    else document.title = (route?.meta?.title as string) || 'Medwish.com';
     // keywords/description 手动插入到 <title> 后面，保证在 head 中位置靠前
     keywordsMeta?.remove();
     descriptionMeta?.remove();
@@ -1199,8 +1207,10 @@ const fnGetSeoData = async (id) => {
 
     // 手动触发插入Schema，放在 description meta 后面
     schemaScript?.remove();
+    document.head.querySelectorAll('script[type="application/ld+json"][data-seo-manual]').forEach((item) => item.remove());
     schemaScript = document.createElement('script');
     schemaScript.type = 'application/ld+json';
+    schemaScript.setAttribute('data-seo-manual', '1');
     schemaScript.textContent = JSON.stringify(dynamicSchema);
     document.head.insertBefore(schemaScript, descriptionMeta ? descriptionMeta.nextSibling : null);
   })
@@ -1255,6 +1265,7 @@ onMounted(async () => {
   }
 });
 onUnmounted(() => {
+  seoAliveFlag = false;
   clearInterval(timer);
   keywordsMeta?.remove();
   descriptionMeta?.remove();
