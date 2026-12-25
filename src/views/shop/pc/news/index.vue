@@ -139,10 +139,8 @@ const onSearch = () => {
   fnRefresh();
 }
 //
-watch(route, (val: any) => {
-  if(val?.name?.split('-')[0] == 'news') {
-    fnRefresh();
-  }
+watch(() => routeQueryId.value, (val: any) => {
+  fnRefresh();
 }, { deep: true })
 // list
 const listArr = ref([] as any);
@@ -178,7 +176,7 @@ getList();
 const fnRefresh = () => {
   total.value = 0;
   queryParams.value.pageNum = 1;
-  queryParams.value.pageSize = 8;
+  queryParams.value.pageSize = 10;
   getList();
 }
 // FAQ
