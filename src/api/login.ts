@@ -1,0 +1,112 @@
+import request from '@/utils/request';
+import { AxiosPromise } from 'axios';
+import { LoginData, LoginResult, VerifyCodeResult, TenantInfo, UserInfo } from './types';
+
+// pc端固定客户端授权id
+const clientId = import.meta.env.VITE_APP_CLIENT_ID;
+
+/**
+ * @param data {LoginData}
+ * @returns
+ */
+export function login(data: LoginData): AxiosPromise<LoginResult> {
+  const params = {
+    ...data,
+    clientId: data.clientId || clientId,
+    grantType: data.grantType || 'password'
+  };
+  return request({
+    url: '/auth/login',
+    headers: {
+      isToken: false,
+      isEncrypt: false
+    },
+    method: 'post',
+    data: params
+  });
+}
+
+// 注册方法
+export function register(data: any) {
+  const params = {
+    ...data,
+    clientId: clientId,
+    grantType: 'password'
+  };
+  return request({
+    url: '/auth/registerShopUser',
+    headers: {
+      isToken: false,
+      isEncrypt: false
+    },
+    method: 'post',
+    data: params
+  });
+}
+
+/**
+ * 注销
+ */
+export function logout() {
+  return request({
+    url: '/auth/logout',
+    method: 'post'
+  });
+}
+
+/**
+ * 获取验证码
+ */
+export function getCodeImg(): AxiosPromise<VerifyCodeResult> {
+  // 暂时不用
+  // return request({
+  //   url: '/auth/code',
+  //   headers: {
+  //     isToken: false
+  //   },
+  //   method: 'get',
+  //   timeout: 20000
+  // });
+}
+
+/**
+ * 第三方登录
+ */
+export function callback(data: LoginData): AxiosPromise<any> {
+  const LoginData = {
+    ...data,
+    clientId: clientId,
+    grantType: 'social'
+  };
+  return request({
+    url: '/auth/social/callback',
+    method: 'post',
+    data: LoginData
+  });
+}
+
+// 获取用户详细信息
+// export function getInfo(): AxiosPromise<UserInfo> {
+//   return request({
+//     url: '/system/user/getInfo',
+//     method: 'get'
+//   });
+// }
+export function getInfo() {
+  return request({
+    url: '/shop/pm/user/getInfo',
+    method: 'post'
+  });
+}
+
+// 获取租户列表
+export function getTenantList(): AxiosPromise<TenantInfo> {
+  // 暂时不用
+  // return request({
+  //   url: '/auth/tenant/list',
+  //   headers: {
+  //     isToken: false
+  //   },
+  //   method: 'get'
+  // });
+}
