@@ -67,6 +67,10 @@ const fnResolve = async () => {
       id: productData[segments[segments.length - 1] || ''],
       replaceFlag: true,
     });
+    detailObj.value = { ...(detailResOld?.data || {}), id: detailRes?.data?.id };
+    pageType.value = 'detail';
+    initedFlag.value = true;
+    return;
   }
   //
   pageType.value = 'error';
