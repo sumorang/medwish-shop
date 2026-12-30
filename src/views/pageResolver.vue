@@ -7,14 +7,14 @@
 </template>
 
 <script setup lang="ts">
-import { getNavUrl, getNavUrlDetail } from '@/api/shop/common';
+import { getNavUrl, getNavUrlDetail, getProductDetail } from '@/api/shop/common';
 import { removeEmptyValues, fnGetSlug } from '@/utils/index';
 import ProductList from '@/views/shop/adapt/product/index.vue';
 import ProductDetail from '@/views/shop/adapt/product/detail.vue';
 import productObj from "@/api/product.json";
 const productData = JSON.parse(JSON.stringify(productObj));
-import { useCategoryClick } from '@/composables/useProductPageturns';
-const { fnCategoryClick } = useCategoryClick();
+import { useProductDetailClick } from '@/composables/useProductDetailPageturns';
+const { fnProductDetailClick } = useProductDetailClick();
 
 const route = useRoute();
 
@@ -54,13 +54,19 @@ const fnResolve = async () => {
   }
   /* 判断是否为详情页面 */
   const detailRes = await getNavUrlDetail({ model: segments[segments.length - 1] });
-  // 兼容旧版固定路由：接口未匹配到时，用写死的 产品slug -> 产品id 映射兜底
-  let id = detailRes?.data?.id || productData[segments[segments.length - 1] || ''] || '';
-  if(id) {
-    detailObj.value = { ...(detailRes?.data || {}), id };
+  if(detailRes?.data?.id) {
+    detailObj.value = { ...(detailRes?.data || {}), id: detailRes?.data?.id };
     pageType.value = 'detail';
     initedFlag.value = true;
     return;
+  }
+  if(productData[segments[segments.length - 1] || '']) { // 兼容旧版路由
+    const detailResOld = await getProductDetail(productData[segments[segments.length - 1] || '']);
+    fnProductDetailClick({
+      ...detailResOld?.data || {},
+      id: productData[segments[segments.length - 1] || ''],
+      replaceFlag: true,
+    });
   }
   //
   pageType.value = 'error';

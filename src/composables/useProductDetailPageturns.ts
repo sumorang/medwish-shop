@@ -43,7 +43,11 @@ export function useProductDetailClick() {
         const routeData = router.resolve(routeObj);
         window.open(routeData.href, '_blank');
       } else {
-        router.push(routeObj);
+        if (item?.replaceFlag) {
+          router.replace(routeObj);
+        } else {
+          router.push(routeObj);
+        }
       }
     }
   };
@@ -62,7 +66,11 @@ export function useProductDetailClick() {
       const routeData = router.resolve(routeObj);
       window.open(routeData.href, '_blank');
     } else {
-      router.push(routeObj);
+      if (item?.replaceFlag) {
+        router.replace(routeObj);
+      } else {
+        router.push(routeObj);
+      }
     }
   };
 
