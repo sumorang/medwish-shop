@@ -14,8 +14,6 @@ import App from './App.vue';
 import store from './store';
 import router from './router';
 import { useAppStore } from '@/store/modules/app';
-const appStore = useAppStore(store);
-appStore.fnGetExchangeRate(); // 启动拉取一次汇率
 
 // 自定义指令
 import directive from './directive';
@@ -81,10 +79,12 @@ app.config.globalProperties.mittBus = mitt();
 app.config.globalProperties.fnComCurrency = currency;
 app.config.globalProperties.$currencySignObj = { USD: '$', MXN: 'Mex$' }; // 币种符号
 app.config.globalProperties.fnGetCurrencySign = () => {
+  const appStore = useAppStore();
   return app.config.globalProperties.$currencySignObj?.[appStore.currency] || '$';
 };
 app.config.globalProperties.fnComExchange = (val: any) => {
   // 汇率换算 - 默认美元
+  const appStore = useAppStore();
   const rate = appStore.currencyRateObj?.[appStore.currency] || 1;
   return currency(val || 0).multiply(rate || 1);
 };

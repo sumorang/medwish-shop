@@ -98,6 +98,7 @@ import useDialogComStore from '@/store/modules/dialogCom';
 const route = useRoute() as any;
 import router from './router';
 const appStore = useAppStore() as any;
+appStore.fnGetExchangeRate(); // 启动拉取一次汇率
 const userStore = useUserStore() as any;
 const dialogStore = useDialogStore() as any;
 const dialogComStore = useDialogComStore() as any;
