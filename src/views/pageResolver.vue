@@ -65,9 +65,10 @@ const fnResolve = async () => {
     fnProductDetailClick({
       ...detailResOld?.data || {},
       id: productData[segments[segments.length - 1] || ''],
+      productId: productData[segments[segments.length - 1] || ''],
       replaceFlag: true,
     });
-    detailObj.value = { ...(detailResOld?.data || {}), id: detailRes?.data?.id };
+    detailObj.value = { ...(detailResOld?.data || {}), id: productData[segments[segments.length - 1] || ''] };
     pageType.value = 'detail';
     initedFlag.value = true;
     return;
